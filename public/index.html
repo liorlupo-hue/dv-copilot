@@ -222,14 +222,14 @@ $('#wf').addEventListener('submit', async e => {
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
     miles: String(num($('#mi').value)), value: String(num($('#val').value)) };
   const v = verdict(body.state, body.fault);
-  if (body.fault === 'me' || body.state === 'Nebraska') { msg.textContent = v[0] + '. ' + v[1] + ' We won\u2019t charge you for a claim you can\u2019t make.'; return; }
-  btn.disabled = true; msg.textContent = 'Starting secure checkout\u2026';
+  if (body.fault === 'me' || body.state === 'Nebraska') { msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
+  btn.disabled = true; msg.textContent = 'Starting secure checkout…';
   try {
     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.url) { location.href = j.url; return; }
     msg.textContent = j.error || 'Something went wrong. Please try again.';
-  } catch (err) { msg.textContent = 'Checkout isn\u2019t available on this preview. It works once the site is deployed.'; }
+  } catch (err) { msg.textContent = 'Checkout isn’t available on this preview. It works once the site is deployed.'; }
   btn.disabled = false;
 });
 }
