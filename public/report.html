@@ -95,6 +95,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
 .estres .lvl{display:inline-block;background:var(--mint);color:var(--mintink);font-weight:700;border-radius:999px;padding:4px 12px;margin:4px 0 10px}
 .estres ul{list-style:none;padding:0;margin:10px 0 0}.estres li{border-top:1px solid var(--line);padding:8px 0}
 .estres li b{display:block}.estres li span{display:block;color:var(--mut);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.est textarea.need{border-color:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 25%,transparent)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500;margin-top:12px}.chk input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none}
 </style>
 <section class="band sec est" id="estsec"><div class="wrap">
@@ -104,7 +105,8 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
     <div>
       <label for="estText">Estimate text</label>
       <textarea id="estText" placeholder="Example:&#10;1  Frame setup & pull           4.5 hrs&#10;2  LT Quarter panel outer repl    6.8 hrs&#10;3  Rear body panel section       2.0 hrs&#10;Grand Total  $4,635.50"></textarea>
-      <div class="acts"><button class="cta" type="button" id="estGo">Check estimate</button><button class="cta ghost" type="button" id="estClear">Clear</button></div>
+      <div class="acts"><button class="cta" type="button" id="estGo">Check estimate</button><button class="cta ghost" type="button" id="estSample">Try a sample estimate</button><button class="cta ghost" type="button" id="estClear">Clear</button></div>
+      <p class="hint" id="estMsg" role="status"></p>
     </div>
     <div class="estres" id="estRes" aria-live="polite"><h3>What we found</h3><p class="hint" style="font-size:15px">Paste your estimate and press Check estimate. Tip: in a PDF, select all the text and copy it.</p></div>
   </div>
@@ -276,9 +278,9 @@ async function load(){
   show('loading');
   if (demo) {
     $('#sample').hidden = false;
-    try { if (!localStorage.getItem('dvc:demo')) localStorage.setItem('dvc:demo', JSON.stringify({ demand: '3,200', insurer: 'Sample Mutual Insurance', claimNo: 'SM-2026-0417', adjuster: 'Pat Rivera', insuredName: 'Alex Morgan',
+    try { const old = JSON.parse(localStorage.getItem('dvc:demo') || '{}'); localStorage.setItem('dvc:demo', JSON.stringify(Object.assign({ demand: '3,200', insurer: 'Sample Mutual Insurance', claimNo: 'SM-2026-0417', adjuster: 'Pat Rivera', insuredName: 'Alex Morgan',
       accidentDate: '2026-10-02', louDays: '12', louRate: '45', oop: '150', useStruct: true, name: 'Jordan Lee',
-      estText: '1  Frame setup & pull, 3-D measuring        4.5 hrs\n2  LT Quarter panel outer, cut & replace   6.8 hrs\n3  Rear body panel sectioning, MIG weld   2.0 hrs\n4  LT rear door blend & clear coat        3.2 hrs\n5  LT rear lower control arm replace      0.8 hrs\n6  Blind spot radar calibration           1.0 hrs\nGrand Total                              $4,635.50' })); } catch (e) {}
+      estText: '1  Frame setup & pull, 3-D measuring        4.5 hrs\n2  LT Quarter panel outer, cut & replace   6.8 hrs\n3  Rear body panel sectioning, MIG weld   2.0 hrs\n4  LT rear door blend & clear coat        3.2 hrs\n5  LT rear lower control arm replace      0.8 hrs\n6  Blind spot radar calibration           1.0 hrs\nGrand Total                              $4,635.50' }, Object.fromEntries(Object.entries(old).filter(([, v]) => v !== '' && v != null))))); } catch (e) {}
     return render(SAMPLE);
   }
   if (!sid) return fail('No order found', 'Open this page from the link you received after payment.');
@@ -336,11 +338,17 @@ const MILE = m => m < 20000 ? 1 : m < 40000 ? 0.8 : m < 60000 ? 0.6 : m < 80000 
 const MULT = { severe: 1, major: 0.75, moderate: 0.5, minor: 0.25, none: 0 };
 function runEstimate(user){
   const box = $('#estRes'), text = $('#estText').value;
-  if (!text.trim()) { EST = null; if (user) box.querySelector('p').textContent = 'Paste your estimate first.'; return; }
+  $('#estMsg').textContent = ''; $('#estText').classList.remove('need');
+  if (!text.trim()) {
+    EST = null;
+    if (user) { $('#estText').classList.add('need'); $('#estText').focus(); $('#estMsg').textContent = 'The box is empty. Paste your estimate text, or press “Try a sample estimate”.'; }
+    return;
+  }
   EST = DVEstimate.analyze(text);
   box.textContent = '';
   const h = document.createElement('h3'); h.textContent = 'What we found'; box.append(h);
   if (!EST.groups.length) {
+    if (user && matchMedia('(max-width:900px)').matches) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const p = document.createElement('p'); p.className = 'hint'; p.style.fontSize = '15px';
     p.textContent = `We read ${EST.lineCount} lines and found no structural repairs. That keeps the 17c damage modifier low; if you know the car had frame or welding work, check that those lines were included.`;
     box.append(p); return;
@@ -361,9 +369,13 @@ function runEstimate(user){
     ul.append(li);
   }
   box.append(ul);
-  if (user) update();
+  if (user) { update(); if (matchMedia('(max-width:900px)').matches) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }
 $('#estGo').addEventListener('click', () => runEstimate(true));
+const SAMPLE_EST = ['1  Frame setup & pull, 3-D measuring        4.5 hrs','2  LT Quarter panel outer, cut & replace   6.8 hrs','3  Rear body panel sectioning, MIG weld   2.0 hrs',
+  '4  LT rear door blend & clear coat        3.2 hrs','5  LT rear lower control arm replace      0.8 hrs','6  Blind spot radar calibration           1.0 hrs','Grand Total                              $4,635.50'].join('\n');
+$('#estSample').addEventListener('click', () => { $('#estText').value = SAMPLE_EST; save(); runEstimate(true); });
+let estT; $('#estText').addEventListener('input', () => { clearTimeout(estT); estT = setTimeout(() => { if ($('#estText').value.trim()) { runEstimate(false); update(); } }, 400); });
 $('#estClear').addEventListener('click', () => { $('#estText').value = ''; EST = null; $('#estRes').innerHTML = '<h3>What we found</h3><p class="hint" style="font-size:15px">Paste your estimate and press Check estimate.</p>'; update(); });
 
 // Small claims kit and progress tracker
