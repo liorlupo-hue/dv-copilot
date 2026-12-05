@@ -59,51 +59,34 @@ test('checkout: refuses claims that cannot be made', async () => {
 
 const paidSession = { id: 'cs_test_abcdefghijkl', payment_status: 'paid', created: 1764900000, customer_details: { email: 'a@b.co' }, metadata: dv.toMetadata(dv.validateCase(CASE).value) };
 const stripeWith = s => () => ({ checkout: { sessions: { retrieve: async () => s } } });
-const listings = n => Array.from({ length: n }, (_, i) => ({ listing_title: '2022 Toyota Camry SE', listing_price: 24000 + i * 100, listing_mileage: 25000 + i * 500, listing_vdp_url: 'https://dealer.example/' + i, city: 'Dallas', region: 'TX' }));
+const listings = n => Array.from({ length: n }, (_, i) => ({ heading: '2022 Toyota Camry SE', price: 24000 + i * 100, miles: 25000 + i * 500, vdp_url: 'https://dealer.example/' + i, dealer: { city: 'Dallas', state: 'TX' } }));
 
 test('report: paid session returns market value and 17c offer', async () => {
-  process.env.VINAUDIT_API_KEY = 'va_x';
+  process.env.MARKETCHECK_API_KEY = 'mc_x';
   const urls = [];
-  // 20 in range plus 3 far outside the ±15,000-mile window, which must be dropped
-  const far = [0, 1, 2].map(i => ({ listing_title: 'far', listing_price: 9000, listing_mileage: 120000, city: 'Dallas', region: 'TX' }));
-  const fetchImpl = async u => { urls.push(u); return { ok: true, json: async () => ({ success: true, pagination: { query_total: 23 }, listings: [...listings(20), ...far] }) }; };
+  const fetchImpl = async u => { urls.push(u); return { ok: true, json: async () => ({ num_found: 37, listings: listings(20), stats: { price: { median: 24990 } } }) }; };
   const r = res();
   await makeReport({ stripeFactory: stripeWith(paidSession), fetchImpl })({ query: { session_id: paidSession.id } }, r);
   assert.equal(r.code, 200);
-  assert.equal(r.body.value, 24950);
+  assert.equal(r.body.value, 24990);
   assert.equal(r.body.valueSource, 'market');
-  assert.equal(r.body.market.found, 20);
+  assert.equal(r.body.formula17c.offer, 1000);
   assert.equal(r.body.market.comps.length, 10);
-  assert.equal(r.body.market.comps[0].location, 'Dallas, TX');
   assert.equal(urls.length, 1);
   const q = new URL(urls[0]).searchParams;
-  assert.equal(q.get('spec_id'), '2022_toyota_camry_se');
-  assert.equal(q.get('postal'), '75201');
-  assert.equal(q.get('listing_type'), 'Used');
-  assert.equal(q.get('key'), 'va_x');
+  assert.equal(q.get('miles_range'), '13000-43000');
+  assert.equal(q.get('trim'), 'SE');
+  assert.equal(q.get('carfax_clean_title'), 'true');
 });
 
 test('report: widens the search, then falls back to the owner value', async () => {
   let calls = 0;
-  const fetchImpl = async () => { calls++; return { ok: true, json: async () => ({ success: true, listings: { listing: listings(2) } }) }; };
+  const fetchImpl = async () => { calls++; return { ok: true, json: async () => ({ num_found: 2, listings: listings(2) }) }; };
   const r = res();
   await makeReport({ stripeFactory: stripeWith(paidSession), fetchImpl })({ query: { session_id: paidSession.id } }, r);
-  assert.equal(calls, 4);
+  assert.equal(calls, 2); // free plan: trim, then model, both within 100 miles
   assert.equal(r.body.valueSource, 'owner');
   assert.equal(r.body.value, 32000);
-});
-
-test('report: respects a radius cap and treats auth errors as an outage', async () => {
-  const radii = [];
-  const fetchImpl = async u => { const rad = new URL(u).searchParams.get('radius'); radii.push(rad);
-    return { ok: true, json: async () => rad === '250' ? { success: false, error: 'radius_too_large' } : { success: true, listings: listings(1) } }; };
-  let r = res();
-  await makeReport({ stripeFactory: stripeWith(paidSession), fetchImpl })({ query: { session_id: paidSession.id } }, r);
-  assert.deepEqual(radii, ['100', '250', '100']);
-  assert.equal(r.code, 200);
-  r = res();
-  await makeReport({ stripeFactory: stripeWith(paidSession), fetchImpl: async () => ({ ok: true, json: async () => ({ success: false, error: 'unauthorized_request' }) }) })({ query: { session_id: paidSession.id } }, r);
-  assert.equal(r.code, 503);
 });
 
 test('report: unpaid, bad id and data outage', async () => {
