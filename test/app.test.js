@@ -112,3 +112,19 @@ test('letters fill in the facts', () => {
   assert.match(c, /14 days/); assert.match(c, /John Roe/);
   assert.doesNotMatch(a + b + c, /undefined|NaN/);
 });
+
+const { makeHandler: makeModels } = require('../api/models');
+test('models: lists unique sorted models from vPIC, and validates input', async () => {
+  let asked;
+  const fetchImpl = async u => { asked = u; return { ok: true, json: async () => ({ Results: ['RAV4', 'Camry', '4Runner', 'camry', 'Corolla Cross', 'Corolla'].map(Model_Name => ({ Model_Name })) }) }; };
+  const h = makeModels({ fetchImpl });
+  let r = res();
+  await h({ query: { make: 'Toyota', year: '2022' } }, r);
+  assert.equal(r.code, 200);
+  assert.deepEqual(r.body.models, ['4Runner', 'Camry', 'Corolla', 'Corolla Cross', 'RAV4']);
+  assert.match(asked, /GetModelsForMakeYear\/make\/Toyota\/modelyear\/2022\?format=json$/);
+  r = res(); await h({ query: { make: '../x', year: '2022' } }, r); assert.equal(r.code, 400);
+  r = res(); await h({ query: { make: 'Toyota', year: '1950' } }, r); assert.equal(r.code, 400);
+  r = res(); await makeModels({ fetchImpl: async () => ({ ok: false, status: 503 }) })({ query: { make: 'Toyota', year: '2022' } }, r);
+  assert.equal(r.code, 502); assert.deepEqual(r.body.models, []);
+});

@@ -189,6 +189,19 @@ dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--mut);margin:0 0 
 #msg{font-size:14px;margin-top:12px;color:var(--mut)}
 #wf{display:block;max-width:none}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.full2{grid-column:1/-1}
+dialog{overflow:visible}
+.combo{position:relative}
+.combo input{padding-right:40px}
+.combo input:disabled{opacity:.55;cursor:not-allowed}
+.combo .tog{position:absolute;right:4px;bottom:4px;width:36px;height:40px;border:0;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.combo .tog:disabled{cursor:not-allowed;opacity:.4}
+.combo .tog svg{width:18px;height:18px;transition:transform .15s}
+.combo.open .tog svg{transform:rotate(180deg)}
+.combo ul{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:240px;overflow:auto;background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
+.combo li{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.combo li[aria-selected="true"],.combo li:hover{background:var(--mint);color:var(--mintink)}
+.combo li.none{color:var(--mut);cursor:default;background:none}
+.hint{font-size:13px;color:var(--mut);margin-top:4px;min-height:1em}
 </style>
 <footer class="band foot"><div class="wrap">
   <div class="cols">
@@ -204,11 +217,11 @@ dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--mut);margin:0 0 
   <p>A few details about the car so we can find listings like it. You'll pay securely with Stripe, then land on your case file.</p>
   <form id="wf">
     <div class="g2">
-      <div><label for="yr">Model year</label><input id="yr" inputmode="numeric" maxlength="4" required placeholder="2022"></div>
+      <div class="combo" data-combo="yr"><label for="yr">Model year</label><input id="yr" required placeholder="Select year" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+      <div class="combo" data-combo="mk"><label for="mk">Make</label><input id="mk" required placeholder="Select make" autocomplete="off"></div>
+      <div class="full2"><div class="combo" data-combo="md"><label for="md">Model</label><input id="md" required placeholder="Select year and make first" autocomplete="off" disabled></div><div class="hint" id="mdh"></div></div>
+      <div><label for="tr">Trim (optional)</label><input id="tr" placeholder="SE"></div>
       <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
-      <div><label for="mk">Make</label><input id="mk" required placeholder="Toyota"></div>
-      <div><label for="md">Model</label><input id="md" required placeholder="Camry"></div>
-      <div class="full2"><label for="tr">Trim (optional)</label><input id="tr" placeholder="SE"></div>
     </div>
     <div class="row"><button class="cta" type="submit" id="pay">Continue to payment</button><button class="cta ghost" type="button" id="cl">Close</button></div>
     <div id="msg" role="status"></div>
@@ -258,9 +271,78 @@ const dlg = $('#dlg');
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
 $('#cl').addEventListener('click', () => dlg.close());
 const DMG = {'1':'severe','0.75':'major','0.5':'moderate','0.25':'minor','0':'none'};
+
+// Combo boxes: type to filter, or open the list and pick. Arrow keys, Enter and Escape work.
+const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function combo(wrap, onPick){
+  const input = wrap.querySelector('input'), id = input.id + '-list';
+  const tog = document.createElement('button'); tog.type = 'button'; tog.className = 'tog'; tog.tabIndex = -1; tog.setAttribute('aria-label', 'Show options'); tog.innerHTML = CHEV;
+  const ul = document.createElement('ul'); ul.id = id; ul.setAttribute('role', 'listbox'); ul.hidden = true;
+  input.after(tog, ul);
+  input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', id); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-autocomplete', 'list');
+  let items = [], shown = [], active = -1;
+  const close = () => { ul.hidden = true; wrap.classList.remove('open'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+  const mark = i => { [...ul.children].forEach((li, k) => li.setAttribute('aria-selected', k === i ? 'true' : 'false')); active = i;
+    const li = ul.children[i]; if (li && shown.length) { input.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); } };
+  const render = (all) => {
+    const q = input.value.trim().toLowerCase();
+    shown = all || !q ? items : items.filter(x => x.toLowerCase().includes(q)).sort((a, b) => a.toLowerCase().startsWith(q) === b.toLowerCase().startsWith(q) ? 0 : a.toLowerCase().startsWith(q) ? -1 : 1);
+    ul.innerHTML = '';
+    if (!shown.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = items.length ? 'No match. You can keep what you typed.' : 'No list available. Type it in.'; ul.append(li); }
+    shown.slice(0, 300).forEach((x, k) => { const li = document.createElement('li'); li.id = id + '-' + k; li.setAttribute('role', 'option'); li.textContent = x;
+      li.addEventListener('mousedown', e => { e.preventDefault(); pick(x); }); ul.append(li); });
+    ul.hidden = false; wrap.classList.add('open'); input.setAttribute('aria-expanded', 'true');
+    const exact = shown.findIndex(x => x.toLowerCase() === q); mark(exact);
+  };
+  const pick = x => { input.value = x; close(); input.setCustomValidity(''); onPick && onPick(x); };
+  input.addEventListener('focus', () => { if (!input.disabled) render(true); });
+  input.addEventListener('click', () => { if (ul.hidden && !input.disabled) render(true); });
+  input.addEventListener('input', () => { input.setCustomValidity(''); render(false); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (ul.hidden) return render(true); const n = Math.min(shown.length, 300); if (!n) return; mark(((active + (e.key === 'ArrowDown' ? 1 : -1)) + n) % n); }
+    else if (e.key === 'Enter' && !ul.hidden && active >= 0 && shown[active]) { e.preventDefault(); pick(shown[active]); }
+    else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === 'Tab' && !ul.hidden && active >= 0 && shown[active]) pick(shown[active]);
+  });
+  input.addEventListener('blur', () => { close(); const hit = items.find(x => x.toLowerCase() === input.value.trim().toLowerCase()); if (hit) input.value = hit; onPick && onPick(input.value.trim()); });
+  tog.addEventListener('mousedown', e => { e.preventDefault(); if (input.disabled) return; if (ul.hidden) { input.focus(); render(true); } else close(); });
+  return { set(list){ items = list; if (!ul.hidden) render(false); }, get items(){ return items; }, input, close };
+}
+
+const YEARS = Array.from({ length: new Date().getFullYear() + 2 - 1990 }, (_, i) => String(new Date().getFullYear() + 1 - i));
+const MAKES = ['Acura','Alfa Romeo','Audi','BMW','Buick','Cadillac','Chevrolet','Chrysler','Dodge','Fiat','Ford','Genesis','GMC','Honda','Hyundai','Infiniti','Jaguar','Jeep','Kia','Land Rover','Lexus','Lincoln','Lucid','Maserati','Mazda','Mercedes-Benz','Mini','Mitsubishi','Nissan','Polestar','Porsche','Ram','Rivian','Subaru','Tesla','Toyota','Volkswagen','Volvo'];
+const cache = {};
+let modelReq = 0, loadedKey = '';
+const yrC = combo($('[data-combo="yr"]'), () => loadModels());
+const mkC = combo($('[data-combo="mk"]'), () => loadModels());
+const mdC = combo($('[data-combo="md"]'));
+yrC.set(YEARS); mkC.set(MAKES);
+async function loadModels(){
+  const y = $('#yr').value.trim(), mk = $('#mk').value.trim(), md = $('#md'), hint = $('#mdh');
+  const ok = YEARS.includes(y) && mk.length > 1;
+  md.disabled = !ok; md.parentElement.querySelector('.tog').disabled = !ok;
+  if (!ok) { loadedKey = ''; md.placeholder = 'Select year and make first'; hint.textContent = ''; mdC.set([]); return; }
+  const key = y + '|' + mk.toLowerCase();
+  if (key === loadedKey) return;
+  const mine = ++modelReq; loadedKey = key;
+  md.placeholder = 'Loading models…'; hint.textContent = '';
+  try {
+    if (!cache[key]) { const r = await fetch(`/api/models?year=${encodeURIComponent(y)}&make=${encodeURIComponent(mk)}`); const j = await r.json(); if (!r.ok) throw 0; cache[key] = j.models || []; }
+    if (mine !== modelReq) return;
+    mdC.set(cache[key]);
+    md.placeholder = cache[key].length ? 'Select model' : 'Type the model';
+    hint.textContent = cache[key].length ? `${cache[key].length} ${mk} models for ${y}` : 'We couldn’t find models for this year and make. Type it in.';
+    if (md.value && cache[key].length && !cache[key].some(x => x.toLowerCase() === md.value.trim().toLowerCase())) md.value = '';
+  } catch (e) {
+    if (mine !== modelReq) return;
+    loadedKey = '';
+    mdC.set([]); md.placeholder = 'Type the model'; hint.textContent = 'The model list didn’t load. Type the model instead.';
+  }
+}
 $('#wf').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#msg'), btn = $('#pay');
+  if (!YEARS.includes($('#yr').value.trim())) { $('#yr').setCustomValidity('Choose a model year from the list.'); $('#yr').reportValidity(); return; }
   const body = { year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
     miles: String(num($('#mi').value)), value: String(num($('#val').value)) };
