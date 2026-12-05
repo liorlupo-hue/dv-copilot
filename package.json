@@ -1,0 +1,13 @@
+{
+  "name": "dv-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Diminished value case files: Stripe checkout, market comps, claim letters.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "stripe": "^17.0.0"
+  }
+}

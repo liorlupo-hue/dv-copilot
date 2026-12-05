@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your case file · DV Copilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a case file the driver works from, calm and exact
+   IDEA: the insurer's worksheet, filled in with the driver's own numbers
+   PICTURE: the 17c number in the mint field beside the market value and its listings
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk 700 + Inter
+   LAYOUT: verdict and numbers first, then listings, then the letter builder */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0c);--ink:light-dark(#0b0c0c,#f2f4f3);--mut:light-dark(#545a58,#a9b0ad);--line:light-dark(#dfe3e1,#262a29);--mint:light-dark(#b8f5d0,#123526);--mintink:light-dark(#0b0c0c,#b8f5d0);--soft:light-dark(#f4f6f5,#141716);--warn:light-dark(#9a3a00,#ffb37a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}button,select,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media print{body *{visibility:hidden}#letter,#letter *{visibility:visible}#letter{position:absolute;inset:0;border:0;padding:0;font:12pt/1.5 Georgia,serif;color:#000;background:#fff;white-space:pre-wrap}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font:700 19px "Space Grotesk",sans-serif;text-decoration:none}
+.ord{font-size:13px;color:var(--mut)}
+.state{padding:56px max(5vw,16px);max-width:720px}.state h1{font-size:32px;margin-bottom:10px}.state p{color:var(--mut)}
+.sample{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:8px 16px}
+</style>
+<header class="top"><a class="logo" href="/">DV Copilot</a><span class="ord" id="ord"></span></header>
+<div id="sample" class="sample" hidden>Sample report with made-up data, for preview only.</div>
+<section id="loading" class="state"><h1>Preparing your case file…</h1><p>We're confirming your payment and pulling market listings for your car. This takes a few seconds.</p></section>
+<section id="failed" class="state" hidden><h1 id="ft">Something went wrong</h1><p id="fm"></p><p>If you were charged and this keeps happening, reply to your payment receipt email and we'll sort it out.</p><button class="cta" id="retry" hidden>Try again</button></section>
+
+<main id="report" hidden>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.left{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.left h1{font-size:clamp(30px,4vw,46px)}
+.car{color:var(--mut);margin:10px 0 22px;font-size:17px}
+.verdict{padding:14px 16px;border:1.5px solid var(--ink);border-radius:10px;max-width:52ch}
+.verdict b{display:block;font:700 18px "Space Grotesk",sans-serif;margin-bottom:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin-top:22px;max-width:560px}
+.facts div{border-top:1px solid var(--line);padding-top:8px}.facts dt{font-size:13px;color:var(--mut)}.facts dd{margin:2px 0 0;font-weight:600}
+.right{background:var(--mint);color:var(--mintink);padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.kicker{font-size:15px;font-weight:600}
+.big{font:700 clamp(52px,8vw,100px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap;margin-top:6px}
+.mid{font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif;white-space:nowrap;margin-top:6px}
+.math{font-size:15px;margin-top:6px;max-width:46ch}
+.warnline{color:var(--warn);font-weight:600}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero">
+  <div class="left">
+    <h1>Your diminished value case file</h1>
+    <div class="car" id="car"></div>
+    <div class="verdict" id="verdict"></div>
+    <dl class="facts" id="facts"></dl>
+  </div>
+  <div class="right" aria-live="polite">
+    <div><div class="kicker">What the insurer will likely offer (17c formula)</div><div class="big" id="offer"></div><div class="math" id="math"></div></div>
+    <div><div class="kicker">Your car's pre-accident market value</div><div class="mid" id="value"></div><div class="math" id="vnote"></div></div>
+  </div>
+</section>
+
+<style>
+.sec h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}.sec .lead{color:var(--mut);max-width:70ch;margin:0 0 20px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}th.n{text-align:right}
+</style>
+<section class="band sec" id="compsec"><div class="wrap">
+  <h2>The listings behind your car's value</h2>
+  <p class="lead" id="clead"></p>
+  <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Listing</th><th>Location</th><th class="n">Mileage</th><th class="n">Asking price</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.builder{background:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;padding:0;margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+legend{font:700 17px "Space Grotesk",sans-serif;margin-bottom:10px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px}
+textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#letter{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:22px;white-space:pre-wrap;font:15px/1.6 Georgia,"Times New Roman",serif;min-height:420px;overflow-wrap:anywhere}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#extra[hidden]{display:none}
+@media(max-width:520px){fieldset{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec builder" id="letters"><div class="wrap">
+  <h2>Your letters</h2>
+  <p class="lead">Fill in your details once. Each letter updates as you type, and nothing you enter leaves this device. You send the letters yourself, by email or certified mail.</p>
+  <div class="cols">
+    <form id="lf" autocomplete="on">
+      <fieldset><legend>Your demand</legend>
+        <div class="full"><label for="demand">Amount you're claiming (USD)</label><input id="demand" inputmode="numeric">
+        <div class="hint" id="dhint"></div></div>
+      </fieldset>
+      <fieldset><legend>The claim</legend>
+        <div><label for="insurer">Other driver's insurer</label><input id="insurer"></div>
+        <div><label for="claimNo">Claim number</label><input id="claimNo"></div>
+        <div><label for="adjuster">Adjuster's name</label><input id="adjuster"></div>
+        <div><label for="insuredName">At-fault driver</label><input id="insuredName"></div>
+        <div><label for="accidentDate">Accident date</label><input id="accidentDate" type="date"></div>
+        <div><label for="repairCost">Repair cost (USD)</label><input id="repairCost" inputmode="numeric"></div>
+        <div class="full"><label for="vin">VIN</label><input id="vin" maxlength="17" autocapitalize="characters"></div>
+      </fieldset>
+      <fieldset><legend>You</legend>
+        <div><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+        <div><label for="phone">Phone</label><input id="phone" autocomplete="tel"></div>
+        <div class="full"><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+        <div class="full"><label for="address">Mailing address</label><textarea id="address" autocomplete="street-address"></textarea></div>
+      </fieldset>
+      <fieldset id="extra" hidden><legend>The insurer's reply</legend>
+        <div><label for="theirOffer">Their offer (USD)</label><input id="theirOffer" inputmode="numeric"></div>
+        <div><label for="theirMethod">How they calculated it</label><select id="theirMethod"><option value="17c">17c formula</option><option value="other">Other or not stated</option></select></div>
+        <div><label for="theirBase">Vehicle value they used (USD)</label><input id="theirBase" inputmode="numeric"><div class="hint">If their letter states it</div></div>
+        <div><label for="demandDate">Date of your first letter</label><input id="demandDate" type="date"></div>
+      </fieldset>
+    </form>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-t="demand">1. Demand</button>
+        <button role="tab" aria-selected="false" data-t="counter">2. Reply to a low offer</button>
+        <button role="tab" aria-selected="false" data-t="finalNotice">3. Final notice</button>
+      </div>
+      <div id="letter" role="tabpanel" aria-live="polite"></div>
+      <div class="acts"><button class="cta" id="copy">Copy letter</button><button class="cta ghost" id="print">Print or save as PDF</button></div>
+      <p class="hint" id="cmsg" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.next ol{padding-left:20px;max-width:70ch}.next li{margin:8px 0}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+</style>
+<section class="band sec next"><div class="wrap">
+  <h2>What to do next</h2>
+  <ol>
+    <li>Send letter 1 to the adjuster with your repair invoice, damage photos and a printout of the listings above. Keep a copy.</li>
+    <li>Put a reminder in your calendar for 30 days from today.</li>
+    <li>If they offer less, come back to this page through the link in your email or browser, choose letter 2 and fill in their reply.</li>
+    <li>If they don't answer, or won't move, send letter 3. Small claims court is the usual next step after that.</li>
+    <li>For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence.</li>
+  </ol>
+</div></section>
+<footer class="band"><div class="wrap">DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
+</main>
+
+<script src="letters.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const usd = n => Number.isFinite(n) ? '$' + Math.round(n).toLocaleString('en-US') : '—';
+const num = v => Number(String(v || '').replace(/[^0-9.]/g, '')) || 0;
+const params = new URLSearchParams(location.search);
+const sid = params.get('session_id') || '';
+const demo = params.get('demo') === '1';
+const FIELDS = ['demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate'];
+let R = null, tab = 'demand';
+
+const SAMPLE = {orderId:'cs_test_sample', vehicle:{year:2022,make:'Toyota',model:'Camry',trim:'SE',miles:28000,zip:'75201'}, state:'Texas', fault:'no',
+  damage:{key:'moderate',label:'Moderate structural and panel damage'}, eligibility:{status:'yes',title:'You can likely claim',detail:'Your state allows diminished value claims against the at-fault driver’s insurer.'},
+  market:{found:37,radius:100,trimMatched:true,comps:[
+    {heading:'2022 Toyota Camry SE',price:24990,miles:26110,location:'Dallas, TX',url:null},{heading:'2022 Toyota Camry SE',price:25450,miles:31840,location:'Plano, TX',url:null},
+    {heading:'2022 Toyota Camry SE',price:23988,miles:35200,location:'Irving, TX',url:null},{heading:'2022 Toyota Camry SE',price:26200,miles:19950,location:'Frisco, TX',url:null},
+    {heading:'2022 Toyota Camry SE',price:24700,miles:29400,location:'Arlington, TX',url:null}]},
+  value:24990, valueSource:'market', formula17c:{base:2499,damageMultiplier:0.5,mileageMultiplier:0.8,offer:1000,capped:false}};
+
+function show(id){ for (const s of ['loading','failed','report']) $('#'+s).hidden = s !== id; }
+function fail(title, msg, retry){ $('#ft').textContent = title; $('#fm').textContent = msg; $('#retry').hidden = !retry; show('failed'); }
+
+async function load(){
+  show('loading');
+  if (demo) { $('#sample').hidden = false; return render(SAMPLE); }
+  if (!sid) return fail('No order found', 'Open this page from the link you received after payment.');
+  try {
+    const r = await fetch('/api/report?session_id=' + encodeURIComponent(sid));
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return fail(r.status === 402 ? 'Payment not completed' : 'We couldn’t load your report', j.error || 'Please try again.', r.status >= 500);
+    render(j);
+  } catch (e) { fail('Connection problem', 'Check your connection and try again.', true); }
+}
+$('#retry').addEventListener('click', load);
+
+function render(d){
+  R = d; show('report');
+  const v = d.vehicle;
+  $('#ord').textContent = 'Order ' + String(d.orderId).slice(-8);
+  $('#car').textContent = [v.year, v.make, v.model, v.trim].filter(Boolean).join(' ') + ' · ' + v.miles.toLocaleString('en-US') + ' miles · ' + d.state;
+  const ver = $('#verdict'); ver.textContent = '';
+  const b = document.createElement('b'); b.textContent = d.eligibility.title; ver.append(b, document.createTextNode(d.eligibility.detail));
+  const facts = $('#facts'); facts.textContent = '';
+  for (const [k, val] of [['Damage level', d.damage.label], ['At fault', d.fault === 'no' ? 'The other driver' : 'Shared or unclear'], ['ZIP', v.zip]]) {
+    const w = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = val; w.append(dt, dd); facts.append(w);
+  }
+  const f = d.formula17c;
+  $('#offer').textContent = f ? usd(f.offer) : '—';
+  $('#math').textContent = f ? `${usd(d.value)} × 10% cap = ${usd(f.base)}, × ${f.damageMultiplier.toFixed(2)} damage × ${f.mileageMultiplier.toFixed(2)} mileage${f.capped ? ', limited to $3,000 in Michigan' : ''}.` : 'We need your car’s value to run this.';
+  $('#value').textContent = usd(d.value);
+  const note = $('#vnote');
+  if (d.valueSource === 'market') { note.textContent = `Median asking price of ${d.market.found} comparable clean-title listings within ${d.market.radius} miles.`; note.className = 'math'; }
+  else if (d.valueSource === 'owner') { note.textContent = 'Too few comparable listings near you, so this uses the value you entered. Back it up with a Kelley Blue Book or NADA printout.'; note.className = 'math warnline'; }
+  else { note.textContent = 'Too few comparable listings near you. Add a valuation guide printout to your letter.'; note.className = 'math warnline'; }
+
+  const comps = (d.market && d.market.comps) || [];
+  $('#compsec').hidden = !comps.length;
+  $('#clead').textContent = d.market ? `${d.market.found} used ${[v.year, v.make, v.model].join(' ')} listings with clean titles and mileage within 15,000 of yours, ${d.market.radius} miles around ${v.zip}${d.market.trimMatched ? ', same trim' : ''}. Asking prices, not completed sales. Print this list and send it with your letter.` : '';
+  const tb = $('#comps tbody'); tb.textContent = '';
+  for (const c of comps) {
+    const tr = document.createElement('tr');
+    const t1 = document.createElement('td');
+    if (c.url) { const a = document.createElement('a'); a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.heading; t1.append(a); } else t1.textContent = c.heading;
+    const t2 = document.createElement('td'); t2.textContent = c.location;
+    const t3 = document.createElement('td'); t3.className = 'n'; t3.textContent = c.miles ? c.miles.toLocaleString('en-US') : '';
+    const t4 = document.createElement('td'); t4.className = 'n'; t4.textContent = usd(c.price);
+    tr.append(t1, t2, t3, t4); tb.append(tr);
+  }
+  $('#dhint').textContent = f ? `The insurer's 17c math gives ${usd(f.offer)}, so treat that as your floor, not your ask. Appraisers often find a larger loss than 17c, and the amount you claim is your decision. For a figure backed by an expert, get a certified appraisal.` : 'The amount you claim is your decision.';
+  restore(); update();
+}
+
+const KEY = 'dvc:' + (demo ? 'demo' : sid);
+function restore(){ try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k of FIELDS) if (s[k] != null) $('#'+k).value = s[k]; } catch (e) {} }
+function save(){ try { const s = {}; for (const k of FIELDS) s[k] = $('#'+k).value; localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+const fmtDate = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'}) : '';
+
+function update(){
+  if (!R) return;
+  const d = {}; for (const k of FIELDS) d[k] = $('#'+k).value;
+  d.demand = num(d.demand) || ''; d.repairCost = num(d.repairCost) || ''; d.theirOffer = num(d.theirOffer) || ''; d.theirBase = num(d.theirBase) || '';
+  d.accidentDate = fmtDate(d.accidentDate); d.demandDate = fmtDate(d.demandDate); d.vin = d.vin.toUpperCase();
+  d.report = R;
+  $('#extra').hidden = tab === 'demand';
+  $('#letter').textContent = DVLetters[tab](d);
+  save();
+}
+$('#lf').addEventListener('input', update);
+for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => {
+  tab = b.dataset.t; for (const x of document.querySelectorAll('.tabs button')) x.setAttribute('aria-selected', String(x === b)); update();
+});
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#letter').textContent); $('#cmsg').textContent = 'Copied.'; }
+  catch (e) { $('#cmsg').textContent = 'Copy was blocked. Select the letter text and copy it.'; }
+});
+$('#print').addEventListener('click', () => { try { window.print(); } catch (e) { $('#cmsg').textContent = 'Printing isn’t available here. Copy the letter instead.'; } });
+load();
+}
+</script>
+</body>
+</html>

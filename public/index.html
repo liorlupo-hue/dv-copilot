@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DV Copilot</title>
+<meta name="description" content="Not at fault in a car accident? Check what the other driver's insurer will likely offer for your car's lost value, and why it's usually too low.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident consumer-advocate; money tool, newspaper-graphics clarity
+   IDEA: the insurer's worksheet, opened up and annotated against them
+   PICTURE: the live calculator, the 17c number large in a mint field
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk 700 + Inter
+   LAYOUT: tool first in a split hero, then how it works, pricing, FAQ */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0c);--ink:light-dark(#0b0c0c,#f2f4f3);--mut:light-dark(#545a58,#a9b0ad);--line:light-dark(#dfe3e1,#262a29);--mint:light-dark(#b8f5d0,#123526);--mintink:light-dark(#0b0c0c,#b8f5d0);--soft:light-dark(#f4f6f5,#141716);--warn:light-dark(#9a3a00,#ffb37a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font:700 19px "Space Grotesk",sans-serif;text-decoration:none}
+.top nav{display:flex;gap:20px;font-size:15px;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--mut)}
+</style>
+<header class="top">
+  <a class="logo" href="#check">DV Copilot</a>
+  <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:560px}
+.left{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(28px,4vw,56px)}
+.left h1{font-size:clamp(32px,4.4vw,50px);max-width:16ch}
+.left .lede{color:var(--mut);margin:14px 0 22px;max-width:52ch;font-size:17px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;max-width:560px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+select,input{width:100%;min-height:46px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
+.full{grid-column:1/-1}.hint{font-size:13px;color:var(--mut);margin-top:5px}
+.right{background:var(--mint);color:var(--mintink);padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:15px;font-weight:600}
+.big{font:700 clamp(56px,9vw,112px)/1 "Space Grotesk",sans-serif;margin:8px 0 6px;letter-spacing:-.02em;white-space:nowrap}
+.math{font-size:15px;max-width:44ch}
+.verdict{margin-top:22px;padding:14px 16px;border:1.5px solid currentColor;border-radius:10px;font-size:15px;max-width:48ch}
+.verdict b{display:block;font:700 17px "Space Grotesk",sans-serif;margin-bottom:2px}
+.why{margin:18px 0 0;padding:0;list-style:none;font-size:15px;max-width:48ch}
+.why li{padding:7px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;cursor:pointer;margin-top:22px;align-self:flex-start}
+.right .cta{background:var(--mintink);color:var(--mint)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.right{order:0}.left{order:-1}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="check" class="hero">
+  <section class="left" aria-labelledby="h1">
+    <h1 id="h1">Not your fault? Your car just lost value, and the other driver's insurer owes you for it.</h1>
+    <p class="lede">A repaired car with an accident on its history report sells for less. In almost every state you can claim that loss from the at-fault driver's insurer. Check what they'll likely offer, free.</p>
+    <form id="f" onsubmit="return false">
+      <div><label for="st">State</label><select id="st"></select></div>
+      <div><label for="fault">Who was at fault?</label>
+        <select id="fault"><option value="no">The other driver</option><option value="part">Both of us / not sure</option><option value="me">Me</option></select></div>
+      <div><label for="val">Car value before the accident</label><input id="val" inputmode="numeric" value="32,000" aria-describedby="valh"><div class="hint" id="valh">From Kelley Blue Book or a similar guide, USD</div></div>
+      <div><label for="mi">Mileage</label><input id="mi" inputmode="numeric" value="28,000"></div>
+      <div class="full"><label for="dmg">Damage on your repair estimate</label>
+        <select id="dmg" aria-describedby="dmgh">
+          <option value="1">Severe structural damage</option>
+          <option value="0.75">Major structural and panel damage</option>
+          <option value="0.5" selected>Moderate structural and panel damage</option>
+          <option value="0.25">Minor structural and panel damage</option>
+          <option value="0">No structural damage or replaced panels</option>
+        </select><div class="hint" id="dmgh">Look for frame or "structural" lines and replaced panels on the body shop's estimate.</div></div>
+    </form>
+  </section>
+  <section class="right" aria-live="polite" aria-labelledby="k">
+    <div class="kicker" id="k">What the insurer will likely offer, using the 17c formula</div>
+    <div class="big" id="offer">$0</div>
+    <div class="math" id="math"></div>
+    <div class="verdict" id="verdict"></div>
+    <ul class="why">
+      <li>17c caps your loss at 10% of the car's value before anything else is applied.</li>
+      <li>Its mileage multiplier drops the offer to $0 once a car passes 100,000 miles.</li>
+      <li>It ignores what buyers actually pay for cars like yours with an accident on record.</li>
+    </ul>
+    <button class="cta" data-open>Get my full case file: $49</button>
+  </section>
+</main>
+
+<style>
+.how h2,.pricing h2,.faq h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);font:700 34px "Space Grotesk",sans-serif;display:block;margin-bottom:6px}
+.steps h3{font-size:19px;margin-bottom:6px}.steps p{margin:0;color:var(--mut)}
+</style>
+<section id="how" class="band how"><div class="wrap">
+  <h2>From a low offer to a fair payout, in four steps</h2>
+  <ol class="steps">
+    <li><h3>Free check</h3><p>Your state, who was at fault and the damage tell us if a claim is possible and worth it. If it isn't, we say so and you pay nothing.</p></li>
+    <li><h3>Your car's real value</h3><p>We pull live listings of cars like yours near you, so the insurer can't start from a low book value. Every listing is linked.</p></li>
+    <li><h3>Your demand letter</h3><p>A letter written for your state's rules, with the evidence attached. You send it to the at-fault driver's insurer yourself.</p></li>
+    <li><h3>Answer the low offer</h3><p>Paste the adjuster's reply. You get a point-by-point response to their 17c math, and the next letter if they go quiet.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.pricing{background:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.plan{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.plan.main{border-color:var(--ink);border-width:2px}
+.plan h3{font-size:20px}.price{font:700 40px "Space Grotesk",sans-serif;margin:10px 0 4px}
+.plan ul{padding-left:18px;margin:12px 0 0;color:var(--mut)}.plan li{margin:4px 0}
+.plan .cta{margin-top:auto;padding-top:0;align-self:stretch}.plan .gap{flex:1;min-height:18px}
+.note{color:var(--mut);font-size:14px;margin-top:16px}
+</style>
+<section id="pricing" class="band pricing"><div class="wrap">
+  <h2>One flat price. No cut of your payout.</h2>
+  <div class="plans">
+    <div class="plan"><h3>Free check</h3><div class="price">$0</div><ul><li>Eligibility for your state</li><li>The insurer's likely 17c offer</li><li>An honest "not worth it" when it isn't</li></ul><div class="gap"></div><a class="cta" href="#check">Run the free check</a></div>
+    <div class="plan main"><h3>Full case file</h3><div class="price">$49</div><ul><li>Your car's pre-accident value from live local listings</li><li>Every listing, linked, to send with your letter</li><li>The insurer's 17c math, broken down</li><li>Demand, reply and final-notice letters</li></ul><div class="gap"></div><button class="cta" data-open>Get my case file</button></div>
+    <div class="plan"><h3>Certified appraisal</h3><div class="price">Appraiser's fee</div><ul><li>A USPAP-compliant report from a licensed appraiser</li><li>For high-value cars or a stubborn insurer</li></ul><div class="gap"></div><p class="note">Coming soon for case-file customers.</p></div>
+  </div>
+  <p class="note">Independent diminished value appraisals typically cost $225 to $600.</p>
+</div></section>
+
+<style>
+.faq dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px}
+.faq dt{font:700 18px "Space Grotesk",sans-serif;padding-top:16px;border-top:1px solid var(--line)}
+.faq dd{margin:6px 0 10px;color:var(--mut)}
+</style>
+<section id="faq" class="band faq"><div class="wrap">
+  <h2>Questions drivers ask</h2>
+  <dl>
+    <div><dt>Can I claim diminished value in my state?</dt><dd>If the other driver was at fault, almost certainly. Nebraska is the exception. Michigan limits these claims to $3,000, and Massachusetts courts have ruled against them. Georgia also lets you claim from your own insurer.</dd></div>
+    <div><dt>What is the 17c formula?</dt><dd>A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage. Appraisers have long argued it understates real losses.</dd></div>
+    <div><dt>Do you negotiate with the insurer for me?</dt><dd>No. You send the letters yourself, which keeps you in control and keeps our price flat. If you want someone to represent you, talk to an attorney.</dd></div>
+    <div><dt>Is this legal advice or an appraisal?</dt><dd>Neither. DV Copilot gives you information, market data and letter templates. A certified appraisal comes only from a licensed appraiser.</dd></div>
+  </dl>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+dialog{border:0;border-radius:16px;padding:28px;max-width:440px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--mut);margin:0 0 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .cta{margin-top:0}
+.ghost{background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--line)!important}
+#msg{font-size:14px;margin-top:12px;color:var(--mut)}
+#wf{display:block;max-width:none}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.full2{grid-column:1/-1}
+</style>
+<footer class="band"><div class="wrap">
+  DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The 17c estimate shows how many insurers calculate diminished value; your actual loss and your insurer's offer may differ. Laws change. Check your state's rules and deadlines before you file.
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dh">
+  <h3 id="dh">Your full case file, $49</h3>
+  <p>A few details about the car so we can find listings like it. You'll pay securely with Stripe, then land on your case file.</p>
+  <form id="wf">
+    <div class="g2">
+      <div><label for="yr">Model year</label><input id="yr" inputmode="numeric" maxlength="4" required placeholder="2022"></div>
+      <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
+      <div><label for="mk">Make</label><input id="mk" required placeholder="Toyota"></div>
+      <div><label for="md">Model</label><input id="md" required placeholder="Camry"></div>
+      <div class="full2"><label for="tr">Trim (optional)</label><input id="tr" placeholder="SE"></div>
+    </div>
+    <div class="row"><button class="cta" type="submit" id="pay">Continue to payment</button><button class="cta ghost" type="button" id="cl">Close</button></div>
+    <div id="msg" role="status"></div>
+  </form>
+</dialog>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+const st = $('#st');
+st.innerHTML = STATES.map(s => `<option${s === 'Texas' ? ' selected' : ''}>${s}</option>`).join('');
+
+const num = v => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const mileMult = m => m < 20000 ? 1 : m < 40000 ? 0.8 : m < 60000 ? 0.6 : m < 80000 ? 0.4 : m < 100000 ? 0.2 : 0;
+
+function verdict(state, fault){
+  if (fault === 'me') return ['A claim against the other insurer usually isn’t possible', 'Diminished value claims are made against the at-fault driver’s insurer. If you caused the accident, there is usually no one to claim from.'];
+  if (state === 'Nebraska') return ['Not available in Nebraska', 'Nebraska is the one state where courts don’t allow diminished value claims against the at-fault driver’s insurer.'];
+  if (state === 'Massachusetts') return ['Unclear in Massachusetts', 'A 2020 court ruling went against these claims in Massachusetts. Check the current law before filing.'];
+  let base = state === 'Michigan' ? ['You can claim, up to $3,000', 'Michigan limits this claim to $3,000 under its mini-tort law.'] : ['You can likely claim', 'Your state allows diminished value claims against the at-fault driver’s insurer.'];
+  if (state === 'Georgia') base[1] += ' Georgia also lets you claim from your own insurer.';
+  if (fault === 'part') base[1] += ' Shared fault can reduce or rule out what you recover, depending on your state.';
+  return base;
+}
+
+function calc(){
+  const value = num($('#val').value), miles = num($('#mi').value), d = Number($('#dmg').value), m = mileMult(miles);
+  let offer = value * 0.10 * d * m;
+  const state = st.value, fault = $('#fault').value;
+  if (state === 'Michigan') offer = Math.min(offer, 3000);
+  $('#offer').textContent = usd(offer);
+  $('#math').textContent = `${usd(value)} × 10% cap × ${d.toFixed(2)} damage × ${m.toFixed(2)} mileage${state === 'Michigan' && value * 0.1 * d * m > 3000 ? ', limited to $3,000' : ''}`;
+  const [h, t] = verdict(state, fault);
+  const v = $('#verdict'); v.textContent = '';
+  const b = document.createElement('b'); b.textContent = h; v.append(b, document.createTextNode(t));
+}
+['#st','#fault','#val','#mi','#dmg'].forEach(s => $(s).addEventListener('input', calc));
+['#val','#mi'].forEach(s => $(s).addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; }));
+calc();
+
+const dlg = $('#dlg');
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
+$('#cl').addEventListener('click', () => dlg.close());
+const DMG = {'1':'severe','0.75':'major','0.5':'moderate','0.25':'minor','0':'none'};
+$('#wf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#msg'), btn = $('#pay');
+  const body = { year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
+    zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
+    miles: String(num($('#mi').value)), value: String(num($('#val').value)) };
+  const v = verdict(body.state, body.fault);
+  if (body.fault === 'me' || body.state === 'Nebraska') { msg.textContent = v[0] + '. ' + v[1] + ' We won\u2019t charge you for a claim you can\u2019t make.'; return; }
+  btn.disabled = true; msg.textContent = 'Starting secure checkout\u2026';
+  try {
+    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.url) { location.href = j.url; return; }
+    msg.textContent = j.error || 'Something went wrong. Please try again.';
+  } catch (err) { msg.textContent = 'Checkout isn\u2019t available on this preview. It works once the site is deployed.'; }
+  btn.disabled = false;
+});
+}
+</script>
+</body>
+</html>
