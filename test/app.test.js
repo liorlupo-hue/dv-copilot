@@ -128,3 +128,35 @@ test('models: lists unique sorted models from vPIC, and validates input', async 
   r = res(); await makeModels({ fetchImpl: async () => ({ ok: false, status: 503 }) })({ query: { make: 'Toyota', year: '2022' } }, r);
   assert.equal(r.code, 502); assert.deepEqual(r.body.models, []);
 });
+
+const EST = require('../public/estimate.js');
+test('estimate: flags structural lines and suggests the damage level', () => {
+  const r = EST.analyze(`1 Setup & Pull  Frame Machine Benchmark / 3-Dimensional Measuring 4.5
+2 Cut & Replace Left Rear Quarter Panel Outer Uniside Assembly 6.8
+3 Replace Steering Wheel Airbag Module & Clockspring SRS 1.8
+4 Blend Refinish Left Rear Door Blend & Clear Coat 3.2
+5 Replace & Align Left Rear Lower Control Arm & Knuckle Assembly 2.4
+Grand Total $4,635.50`);
+  assert.equal(r.level, 'severe');
+  assert.deepEqual(r.groups.map(g => g.id), ['frame', 'section', 'airbag', 'suspension']);
+  assert.equal(r.total, 4635.5);
+  const light = EST.analyze('Front bumper cover R&I and refinish 2.5\nHeadlamp assembly replace 0.4');
+  assert.equal(light.level, 'minor');
+  assert.equal(EST.analyze('').level, 'none');
+});
+
+test('letters: itemizes other losses, skips loss of use when a rental was paid, writes a court script', () => {
+  const L = require('../public/letters.js');
+  const report = { vehicle: { year: 2022, make: 'Toyota', model: 'Camry', trim: 'SE', zip: '75201' }, valueSource: 'market', value: 24990, market: { found: 37, radius: 100 } };
+  const d = { report, demand: 3000, louDays: 10, louRate: 40, oop: 120, structural: [{ label: 'Frame or unibody straightening', lines: ['Frame pull'] }] };
+  assert.equal(L.totalOf(d), 3520);
+  assert.match(L.demand(d), /\$3,520, made up of:/);
+  assert.match(L.demand(d), /Loss of use \(10 days at \$40 a day\): \$400/);
+  assert.match(L.demand(d), /treat as structural damage/);
+  assert.equal(L.totalOf({ ...d, rentalCovered: 'yes' }), 3120);
+  assert.match(L.demand({ report, demand: 3000 }), /I request payment of \$3,000 for the diminished value/);
+  const s = L.courtScript({ ...d, name: 'Jo Lee', insuredName: 'Sam Roe' });
+  assert.match(s, /^Your Honor, my name is Jo Lee/);
+  assert.match(s, /judgment of \$3,520/);
+  assert.doesNotMatch(s, /§|Restatement|Supreme Court/);
+});

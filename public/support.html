@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help and technical support | DV Copilot</title>
+<meta name="description" content="Answers to common problems with DV Copilot: payment, finding your case file, letters, printing, refunds, and how to contact support.">
+<link rel="canonical" href="https://dv-copilot.vercel.app/support">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+.sup{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:900px){.sup{grid-template-columns:minmax(0,1fr)}}
+.sup h1{font-size:clamp(34px,5vw,54px);margin:0 0 12px}
+.lede{font-size:18px;color:var(--mut);max-width:58ch;margin:0 0 28px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;font:700 18px "Space Grotesk",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px Inter,sans-serif;color:var(--mut);flex:none}
+details[open] summary::after{content:"–"}
+details p,details ul{margin:0 0 14px;color:var(--ink);max-width:64ch}details li{margin:4px 0}
+.cat{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:28px 0 4px}
+.panel{border:1.5px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.panel h2{font-size:22px;margin-bottom:6px}.panel p{color:var(--mut);margin:0 0 14px;font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;min-height:46px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+.panel .cta{width:100%;margin-top:14px}
+.checks{list-style:none;padding:0;margin:12px 0 0}.checks li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.checks i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter,sans-serif;font-style:normal}
+.checks .ok i{background:var(--okbg);color:var(--ok)}.checks .bad i{background:var(--warnbg);color:var(--warn)}
+.checks small{display:block;color:var(--mut)}
+#cmsg{font-size:14px;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>DV</i>DV Copilot</a>
+  <nav><a href="/#how">How it works</a><a href="/diminished-value/">By state</a><a href="/support" class="keep">Help</a><a class="pill" href="/#check">Free check</a></nav>
+</header>
+
+<main class="band"><div class="wrap sup">
+  <div>
+    <div class="crumbs"><a href="/">Home</a> / Help</div>
+    <h1>Help and technical support</h1>
+    <p class="lead lede">Most problems are solved below in a minute. If not, send us a message and include your order number. It’s at the top of your case file and on your Stripe receipt.</p>
+
+    <div class="cat">Payment and your case file</div>
+    <details><summary>I paid, but my case file didn’t open</summary>
+      <p>After payment, Stripe sends you straight to your case file. If the page closed or showed an error:</p>
+      <ul><li>Check your email for the Stripe receipt, so you know the payment went through.</li>
+      <li>If the case file page showed “We couldn’t load your report”, press <b>Try again</b> after a minute.</li>
+      <li>Still stuck? Contact us with the email you paid with. We’ll find your order and send you the link.</li></ul></details>
+    <details><summary>I lost the link to my case file</summary>
+      <p>Your case file lives at a private link. Contact us with the email you paid with and we’ll send it again. Next time, use <b>Copy link to this case file</b> at the top of the page, or bookmark it.</p></details>
+    <details><summary>The case file found few or no comparable listings</summary>
+      <p>That happens with rare cars, very new models, or rural ZIP codes. The case file then uses the value you entered. Back it up with a Kelley Blue Book or NADA printout. If the case file wasn’t useful because of this, contact us.</p></details>
+    <details><summary>My payment was declined</summary>
+      <p>Payments are handled by Stripe; we never see your card. Check the card details and billing ZIP, or try another card. Some banks block online payments to new merchants; a quick call to your bank fixes that.</p></details>
+    <details><summary>Can I get a refund?</summary>
+      <p>If something went wrong on our side, for example your case file didn’t load or the market data was missing, contact us and we’ll fix it or refund you.</p></details>
+
+    <div class="cat">Letters and tools</div>
+    <details><summary>My letter details disappeared</summary>
+      <p>What you type into the letter builder is saved only in the browser you used, on that device, and never sent to us. Open the case file link in the same browser to see it again. Private or incognito windows don’t keep it.</p></details>
+    <details><summary>Copy or Print doesn’t work</summary>
+      <ul><li><b>Copy:</b> some browsers block it. Select the letter text with your mouse or finger and copy it.</li>
+      <li><b>Print or save as PDF:</b> on iPhone, use Share, then Print, then pinch out on the preview to save a PDF. On a computer, choose “Save as PDF” as the printer.</li></ul></details>
+    <details><summary>The estimate checker didn’t find anything</summary>
+      <p>It needs the text of the estimate, not a photo. Open the PDF, select all the text, copy, and paste it into the box. If your estimate is a scan, type the main repair lines in yourself, one per line.</p></details>
+    <details><summary>The model of my car isn’t in the list</summary>
+      <p>The list comes from the US government’s vehicle database. If your model is missing or named differently, just type it in; the form accepts it.</p></details>
+
+    <div class="cat">About the service</div>
+    <details><summary>Is this legal advice?</summary>
+      <p>No. DV Copilot gives you information, market evidence and letter templates. It isn’t a law firm, an insurer, a public adjuster or a licensed appraiser. For a large claim or a refusal to pay, consider a lawyer or a certified appraisal.</p></details>
+    <details><summary>What data do you keep?</summary>
+      <p>Your order details (car, ZIP, state and email) are stored with Stripe to process the payment and build your case file. Letter details and estimate text stay on your device.</p></details>
+  </div>
+
+  <aside>
+    <section class="panel" aria-labelledby="ct">
+      <h2 id="ct">Contact support</h2>
+      <p id="cintro">Tell us what happened. We usually reply within one business day.</p>
+      <form id="cf">
+        <label for="cn">Your name</label><input id="cn" autocomplete="name" required>
+        <label for="ce">Email you paid with</label><input id="ce" type="email" autocomplete="email" required>
+        <label for="co">Order number (optional)</label><input id="co" placeholder="Last 8 characters, e.g. 4f8a2c1d">
+        <label for="ctp">Topic</label>
+        <select id="ctp"><option>My case file didn’t open</option><option>I lost my case file link</option><option>Payment or refund</option><option>Letters or tools</option><option>Something else</option></select>
+        <label for="cm">Message</label><textarea id="cm" required></textarea>
+        <button class="cta" type="submit">Send message</button>
+        <p id="cmsg" role="status"></p>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="dg">
+      <h2 id="dg">Quick technical check</h2>
+      <p>Checks your browser and our servers. Include the result in your message if something fails.</p>
+      <button class="cta ghost" type="button" id="run" style="width:100%">Run the check</button>
+      <ul class="checks" id="checks"></ul>
+    </section>
+  </aside>
+</div></main>
+
+<footer class="band foot"><div class="wrap">
+  <div class="cols">
+    <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Diminished value by state</h4><ul><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report.html?demo=1">Sample case file</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/support">Help and support</a></li></ul></div>
+  </div>
+  <p class="legal">DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice.</p>
+</div></footer>
+
+<script>
+{
+// Set this to the inbox that should receive support messages.
+const SUPPORT_EMAIL = '';
+const $ = s => document.querySelector(s);
+const q = new URLSearchParams(location.search);
+if (q.get('order')) $('#co').value = q.get('order');
+if (!SUPPORT_EMAIL) $('#cintro').textContent = 'Fastest way to reach us: reply to your Stripe payment receipt email. You can also write your message here and send it from your email app.';
+
+$('#cf').addEventListener('submit', e => {
+  e.preventDefault();
+  const body = [`Name: ${$('#cn').value}`, `Email: ${$('#ce').value}`, `Order: ${$('#co').value || 'not given'}`, `Topic: ${$('#ctp').value}`, '', $('#cm').value, '', '---', `Page: ${location.href}`, `Browser: ${navigator.userAgent}`].join('\n');
+  const subject = 'DV Copilot support: ' + $('#ctp').value;
+  if (SUPPORT_EMAIL) {
+    location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    $('#cmsg').textContent = 'Your email app should open with the message ready. Press send there.';
+  } else {
+    navigator.clipboard?.writeText(subject + '\n\n' + body).then(
+      () => { $('#cmsg').textContent = 'Message copied. Paste it into a reply to your Stripe receipt email.'; },
+      () => { $('#cmsg').textContent = 'Reply to your Stripe receipt email and paste your message there.'; });
+  }
+});
+
+$('#run').addEventListener('click', async () => {
+  const ul = $('#checks'); ul.textContent = '';
+  const row = (ok, title, note) => { const li = document.createElement('li'); li.className = ok ? 'ok' : 'bad';
+    const i = document.createElement('i'); i.textContent = ok ? '✓' : '!'; const sp = document.createElement('span'); sp.textContent = title;
+    if (note) { const sm = document.createElement('small'); sm.textContent = note; sp.append(sm); } li.append(i, sp); ul.append(li); };
+  let store = false; try { localStorage.setItem('dvc:probe', '1'); localStorage.removeItem('dvc:probe'); store = true; } catch (e) {}
+  row(store, 'Saving letter details', store ? '' : 'Your browser blocks storage (often private mode). Your letters won’t be kept between visits.');
+  row(!!(navigator.clipboard && window.isSecureContext), 'Copy button', navigator.clipboard ? '' : 'Copy isn’t available here; select the text instead.');
+  row(navigator.onLine, 'Internet connection', navigator.onLine ? '' : 'You appear to be offline.');
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/models?year=2022&make=Toyota', { cache: 'no-store' });
+    const ms = Math.round(performance.now() - t0);
+    row(r.ok, 'DV Copilot servers', r.ok ? `Responding (${ms} ms)` : `Error ${r.status}. Try again in a few minutes.`);
+  } catch (e) { row(false, 'DV Copilot servers', 'Couldn’t reach our servers. Check your connection or a VPN or ad blocker.'); }
+  row(true, 'Browser', navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 90));
+});
+}
+</script>
+</body>
+</html>

@@ -34,13 +34,15 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .logo{font:700 19px "Space Grotesk",sans-serif;text-decoration:none}
 .ord{font-size:13px;color:var(--mut)}
+.hdr{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+.lnk{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer;font-size:14px}
 .state{padding:56px max(5vw,16px);max-width:720px}.state h1{font-size:32px;margin-bottom:10px}.state p{color:var(--mut)}
 .sample{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:8px 16px}
 </style>
-<header class="top"><a class="logo" href="/">DV Copilot</a><span class="ord" id="ord"></span></header>
+<header class="top"><a class="logo" href="/">DV Copilot</a><span class="hdr"><span class="ord" id="ord"></span><button class="lnk" id="savelink" type="button" hidden>Copy link to this case file</button><a class="lnk" href="/support">Help</a></span></header>
 <div id="sample" class="sample" hidden>Sample report with made-up data, for preview only.</div>
 <section id="loading" class="state"><h1>Preparing your case file…</h1><p>We're confirming your payment and pulling market listings for your car. This takes a few seconds.</p></section>
-<section id="failed" class="state" hidden><h1 id="ft">Something went wrong</h1><p id="fm"></p><p>If you were charged and this keeps happening, reply to your payment receipt email and we'll sort it out.</p><button class="cta" id="retry" hidden>Try again</button></section>
+<section id="failed" class="state" hidden><h1 id="ft">Something went wrong</h1><p id="fm"></p><p>If you were charged and this keeps happening, see <a href="/support">Help</a> or reply to your payment receipt email and we'll sort it out.</p><button class="cta" id="retry" hidden>Try again</button></section>
 
 <main id="report" hidden>
 <style>
@@ -85,6 +87,30 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
 </div></section>
 
 <style>
+.est textarea{min-height:150px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.estgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.estgrid{grid-template-columns:minmax(0,1fr)}}
+.estres{border:1.5px solid var(--line);border-radius:12px;padding:18px}
+.estres h3{font-size:20px;margin-bottom:6px}
+.estres .lvl{display:inline-block;background:var(--mint);color:var(--mintink);font-weight:700;border-radius:999px;padding:4px 12px;margin:4px 0 10px}
+.estres ul{list-style:none;padding:0;margin:10px 0 0}.estres li{border-top:1px solid var(--line);padding:8px 0}
+.estres li b{display:block}.estres li span{display:block;color:var(--mut);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500;margin-top:12px}.chk input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none}
+</style>
+<section class="band sec est" id="estsec"><div class="wrap">
+  <h2>Check your repair estimate</h2>
+  <p class="lead">Paste the text of your body shop or insurer estimate (CCC ONE, Mitchell, Audatex or any other). We flag the repair lines that buyers and insurers treat as structural, because they’re your strongest evidence. It runs on this device; nothing is uploaded.</p>
+  <div class="estgrid">
+    <div>
+      <label for="estText">Estimate text</label>
+      <textarea id="estText" placeholder="Example:&#10;1  Frame setup & pull           4.5 hrs&#10;2  LT Quarter panel outer repl    6.8 hrs&#10;3  Rear body panel section       2.0 hrs&#10;Grand Total  $4,635.50"></textarea>
+      <div class="acts"><button class="cta" type="button" id="estGo">Check estimate</button><button class="cta ghost" type="button" id="estClear">Clear</button></div>
+    </div>
+    <div class="estres" id="estRes" aria-live="polite"><h3>What we found</h3><p class="hint" style="font-size:15px">Paste your estimate and press Check estimate. Tip: in a PDF, select all the text and copy it.</p></div>
+  </div>
+</div></section>
+
+<style>
 .builder{background:var(--soft)}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -101,6 +127,11 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
 .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 #extra[hidden]{display:none}
+.gap{border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;margin-bottom:12px;background:var(--bg)}
+.gap .row2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.gap .g{font:700 28px "Space Grotesk",sans-serif;color:var(--ink);margin:2px 0 10px}
+.gap .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.gap .bar i{display:block;height:100%;background:var(--ink)}
+.total{font:700 22px "Space Grotesk",sans-serif;margin-top:2px}
 @media(max-width:520px){fieldset{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band sec builder" id="letters"><div class="wrap">
@@ -111,6 +142,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
       <fieldset><legend>Your demand</legend>
         <div class="full"><label for="demand">Amount you're claiming (USD)</label><input id="demand" inputmode="numeric">
         <div class="hint" id="dhint"></div></div>
+        <div class="full"><div class="hint">Total with other losses</div><div class="total" id="total">—</div></div>
       </fieldset>
       <fieldset><legend>The claim</legend>
         <div><label for="insurer">Other driver's insurer</label><input id="insurer"></div>
@@ -120,6 +152,14 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
         <div><label for="accidentDate">Accident date</label><input id="accidentDate" type="date"></div>
         <div><label for="repairCost">Repair cost (USD)</label><input id="repairCost" inputmode="numeric"></div>
         <div class="full"><label for="vin">VIN</label><input id="vin" maxlength="17" autocapitalize="characters"></div>
+      </fieldset>
+      <fieldset><legend>Other losses (optional)</legend>
+        <div><label for="louDays">Days without your car</label><input id="louDays" inputmode="numeric" placeholder="0"></div>
+        <div><label for="louRate">Rental rate a day (USD)</label><input id="louRate" inputmode="numeric" placeholder="45"><div class="hint">For a car like yours</div></div>
+        <div class="full"><label for="rentalCovered">Did the insurer already pay for a rental?</label><select id="rentalCovered"><option value="no">No</option><option value="yes">Yes, for all those days</option></select><div class="hint">Loss of use is for days you had no replacement car. Most states allow it; a few limit it.</div></div>
+        <div><label for="oop">Towing and other costs (USD)</label><input id="oop" inputmode="numeric" placeholder="0"></div>
+        <div><label for="appraisalFee">Appraisal fee (USD)</label><input id="appraisalFee" inputmode="numeric" placeholder="0"></div>
+        <label class="chk full"><input type="checkbox" id="useStruct" checked> Mention the structural repairs found in my estimate</label>
       </fieldset>
       <fieldset><legend>You</legend>
         <div><label for="name">Full name</label><input id="name" autocomplete="name"></div>
@@ -139,11 +179,46 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
         <button role="tab" aria-selected="true" data-t="demand">1. Demand</button>
         <button role="tab" aria-selected="false" data-t="counter">2. Reply to a low offer</button>
         <button role="tab" aria-selected="false" data-t="finalNotice">3. Final notice</button>
+        <button role="tab" aria-selected="false" data-t="courtScript">4. Court script</button>
       </div>
+      <div class="gap" id="gap" hidden></div>
       <div id="letter" role="tabpanel" aria-live="polite"></div>
       <div class="acts"><button class="cta" id="copy">Copy letter</button><button class="cta ghost" id="print">Print or save as PDF</button></div>
       <p class="hint" id="cmsg" role="status"></p>
     </div>
+  </div>
+</div></section>
+
+<style>
+.kit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:24px}
+.kit .card{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+.kit .card .k{font-size:13px;color:var(--mut);font-weight:600}.kit .card .v{font:700 24px "Space Grotesk",sans-serif;margin:4px 0}.kit .card p{margin:0;font-size:14px;color:var(--mut)}
+.kit .ok{border-color:var(--ink)}.kit .over{border-color:var(--warn)}.kit .over .v{color:var(--warn)}
+.kit .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.kit .two2{grid-template-columns:minmax(0,1fr)}}
+.kit h3{font-size:20px;margin-bottom:10px}
+.track{list-style:none;padding:0;margin:0}.track li{display:grid;grid-template-columns:auto minmax(0,1fr) 150px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.track input[type=checkbox]{width:22px;height:22px;min-height:22px}
+.track input[type=date]{min-height:40px;font-size:14px}
+@media(max-width:520px){.track li{grid-template-columns:auto minmax(0,1fr)}.track input[type=date]{grid-column:2}}
+.exhibits{padding-left:20px;margin:0}.exhibits li{margin:6px 0}
+</style>
+<section class="band sec kit" id="kit"><div class="wrap">
+  <h2>Track your claim and prepare for small claims</h2>
+  <p class="lead">Most claims settle by letter. If yours doesn’t, small claims court is built for people without lawyers. Here’s what applies to you.</p>
+  <div class="cards" id="kitCards"></div>
+  <div class="two2">
+    <div><h3>Your progress</h3><ol class="track" id="track"></ol>
+      <div class="acts"><button class="cta ghost" type="button" id="ics">Add a 30-day reminder to my calendar</button></div>
+      <p class="hint" id="icsMsg" role="status"></p></div>
+    <div><h3>Bring these to court</h3><ol class="exhibits">
+      <li><b>Exhibit A:</b> repair estimate and final invoice</li>
+      <li><b>Exhibit B:</b> photos of the damage and the repaired car</li>
+      <li><b>Exhibit C:</b> this case file’s comparable listings, printed</li>
+      <li><b>Exhibit D:</b> rental quotes and receipts for other costs</li>
+      <li><b>Exhibit E:</b> your letters and the insurer’s replies</li>
+      <li>The police or accident report, if there is one</li>
+    </ol><p class="hint">Use tab 4, Court script, for a short outline to read to the judge. You sue the at-fault driver, not their insurer; the insurer usually steps in to defend.</p></div>
   </div>
 </div></section>
 
@@ -157,14 +232,15 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
     <li>Send letter 1 to the adjuster with your repair invoice, damage photos and a printout of the listings above. Keep a copy.</li>
     <li>Put a reminder in your calendar for 30 days from today.</li>
     <li>If they offer less, come back to this page through the link in your email or browser, choose letter 2 and fill in their reply.</li>
-    <li>If they don't answer, or won't move, send letter 3. Small claims court is the usual next step after that.</li>
+    <li>If they don't answer, or won't move, send letter 3. Small claims court is the usual next step after that; the kit above has your limit, deadline, exhibits and a court script.</li>
     <li>For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence.</li>
   </ol>
 </div></section>
-<footer class="band"><div class="wrap">DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
 </main>
 
 <script src="letters.js"></script>
+<script src="estimate.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -173,7 +249,16 @@ const num = v => Number(String(v || '').replace(/[^0-9.]/g, '')) || 0;
 const params = new URLSearchParams(location.search);
 const sid = params.get('session_id') || '';
 const demo = params.get('demo') === '1';
-const FIELDS = ['demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate'];
+const FIELDS = ['demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate','louDays','louRate','rentalCovered','oop','appraisalFee','useStruct','estText'];
+// Small claims limits and filing deadlines we have checked (see the state guides). Other states: we say so.
+const SC = {
+  'Florida':    { limit: 8000,  years: 2, guide: 'florida',    note: 'County court. Plan on 2 years since the 2023 reform.' },
+  'Texas':      { limit: 20000, years: 2, guide: 'texas',      note: 'Justice court.' },
+  'California': { limit: 12500, years: 3, guide: 'california', note: '$6,250 if you’re suing as a business. No lawyers allowed.' },
+  'New York':   { limit: 10000, years: 3, guide: 'new-york',   note: 'In NYC. $5,000 in city courts outside NYC; $3,000 in town and village courts.' },
+};
+const STEPS = [['sent1','Sent the demand letter'],['reply','Got the insurer’s reply'],['sent2','Sent the reply to a low offer'],['sent3','Sent the final notice'],['filed','Filed in small claims'],['settled','Settled or paid']];
+let EST = null;
 let R = null, tab = 'demand';
 
 const SAMPLE = {orderId:'cs_test_sample', vehicle:{year:2022,make:'Toyota',model:'Camry',trim:'SE',miles:28000,zip:'75201'}, state:'Texas', fault:'no',
@@ -189,7 +274,13 @@ function fail(title, msg, retry){ $('#ft').textContent = title; $('#fm').textCon
 
 async function load(){
   show('loading');
-  if (demo) { $('#sample').hidden = false; return render(SAMPLE); }
+  if (demo) {
+    $('#sample').hidden = false;
+    try { if (!localStorage.getItem('dvc:demo')) localStorage.setItem('dvc:demo', JSON.stringify({ demand: '3,200', insurer: 'Sample Mutual Insurance', claimNo: 'SM-2026-0417', adjuster: 'Pat Rivera', insuredName: 'Alex Morgan',
+      accidentDate: '2026-10-02', louDays: '12', louRate: '45', oop: '150', useStruct: true, name: 'Jordan Lee',
+      estText: '1  Frame setup & pull, 3-D measuring        4.5 hrs\n2  LT Quarter panel outer, cut & replace   6.8 hrs\n3  Rear body panel sectioning, MIG weld   2.0 hrs\n4  LT rear door blend & clear coat        3.2 hrs\n5  LT rear lower control arm replace      0.8 hrs\n6  Blind spot radar calibration           1.0 hrs\nGrand Total                              $4,635.50' })); } catch (e) {}
+    return render(SAMPLE);
+  }
   if (!sid) return fail('No order found', 'Open this page from the link you received after payment.');
   try {
     const r = await fetch('/api/report?session_id=' + encodeURIComponent(sid));
@@ -204,6 +295,8 @@ function render(d){
   R = d; show('report');
   const v = d.vehicle;
   $('#ord').textContent = 'Order ' + String(d.orderId).slice(-8);
+  $('#ord2').textContent = String(d.orderId).slice(-8);
+  $('#savelink').hidden = demo;
   $('#car').textContent = [v.year, v.make, v.model, v.trim].filter(Boolean).join(' ') + ' · ' + v.miles.toLocaleString('en-US') + ' miles · ' + d.state;
   const ver = $('#verdict'); ver.textContent = '';
   const b = document.createElement('b'); b.textContent = d.eligibility.title; ver.append(b, document.createTextNode(d.eligibility.detail));
@@ -235,25 +328,127 @@ function render(d){
     tr.append(t1, t2, t3, t4); tb.append(tr);
   }
   $('#dhint').textContent = f ? `The insurer's 17c math gives ${usd(f.offer)}, so treat that as your floor, not your ask. Appraisers often find a larger loss than 17c, and the amount you claim is your decision. For a figure backed by an expert, get a certified appraisal.` : 'The amount you claim is your decision.';
-  restore(); update();
+  restore(); runEstimate(false); renderTrack(); update();
 }
 
+// Repair estimate checker
+const MILE = m => m < 20000 ? 1 : m < 40000 ? 0.8 : m < 60000 ? 0.6 : m < 80000 ? 0.4 : m < 100000 ? 0.2 : 0;
+const MULT = { severe: 1, major: 0.75, moderate: 0.5, minor: 0.25, none: 0 };
+function runEstimate(user){
+  const box = $('#estRes'), text = $('#estText').value;
+  if (!text.trim()) { EST = null; if (user) box.querySelector('p').textContent = 'Paste your estimate first.'; return; }
+  EST = DVEstimate.analyze(text);
+  box.textContent = '';
+  const h = document.createElement('h3'); h.textContent = 'What we found'; box.append(h);
+  if (!EST.groups.length) {
+    const p = document.createElement('p'); p.className = 'hint'; p.style.fontSize = '15px';
+    p.textContent = `We read ${EST.lineCount} lines and found no structural repairs. That keeps the 17c damage modifier low; if you know the car had frame or welding work, check that those lines were included.`;
+    box.append(p); return;
+  }
+  const lv = document.createElement('div'); lv.className = 'lvl'; lv.textContent = 'Suggests: ' + EST.levelText; box.append(lv);
+  const chosen = R.damage.key, rank = DVEstimate.RANK;
+  const p = document.createElement('p'); p.style.margin = '0'; p.style.fontSize = '15px';
+  if (rank[EST.level] > rank[chosen] && R.value) {
+    const now = R.value * 0.1 * MULT[EST.level] * MILE(R.vehicle.miles);
+    p.textContent = `You chose “${R.damage.label}”. Your estimate points higher. At this level, 17c math alone would give ${usd(R.state === 'Michigan' ? Math.min(now, 3000) : now)} instead of ${usd(R.formula17c.offer)}. Quote these lines if the insurer rates the damage lower.`;
+  } else p.textContent = `This matches or is below the damage level you chose (“${R.damage.label}”).`;
+  box.append(p);
+  if (EST.total && !num($('#repairCost').value)) { $('#repairCost').value = Math.round(EST.total).toLocaleString('en-US'); }
+  const ul = document.createElement('ul');
+  for (const g of EST.groups) {
+    const li = document.createElement('li'), b = document.createElement('b'); b.textContent = g.label + ' (' + g.lines.length + ')';
+    li.append(b); for (const l of g.lines.slice(0, 3)) { const sp = document.createElement('span'); sp.textContent = l; li.append(sp); }
+    ul.append(li);
+  }
+  box.append(ul);
+  if (user) update();
+}
+$('#estGo').addEventListener('click', () => runEstimate(true));
+$('#estClear').addEventListener('click', () => { $('#estText').value = ''; EST = null; $('#estRes').innerHTML = '<h3>What we found</h3><p class="hint" style="font-size:15px">Paste your estimate and press Check estimate.</p>'; update(); });
+
+// Small claims kit and progress tracker
+const TKEY = 'dvt:' + (demo ? 'demo' : sid);
+function track(){ try { return JSON.parse(localStorage.getItem(TKEY) || '{}'); } catch (e) { return {}; } }
+function renderTrack(){
+  const t = track(), ol = $('#track'); ol.textContent = '';
+  for (const [k, label] of STEPS) {
+    const li = document.createElement('li');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'st-' + k; cb.checked = !!(t[k] && t[k].done);
+    const lb = document.createElement('label'); lb.htmlFor = cb.id; lb.textContent = label; lb.style.margin = '0'; lb.style.fontWeight = '500';
+    const dt = document.createElement('input'); dt.type = 'date'; dt.value = (t[k] && t[k].date) || ''; dt.setAttribute('aria-label', label + ' date');
+    const sv = () => { const all = track(); all[k] = { done: cb.checked, date: dt.value }; if (cb.checked && !dt.value) { dt.value = new Date().toISOString().slice(0, 10); all[k].date = dt.value; }
+      try { localStorage.setItem(TKEY, JSON.stringify(all)); } catch (e) {}
+      if (k === 'sent1' && dt.value && !$('#demandDate').value) { $('#demandDate').value = dt.value; update(); } };
+    cb.addEventListener('change', sv); dt.addEventListener('change', sv);
+    li.append(cb, lb, dt); ol.append(li);
+  }
+}
+function renderKit(total){
+  const box = $('#kitCards'); box.textContent = '';
+  const card = (k, v, p, cls) => { const c = document.createElement('div'); c.className = 'card ' + (cls || '');
+    const a = document.createElement('div'); a.className = 'k'; a.textContent = k; const b = document.createElement('div'); b.className = 'v'; b.textContent = v;
+    const q = document.createElement('p'); q.textContent = p; c.append(a, b, q); box.append(c); };
+  const sc = SC[R.state];
+  card('Your total claim', usd(total), 'Diminished value plus the other losses you entered.');
+  if (sc) {
+    card(R.state + ' small claims limit', usd(sc.limit), sc.note, total > sc.limit ? 'over' : 'ok');
+    if (total > sc.limit) card('Over the limit', usd(total - sc.limit), 'You can lower your claim to fit, or file in a higher court where a lawyer may help.', 'over');
+    const ad = $('#accidentDate').value;
+    if (ad) { const dl = new Date(ad + 'T12:00:00'); dl.setFullYear(dl.getFullYear() + sc.years);
+      card('File by', dl.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), sc.years + ' years from the accident. Don’t leave it to the last month.'); }
+    else card('Deadline to sue', sc.years + ' years', 'Enter the accident date above to see your exact date.');
+  } else {
+    card(R.state + ' small claims', 'Check your court', 'Limits and deadlines vary by state, often $5,000 to $15,000 and 2 to 4 years. Your county court’s website lists them.');
+  }
+}
+$('#ics').addEventListener('click', () => {
+  const base = $('#demandDate').value || new Date().toISOString().slice(0, 10);
+  const d = new Date(base + 'T12:00:00'); d.setDate(d.getDate() + 30);
+  const ymd = d.toISOString().slice(0, 10).replace(/-/g, ''), nx = new Date(d); nx.setDate(nx.getDate() + 1);
+  const v = R.vehicle, url = location.href.split('#')[0];
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DV Copilot//EN','BEGIN:VEVENT','UID:' + Date.now() + '@dv-copilot','DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+    'DTSTART;VALUE=DATE:' + ymd, 'DTEND;VALUE=DATE:' + nx.toISOString().slice(0, 10).replace(/-/g, ''),
+    'SUMMARY:Diminished value claim: insurer reply due', 'DESCRIPTION:30 days since your letter about the ' + [v.year, v.make, v.model].join(' ') + '. If there is no fair offer\, send the next letter: ' + url,
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'dv-claim-reminder.ics'; document.body.append(a); a.click(); a.remove();
+  $('#icsMsg').textContent = 'Reminder downloaded. Open it to add it to your calendar.';
+});
+$('#savelink').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); $('#savelink').textContent = 'Link copied. Keep it somewhere safe.'; }
+  catch (e) { $('#savelink').textContent = 'Bookmark this page to come back to it.'; }
+});
+
 const KEY = 'dvc:' + (demo ? 'demo' : sid);
-function restore(){ try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k of FIELDS) if (s[k] != null) $('#'+k).value = s[k]; } catch (e) {} }
-function save(){ try { const s = {}; for (const k of FIELDS) s[k] = $('#'+k).value; localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+function restore(){ try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k of FIELDS) if (s[k] != null) { const el = $('#'+k); if (el.type === 'checkbox') el.checked = !!s[k]; else el.value = s[k]; } } catch (e) {} }
+function save(){ try { const s = {}; for (const k of FIELDS) { const el = $('#'+k); s[k] = el.type === 'checkbox' ? el.checked : el.value; } localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 const fmtDate = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'}) : '';
 
 function update(){
   if (!R) return;
-  const d = {}; for (const k of FIELDS) d[k] = $('#'+k).value;
+  const d = {}; for (const k of FIELDS) d[k] = $('#'+k).type === 'checkbox' ? $('#'+k).checked : $('#'+k).value;
   d.demand = num(d.demand) || ''; d.repairCost = num(d.repairCost) || ''; d.theirOffer = num(d.theirOffer) || ''; d.theirBase = num(d.theirBase) || '';
   d.accidentDate = fmtDate(d.accidentDate); d.demandDate = fmtDate(d.demandDate); d.vin = d.vin.toUpperCase();
+  for (const k of ['louDays','louRate','oop','appraisalFee']) d[k] = num(d[k]);
+  d.structural = $('#useStruct').checked && EST ? EST.groups : [];
   d.report = R;
+  const total = DVLetters.totalOf(d);
+  $('#total').textContent = usd(total);
+  renderKit(total);
   $('#extra').hidden = tab === 'demand';
+  const gap = $('#gap'), off = Number(d.theirOffer);
+  gap.hidden = !(tab !== 'demand' && off > 0 && total > 0);
+  if (!gap.hidden) {
+    const diff = total - off, pct = Math.max(0, Math.min(100, off / total * 100));
+    gap.innerHTML = '<div class="row2"><span>Their offer: <b></b></span><span>Your claim: <b></b></span></div><div class="g"></div><div class="bar"><i></i></div>';
+    const bs = gap.querySelectorAll('b'); bs[0].textContent = usd(off); bs[1].textContent = usd(total);
+    gap.querySelector('.g').textContent = diff > 0 ? usd(diff) + ' apart. Their offer covers ' + Math.round(pct) + '% of your claim.' : 'Their offer meets your claim.';
+    gap.querySelector('i').style.width = pct + '%';
+  }
   $('#letter').textContent = DVLetters[tab](d);
   save();
 }
 $('#lf').addEventListener('input', update);
+$('#estText').addEventListener('input', save);
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => {
   tab = b.dataset.t; for (const x of document.querySelectorAll('.tabs button')) x.setAttribute('aria-selected', String(x === b)); update();
 });
