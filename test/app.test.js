@@ -23,6 +23,7 @@ test('eligibility by state and fault', () => {
   assert.equal(dv.eligibility('Nebraska', 'no').status, 'no');
   assert.equal(dv.eligibility('Texas', 'me').status, 'no');
   assert.equal(dv.eligibility('Massachusetts', 'no').status, 'unclear');
+  assert.equal(dv.eligibility('New York', 'no').status, 'unclear');
   assert.equal(dv.eligibility('Michigan', 'no').status, 'limited');
   assert.match(dv.eligibility('Georgia', 'part').detail, /own insurer.*Shared fault/);
 });
