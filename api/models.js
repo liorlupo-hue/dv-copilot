@@ -16,7 +16,11 @@ function makeHandler({ fetchImpl = fetch } = {}) {
       if (!r.ok) throw new Error(`vPIC ${r.status}`);
       const data = await r.json();
       const names = new Map();
+      // vPIC matches makes by partial name ("Ford" also returns "Bradford", "Stafford's Trailers"),
+      // so keep only rows whose make is exactly the one asked for.
+      const want = make.toLowerCase();
       for (const row of data.Results || []) {
+        if (row.Make_Name && String(row.Make_Name).trim().toLowerCase() !== want) continue;
         const n = String(row.Model_Name || '').trim();
         if (n && !names.has(n.toLowerCase())) names.set(n.toLowerCase(), n);
       }
