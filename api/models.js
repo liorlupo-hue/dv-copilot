@@ -22,6 +22,7 @@ function makeHandler({ fetchImpl = fetch } = {}) {
       for (const row of data.Results || []) {
         if (row.Make_Name && String(row.Make_Name).trim().toLowerCase() !== want) continue;
         const n = String(row.Model_Name || '').trim();
+        if (/chassis|motorhome|stripped|cutaway|^'\d+$/i.test(n)) continue; // not cars people claim on
         if (n && !names.has(n.toLowerCase())) names.set(n.toLowerCase(), n);
       }
       const models = [...names.values()].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));

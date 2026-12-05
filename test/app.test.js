@@ -210,7 +210,7 @@ test('eligibility: contributory-negligence states warn about any shared fault', 
 
 test('models: drops partial make matches (Ford vs Bradford)', async () => {
   const { makeHandler: makeModels } = require('../api/models');
-  const rows = [['FORD','F-150'],['FORD','Mustang'],['BRADFORD BUILT','Bradford Built'],["STAFFORD'S TRAILERS","Stafford's Trailers"]].map(([Make_Name, Model_Name]) => ({ Make_Name, Model_Name }));
+  const rows = [['FORD','F-150'],['FORD','Mustang'],['FORD','Motorhome Chassis'],['FORD',"'34"],['BRADFORD BUILT','Bradford Built'],["STAFFORD'S TRAILERS","Stafford's Trailers"]].map(([Make_Name, Model_Name]) => ({ Make_Name, Model_Name }));
   const r = res(); await makeModels({ fetchImpl: async () => ({ ok: true, json: async () => ({ Results: rows }) }) })({ query: { make: 'Ford', year: '2021' } }, r);
   assert.deepEqual(r.body.models, ['F-150', 'Mustang']);
 });
