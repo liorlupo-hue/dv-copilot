@@ -193,7 +193,12 @@ dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--mut);margin:0 0 
 #msg{font-size:14px;margin-top:12px;color:var(--mut)}
 #wf{display:block;max-width:none}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.full2{grid-column:1/-1}
-dialog{overflow:visible}
+dialog{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 24px);margin:auto}
+#dlg .row{position:sticky;bottom:-28px;margin:16px -28px -28px;padding:14px 28px 20px;background:var(--bg);border-top:1px solid var(--line);z-index:40}
+#dlg #msg:empty{display:none}
+#dlg .row{flex-wrap:wrap}#dlg .row #pay{flex:1}#dlg .row #cl{flex:none}
+.vinbox input::placeholder{text-transform:none;letter-spacing:0}
+@media(max-width:520px){dialog{padding:22px}#dlg .row{bottom:-22px;margin:14px -22px -22px;padding:12px 22px 16px}#dlg h3{font-size:21px}#dlg>p{font-size:15px;margin-bottom:12px}}
 .combo{position:relative}
 .combo input{padding-right:40px}
 .combo input:disabled{opacity:.55;cursor:not-allowed}
@@ -201,7 +206,7 @@ dialog{overflow:visible}
 .combo .tog:disabled{cursor:not-allowed;opacity:.4}
 .combo .tog svg{width:18px;height:18px;transition:transform .15s}
 .combo.open .tog svg{transform:rotate(180deg)}
-.combo ul{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:240px;overflow:auto;background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
+.combo ul{position:absolute;z-index:50;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:240px;overflow:auto;background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
 .combo li{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}
 .combo li[aria-selected="true"],.combo li:hover{background:var(--mint);color:var(--mintink)}
 .combo li.none{color:var(--mut);cursor:default;background:none}
@@ -224,7 +229,7 @@ dialog{overflow:visible}
   <p>A few details about the car so we can find listings like it. You'll pay securely with Stripe, then land on your case file.</p>
   <form id="wf">
     <div class="vinrow"><label for="vinI">VIN <span class="opt">(optional, fills in the car for you)</span></label>
-      <div class="vinbox"><input id="vinI" maxlength="17" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="17 characters, on your registration or insurance card"><button type="button" class="cta ghost" id="vinGo">Look up</button></div>
+      <div class="vinbox"><input id="vinI" maxlength="17" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="On your registration or insurance card"><button type="button" class="cta ghost" id="vinGo">Look up</button></div>
       <div class="hint" id="vinH"></div></div>
     <div class="g2">
       <div class="combo" data-combo="yr"><label for="yr">Model year</label><input id="yr" required placeholder="Select year" inputmode="numeric" maxlength="4" autocomplete="off"></div>
@@ -234,8 +239,7 @@ dialog{overflow:visible}
       <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
     </div>
     <p class="guarline"><b>Money-back guarantee:</b> if we can’t find at least 5 comparable cars for sale near you, you get your $49 back.</p>
-    <div class="row"><button class="cta" type="submit" id="pay">Continue to payment</button><button class="cta ghost" type="button" id="cl">Close</button></div>
-    <div id="msg" role="status"></div>
+    <div class="row"><button class="cta" type="submit" id="pay">Continue to payment</button><button class="cta ghost" type="button" id="cl">Close</button><div id="msg" role="status" style="flex-basis:100%;margin-top:4px"></div></div>
   </form>
 </dialog>
 
