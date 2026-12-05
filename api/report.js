@@ -1,13 +1,13 @@
 // GET /api/report?session_id=cs_...  -> the paid report, after Stripe confirms payment.
 const Stripe = require('stripe');
 const { validateCase, eligibility, formula17c, DAMAGE } = require('../lib/dv');
-const { findComps, MIN_COMPS } = require('../lib/marketcheck');
+const { findComps, MIN_COMPS } = require('../lib/vinaudit');
 
 function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KEY), fetchImpl = fetch } = {}) {
   return async function handler(req, res) {
     const id = String((req.query && req.query.session_id) || '');
     if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(id)) return res.status(400).json({ error: 'Missing or invalid order link.' });
-    if (!process.env.STRIPE_SECRET_KEY || !process.env.MARKETCHECK_API_KEY) {
+    if (!process.env.STRIPE_SECRET_KEY || !process.env.VINAUDIT_API_KEY) {
       return res.status(500).json({ error: 'The report service is not configured yet.' });
     }
 
@@ -25,9 +25,9 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
 
     let market;
     try {
-      market = await findComps(c, { apiKey: process.env.MARKETCHECK_API_KEY, fetchImpl });
+      market = await findComps(c, { apiKey: process.env.VINAUDIT_API_KEY, fetchImpl });
     } catch (err) {
-      console.error('marketcheck failed', err && err.message);
+      console.error('vinaudit failed', err && err.message);
       return res.status(503).json({ error: 'Market data is temporarily unavailable. Please reload in a few minutes.', retry: true });
     }
 
