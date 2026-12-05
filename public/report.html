@@ -44,7 +44,34 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 <section id="loading" class="state"><h1>Preparing your case file…</h1><p>We're confirming your payment and pulling market listings for your car. This takes a few seconds.</p></section>
 <section id="failed" class="state" hidden><h1 id="ft">Something went wrong</h1><p id="fm"></p><p>If you were charged and this keeps happening, see <a href="/support">Help</a> or reply to your payment receipt email and we'll sort it out.</p><button class="cta" id="retry" hidden>Try again</button></section>
 
-<main id="report" hidden>
+<main id="report" hidden data-active="summary">
+<style>
+.tabbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabbar ol{list-style:none;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:calc(1180px + 10vw)}
+.tabbar ol::-webkit-scrollbar{display:none}
+.tabbar li{flex:none}
+.next ol.path{padding:0}
+.tabbar a{display:flex;align-items:center;gap:8px;padding:14px 12px 12px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
+.tabbar a span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px}
+.tabbar a:hover{color:var(--ink)}
+.tabbar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabbar a[aria-current=page] span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[hidden]{display:none!important}
+.nextbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 max(5vw,16px) clamp(28px,4vw,48px);max-width:calc(1180px + 10vw);margin:0 auto}
+.nextbar .cta{min-height:50px;text-decoration:none}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:p}
+.path a{display:block;height:100%;border:1.5px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;counter-increment:p}
+.path a:hover{border-color:var(--ink)}
+.path a::before{content:counter(p);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px "Space Grotesk",sans-serif;margin-bottom:10px}
+.path b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px}.path small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+</style>
+<nav class="tabbar" aria-label="Case file sections"><ol>
+  <li><a href="#summary" data-go="summary" aria-current="page"><span>1</span>Summary</a></li>
+  <li><a href="#value" data-go="value"><span>2</span>Market value</a></li>
+  <li><a href="#estimate" data-go="estimate"><span>3</span>Repair estimate</a></li>
+  <li><a href="#letters" data-go="letters"><span>4</span>Letters</a></li>
+  <li><a href="#court" data-go="court"><span>5</span>Track &amp; small claims</a></li>
+</ol></nav>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .left{padding:clamp(28px,4vw,56px) max(5vw,16px)}
@@ -62,7 +89,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .warnline{color:var(--warn);font-weight:600}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="hero">
+<section class="hero" data-tab="summary">
   <div class="left">
     <h1>Your diminished value case file</h1>
     <div class="car" id="car"></div>
@@ -80,11 +107,12 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}th.n{text-align:right}
 </style>
-<section class="band sec" id="compsec"><div class="wrap">
+<section class="band sec" id="compsec" data-tab="value"><div class="wrap">
   <h2>The listings behind your car's value</h2>
   <p class="lead" id="clead"></p>
-  <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Listing</th><th>Location</th><th class="n">Mileage</th><th class="n">Asking price</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll" id="compwrap"><table class="stack" id="comps"><thead><tr><th>Listing</th><th>Location</th><th class="n">Mileage</th><th class="n">Asking price</th></tr></thead><tbody></tbody></table></div>
 </div></section>
+<div class="nextbar" data-tab="value"><a class="cta ghost" href="#summary" data-go="summary">← Summary</a><a class="cta" href="#estimate" data-go="estimate">Next: Repair estimate →</a></div>
 
 <style>
 .est textarea{min-height:150px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
@@ -98,7 +126,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
 .est textarea.need{border-color:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 25%,transparent)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500;margin-top:12px}.chk input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none}
 </style>
-<section class="band sec est" id="estsec"><div class="wrap">
+<section class="band sec est" id="estsec" data-tab="estimate"><div class="wrap">
   <h2>Check your repair estimate</h2>
   <p class="lead">Paste the text of your body shop or insurer estimate (CCC ONE, Mitchell, Audatex or any other). We flag the repair lines that buyers and insurers treat as structural, because they’re your strongest evidence. It runs on this device; nothing is uploaded.</p>
   <div class="estgrid">
@@ -111,6 +139,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
     <div class="estres" id="estRes" aria-live="polite"><h3>What we found</h3><p class="hint" style="font-size:15px">Paste your estimate and press Check estimate. Tip: in a PDF, select all the text and copy it.</p></div>
   </div>
 </div></section>
+<div class="nextbar" data-tab="estimate"><a class="cta ghost" href="#value" data-go="value">← Market value</a><a class="cta" href="#letters" data-go="letters">Next: Letters →</a></div>
 
 <style>
 .builder{background:var(--soft)}
@@ -136,7 +165,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 .total{font:700 22px "Space Grotesk",sans-serif;margin-top:2px}
 @media(max-width:520px){fieldset{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band sec builder" id="letters"><div class="wrap">
+<section class="band sec builder" id="letters" data-tab="letters"><div class="wrap">
   <h2>Your letters</h2>
   <p class="lead">Fill in your details once. Each letter updates as you type, and nothing you enter leaves this device. You send the letters yourself, by email or certified mail.</p>
   <div class="cols">
@@ -190,6 +219,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
     </div>
   </div>
 </div></section>
+<div class="nextbar" data-tab="letters" style="background:var(--soft);max-width:none;padding-inline:max(5vw,16px)"><a class="cta ghost" href="#estimate" data-go="estimate">← Repair estimate</a><a class="cta" href="#court" data-go="court">Next: Track &amp; small claims →</a></div>
 
 <style>
 .kit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:24px}
@@ -205,7 +235,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 @media(max-width:520px){.track li{grid-template-columns:auto minmax(0,1fr)}.track input[type=date]{grid-column:2}}
 .exhibits{padding-left:20px;margin:0}.exhibits li{margin:6px 0}
 </style>
-<section class="band sec kit" id="kit"><div class="wrap">
+<section class="band sec kit" id="kit" data-tab="court"><div class="wrap">
   <h2>Track your claim and prepare for small claims</h2>
   <p class="lead">Most claims settle by letter. If yours doesn’t, small claims court is built for people without lawyers. Here’s what applies to you.</p>
   <div class="cards" id="kitCards"></div>
@@ -220,24 +250,27 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
       <li><b>Exhibit D:</b> rental quotes and receipts for other costs</li>
       <li><b>Exhibit E:</b> your letters and the insurer’s replies</li>
       <li>The police or accident report, if there is one</li>
-    </ol><p class="hint">Use tab 4, Court script, for a short outline to read to the judge. You sue the at-fault driver, not their insurer; the insurer usually steps in to defend.</p></div>
+    </ol><p class="hint">In the Letters tab, choose Court script for a short outline to read to the judge. You sue the at-fault driver, not their insurer; the insurer usually steps in to defend.</p></div>
   </div>
 </div></section>
+<div class="nextbar" data-tab="court"><a class="cta ghost" href="#letters" data-go="letters">← Letters</a><a class="cta ghost" href="#summary" data-go="summary">Back to summary</a></div>
 
 <style>
 .next ol{padding-left:20px;max-width:70ch}.next li{margin:8px 0}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 </style>
-<section class="band sec next"><div class="wrap">
-  <h2>What to do next</h2>
-  <ol>
-    <li>Send letter 1 to the adjuster with your repair invoice, damage photos and a printout of the listings above. Keep a copy.</li>
-    <li>Put a reminder in your calendar for 30 days from today.</li>
-    <li>If they offer less, come back to this page through the link in your email or browser, choose letter 2 and fill in their reply.</li>
-    <li>If they don't answer, or won't move, send letter 3. Small claims court is the usual next step after that; the kit above has your limit, deadline, exhibits and a court script.</li>
-    <li>For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence.</li>
+<section class="band sec next" data-tab="summary"><div class="wrap">
+  <h2>Your path, step by step</h2>
+  <p class="lead">Work through the tabs in order. Everything you type is saved on this device, so you can stop and come back.</p>
+  <ol class="path">
+    <li><a href="#value" data-go="value"><b>See your car’s value</b><small>The listings that prove what your car was worth. Print them for your letter.</small></a></li>
+    <li><a href="#estimate" data-go="estimate"><b>Check the repair estimate</b><small>Find the structural work that makes your claim stronger.</small></a></li>
+    <li><a href="#letters" data-go="letters"><b>Send the demand letter</b><small>Fill in the claim details once. Then reply to a low offer, or send a final notice.</small></a></li>
+    <li><a href="#court" data-go="court"><b>Track it, and go to court if needed</b><small>Your progress, a 30-day reminder, and a small claims kit with a court script.</small></a></li>
   </ol>
+  <p class="hint" style="margin-top:16px">For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence.</p>
 </div></section>
+<div class="nextbar" data-tab="summary"><span></span><a class="cta" href="#value" data-go="value">Next: Market value →</a></div>
 <footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
 </main>
 
@@ -317,8 +350,9 @@ function render(d){
   else { note.textContent = 'Too few comparable listings near you. Add a valuation guide printout to your letter.'; note.className = 'math warnline'; }
 
   const comps = (d.market && d.market.comps) || [];
-  $('#compsec').hidden = !comps.length;
+  $('#compwrap').hidden = !comps.length;
   $('#clead').textContent = d.market ? `${d.market.found} used ${[v.year, v.make, v.model].join(' ')} listings with clean titles and mileage within 15,000 of yours, ${d.market.radius} miles around ${v.zip}${d.market.trimMatched ? ', same trim' : ''}. Asking prices, not completed sales. Print this list and send it with your letter.` : '';
+  if (!comps.length) $('#clead').textContent = 'We didn’t find enough comparable listings near you, so this case file uses the value you entered. Print a Kelley Blue Book or NADA valuation and send it with your letter.';
   const tb = $('#comps tbody'); tb.textContent = '';
   for (const c of comps) {
     const tr = document.createElement('tr');
@@ -468,7 +502,23 @@ $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#letter').textContent); $('#cmsg').textContent = 'Copied.'; }
   catch (e) { $('#cmsg').textContent = 'Copy was blocked. Select the letter text and copy it.'; }
 });
-$('#print').addEventListener('click', () => { try { window.print(); } catch (e) { $('#cmsg').textContent = 'Printing isn’t available here. Copy the letter instead.'; } });
+$('#print').addEventListener('click', () => { go('letters'); try { window.print(); } catch (e) { $('#cmsg').textContent = 'Printing isn’t available here. Copy the letter instead.'; } });
+// Tabs: one task per tab, with the URL hash so Back and shared links work.
+const TABS = ['summary','value','estimate','letters','court'];
+function go(t, scroll){
+  if (!TABS.includes(t)) t = 'summary';
+  $('#report').dataset.active = t;
+  for (const el of document.querySelectorAll('[data-tab]')) el.hidden = el.dataset.tab !== t;
+  for (const a of document.querySelectorAll('.tabbar a')) { if (a.dataset.go === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  const cur = document.querySelector('.tabbar a[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault(); history.pushState(null, '', '#' + a.dataset.go); go(a.dataset.go, true);
+});
+window.addEventListener('popstate', () => go(location.hash.slice(1), true));
+go(location.hash.slice(1), false);
 load();
 }
 </script>
