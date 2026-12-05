@@ -62,7 +62,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
     <details><summary>My payment was declined</summary>
       <p>Payments are handled by Stripe; we never see your card. Check the card details and billing ZIP, or try another card. Some banks block online payments to new merchants; a quick call to your bank fixes that.</p></details>
     <details><summary>Can I get a refund?</summary>
-      <p>If something went wrong on our side, for example your case file didn’t load or the market data was missing, contact us and we’ll fix it or refund you.</p></details>
+      <p><b>Money-back guarantee:</b> if your case file finds fewer than 5 comparable cars for sale near you, a <b>Refund my $49</b> button appears at the top of the Summary tab. One click refunds the full amount to your card; it arrives in 5 to 10 business days, and you keep the case file. If anything else went wrong on our side, contact us and we’ll fix it or refund you.</p></details>
 
     <div class="cat">Letters and tools</div>
     <details><summary>My letter details disappeared</summary>
@@ -91,7 +91,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
         <label for="ce">Email you paid with</label><input id="ce" type="email" autocomplete="email" required>
         <label for="co">Order number (optional)</label><input id="co" placeholder="Last 8 characters, e.g. 4f8a2c1d">
         <label for="ctp">Topic</label>
-        <select id="ctp"><option>My case file didn’t open</option><option>I lost my case file link</option><option>Payment or refund</option><option>Letters or tools</option><option>Something else</option></select>
+        <select id="ctp"><option>My case file didn’t open</option><option value="Certified appraiser referral">Certified appraiser referral</option><option>I lost my case file link</option><option>Payment or refund</option><option>Letters or tools</option><option>Something else</option></select>
         <label for="cm">Message</label><textarea id="cm" required></textarea>
         <button class="cta" type="submit">Send message</button>
         <p id="cmsg" role="status"></p>
@@ -109,7 +109,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 <footer class="band foot"><div class="wrap">
   <div class="cols">
     <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
-    <div><h4>Diminished value by state</h4><ul><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li></ul></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers/">Guides by insurer</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report.html?demo=1">Sample case file</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
   <p class="legal">DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice.</p>
@@ -122,6 +122,7 @@ const SUPPORT_EMAIL = '';
 const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 if (q.get('order')) $('#co').value = q.get('order');
+if (q.get('topic') === 'appraisal') { $('#ctp').value = 'Certified appraiser referral'; $('#cm').placeholder = 'Your car (year, make, model), your state, and roughly what the insurer offered. We’ll connect you with a licensed diminished value appraiser.'; }
 if (!SUPPORT_EMAIL) $('#cintro').textContent = 'Fastest way to reach us: reply to your Stripe payment receipt email. You can also write your message here and send it from your email app.';
 
 $('#cf').addEventListener('submit', e => {

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Total loss calculator: is the insurer’s offer fair? | DV Copilot</title>
+<meta name="description" content="Car totaled? Compare the insurer’s offer with comparable cars for sale, add sales tax and fees, see your loan gap, and check the valuation report line by line. Free.">
+<link rel="canonical" href="https://dv-copilot.vercel.app/total-loss-calculator">
+<meta property="og:type" content="website"><meta property="og:title" content="Total loss calculator: is the insurer’s offer fair?"><meta property="og:description" content="Compare the offer with comparable cars, add tax and fees, and check the valuation report. Free."><meta property="og:url" content="https://dv-copilot.vercel.app/total-loss-calculator"><meta property="og:site_name" content="DV Copilot">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do insurers value a totaled car?","acceptedAnswer":{"@type":"Answer","text":"Most use a valuation report that compares your car with similar cars recently for sale or sold nearby, then adjusts for mileage, options and condition. The result is the actual cash value (ACV) they offer."}},
+{"@type":"Question","name":"Can I negotiate a total loss offer?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ask for the valuation report, check every comparable and adjustment, and send your own comparable listings. Many policies also have an appraisal clause for disputes about the amount."}},
+{"@type":"Question","name":"Does a total loss payment include sales tax?","acceptedAnswer":{"@type":"Answer","text":"In many states insurers must include sales tax and title or registration fees, at least for first-party claims. Rules differ by state, so check yours and ask the adjuster in writing."}}]}</script>
+<style>
+.th{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.th{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,5vw,56px);margin:10px 0 14px;max-width:16ch}
+.lede{font-size:18px;color:var(--mut);max-width:56ch;margin:0 0 24px}
+.panel{border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+input{width:100%;min-height:46px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 12px}
+input:focus{border-color:var(--ink);outline:none}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-top:6px}
+.res{background:var(--mint);color:var(--mintink);border-radius:18px;padding:clamp(22px,3vw,32px);position:sticky;top:84px}
+@media(max-width:900px){.res{position:static}}
+.res .k{font-size:14px;font-weight:600;opacity:.85}
+.res .big{font:700 clamp(40px,6vw,64px)/1 "Space Grotesk",sans-serif;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.res dl{margin:16px 0 0;display:grid;gap:0}.res dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding:9px 0;font-size:15px}
+.res dt{opacity:.85}.res dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.res .say{margin:14px 0 0;font-size:15px}
+.res .bad{color:light-dark(#9a3a00,#ffb37a)}
+.prose{max-width:74ch}.prose h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px}.prose p,.prose li{font-size:17px;line-height:1.7}
+.chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0}
+.chk input{width:22px;height:22px;min-height:22px;flex:none;margin-top:4px}.chk b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px}
+.note{border-left:4px solid var(--ink);background:var(--soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>DV</i>DV Copilot</a>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/total-loss-calculator" class="keep">Total loss</a><a href="/insurers/">Insurers</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a></nav>
+</header>
+<main>
+<section class="band"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / Total loss calculator</div>
+  <div class="th">
+    <div>
+      <h1>Car totaled? Check if the offer is fair</h1>
+      <p class="lede">Enter the insurer’s offer and the prices of a few cars like yours for sale near you. We’ll show the gap, what tax and fees should add, and whether the payout covers your loan. Free, and nothing leaves your device.</p>
+      <div class="panel">
+        <h2>The offer</h2>
+        <div class="g">
+          <div><label for="offer">Insurer’s offer, before deductible (USD)</label><input id="offer" inputmode="numeric" value="18,500"></div>
+          <div><label for="ded">Your deductible (USD)</label><input id="ded" inputmode="numeric" value="0"><div class="hint">0 if the other driver’s insurer pays</div></div>
+        </div>
+        <h2 style="margin-top:22px">Cars like yours for sale</h2>
+        <p class="hint" style="margin:0 0 6px;font-size:14px">Same year, make, model and trim, similar mileage, within about 100 miles. Three to five is ideal.</p>
+        <div class="comps">
+          <input id="c1" inputmode="numeric" aria-label="Comparable 1 price" value="21,400"><input id="c2" inputmode="numeric" aria-label="Comparable 2 price" value="20,900">
+          <input id="c3" inputmode="numeric" aria-label="Comparable 3 price" value="22,250"><input id="c4" inputmode="numeric" aria-label="Comparable 4 price" placeholder="$"><input id="c5" inputmode="numeric" aria-label="Comparable 5 price" placeholder="$">
+        </div>
+        <h2 style="margin-top:22px">Tax, fees and loan</h2>
+        <div class="g">
+          <div><label for="tax">Sales tax rate (%)</label><input id="tax" inputmode="decimal" value="6.25"><div class="hint">Your state and local rate</div></div>
+          <div><label for="fees">Title and registration fees (USD)</label><input id="fees" inputmode="numeric" value="150"></div>
+          <div><label for="loan">Loan payoff (USD)</label><input id="loan" inputmode="numeric" value="0"><div class="hint">0 if you own it outright</div></div>
+        </div>
+      </div>
+    </div>
+    <aside class="res" aria-live="polite">
+      <div class="k">Fair value from your comparables (median)</div>
+      <div class="big" id="fair">$0</div>
+      <div id="gapline"></div>
+      <dl>
+        <div><dt>Insurer’s offer</dt><dd id="o1"></dd></div>
+        <div><dt>Gap to fair value</dt><dd id="o2"></dd></div>
+        <div><dt>Sales tax on fair value</dt><dd id="o3"></dd></div>
+        <div><dt>Title and registration</dt><dd id="o4"></dd></div>
+        <div><dt>Less deductible</dt><dd id="o5"></dd></div>
+        <div><dt><b>Fair payout to ask for</b></dt><dd id="o6"></dd></div>
+        <div><dt>Left after loan payoff</dt><dd id="o7"></dd></div>
+      </dl>
+      <p class="say" id="say"></p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="wrap prose">
+  <h2>Check the insurer’s valuation report, line by line</h2>
+  <p>Ask the adjuster for the full valuation report (often from CCC, Mitchell or Audatex). Tick each item you’ve checked.</p>
+  <ul class="chk" id="chk">
+    <li><input type="checkbox" aria-label="Checked"><span><b>Right trim and options</b>A base trim valued instead of yours, or missing packages, lowers the number. Compare with your window sticker or build sheet.</span></li>
+    <li><input type="checkbox" aria-label="Checked"><span><b>Truly comparable cars</b>Same year, model and trim, similar mileage, and not hundreds of miles away. Ask them to remove the ones that aren’t.</span></li>
+    <li><input type="checkbox" aria-label="Checked"><span><b>Mileage adjustments</b>Check the direction and size. Your lower mileage should add value, not be ignored.</span></li>
+    <li><input type="checkbox" aria-label="Checked"><span><b>Condition deductions</b>“Prior damage” or wear deductions need evidence. Send photos and service records that show the car’s real condition.</span></li>
+    <li><input type="checkbox" aria-label="Checked"><span><b>Negotiation or “typical sold” deductions</b>Some reports lower asking prices to estimate a selling price. Ask how it was calculated and challenge it if it isn’t backed by data.</span></li>
+    <li><input type="checkbox" aria-label="Checked"><span><b>Recent upgrades</b>New tires, brakes or a major service can add value. Send the receipts.</span></li>
+    <li><input type="checkbox" aria-label="Checked"><span><b>Tax and fees</b>Ask in writing whether sales tax and title fees are included, and if not, why.</span></li>
+  </ul>
+  <div class="note"><b>The appraisal clause.</b> Many auto policies let either side demand an appraisal when you disagree on the amount: each side hires an appraiser, and an umpire settles the difference. It applies to claims on your own policy. Check your policy’s wording before you invoke it.</div>
+  <h2 style="margin-top:36px">How to push back</h2>
+  <ol>
+    <li>Ask for the valuation report in writing.</li>
+    <li>Find 3 to 5 comparable cars for sale near you, and save the listings as PDFs.</li>
+    <li>Write to the adjuster: list each error in their report, attach your comparables, and state your number from the calculator above.</li>
+    <li>If they won’t move, consider the appraisal clause (your own policy), a complaint to your state’s insurance department, or small claims court (the at-fault driver).</li>
+  </ol>
+  <p>Car repaired instead of totaled? That’s a <a href="/diminished-value-guide">diminished value claim</a>. <a href="/#check">Check yours free</a>.</p>
+  <p class="hint" style="font-size:14px">This calculator is general information, not legal advice. Rules on tax, fees and valuation differ by state.</p>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <div class="cols">
+    <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers/">Guides by insurer</a></li><li><a href="/diminished-value/">Guides by state</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report.html?demo=1">Sample case file</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/support">Help and support</a></li></ul></div>
+  </div>
+  <p class="legal">DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice.</p>
+</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const num = v => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
+const usd = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0; };
+function calc(){
+  const offer = num($('#offer').value), ded = num($('#ded').value), tax = num($('#tax').value) / 100, fees = num($('#fees').value), loan = num($('#loan').value);
+  const comps = ['#c1','#c2','#c3','#c4','#c5'].map(s => num($(s).value)).filter(n => n > 500);
+  const fair = median(comps);
+  const payout = fair ? fair + fair * tax + fees - ded : 0;
+  $('#fair').textContent = fair ? usd(fair) : '—';
+  $('#o1').textContent = usd(offer);
+  $('#o2').textContent = fair ? usd(fair - offer) : '—';
+  $('#o3').textContent = fair ? usd(fair * tax) : '—';
+  $('#o4').textContent = usd(fees);
+  $('#o5').textContent = ded ? '−' + usd(ded) : '$0';
+  $('#o6').textContent = fair ? usd(payout) : '—';
+  $('#o7').textContent = fair ? usd(payout - loan) : '—';
+  $('#o7').className = fair && payout - loan < 0 ? 'bad' : '';
+  const say = $('#say');
+  if (comps.length < 3) say.textContent = 'Add at least 3 comparable prices for a fair value you can defend.';
+  else if (fair > offer) say.textContent = `The offer is ${usd(fair - offer)} (${Math.round((fair - offer) / fair * 100)}%) below what cars like yours are listed for. Ask for ${usd(payout)} with your comparables attached.`;
+  else say.textContent = 'The offer is at or above your comparables. Check that tax and fees are included before you accept.';
+  if (fair && loan > payout) say.textContent += ` Your loan is ${usd(loan - payout)} more than the payout; gap insurance, if you have it, may cover the difference.`;
+  $('#gapline').textContent = comps.length ? `Median of ${comps.length} listing${comps.length > 1 ? 's' : ''}` : '';
+}
+document.querySelectorAll('input:not([type=checkbox])').forEach(i => { i.addEventListener('input', calc); if (i.id !== 'tax') i.addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : (e.target.placeholder ? '' : '0'); }); });
+calc();
+try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); document.querySelectorAll('#chk input').forEach((c, i) => { c.checked = !!saved[i]; c.addEventListener('change', () => localStorage.setItem('dvc:tlchk', JSON.stringify([...document.querySelectorAll('#chk input')].map(x => x.checked)))); }); } catch (e) {}
+}
+</script>
+</body>
+</html>

@@ -40,13 +40,15 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
       orderId: session.id,
       paidAt: session.created ? new Date(session.created * 1000).toISOString() : null,
       email: (session.customer_details && session.customer_details.email) || null,
-      vehicle: { year: c.year, make: c.make, model: c.model, trim: c.trim || null, miles: c.miles, zip: c.zip },
+      vehicle: { year: c.year, make: c.make, model: c.model, trim: c.trim || null, miles: c.miles, zip: c.zip, vin: c.vin || null },
       state: c.state,
       fault: c.fault,
       damage: { key: c.damage, label: DAMAGE[c.damage].label },
       eligibility: eligibility(c.state, c.fault),
       market: market ? { found: market.found, radius: market.radius, trimMatched: market.trimMatched, comps: market.comps } : null,
       value, valueSource,
+      // Money-back guarantee: fewer than MIN_COMPS comparable listings means a full refund (see /api/refund).
+      guarantee: { minComps: MIN_COMPS, eligible: !enough },
       formula17c: value ? formula17c(value, c.damage, c.miles, c.state) : null,
       generatedAt: new Date().toISOString(),
     });

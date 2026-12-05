@@ -160,3 +160,45 @@ test('letters: itemizes other losses, skips loss of use when a rental was paid, 
   assert.match(s, /judgment of \$3,520/);
   assert.doesNotMatch(s, /§|Restatement|Supreme Court/);
 });
+
+test('vin: decodes through vPIC, title-cases the make, rejects bad VINs', async () => {
+  const { makeHandler: makeVin } = require('../api/vin');
+  let asked;
+  const h = makeVin({ fetchImpl: async u => { asked = u; return { ok: true, json: async () => ({ Results: [{ ModelYear: '2022', Make: 'TOYOTA', Model: 'Camry', Trim: 'SE' }] }) }; } });
+  let r = res(); await h({ query: { vin: '4t1g11ak5nu123456' } }, r);
+  assert.equal(r.code, 200);
+  assert.deepEqual(r.body, { vin: '4T1G11AK5NU123456', year: 2022, make: 'Toyota', model: 'Camry', trim: 'SE' });
+  assert.match(asked, /DecodeVinValues\/4T1G11AK5NU123456\?format=json$/);
+  r = res(); await h({ query: { vin: 'IOQ12345678901234' } }, r); assert.equal(r.code, 400);
+  const m = makeVin({ fetchImpl: async () => ({ ok: true, json: async () => ({ Results: [{ ModelYear: '', Make: 'MERCEDES-BENZ', Model: '' }] }) }) });
+  r = res(); await m({ query: { vin: '4T1G11AK5NU123456' } }, r); assert.equal(r.code, 404);
+  assert.equal(dv.validateCase({ ...CASE, vin: 'bad' }).value.vin, '');
+  assert.equal(dv.validateCase({ ...CASE, vin: '4t1g11ak5nu123456' }).value.vin, '4T1G11AK5NU123456');
+});
+
+test('refund: refunds only when the search still finds too few listings, once', async () => {
+  process.env.MARKETCHECK_API_KEY = 'mc_x'; process.env.STRIPE_SECRET_KEY = 'sk_test_x';
+  const { makeHandler: makeRefund } = require('../api/refund');
+  const session = (refunded) => ({ ...paidSession, payment_intent: { id: 'pi_1', latest_charge: { refunded } } });
+  const calls = [];
+  const stripe = (s) => () => ({ checkout: { sessions: { retrieve: async () => s } }, refunds: { create: async (p, o) => { calls.push([p, o]); return { status: 'succeeded' }; } } });
+  const few = async () => ({ ok: true, json: async () => ({ num_found: 2, stats: { price: { median: 24000 } }, listings: listings(2) }) });
+  const many = async () => ({ ok: true, json: async () => ({ num_found: 30, stats: { price: { median: 24000 } }, listings: listings(12) }) });
+  const req = { method: 'POST', body: { session_id: paidSession.id } };
+
+  let r = res(); await makeRefund({ stripeFactory: stripe(session(false)), fetchImpl: few })(req, r);
+  assert.equal(r.code, 200); assert.equal(r.body.refunded, true);
+  assert.equal(calls[0][0].payment_intent, 'pi_1');
+  assert.equal(calls[0][1].idempotencyKey, 'dvc-guarantee-' + paidSession.id);
+
+  r = res(); await makeRefund({ stripeFactory: stripe(session(false)), fetchImpl: many })(req, r);
+  assert.equal(r.code, 409); assert.equal(calls.length, 1);
+
+  r = res(); await makeRefund({ stripeFactory: stripe(session(true)), fetchImpl: few })(req, r);
+  assert.equal(r.body.already, true); assert.equal(calls.length, 1);
+
+  r = res(); await makeRefund({ stripeFactory: stripe({ ...paidSession, payment_status: 'unpaid' }), fetchImpl: few })(req, r);
+  assert.equal(r.code, 402);
+  r = res(); await makeRefund({ stripeFactory: stripe(session(false)), fetchImpl: few })({ method: 'GET' }, r);
+  assert.equal(r.code, 405);
+});

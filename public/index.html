@@ -34,7 +34,7 @@ a{color:inherit}button,select,input{font:inherit}
 
 <header class="top">
   <a class="logo" href="/"><i>DV</i>DV Copilot</a>
-  <nav><a href="#how">How it works</a><a href="/diminished-value-guide">Guide</a><a href="/diminished-value/" class="keep">By state</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/support">Help</a><a class="pill" href="#check">Free check</a></nav>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/diminished-value/" class="keep">By state</a><a href="/insurers/">Insurers</a><a href="/total-loss-calculator">Total loss</a><a href="#pricing">Pricing</a><a href="/support">Help</a><a class="pill" href="#check">Free check</a></nav>
 </header>
 
 <style>
@@ -161,8 +161,8 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
   <h2>One flat price. No cut of your payout.</h2>
   <div class="plans">
     <div class="plan"><h3>Free check</h3><div class="price">$0</div><ul><li>Eligibility for your state</li><li>The insurer's likely 17c offer</li><li>An honest "not worth it" when it isn't</li></ul><div class="gap"></div><a class="cta" href="#check">Run the free check</a></div>
-    <div class="plan main"><h3>Full case file</h3><div class="price">$49</div><ul><li>Your car's pre-accident value from live local listings</li><li>Every listing, linked, to send with your letter</li><li>The insurer's 17c math, broken down</li><li>Repair estimate checker that flags structural work</li><li>Demand, reply and final-notice letters, with loss of use and other costs</li><li>Small claims kit: your limit, deadline, exhibits and a court script</li></ul><div class="gap"></div><button class="cta" data-open>Get my case file</button></div>
-    <div class="plan"><h3>Certified appraisal</h3><div class="price">Appraiser's fee</div><ul><li>A USPAP-compliant report from a licensed appraiser</li><li>For high-value cars or a stubborn insurer</li></ul><div class="gap"></div><p class="note">Coming soon for case-file customers.</p></div>
+    <div class="plan main"><h3>Full case file</h3><div class="price">$49</div><ul><li>Your car's pre-accident value from live local listings</li><li>Every listing, linked, to send with your letter</li><li>The insurer's 17c math, broken down</li><li>Repair estimate checker that flags structural work</li><li>Demand, reply and final-notice letters, with loss of use and other costs</li><li>Small claims kit: your limit, deadline, exhibits and a court script</li><li><b>Money-back guarantee:</b> full refund if we can’t find at least 5 comparable cars near you</li></ul><div class="gap"></div><button class="cta" data-open>Get my case file</button></div>
+    <div class="plan"><h3>Certified appraisal</h3><div class="price">Appraiser's fee</div><ul><li>A USPAP-compliant report from a licensed appraiser</li><li>For high-value cars or a stubborn insurer</li></ul><div class="gap"></div><a class="cta ghost" href="/support?topic=appraisal" style="align-self:stretch">Ask for an appraiser referral</a></div>
   </div>
   <p class="note">Independent diminished value appraisals typically cost $225 to $600.</p>
 </div></section>
@@ -177,6 +177,7 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
   <dl>
     <div><dt>Can I claim diminished value in my state?</dt><dd>If the other driver was at fault, usually yes. Nebraska is the exception. Michigan limits these claims to $3,000, Massachusetts courts have ruled against them, and New York appeals courts generally don’t award lost value after a full repair. Georgia also lets you claim from your own insurer. <a href="/diminished-value/">See the state guides</a>.</dd></div>
     <div><dt>What is the 17c formula?</dt><dd>A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage. Appraisers have long argued it understates real losses.</dd></div>
+    <div><dt>What if you can’t find cars like mine?</dt><dd>Then you get your money back. If the case file finds fewer than 5 comparable cars for sale near you, a refund button appears at the top of your case file, and the full $49 goes back to your card. You keep the letters.</dd></div>
     <div><dt>Do you negotiate with the insurer for me?</dt><dd>No. You send the letters yourself, which keeps you in control and keeps our price flat. If you want someone to represent you, talk to an attorney.</dd></div>
     <div><dt>Is this legal advice or an appraisal?</dt><dd>Neither. DV Copilot gives you information, market data and letter templates. A certified appraisal comes only from a licensed appraiser.</dd></div>
   </dl>
@@ -204,11 +205,14 @@ dialog{overflow:visible}
 .combo li[aria-selected="true"],.combo li:hover{background:var(--mint);color:var(--mintink)}
 .combo li.none{color:var(--mut);cursor:default;background:none}
 .hint{font-size:13px;color:var(--mut);margin-top:4px;min-height:1em}
+.vinrow{margin-bottom:12px}.vinrow .opt{font-weight:400;color:var(--mut)}
+.vinbox{display:flex;gap:8px}.vinbox input{text-transform:uppercase;letter-spacing:.04em}.vinbox .cta{margin-top:0;min-height:48px;padding:0 16px;flex:none}
+.guarline{font-size:14px;color:var(--mut);margin:10px 0 0}.guarline b{color:var(--ink)}
 </style>
 <footer class="band foot"><div class="wrap">
   <div class="cols">
     <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
-    <div><h4>Diminished value by state</h4><ul><li><a href="/diminished-value-guide">Complete guide</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li><li><a href="/diminished-value/">All states</a></li></ul></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Complete guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers/">Guides by insurer</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li><li><a href="/diminished-value/">All states</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="#check">Free check</a></li><li><a href="/report.html?demo=1">Sample case file</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
   <p class="legal">DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The 17c estimate shows how many insurers calculate diminished value; your actual loss and your insurer's offer may differ. Laws change. Check your state's rules and deadlines before you file.</p>
@@ -218,6 +222,9 @@ dialog{overflow:visible}
   <h3 id="dh">Your full case file, $49</h3>
   <p>A few details about the car so we can find listings like it. You'll pay securely with Stripe, then land on your case file.</p>
   <form id="wf">
+    <div class="vinrow"><label for="vinI">VIN <span class="opt">(optional, fills in the car for you)</span></label>
+      <div class="vinbox"><input id="vinI" maxlength="17" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="17 characters, on your registration or insurance card"><button type="button" class="cta ghost" id="vinGo">Look up</button></div>
+      <div class="hint" id="vinH"></div></div>
     <div class="g2">
       <div class="combo" data-combo="yr"><label for="yr">Model year</label><input id="yr" required placeholder="Select year" inputmode="numeric" maxlength="4" autocomplete="off"></div>
       <div class="combo" data-combo="mk"><label for="mk">Make</label><input id="mk" required placeholder="Select make" autocomplete="off"></div>
@@ -225,6 +232,7 @@ dialog{overflow:visible}
       <div><label for="tr">Trim (optional)</label><input id="tr" placeholder="SE"></div>
       <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
     </div>
+    <p class="guarline"><b>Money-back guarantee:</b> if we can’t find at least 5 comparable cars for sale near you, you get your $49 back.</p>
     <div class="row"><button class="cta" type="submit" id="pay">Continue to payment</button><button class="cta ghost" type="button" id="cl">Close</button></div>
     <div id="msg" role="status"></div>
   </form>
@@ -319,6 +327,26 @@ const yrC = combo($('[data-combo="yr"]'), () => loadModels());
 const mkC = combo($('[data-combo="mk"]'), () => loadModels());
 const mdC = combo($('[data-combo="md"]'));
 yrC.set(YEARS); mkC.set(MAKES);
+// VIN lookup: fills year, make, model and trim from NHTSA's decoder.
+let pendingModel = '';
+async function decodeVin(){
+  const v = $('#vinI').value.trim().toUpperCase(), h = $('#vinH');
+  if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)) { h.textContent = v ? 'A VIN has 17 letters and numbers (no I, O or Q).' : ''; return; }
+  h.textContent = 'Looking up your VIN…';
+  try {
+    const r = await fetch('/api/vin?vin=' + encodeURIComponent(v)); const j = await r.json();
+    if (!r.ok) { h.textContent = j.error || 'We couldn’t decode this VIN. Pick the car from the lists.'; return; }
+    $('#yr').value = String(j.year);
+    $('#mk').value = MAKES.find(m => m.toLowerCase() === j.make.toLowerCase()) || j.make;
+    if (j.trim && !$('#tr').value) $('#tr').value = j.trim;
+    pendingModel = j.model; $('#md').value = j.model;
+    h.textContent = `Found: ${j.year} ${j.make} ${j.model}${j.trim ? ' ' + j.trim : ''}. Check it below.`;
+    loadedKey = ''; await loadModels();
+  } catch (e) { h.textContent = 'VIN lookup didn’t load. Pick the car from the lists.'; }
+}
+$('#vinGo').addEventListener('click', decodeVin);
+$('#vinI').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (e.target.value.length === 17) decodeVin(); });
+
 async function loadModels(){
   const y = $('#yr').value.trim(), mk = $('#mk').value.trim(), md = $('#md'), hint = $('#mdh');
   const ok = YEARS.includes(y) && mk.length > 1;
@@ -334,7 +362,8 @@ async function loadModels(){
     mdC.set(cache[key]);
     md.placeholder = cache[key].length ? 'Select model' : 'Type the model';
     hint.textContent = cache[key].length ? `${cache[key].length} ${mk} models for ${y}` : 'We couldn’t find models for this year and make. Type it in.';
-    if (md.value && cache[key].length && !cache[key].some(x => x.toLowerCase() === md.value.trim().toLowerCase())) md.value = '';
+    if (pendingModel) { const hit = cache[key].find(x => x.toLowerCase() === pendingModel.toLowerCase()); md.value = hit || pendingModel; pendingModel = ''; }
+    else if (md.value && cache[key].length && !cache[key].some(x => x.toLowerCase() === md.value.trim().toLowerCase())) md.value = '';
   } catch (e) {
     if (mine !== modelReq) return;
     loadedKey = '';
@@ -345,7 +374,7 @@ $('#wf').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#msg'), btn = $('#pay');
   if (!YEARS.includes($('#yr').value.trim())) { $('#yr').setCustomValidity('Choose a model year from the list.'); $('#yr').reportValidity(); return; }
-  const body = { year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
+  const body = { vin: $('#vinI').value.trim(), year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
     miles: String(num($('#mi').value)), value: String(num($('#val').value)) };
   const v = verdict(body.state, body.fault);
