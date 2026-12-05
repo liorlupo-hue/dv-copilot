@@ -202,3 +202,8 @@ test('refund: refunds only when the search still finds too few listings, once', 
   r = res(); await makeRefund({ stripeFactory: stripe(session(false)), fetchImpl: few })({ method: 'GET' }, r);
   assert.equal(r.code, 405);
 });
+
+test('eligibility: contributory-negligence states warn about any shared fault', () => {
+  assert.match(dv.eligibility('North Carolina', 'part').detail, /contributory negligence/);
+  assert.doesNotMatch(dv.eligibility('Texas', 'part').detail, /contributory/);
+});

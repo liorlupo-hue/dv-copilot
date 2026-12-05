@@ -144,7 +144,8 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
     <a class="scard" href="/diminished-value/california"><span class="chip yes">Claims allowed</span><h3>California</h3><p>Many insurers pay. 3 years to sue, $12,500 small claims, no lawyers.</p><span class="go">California guide →</span></a>
     <a class="scard" href="/diminished-value/new-york"><span class="chip hard">Hard to win</span><h3>New York</h3><p>Courts generally don’t award lost value after a full repair. Collector cars differ.</p><span class="go">New York guide →</span></a>
   </div>
-  <p class="sub" style="margin-top:18px"><a href="/diminished-value/">Every other state, in short →</a> · <a href="/diminished-value-guide">The complete diminished value guide →</a></p>
+  <p class="sub" style="margin-top:18px">More state guides: <a href="/diminished-value/georgia">Georgia</a> · <a href="/diminished-value/north-carolina">North Carolina</a> · <a href="/diminished-value/washington">Washington</a> · <a href="/diminished-value/pennsylvania">Pennsylvania</a> · <a href="/diminished-value/illinois">Illinois</a> · <a href="/diminished-value/arizona">Arizona</a></p>
+  <p class="sub" style="margin-top:6px"><a href="/diminished-value/">All states →</a> · <a href="/diminished-value-guide">The complete diminished value guide →</a></p>
 </div></section>
 
 <style>
@@ -258,7 +259,9 @@ function verdict(state, fault){
   if (state === 'New York') return ['Hard to win in New York', 'New York appeals courts generally don’t award lost resale value once a car is fully repaired, except for rare cars that were rising in value. Insurers may still negotiate, but a court is unlikely to order it.'];
   let base = state === 'Michigan' ? ['You can claim, up to $3,000', 'Michigan limits this claim to $3,000 under its mini-tort law.'] : ['You can likely claim', 'Your state allows diminished value claims against the at-fault driver’s insurer.'];
   if (state === 'Georgia') base[1] += ' Georgia also lets you claim from your own insurer.';
-  if (fault === 'part') base[1] += ' Shared fault can reduce or rule out what you recover, depending on your state.';
+  if (fault === 'part') base[1] += ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state)
+    ? ` ${state} uses contributory negligence: if you were even partly at fault, you may recover nothing.`
+    : ' Shared fault can reduce or rule out what you recover, depending on your state.';
   return base;
 }
 
