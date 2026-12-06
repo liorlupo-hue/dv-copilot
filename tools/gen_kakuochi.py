@@ -57,6 +57,8 @@ def page(path, title, desc, h1, lede, body, sources=None, crumbs=None, extra_hea
 </main>
 {FOOT}
 {script}
+<script src="/chat-config.js"></script>
+<script src="/chat.js" defer></script>
 </body>
 </html>
 '''

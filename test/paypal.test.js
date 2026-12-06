@@ -243,3 +243,17 @@ test('support chat: AI answer with trimmed history, FAQ fallback, validation, ra
   assert.equal(r.code, 429);
   r = res(); await h({ method: 'GET', query: {}, headers: {} }, r); assert.equal(r.code, 401);
 });
+
+test('Japan site chats: FAQ fallback in the right language, AI path, validation', async () => {
+  for (const [site, q, re] of [['kakuochi', '保険会社に断られた', /書面/], ['japan-car-help', 'Can I drive on my IDP?', /Geneva/]]) {
+    const h = require('../sites/' + site + '/api/chat');
+    assert.match(h.SYSTEM, /(法律相談|legal advice)/); assert.match(h.SYSTEM, /(隠す方法|hide repair)/);
+    const down = h.makeHandler({ chatImpl: async () => { throw new Error('403'); } });
+    let r = res(); await down({ method: 'POST', headers: { 'x-forwarded-for': site }, body: { messages: [{ role: 'user', content: q }] } }, r);
+    assert.equal(r.body.mode, 'faq'); assert.match(r.body.reply, re);
+    const calls = []; const up = h.makeHandler({ chatImpl: async o => { calls.push(o); return 'ok'; } });
+    r = res(); await up({ method: 'POST', headers: {}, body: { messages: [{ role: 'user', content: q }], page: '/' } }, r);
+    assert.equal(r.body.mode, 'ai'); assert.match(calls[0].model, /haiku/);
+    r = res(); await up({ method: 'POST', headers: {}, body: {} }, r); assert.equal(r.code, 400);
+  }
+});

@@ -13,7 +13,10 @@
     note: 'Automated answers, not legal advice.', err: 'I couldn’t answer right now. Please write to us at /support.',
     sugg: ['How much does it cost?', 'My insurer’s offer is too low', 'I lost my report link', 'Does my state allow a claim?']
   };
-  var KEY = 'dvchat1', hist = [];
+  var C = window.CHAT_CFG || {};
+  if (C.text) T = C.text;
+  var HOSTS = C.hosts || ['dv-copilot.vercel.app'];
+  var KEY = C.key || 'dvchat1', hist = [];
   try { hist = JSON.parse(sessionStorage.getItem(KEY) || '[]') || []; } catch (e) { hist = []; }
   var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-20))); } catch (e) {} };
   var track = function (s, once) { try { window.dvTrack && window.dvTrack(s, once); } catch (e) {} };
@@ -50,21 +53,21 @@
 
   var p = document.createElement('div');
   p.className = 'dvc-p'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', T.title);
-  p.innerHTML = '<div class="dvc-h"><span></span><button type="button" class="dvc-c"></button></div><div class="dvc-m" aria-live="polite"></div><div class="dvc-s"></div><form class="dvc-f"><input maxlength="600" autocomplete="off"><button type="submit"></button></form><div class="dvc-n"><span></span><a href="/support"></a></div>';
+  p.innerHTML = '<div class="dvc-h"><span></span><button type="button" class="dvc-c"></button></div><div class="dvc-m" aria-live="polite"></div><div class="dvc-s"></div><form class="dvc-f"><input maxlength="600" autocomplete="off"><button type="submit"></button></form><div class="dvc-n"><span></span><a></a></div>';
   p.querySelector('.dvc-h span').textContent = T.title;
   var cl = p.querySelector('.dvc-c'); cl.textContent = '×'; cl.setAttribute('aria-label', T.close);
   var box = p.querySelector('.dvc-m'), sg = p.querySelector('.dvc-s'), form = p.querySelector('form'), inp = form.querySelector('input');
   inp.placeholder = T.ph; inp.setAttribute('aria-label', T.ph); form.querySelector('button').textContent = T.send;
   p.querySelector('.dvc-n span').textContent = T.note;
-  var hl = p.querySelector('.dvc-n a'); hl.textContent = T.human; hl.addEventListener('click', function () { track('chat-human'); });
+  var hl = p.querySelector('.dvc-n a'); hl.href = C.human || '/support'; hl.textContent = T.human; hl.addEventListener('click', function () { track('chat-human'); });
 
   // Turn site paths and dv-copilot URLs into links; everything else stays plain text.
   function fill(el, text) {
-    var re = /(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"]|(?:^|(?<=[\s(]))\/[a-z0-9][a-z0-9\-\/]*(?:[?#][a-z0-9=&#\-_.]*)?|(?:^|(?<=[\s(]))\/#[a-z]+)/gi, i = 0, m;
+    var re = /(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"]|(?<![\w\/.:])\/[a-z0-9][a-z0-9\-\/]*(?:[?#][a-z0-9=&#\-_.]*)?|(?<![\w\/.:])\/#[a-z]+)/gi, i = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > i) el.appendChild(document.createTextNode(text.slice(i, m.index)));
       var u = m[0], a = document.createElement('a'), ext = /^https?:/.test(u);
-      if (ext && !/^https:\/\/dv-copilot\.vercel\.app/.test(u)) { el.appendChild(document.createTextNode(u)); i = re.lastIndex; continue; }
+      if (ext && !HOSTS.some(function (h) { return u.indexOf('https://' + h + '/') === 0 || u === 'https://' + h; })) { el.appendChild(document.createTextNode(u)); i = re.lastIndex; continue; }
       a.href = u; a.textContent = u; el.appendChild(a); i = re.lastIndex;
     }
     if (i < text.length) el.appendChild(document.createTextNode(text.slice(i)));
