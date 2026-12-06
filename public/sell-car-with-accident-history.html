@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell a car with accident history for more | DV Copilot</title>
+<meta name="description" content="Selling a repaired car with an accident on its Carfax? See what it may bring by trade-in, instant offer or private sale, and how repair records help.">
+<link rel="canonical" href="https://dv-copilot.vercel.app/sell-car-with-accident-history">
+<meta property="og:type" content="website"><meta property="og:title" content="Sell a car with accident history for more"><meta property="og:description" content="Where to sell a repaired car, what it may bring, and how repair records help. Free estimate."><meta property="og:url" content="https://dv-copilot.vercel.app/sell-car-with-accident-history"><meta property="og:site_name" content="DV Copilot">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does a car lose value after an accident even if it’s repaired?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Buyers pay less for a car with an accident on its history report, even after a good repair, because they can’t see what was fixed. Clear repair records reduce that worry."}},
+{"@type":"Question","name":"Where should I sell a car with accident history?","acceptedAnswer":{"@type":"Answer","text":"A private sale with full repair records usually brings the most. Dealers and instant-offer buyers price in the worst case and their resale margin, so they usually offer less, but they are faster."}},
+{"@type":"Question","name":"Can I remove an accident from Carfax?","acceptedAnswer":{"@type":"Answer","text":"Not if it really happened. You can ask the history company to correct information that is wrong. Hiding a known accident from a buyer can be illegal; disclosing it with the repair records is the better strategy."}}]}</script>
+<style>
+.th{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.th{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,5vw,56px);margin:10px 0 14px;max-width:16ch}
+.lede{font-size:18px;color:var(--mut);max-width:56ch;margin:0 0 24px}
+.panel{border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+input{width:100%;min-height:46px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 12px}
+input:focus{border-color:var(--ink);outline:none}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-top:6px}
+.res{background:var(--mint);color:var(--mintink);border-radius:18px;padding:clamp(22px,3vw,32px);position:sticky;top:84px}
+@media(max-width:900px){.res{position:static}}
+.res .k{font-size:14px;font-weight:600;opacity:.85}
+.res .big{font:700 clamp(40px,6vw,64px)/1 "Space Grotesk",sans-serif;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.res dl{margin:16px 0 0;display:grid;gap:0}.res dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding:9px 0;font-size:15px}
+.res dt{opacity:.85}.res dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.res .say{margin:14px 0 0;font-size:15px}
+.res .bad{color:light-dark(#9a3a00,#ffb37a)}
+.prose{max-width:74ch}.prose h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px}.prose p,.prose li{font-size:17px;line-height:1.7}
+.chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0}
+.chk input{width:22px;height:22px;min-height:22px;flex:none;margin-top:4px}.chk b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px}
+.note{border-left:4px solid var(--ink);background:var(--soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+.tlbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;border:1.5px solid var(--ink);border-radius:18px;padding:26px}
+@media(max-width:860px){.tlbox{grid-template-columns:minmax(0,1fr);padding:18px}}
+.tlul{padding-left:20px;margin:12px 0 0;display:grid;gap:6px}
+#skf .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:480px){#skf .g2{grid-template-columns:minmax(0,1fr)}}
+#skf label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+#skf select{width:100%;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+#skf .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.addon{display:flex!important;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 6px;cursor:pointer;font-weight:400!important;font-size:15px!important;line-height:1.4}
+.addon input{width:22px;height:22px;min-height:0;padding:0;border:0;background:none;margin-top:2px;flex:none;accent-color:#0b0c0c;appearance:auto}
+.total{margin:6px 0 0}
+.combo{position:relative}
+.combo input{padding-right:40px}
+.combo input:disabled{opacity:.55;cursor:not-allowed}
+.combo .tog{position:absolute;right:4px;bottom:4px;width:36px;height:40px;border:0;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.combo .tog:disabled{cursor:not-allowed;opacity:.4}
+.combo .tog svg{width:18px;height:18px;transition:transform .15s}
+.combo.open .tog svg{transform:rotate(180deg)}
+.combo ul{position:absolute;z-index:50;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:240px;overflow:auto;background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
+.combo li{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.combo li[aria-selected="true"],.combo li:hover{background:var(--mint);color:var(--mintink)}
+.combo li.none{color:var(--mut);cursor:default;background:none}
+#skf .combo .tog{position:absolute;right:4px;bottom:4px;width:36px;height:40px;min-height:0;min-width:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;color:var(--mut);display:grid;place-items:center}
+#skf .combo .tog svg{width:18px;height:18px;display:block}
+.hint{font-size:13px;color:var(--mut);margin-top:4px;min-height:1em}
+</style>
+<style>
+.panel select{width:100%;max-width:100%;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);font-family:inherit}
+.sk-out table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.sk-out td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.sk-out td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.sk-out tr.best td{background:var(--mint);}
+.sk-out .sub{font-size:13px;color:var(--mut);font-weight:400}
+.docs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.docs label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.docs input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:#0b0c0c}
+.score{font-weight:700}
+</style>
+<script src="/funnel.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>DV</i>DV Copilot</a>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/sell-car-with-accident-history" class="keep">Sell</a><a href="/total-loss-calculator">Total loss</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a></nav>
+</header>
+<main>
+<section class="band"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / Sell a car with accident history</div>
+  <div class="th">
+    <div>
+      <h1>Selling a repaired car? Get more for it</h1>
+      <p class="lede">An accident on the history report costs value, but how much depends on where you sell and what you can prove about the repair. See a rough guide for your car. Free, and nothing leaves your device.</p>
+      <div class="panel">
+        <h2>Your car</h2>
+        <div class="g">
+          <div><label for="val">Value with a clean history (USD)</label><input id="val" inputmode="numeric" value="25,000"><div class="hint">Private-party value from Kelley Blue Book or similar</div></div>
+          <div><label for="dmg">Damage that was repaired</label><select id="dmg"><option value="severe">Severe structural damage (frame, airbags)</option><option value="major">Major structural and panel damage</option><option value="moderate" selected>Moderate structural and panel damage</option><option value="minor">Minor structural or panel damage</option><option value="none">Cosmetic only, no structural repair</option></select></div>
+        </div>
+        <h2 style="margin-top:22px">Repair records you have</h2>
+        <p class="hint" style="margin:0 0 6px;font-size:14px">Tick what you can show a buyer. Each one answers a question buyers ask.</p>
+        <ul class="docs" id="docs">
+          <li><label><input type="checkbox" value="invoice"> Final repair invoice with every line</label></li>
+          <li><label><input type="checkbox" value="oem"> Factory (OEM) parts used, not aftermarket</label></li>
+          <li><label><input type="checkbox" value="cert"> Repaired at a manufacturer-certified shop</label></li>
+          <li><label><input type="checkbox" value="frame"> Frame or structural measurements after the repair</label></li>
+          <li><label><input type="checkbox" value="calib"> Safety sensors and alignment checked after the repair</label></li>
+          <li><label><input type="checkbox" value="warranty"> Written repair warranty from the shop</label></li>
+          <li><label><input type="checkbox" value="photos"> Before and after photos</label></li>
+          <li><label><input type="checkbox" value="inspect"> Recent independent inspection</label></li>
+        </ul>
+      </div>
+    </div>
+    <aside class="res sk-out" aria-live="polite">
+      <div class="k">What it may bring, by where you sell</div>
+      <table id="chan"></table>
+      <dl>
+        <div><dt>Suggested private asking price</dt><dd id="ask"></dd></div>
+        <div><dt>Don’t accept less than (private sale)</dt><dd id="floor"></dd></div>
+        <div><dt>Buyer confidence</dt><dd id="conf"></dd></div>
+      </dl>
+      <p class="say" id="say"></p>
+      <p class="hint">A rough guide from typical accident discounts, not an appraisal. Get two or three real quotes before you decide.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="skr" aria-labelledby="skrh"><div class="wrap">
+  <div class="tlbox">
+    <div>
+      <h2 id="skrh">Get the sell-ready kit: $29</h2>
+      <p class="lead">Everything you need to sell your repaired car honestly and for the best price, built for your car and your area.</p>
+      <ul class="tlul">
+        <li>What cars like yours are listed for near you, every listing linked</li>
+        <li>Expected price by trade-in, instant offer and private sale, with your asking price and walk-away price</li>
+        <li>A ready-to-post listing that discloses the accident the right way</li>
+        <li>Answers to the questions buyers ask about the accident</li>
+        <li>A repair proof pack PDF to show buyers, with your photos and records</li>
+      </ul>
+      <p class="hint">Bought a value or total loss report from us? Add the kit from your report for $19.</p>
+    </div>
+    <form id="skf" novalidate>
+      <p class="reqnote"><span class="req" aria-hidden="true">*</span> Required</p>
+      <div class="g2">
+        <div class="combo"><label for="syr">Model year <span class="req" aria-hidden="true">*</span></label><input id="syr" inputmode="numeric" maxlength="4" placeholder="Select year" autocomplete="off" required></div>
+        <div><label for="smi">Mileage <span class="req" aria-hidden="true">*</span></label><input id="smi" inputmode="numeric" placeholder="42,000" required></div>
+        <div class="combo"><label for="smk">Make <span class="req" aria-hidden="true">*</span></label><input id="smk" placeholder="Select make" autocomplete="off" required></div>
+        <div><div class="combo"><label for="smd">Model <span class="req" aria-hidden="true">*</span></label><input id="smd" placeholder="Select year and make first" autocomplete="off" required disabled></div><div class="hint" id="smdh"></div></div>
+        <div><label for="str">Trim (optional)</label><input id="str" placeholder="SE"></div>
+        <div><label for="szip">ZIP code <span class="req" aria-hidden="true">*</span></label><input id="szip" inputmode="numeric" maxlength="5" placeholder="75201" required></div>
+        <div><label for="sst">State <span class="req" aria-hidden="true">*</span></label><select id="sst" required><option value="">Choose…</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
+        <div><label for="sdm">Damage that was repaired <span class="req" aria-hidden="true">*</span></label><select id="sdm" required><option value="severe">Severe structural damage (frame, airbags)</option><option value="major">Major structural and panel damage</option><option value="moderate" selected>Moderate structural and panel damage</option><option value="minor">Minor structural or panel damage</option><option value="none">Cosmetic only, no structural repair</option></select></div>
+      </div>
+      <p class="total">Total: <b>$29</b></p>
+      <div class="row"><button class="cta" type="submit" data-method="card">Pay by card</button><button class="cta ghost" type="submit" data-method="paypal">Pay with PayPal</button></div>
+      <p class="hint">Card payments are processed securely by PayPal. No PayPal account needed. Self-help tool: we don’t buy or sell cars.</p>
+      <p id="smsg" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="wrap prose">
+  <h2>How to sell a car with accident history for more</h2>
+  <ol class="steps2">
+    <li><b>Claim the diminished value first</b>If someone else caused the accident, their insurer may owe you for the value your car lost. Claim it before you sell, so you’re paid for the loss either way. <a href="/#check">Check your claim free</a>.</li>
+    <li><b>Collect the repair records</b>The final invoice, parts list, frame measurements, calibration and alignment printouts, and the shop’s warranty. Ask the shop for anything missing; most keep records for years.</li>
+    <li><b>Get an independent inspection</b>A recent report from a mechanic who didn’t do the repair answers the buyer’s biggest question: was it fixed right?</li>
+    <li><b>Price it from real listings</b>Look at cars like yours for sale nearby. Price a little above where you expect to settle, and decide your walk-away number in advance.</li>
+    <li><b>Disclose it up front, with proof</b>Buyers will see the accident on the history report anyway. Saying it first, with the records ready, builds trust and avoids last-minute walk-aways.</li>
+    <li><b>Get quotes from a few channels</b>Even if you sell privately, get an instant online offer and a dealer quote. They’re your floor, and a quick fallback.</li>
+  </ol>
+
+  <h2>What to say about the accident</h2>
+  <p>Keep it short and factual: what happened, what was repaired, where, and what records you have. For example: “Rear-end collision in 2025. Repaired at a manufacturer-certified shop with factory parts. Frame measurements, alignment and sensor calibration done after the repair. Full invoice and photos available.” Avoid vague words like “minor” unless the records show it.</p>
+  <div class="callout" style="border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0;background:#fff"><b>Never hide a known accident.</b> Misrepresenting a car’s history to a buyer can be illegal and can undo the sale. If a history report shows an accident that didn’t happen, you can ask the report company to correct it.</div>
+
+  <h2>Questions</h2>
+  <h3>Does a car lose value after an accident even if it’s repaired?</h3>
+  <p>Usually yes. Buyers pay less for a car with an accident on its history report, even after a good repair, because they can’t see what was fixed. The more serious the damage, the bigger the discount. Clear records reduce it.</p>
+  <h3>Should I sell privately or trade it in?</h3>
+  <p>A private sale with full records usually brings the most. Dealers and instant-offer buyers price in the worst case plus their own resale margin. They’re faster and simpler, so many owners use their offer as a floor while trying a private sale.</p>
+  <h3>Is it worth fixing small things before selling?</h3>
+  <p>Cheap fixes that buyers notice, like a cracked trim piece, a warning light or worn wiper blades, usually pay for themselves. Big repairs rarely do.</p>
+  <p class="hint">Related: <a href="/diminished-value-guide">Diminished value guide</a> · <a href="/diminished-value-appraisal">Do you need an appraisal?</a> · <a href="/total-loss-guide">Total loss guide</a></p>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+  <p class="legal">DV Copilot is independent self-help software. We don’t buy, sell or appraise cars, aren’t affiliated with Carfax, Carvana, CarMax or any dealer, and nothing here is legal advice. Estimates are rough guides based on typical accident discounts, not appraisals.</p>
+</div></footer>
+<script src="/carpick.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+  // Same rules of thumb as the paid kit (lib/dv.js sellEstimate).
+  const LOSS = { severe: [0.20, 0.25], major: [0.15, 0.20], moderate: [0.10, 0.15], minor: [0.05, 0.10], none: [0.02, 0.05] };
+  const r50 = n => Math.max(0, Math.round(n / 50) * 50);
+  function est(value, damage) {
+    const [lo, hi] = LOSS[damage]; const mid = (lo + hi) / 2;
+    return [
+      ['privateDocs', 'Private sale, with full repair records', r50(value * (1 - mid)), r50(value * (1 - lo * 0.6))],
+      ['private', 'Private sale, no records', r50(value * (1 - hi)), r50(value * (1 - mid))],
+      ['instant', 'Instant online offer', r50(value * 0.86 * (1 - hi * 1.1)), r50(value * 0.90 * (1 - hi))],
+      ['tradeIn', 'Dealer trade-in', r50(value * 0.80 * (1 - hi * 1.2)), r50(value * 0.86 * (1 - hi))],
+    ];
+  }
+  function calc() {
+    const v = num($('#val').value), d = $('#dmg').value, rows = est(v, d);
+    const docs = [...document.querySelectorAll('#docs input')]; const have = docs.filter(x => x.checked).length;
+    const t = $('#chan'); t.textContent = '';
+    rows.forEach(([k, label, lo, hi], i) => {
+      const tr = document.createElement('tr'); if (i === 0) tr.className = 'best';
+      const a = document.createElement('td'); a.textContent = label; const b = document.createElement('td'); b.className = 'n'; b.textContent = v ? usd(lo) + ' – ' + usd(hi) : '—';
+      tr.append(a, b); t.append(tr);
+    });
+    $('#ask').textContent = v ? usd(r50(rows[0][3] * 1.04)) : '—';
+    $('#floor').textContent = v ? usd(rows[0][2]) : '—';
+    $('#conf').textContent = have + ' of ' + docs.length + ' records';
+    const missing = docs.filter(x => !x.checked).map(x => x.parentNode.textContent.trim());
+    const gap = v ? usd(rows[0][3] - rows[3][3]) : '';
+    $('#say').textContent = !v ? 'Enter your car’s clean-history value to see the estimate.'
+      : have >= 6 ? 'Strong records. A private sale should get you close to the top of the first row, up to ' + gap + ' more than a typical trade-in.'
+      : 'A private sale with records could bring up to ' + gap + ' more than a typical trade-in. Easiest records to add next: ' + missing.slice(0, 2).map(x => x.charAt(0).toLowerCase() + x.slice(1)).join('; ') + '.';
+  }
+  document.querySelectorAll('.panel input, .panel select').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); el.addEventListener('input', () => window.dvTrack && dvTrack('sk-1-calculator-used', true)); });
+  $('#val').addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; });
+  $('#smi').addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; });
+  calc();
+  // Order form
+  if (window.DVCar) DVCar.attach({ yr: '#syr', mk: '#smk', md: '#smd', hint: '#smdh' });
+  $('#sdm').addEventListener('change', () => {}); $('#dmg').addEventListener('change', () => { $('#sdm').value = $('#dmg').value; });
+  const q = new URLSearchParams(location.search); if (q.get('state')) $('#sst').value = q.get('state');
+  document.querySelectorAll('#skf input, #skf select').forEach(el => el.addEventListener('focus', () => window.dvTrack && dvTrack('sk-2-order-form-started', true)));
+  $('#skf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const method = (e.submitter && e.submitter.dataset.method) || 'card', msg = $('#smsg');
+    const body = { product: 'sk', year: $('#syr').value.trim(), make: $('#smk').value.trim(), model: $('#smd').value.trim(), trim: $('#str').value.trim(),
+      zip: $('#szip').value.trim(), state: $('#sst').value, miles: String(num($('#smi').value)), damage: $('#sdm').value, value: String(num($('#val').value) || ''), method };
+    const need = [['#syr', window.DVCar ? DVCar.YEARS.includes(body.year) : !!body.year, 'Choose the model year from the list.'], ['#smi', num(body.miles) > 0, 'Enter the mileage.'],
+      ['#smk', !!body.make, 'Enter the make.'], ['#smd', !!body.model, 'Enter the model.'], ['#szip', /^\d{5}$/.test(body.zip), 'Enter your 5-digit ZIP code.'], ['#sst', !!body.state, 'Choose your state.']].find(x => !x[1]);
+    if (need) { window.dvTrack && dvTrack('sk-3x-missing-fields', true); msg.textContent = need[2]; const f = $(need[0]); f.classList.add('bad'); f.addEventListener('input', () => f.classList.remove('bad'), { once: true }); f.scrollIntoView({ block: 'center' }); return; }
+    window.dvTrack && dvTrack('sk-3-pay-click-' + method);
+    const btns = [...document.querySelectorAll('#skf button[data-method]')]; btns.forEach(b => b.disabled = true);
+    msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
+    try {
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.url) { window.dvTrack && dvTrack('sk-4-sent-to-paypal'); setTimeout(() => { location.href = j.url; }, 150); return; }
+      window.dvTrack && dvTrack('sk-4x-checkout-error'); msg.textContent = j.error || 'Could not start the payment. Please try again.';
+    } catch (err) { msg.textContent = 'Connection problem. Please try again.'; }
+    btns.forEach(b => b.disabled = false);
+  });
+})();
+</script>
+</body>
+</html>

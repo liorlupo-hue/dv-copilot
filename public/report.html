@@ -74,6 +74,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
   <li><a href="#estimate" data-go="estimate"><span>3</span>Estimate &amp; photos</a></li>
   <li><a href="#letters" data-go="letters"><span>4</span>Letters</a></li>
   <li><a href="#court" data-go="court"><span>5</span>Track &amp; small claims</a></li>
+  <li id="selltab"><a href="#sell" data-go="sell"><span>6</span>Sell the car</a></li>
 </ol></nav>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -384,10 +385,85 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
   <p class="hint" style="margin-top:16px">For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence. <a href="/support?topic=appraisal" id="apLink">Ask us for an appraiser referral</a>, or read <a href="/diminished-value-appraisal" target="_blank" rel="noopener">when an appraisal is worth it</a>.</p>
 </div></section>
 <div class="nextbar" data-tab="summary"><span></span><a class="cta" href="#value" data-go="value">Next: Market value →</a></div>
+<style>
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.stabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.stabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.scard{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.scard h3{margin:0 0 10px}
+.schan td{padding:8px 4px}.schan tr:first-child td{background:var(--mint)}
+.sdl{margin:10px 0 0}.sdl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.sdl dt{color:var(--mut)}.sdl dd{margin:0;font-weight:700}
+.stips{margin:0;padding-left:20px}.stips li{margin-bottom:8px;font-size:15px}
+.sform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 16px}
+.sform .full{grid-column:1/-1}
+.schecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.schecks label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.schecks input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:#0b0c0c}
+.sout{white-space:pre-wrap;font:15px/1.55 Inter,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;margin:12px 0}
+.tlul{margin:0 0 16px;padding-left:20px}.tlul li{margin-bottom:6px}
+</style>
+<section class="band sec sellsec" id="sellsec" data-tab="sell"><div class="wrap">
+  <div id="sellUp" hidden>
+    <h2>Selling this car later?</h2>
+    <p class="lead">An accident on the history report costs value when you sell, but much less if you can prove the repair and pick the right place to sell. Add the sell-ready kit for this car.</p>
+    <ul class="tlul">
+      <li>Expected price by trade-in, instant offer and private sale, with your asking and walk-away prices</li>
+      <li>A ready-to-post listing that discloses the accident the right way</li>
+      <li>Answers to the questions buyers ask</li>
+      <li>A repair proof pack PDF to hand to buyers, with your photos and records</li>
+    </ul>
+    <div class="acts"><button class="cta" type="button" id="sellBuy">Add the sell-ready kit: $19</button><a class="cta ghost" href="/report?demo=sk" target="_blank" rel="noopener">See a sample</a></div>
+    <p class="hint" id="sellUpMsg" role="status">You pay once through PayPal, by card or PayPal account. The kit opens on its own page, linked to this car.</p>
+  </div>
+  <div id="sellKit" hidden>
+    <h2>Sell it for the best price</h2>
+    <p class="lead" id="sellLead"></p>
+    <div class="sgrid">
+      <div class="scard"><h3>What it may bring, by where you sell</h3><table class="schan" id="schan"></table>
+        <dl class="sdl"><div><dt>Suggested private asking price</dt><dd id="sask"></dd></div><div><dt>Walk-away price (private sale)</dt><dd id="sfloor"></dd></div></dl>
+        <p class="hint">Rules of thumb from typical accident discounts, not an appraisal. Get an instant online offer and a dealer quote too: they’re your floor.</p></div>
+      <div class="scard"><h3>Where to sell</h3><ol class="stips">
+        <li><b>Private sale with records</b> usually brings the most. Post the listing below on Facebook Marketplace, Craigslist, Autotrader or Cars.com.</li>
+        <li><b>Instant online offers</b> (Carvana, CarMax and similar) take minutes. Get one before you list, as your safety net.</li>
+        <li><b>Dealer trade-in</b> is easiest but usually lowest. Use it only if the convenience is worth the difference.</li>
+        <li><b>Never hide the accident.</b> Buyers will see it on the history report. Saying it first, with proof, keeps the deal alive.</li></ol></div>
+    </div>
+    <h3 style="margin-top:28px">Your repair facts</h3>
+    <p class="hint" style="margin:0 0 10px">Fill in what you know. Only what you enter or tick goes into your listing and the buyer report. Saved on this device.</p>
+    <div class="sform" id="sform">
+      <div><label for="s_when">When was the accident?</label><input id="s_when" placeholder="March 2026"></div>
+      <div><label for="s_what">What happened</label><input id="s_what" placeholder="a rear-end collision"></div>
+      <div><label for="s_area">What was repaired</label><input id="s_area" placeholder="rear bumper and trunk lid"></div>
+      <div><label for="s_shop">Repair shop</label><input id="s_shop" placeholder="Shop name, city"></div>
+      <div><label for="s_certBrand">Shop certification (if any)</label><input id="s_certBrand" placeholder="Toyota, I-CAR Gold Class…"></div>
+      <div><label for="s_warranty">Repair warranty</label><input id="s_warranty" placeholder="lifetime on workmanship"></div>
+      <div><label for="s_price">Your asking price (USD)</label><input id="s_price" inputmode="numeric"></div>
+      <div><label for="s_vin">VIN</label><input id="s_vin" maxlength="17"></div>
+      <div class="full"><label for="s_notes">Other selling points</label><textarea id="s_notes" rows="2" placeholder="One owner, new tires in 2026, full service history"></textarea></div>
+      <div class="full schecks">
+        <label><input type="checkbox" id="s_cert"> Repaired at a certified shop</label>
+        <label><input type="checkbox" id="s_oem"> Factory (OEM) parts used</label>
+        <label><input type="checkbox" id="s_frame"> Frame or structure measured after the repair</label>
+        <label><input type="checkbox" id="s_calib"> Sensors and alignment checked after the repair</label>
+        <label><input type="checkbox" id="s_invoice"> I have the full repair invoice</label>
+        <label><input type="checkbox" id="s_inspect"> I have a recent independent inspection</label>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">Your listing and buyer answers</h3>
+    <div class="stabs" role="tablist" id="stabs"><button role="tab" aria-selected="true" data-s="listing">Listing ad</button><button role="tab" aria-selected="false" data-s="shortPost">Short post</button><button role="tab" aria-selected="false" data-s="qa">Buyer questions</button></div>
+    <pre class="sout" id="sout" aria-live="polite"></pre>
+    <div class="acts"><button class="cta" type="button" id="scopy">Copy</button></div>
+    <div class="pdfbox"><h3>Repair proof pack for buyers</h3><p>A PDF to send or print for buyers: the accident and repair facts, the work on your estimate, your photos (from the Estimate &amp; photos tab) and similar cars for sale nearby. Your asking and walk-away prices are not in it.</p>
+      <div class="acts"><button class="cta" type="button" id="spdf">Download the PDF</button></div><p class="hint" id="spdfMsg" role="status"></p></div>
+  </div>
+</div></section>
+<div class="nextbar" data-tab="sell"><a class="cta ghost" href="#summary" data-go="summary">← Summary</a><span></span></div>
 <footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The likely claim range is an estimate based on typical resale losses, not a promise of payment. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
 </main>
 
 <script src="partners.js"></script>
+<script src="/sell.js"></script>
 <script src="letters.js"></script>
 <script src="estimate.js"></script>
 <script>
@@ -399,7 +475,8 @@ const params = new URLSearchParams(location.search);
 const sid = (params.get('order') || params.get('token') || '').replace(/[^A-Z0-9]/g, '');
 // PayPal returns with ?token=ORDER&PayerID=…; keep a clean, shareable link instead.
 if (sid && !params.get('order')) try { history.replaceState(null, '', '/report?order=' + sid + location.hash); } catch (e) {}
-const demo = params.get('demo') === '1' || params.get('demo') === 'tl';
+const demo = ['1', 'tl', 'sk'].includes(params.get('demo'));
+const demoSK = params.get('demo') === 'sk';
 const demoTL = params.get('demo') === 'tl';
 const FIELDS = ['demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate','louDays','louRate','rentalCovered','oop','appraisalFee','useStruct','estText'];
 // Small claims limits and filing deadlines we have checked (see the state guides). Other states: we say so.
@@ -428,6 +505,13 @@ const SAMPLE = {orderId:'cs_test_sample', vehicle:{year:2022,make:'Toyota',model
   value:24990, valueSource:'market', formula17c:{base:2499,damageMultiplier:0.5,mileageMultiplier:0.8,offer:1000,capped:false}};
 
 const MLOSS = { severe: [0.20, 0.25], major: [0.15, 0.20], moderate: [0.10, 0.15], minor: [0.05, 0.10], none: [0.02, 0.05] };
+// Same rules of thumb as lib/dv.js sellEstimate (used for the sample report).
+function sellEst(value, damage){ const [lo, hi] = MLOSS[damage] || MLOSS.none, mid = (lo + hi) / 2, r = n => Math.max(0, Math.round(n / 50) * 50);
+  const channels = [{ key: 'privateDocs', label: 'Private sale, with full repair records', low: r(value * (1 - mid)), high: r(value * (1 - lo * 0.6)) },
+    { key: 'private', label: 'Private sale, no records', low: r(value * (1 - hi)), high: r(value * (1 - mid)) },
+    { key: 'instant', label: 'Instant online offer (Carvana, CarMax and similar)', low: r(value * 0.86 * (1 - hi * 1.1)), high: r(value * 0.90 * (1 - hi)) },
+    { key: 'tradeIn', label: 'Dealer trade-in', low: r(value * 0.80 * (1 - hi * 1.2)), high: r(value * 0.86 * (1 - hi)) }];
+  return { cleanValue: r(value), pctLow: lo, pctHigh: hi, channels, askingPrice: r(channels[0].high * 1.04), floorPrice: channels[0].low }; }
 function claimEst(value, damage, state){ const [lo, hi] = MLOSS[damage] || MLOSS.none, cap = state === 'Michigan' ? 3000 : Infinity, r = n => Math.min(cap, Math.round(n / 50) * 50);
   return { low: r(value * lo), high: r(value * hi), mid: r(value * (lo + hi) / 2), pctLow: lo, pctHigh: hi, capped: cap !== Infinity && value * hi > cap }; }
 const SEV = [['severe','Severe structural damage','Frame straightening, major welding, airbags deployed'],['major','Major structural and panel damage','Structural parts replaced, several panels'],['moderate','Moderate structural and panel damage','Some structural repair plus panel replacement'],['minor','Minor structural and panel damage','Light structural work, a panel or two'],['none','No structural damage','Cosmetic: paint, bumper covers, trim']];
@@ -490,6 +574,83 @@ function applyTL(d){
   if (tab === 'demand' || tab === 'counter' || tab === 'finalNotice') tab = 'tlCounter';
   const dw = $('#demand'); if (dw) { const f = dw.closest('div'); if (f) f.hidden = true; }
 }
+
+// Sell-ready kit-only orders: the summary is about selling, and the claim tabs are hidden.
+function applySK(d){
+  document.title = 'Your sell-ready kit · DV Copilot';
+  $('#rh1').textContent = 'Your sell-ready kit';
+  const se = d.sell, ch = se ? Object.fromEntries(se.channels.map(c => [c.key, c])) : {};
+  $('#ok').textContent = 'Dealer trade-in, roughly';
+  $('#offer').textContent = se ? usd(ch.tradeIn.low) + ' – ' + usd(ch.tradeIn.high) : '—'; $('#math').textContent = 'Dealers price in the accident and their resale margin.';
+  $('#ck').textContent = 'Private sale with repair records';
+  $('#claim').textContent = se ? usd(ch.privateDocs.low) + ' – ' + usd(ch.privateDocs.high) : '—';
+  $('#crange').textContent = se ? 'Suggested asking price ' + usd(se.askingPrice) + '. Don’t go below about ' + usd(se.floorPrice) + ' in a private sale.' : 'Enter your car’s value in the Sell tab.';
+  $('#cgap').textContent = se ? 'Selling privately with records could bring up to ' + usd(ch.privateDocs.high - ch.tradeIn.high) + ' more than a typical trade-in.' : '';
+  const vw = $('#valwrap'); if (vw) { const k = vw.querySelector('.kicker'); if (k) k.textContent = 'Cars like yours with a clean history'; }
+  const fx = $('#facts'); if (fx) { fx.textContent = ''; for (const [k, v] of [['Mileage', Number(d.vehicle.miles).toLocaleString('en-US') + ' miles'], ['ZIP', d.vehicle.zip], ['Damage repaired', d.damage.label], ['Similar cars found', d.market ? String(d.market.found) : '0']]) {
+    const w = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; w.append(dt, dd); fx.append(w); } }
+  const vd = $('#verdict'); if (vd) vd.textContent = 'An accident on the history report lowers what buyers pay, even after a good repair. You get more by proving the repair was done right and by choosing where you sell. Your kit is in the Sell the car tab.';
+  for (const el of ['#lossviz']) { const x = $(el); if (x) { x.dataset.tab = 'none'; x.hidden = true; } }
+  for (const t of ['letters', 'court']) { const a = document.querySelector('.tabbar a[data-go="' + t + '"]'); if (a) a.parentNode.hidden = true; }
+  const nums = [...document.querySelectorAll('.tabbar li:not([hidden]) a span')]; nums.forEach((n, i) => n.textContent = String(i + 1));
+  for (const a of document.querySelectorAll('.nextbar a[data-go="letters"]')) { a.dataset.go = 'sell'; a.href = '#sell'; a.textContent = 'Next: Sell the car →'; }
+  const path = document.querySelector('.path');
+  if (path) { path.textContent = ''; for (const [go, b, sm] of [['value', 'See what cars like yours are listed for', 'Real listings near you, linked. Use them to set your price.'], ['estimate', 'Add the repair estimate and photos', 'They go into the repair proof pack for buyers.'], ['sell', 'Write your listing and get the buyer report', 'Your listing, answers to buyer questions, and a PDF to send buyers.']]) {
+    const li = document.createElement('li'), a = document.createElement('a'), bb = document.createElement('b'), s2 = document.createElement('small'); a.href = '#' + go; a.dataset.go = go; bb.textContent = b; s2.textContent = sm; a.append(bb, s2); li.append(a); path.append(li); } }
+  const gp = $('#guar'); if (gp) { const p = gp.querySelector('p'); if (p) p.textContent = 'We found fewer than 5 similar cars for sale near you, so you get your money back. You keep the kit.'; const b = $('#refund'); if (b) b.textContent = 'Refund my payment'; }
+}
+const SKEY = 'dvc:sell:' + (demo ? 'demo' : sid);
+const SF = ['when','what','area','shop','certBrand','warranty','price','vin','notes','cert','oem','frame','calib','invoice','inspect'];
+let stab = 'listing';
+function sellFacts(){
+  const d = R || {}, v = d.vehicle || {}, f = {};
+  for (const k of SF) { const el = $('#s_' + k); f[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); }
+  return Object.assign(f, { year: v.year, make: v.make, model: v.model, trim: v.trim, miles: v.miles, zip: v.zip, price: num(f.price), damageKey: d.damage && d.damage.key,
+    photos: (PHOTOS || []).length > 0, cleanValue: d.sell ? d.sell.cleanValue : 0 });
+}
+function sellOut(){
+  if (!window.DVSell || !R || !R.sellKit) return;
+  try { const o = {}; for (const k of SF) { const el = $('#s_' + k); o[k] = el.type === 'checkbox' ? el.checked : el.value; } localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {}
+  $('#sout').textContent = DVSell[stab](sellFacts());
+}
+function renderSell(d){
+  const kit = !!d.sellKit, up = !kit && !!d.vehicle && d.product !== 'sk';
+  $('#sellUp').hidden = !up; $('#sellKit').hidden = !kit;
+  const st = $('#selltab'); if (st) st.hidden = !(kit || up);
+  if (!kit) return;
+  const se = d.sell;
+  $('#sellLead').textContent = se ? 'Based on ' + (d.valueSource === 'market' ? d.market.found + ' similar cars with clean histories listed near ' + d.vehicle.zip + ' (median ' + usd(se.cleanValue) + ')' : 'the value you entered (' + usd(se.cleanValue) + ')') + ' and the damage that was repaired.' : 'We need a value for your car to estimate prices. Use the free estimator on our selling page.';
+  const t = $('#schan'); t.textContent = '';
+  for (const c of (se ? se.channels : [])) { const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'); a.textContent = c.label; b.className = 'n'; b.textContent = usd(c.low) + ' – ' + usd(c.high); tr.append(a, b); t.append(tr); }
+  $('#sask').textContent = se ? usd(se.askingPrice) : '—'; $('#sfloor').textContent = se ? usd(se.floorPrice) : '—';
+  try { const o = JSON.parse(localStorage.getItem(SKEY) || '{}'); for (const k of SF) if (o[k] != null) { const el = $('#s_' + k); if (el.type === 'checkbox') el.checked = !!o[k]; else el.value = o[k]; } } catch (e) {}
+  if (!$('#s_price').value && se) $('#s_price').value = se.askingPrice.toLocaleString('en-US');
+  if (!$('#s_vin').value && d.vehicle.vin) $('#s_vin').value = d.vehicle.vin;
+  if (demo && !$('#s_shop').value) { Object.assign(window, {}); for (const [k, v] of [['when','October 2026'],['what','a rear-end collision'],['area','rear bumper and left quarter panel'],['shop','Sample Collision Center, Dallas'],['certBrand','Toyota'],['warranty','lifetime on workmanship'],['notes','One owner, new tires in 2026, full service history']]) $('#s_' + k).value = v; for (const k of ['cert','oem','frame','calib','invoice']) $('#s_' + k).checked = true; }
+  sellOut();
+}
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#sform')) sellOut(); });
+document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#sform')) sellOut(); });
+document.querySelectorAll('#stabs button').forEach(b => b.addEventListener('click', () => { stab = b.dataset.s; document.querySelectorAll('#stabs button').forEach(x => x.setAttribute('aria-selected', String(x === b))); sellOut(); }));
+$('#scopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#sout').textContent); $('#scopy').textContent = 'Copied'; setTimeout(() => $('#scopy').textContent = 'Copy', 1500); } catch (e) {} });
+$('#spdf').addEventListener('click', async () => {
+  const m = $('#spdfMsg'); m.textContent = 'Creating your PDF…';
+  try { await pdfReady(); const doc = DVSell.buildPdf({ sell: sellFacts(), report: R, estimate: EST, photos: PHOTOS });
+    doc.save('Repair-report-' + [R.vehicle.year, R.vehicle.make, R.vehicle.model].join('-').replace(/[^A-Za-z0-9-]+/g, '-') + '.pdf'); m.textContent = 'PDF downloaded.'; }
+  catch (e) { m.textContent = 'The PDF couldn’t be created. Try again.'; }
+});
+$('#sellBuy').addEventListener('click', async () => {
+  const m = $('#sellUpMsg'), b = $('#sellBuy'); window.dvTrack && dvTrack('sk-upsell-click');
+  if (demo) { m.textContent = 'In a real report this opens PayPal to add the kit for $19. Here’s the sample kit instead.'; setTimeout(() => location.href = '/report?demo=sk#sell', 900); return; }
+  const v = R.vehicle; b.disabled = true; m.textContent = 'Opening PayPal…';
+  try {
+    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: 'sk', parent: sid, year: String(v.year), make: v.make, model: v.model, trim: v.trim || '', zip: v.zip, state: R.state, miles: String(v.miles), damage: R.damage.key, value: String(R.value || '') }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.url) { location.href = j.url; return; }
+    m.textContent = j.error || 'Could not start the payment. Please try again.';
+  } catch (e) { m.textContent = 'Connection problem. Please try again.'; }
+  b.disabled = false;
+});
 function show(id){ for (const s of ['loading','failed','report']) $('#'+s).hidden = s !== id; }
 function fail(title, msg, retry){ $('#ft').textContent = title; $('#fm').textContent = msg; $('#retry').hidden = !retry; show('failed'); }
 
@@ -500,7 +661,8 @@ async function load(){
     try { const old = JSON.parse(localStorage.getItem('dvc:demo') || '{}'); localStorage.setItem('dvc:demo', JSON.stringify(Object.assign({ demand: '3,200', insurer: 'Sample Mutual Insurance', claimNo: 'SM-2026-0417', adjuster: 'Pat Rivera', insuredName: 'Alex Morgan',
       accidentDate: '2026-10-02', louDays: '12', louRate: '45', oop: '150', useStruct: true, name: 'Jordan Lee',
       estText: '1  Frame setup & pull, 3-D measuring        4.5 hrs\n2  LT Quarter panel outer, cut & replace   6.8 hrs\n3  Rear body panel sectioning, MIG weld   2.0 hrs\n4  LT rear door blend & clear coat        3.2 hrs\n5  LT rear lower control arm replace      0.8 hrs\n6  Blind spot radar calibration           1.0 hrs\nGrand Total                              $4,635.50' }, Object.fromEntries(Object.entries(old).filter(([, v]) => v !== '' && v != null))))); } catch (e) {}
-    window.dvTrack && dvTrack(demoTL ? 'sample-tl-report' : 'sample-dv-report', true);
+    window.dvTrack && dvTrack(demoSK ? 'sample-sk-report' : demoTL ? 'sample-tl-report' : 'sample-dv-report', true);
+    if (demoSK) return render(Object.assign({}, SAMPLE, { product: 'sk', sellKit: true, sell: sellEst(SAMPLE.value, 'moderate'), formula17c: null, claim: null }));
     return render(demoTL ? Object.assign({}, SAMPLE, { product: 'tl', offer: 21500, formula17c: null, claim: null }) : SAMPLE);
   }
   if (!sid) return fail('No order found', 'Open this page from the link you received after payment.');
@@ -508,7 +670,7 @@ async function load(){
     const r = await fetch('/api/report?order_id=' + encodeURIComponent(sid));
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return fail(r.status === 402 ? 'Payment not completed' : 'We couldn’t load your report', j.error || 'Please try again.', r.status >= 500);
-    window.dvTrack && dvTrack((j.product === 'tl' ? 'tl' : 'dv') + '-5-paid-report-opened', true); if (j.review) window.dvTrack && dvTrack('paid-with-review', true);
+    window.dvTrack && dvTrack((j.product === 'tl' ? 'tl' : j.product === 'sk' ? 'sk' : 'dv') + '-5-paid-report-opened', true); if (j.sellKit && j.product !== 'sk') window.dvTrack && dvTrack('paid-with-sell-addon', true); if (j.review) window.dvTrack && dvTrack('paid-with-review', true);
     render(j);
   } catch (e) { fail('Connection problem', 'Check your connection and try again.', true); }
 }
@@ -565,6 +727,8 @@ function render(d){
   R.claim = cl;
   renderLoss(d, cl, f, elig);
   if (d.product === 'tl') applyTL(d);
+  if (d.product === 'sk') applySK(d);
+  renderSell(d);
   $('#dhint').textContent = f ? `The insurer's 17c math gives ${usd(f.offer)}, so treat that as your floor, not your ask.${cl ? ' We pre-filled about ' + usd(cl.mid) + ', the middle of the likely range.' : ''} Appraisers often find a larger loss than 17c, and the amount you claim is your decision. For a figure backed by an expert, get a certified appraisal.` : 'The amount you claim is your decision.';
   restore();
   if (!$('#vin').value && v.vin) $('#vin').value = v.vin;
@@ -825,9 +989,10 @@ $('#revSend').addEventListener('click', async () => {
   b.disabled = false;
 });
 // Tabs: one task per tab, with the URL hash so Back and shared links work.
-const TABS = ['summary','value','estimate','letters','court'];
+const TABS = ['summary','value','estimate','letters','court','sell'];
 function go(t, scroll){
   if (!TABS.includes(t)) t = 'summary';
+  try { if (R && R.product === 'sk' && (t === 'letters' || t === 'court')) t = 'sell'; if (R && t === 'sell' && $('#selltab').hidden) t = 'summary'; } catch (e) {}
   $('#report').dataset.active = t;
   for (const el of document.querySelectorAll('[data-tab]')) el.hidden = el.dataset.tab !== t;
   for (const a of document.querySelectorAll('.tabbar a')) { if (a.dataset.go === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }

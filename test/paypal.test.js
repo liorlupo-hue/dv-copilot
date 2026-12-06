@@ -182,3 +182,39 @@ test('contact: appraiser referral needs consent, emails owner with reply-to, tra
   r = res(); await h({ method: 'POST', body: { ...base, consent: true, website: 'spam' }, headers: {} }, r); assert.equal(sent.length, 1);
   delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
 });
+
+test('sell-ready kit: $29 alone, $19 as an add-on or upgrade, report includes selling estimates', async () => {
+  // Prices
+  const sk = dv.validateCase({ ...CASE, product: 'sk', fault: '' }).value;
+  assert.equal(sk.product, 'sk'); assert.equal(sk.sell, true); assert.equal(sk.review, false); assert.equal(dv.priceOf(sk), 29);
+  assert.equal(dv.priceOf(dv.validateCase({ ...CASE, sell: true }).value), 68);
+  assert.equal(dv.priceOf(dv.validateCase({ ...CASE, sell: true, review: true }).value), 92);
+  const back = paypal.decodeCase(paypal.encodeCase({ ...sk, upgrade: true })).value; assert.equal(back.product, 'sk'); assert.equal(back.upgrade, true);
+  // Estimates: documented private sale is the best channel, trade-in the worst, all below the clean value
+  const e = dv.sellEstimate(25000, 'moderate'); const ch = Object.fromEntries(e.channels.map(x => [x.key, x]));
+  assert.ok(ch.privateDocs.high > ch.private.high && ch.private.high > ch.instant.high && ch.instant.high > ch.tradeIn.high);
+  assert.ok(ch.privateDocs.high < 25000);
+
+  // A client can't claim the upgrade price on its own
+  paypal._reset();
+  let f = fake(); await makeCheckout({ fetchImpl: f.fetchImpl })({ method: 'POST', body: { ...CASE, product: 'sk', upgrade: true }, headers: {} }, res());
+  let body = JSON.parse(f.calls.find(c => c[1].endsWith('/v2/checkout/orders'))[2]); assert.equal(body.purchase_units[0].amount.value, '29.00');
+  assert.match(body.purchase_units[0].description, /sell-ready kit/);
+  // With a paid parent order for the same car: $19
+  paypal._reset();
+  f = fake({ status: 'COMPLETED' }); await makeCheckout({ fetchImpl: f.fetchImpl })({ method: 'POST', body: { ...CASE, product: 'sk', parent: ID }, headers: {} }, res());
+  body = JSON.parse(f.calls.find(c => c[1].endsWith('/v2/checkout/orders') && c[0] === 'POST')[2]); assert.equal(body.purchase_units[0].amount.value, '19.00');
+  // Parent for a different car: full price
+  paypal._reset();
+  f = fake({ status: 'COMPLETED' }); await makeCheckout({ fetchImpl: f.fetchImpl })({ method: 'POST', body: { ...CASE, model: 'Corolla', product: 'sk', parent: ID }, headers: {} }, res());
+  body = JSON.parse(f.calls.find(c => c[1].endsWith('/v2/checkout/orders') && c[0] === 'POST')[2]); assert.equal(body.purchase_units[0].amount.value, '29.00');
+
+  // The report for a DV order with the add-on returns selling estimates; a plain DV order doesn't.
+  const withSell = paypal.encodeCase(dv.validateCase({ ...CASE, sell: true }).value);
+  f = fake({ status: 'COMPLETED' }); const of = f.fetchImpl;
+  const fetchImpl = async (u, o) => { const x = await of(u, o); if (String(u).includes('/v2/checkout/orders/')) { const j = await x.json(); j.purchase_units[0].reference_id = withSell; return { ...x, json: async () => j }; } return x; };
+  let r = res(); await makeReport({ fetchImpl, sendImpl: async () => {} })({ query: { order_id: ID } }, r);
+  assert.equal(r.code, 200); assert.equal(r.body.sellKit, true); assert.equal(r.body.sell.channels.length, 4); assert.ok(r.body.claim);
+  r = res(); await makeReport({ fetchImpl: fake({ status: 'COMPLETED' }).fetchImpl, sendImpl: async () => {} })({ query: { order_id: ID } }, r);
+  assert.equal(r.body.sellKit, false); assert.equal(r.body.sell, null);
+});

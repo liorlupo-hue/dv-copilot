@@ -1,5 +1,5 @@
 // GET /api/report?order_id=...  -> the paid report. Captures an approved PayPal order on first visit.
-const { eligibility, formula17c, claimEstimate, DAMAGE } = require('../lib/dv');
+const { eligibility, formula17c, claimEstimate, sellEstimate, DAMAGE } = require('../lib/dv');
 const { findComps, MIN_COMPS } = require('../lib/marketcheck');
 const { send, mailer } = require('../lib/mail');
 const paypal = require('../lib/paypal');
@@ -12,8 +12,9 @@ async function notifyOwner(order, capture, c, sendImpl) {
   const site = process.env.SITE_URL || 'https://dv-copilot.vercel.app';
   try {
     await sendImpl({ to: process.env.OWNER_EMAIL || 'lior.lupo@gmail.com',
-      subject: 'New sale: ' + amount + (c.product === 'tl' ? ' total loss report (' : ' DV value report (') + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (test ? ' [TEST]' : ''),
-      text: ['A customer just paid for a ' + (c.product === 'tl' ? 'total loss report.' : 'value report.'), '',
+      subject: 'New sale: ' + amount + (c.product === 'sk' ? ' sell-ready kit (' : c.product === 'tl' ? ' total loss report (' : ' DV value report (') + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (test ? ' [TEST]' : ''),
+      text: ['A customer just paid for a ' + (c.product === 'sk' ? 'sell-ready kit' + (c.upgrade ? ' (add-on to an earlier report).' : '.') : c.product === 'tl' ? 'total loss report.' : 'value report.'), '',
+        ...(c.sell && c.product !== 'sk' ? ['Sell-ready kit add-on included.', ''] : []),
         ...(c.review ? ['Letter review add-on paid: the review is automatic (you get a copy by email). Nothing to do.', ''] : []),
         ...(c.product === 'tl' && c.offer ? ['Insurer total loss offer: $' + Number(c.offer).toLocaleString('en-US'), ''] : []),
         'Amount: ' + amount + (test ? ' (PayPal sandbox)' : ''),
@@ -72,9 +73,11 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
       value, valueSource,
       // Money-back guarantee: fewer than MIN_COMPS comparable listings means a full refund (see /api/refund).
       guarantee: { minComps: MIN_COMPS, eligible: !enough },
-      formula17c: value && c.product !== 'tl' ? formula17c(value, c.damage, c.miles, c.state) : null,
-      claim: value && c.product !== 'tl' ? claimEstimate(value, c.damage, c.state) : null,
+      formula17c: value && c.product === 'dv' ? formula17c(value, c.damage, c.miles, c.state) : null,
+      claim: value && c.product === 'dv' ? claimEstimate(value, c.damage, c.state) : null,
       product: c.product, review: c.review, offer: c.offer || null,
+      sellKit: c.product === 'sk' || c.sell,
+      sell: value && (c.product === 'sk' || c.sell) ? sellEstimate(value, c.damage) : null,
       generatedAt: new Date().toISOString(),
     });
   };

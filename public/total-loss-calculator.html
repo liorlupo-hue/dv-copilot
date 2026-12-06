@@ -144,6 +144,7 @@ input:focus{border-color:var(--ink);outline:none}
         <div><label for="tof">Insurer’s offer (USD) <span class="req" aria-hidden="true">*</span></label><input id="tof" inputmode="numeric" placeholder="18,500" required></div>
       </div>
       <label class="addon"><input type="checkbox" id="trev"> <span><b>Add a letter review: +$24</b><br>Check your counter-offer letter before you send it: in about a minute you get a written review of what to fix, what evidence to add, and a stronger rewrite. Automated, AI-assisted.</span></label>
+      <label class="addon"><input type="checkbox" id="tsell"> <span><b>Add the sell-ready kit: +$19</b><br>For when you sell this car: prices by trade-in, instant offer and private sale, a listing that discloses the accident the right way, and a repair proof PDF for buyers. $29 on its own.</span></label>
       <p class="total">Total: <b id="ttot">$49</b></p>
       <div class="row"><button class="cta" type="submit" data-method="card">Pay by card</button><button class="cta ghost" type="submit" data-method="paypal">Pay with PayPal</button></div>
       <p class="hint">Card payments are processed securely by PayPal. No PayPal account needed. Self-help tool, not legal advice. <a href="/report?demo=tl">See a sample report</a>.</p>
@@ -179,7 +180,7 @@ input:focus{border-color:var(--ink);outline:none}
 <footer class="band foot"><div class="wrap">
   <div class="cols">
     <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
-    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li></ul></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report.html?demo=1">Sample value report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
   <p class="legal">DV Copilot provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice.</p>
@@ -222,7 +223,7 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
   if (window.DVCar) DVCar.attach({ yr: '#tyr', mk: '#tmk', md: '#tmd', hint: '#tmdh' });
-  const upd = () => { $('#ttot').textContent = $('#trev').checked ? '$73' : '$49'; }; $('#trev').addEventListener('change', upd);
+  const upd = () => { $('#ttot').textContent = '$' + (49 + ($('#trev').checked ? 24 : 0) + ($('#tsell').checked ? 19 : 0)); }; $('#trev').addEventListener('change', upd); $('#tsell').addEventListener('change', upd);
   const off = document.getElementById('offer'); if (off) { const sync = () => { if (!$('#tof').dataset.touched) $('#tof').value = off.value; }; off.addEventListener('input', sync); sync(); }
   $('#tof').addEventListener('input', () => { $('#tof').dataset.touched = '1'; });
   document.querySelectorAll('#tlf input, #tlf select').forEach(el => el.addEventListener('focus', () => window.dvTrack && dvTrack('tl-2-order-form-started', true)));
@@ -231,9 +232,9 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
     e.preventDefault();
     const method = (e.submitter && e.submitter.dataset.method) || 'card', msg = $('#tmsg');
     const body = { product: 'tl', year: $('#tyr').value.trim(), make: $('#tmk').value.trim(), model: $('#tmd').value.trim(), trim: $('#ttr').value.trim(),
-      zip: $('#tzip').value.trim(), state: $('#tst').value, miles: String(num($('#tmi').value)), offer: String(num($('#tof').value)), review: $('#trev').checked, method };
+      zip: $('#tzip').value.trim(), state: $('#tst').value, miles: String(num($('#tmi').value)), offer: String(num($('#tof').value)), review: $('#trev').checked, sell: $('#tsell').checked, method };
     if (!(window.DVCar ? DVCar.YEARS.includes(body.year) : body.year) || !body.make || !body.model || !/^\d{5}$/.test(body.zip) || !body.state || !num(body.offer) || !num(body.miles)) { window.dvTrack && dvTrack('tl-3x-missing-fields', true); msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
-    window.dvTrack && dvTrack('tl-3-pay-click-' + method); if (body.review) window.dvTrack && dvTrack('tl-3-with-review');
+    window.dvTrack && dvTrack('tl-3-pay-click-' + method); if (body.review) window.dvTrack && dvTrack('tl-3-with-review'); if (body.sell) window.dvTrack && dvTrack('tl-3-with-sell');
     const btns = [...document.querySelectorAll('#tlf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
     try {

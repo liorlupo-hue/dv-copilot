@@ -44,7 +44,7 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!
     <div class="tiles" id="tiles"></div>
     <h2 style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">Sales funnel <span class="seg"><button type="button" data-fp="7" aria-pressed="true">7 days</button><button type="button" data-fp="30" aria-pressed="false">30 days</button></span></h2>
     <p class="hint" style="margin:0 0 12px">How many visitors reached each step on the way to paying. “People” counts each visitor once per step.</p>
-    <div class="grid2"><div><h3>Diminished value report</h3><div id="fdv"></div></div><div><h3>Total loss report</h3><div id="ftl"></div></div></div>
+    <div class="grid2"><div><h3>Diminished value report</h3><div id="fdv"></div></div><div><h3>Total loss report</h3><div id="ftl"></div></div><div><h3>Sell-ready kit</h3><div id="fsk"></div></div></div>
     <h3 style="margin-top:18px">Where people get stuck</h3><table id="fother"></table>
     <h2>Last 30 days</h2>
     <div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div>
@@ -103,17 +103,19 @@ function render(d) {
 // ---- Sales funnel
 const STEPS = {
   dv: [['dv-1-calculator-used', 'Used the free calculator'], ['dv-2-checkout-open', 'Opened checkout'], [['dv-3-pay-click-card', 'dv-3-pay-click-paypal'], 'Clicked pay'], ['dv-4-sent-to-paypal', 'Reached PayPal'], ['dv-5-paid-report-opened', 'Paid and opened report']],
+  sk: [['sk-1-calculator-used', 'Used the free selling estimator'], ['sk-2-order-form-started', 'Started the kit order form'], [['sk-3-pay-click-card', 'sk-3-pay-click-paypal'], 'Clicked pay'], ['sk-4-sent-to-paypal', 'Reached PayPal'], ['sk-5-paid-report-opened', 'Paid and opened the kit']],
   tl: [['tl-1-calculator-used', 'Used the total loss calculator'], ['tl-2-order-form-started', 'Started the order form'], [['tl-3-pay-click-card', 'tl-3-pay-click-paypal'], 'Clicked pay'], ['tl-4-sent-to-paypal', 'Reached PayPal'], ['tl-5-paid-report-opened', 'Paid and opened report']],
 };
 const OTHER = { 'dv-3x-missing-yr': 'Checkout blocked: no model year', 'dv-3x-missing-mk': 'Checkout blocked: no make', 'dv-3x-missing-md': 'Checkout blocked: no model', 'dv-3x-missing-zip': 'Checkout blocked: no ZIP',
   'dv-3x-not-eligible': 'Told not eligible (at fault or Nebraska)', 'dv-4x-checkout-error': 'Checkout error (DV)', 'tl-3x-missing-fields': 'Total loss form incomplete', 'tl-4x-checkout-error': 'Checkout error (total loss)',
   'dv-3-pay-click-card': 'Chose card (DV)', 'dv-3-pay-click-paypal': 'Chose PayPal (DV)', 'dv-3-with-review': 'Added the $24 review (DV)', 'tl-3-with-review': 'Added the $24 review (total loss)', 'paid-with-review': 'Paid orders with the review',
-  'dv-from-buy-link': 'Arrived from a “buy” link', 'es-cta-click': 'Spanish page: clicked to buy', 'sample-dv-report': 'Viewed the sample DV report', 'sample-tl-report': 'Viewed the sample total loss report' };
+  'dv-from-buy-link': 'Arrived from a “buy” link', 'es-cta-click': 'Spanish page: clicked to buy', 'sample-dv-report': 'Viewed the sample DV report', 'sample-tl-report': 'Viewed the sample total loss report',
+  'sample-sk-report': 'Viewed the sample sell kit', 'sk-upsell-click': 'Report buyer clicked “add the sell kit”', 'dv-3-with-sell': 'Added the sell kit to a DV order', 'tl-3-with-sell': 'Added the sell kit to a total loss order', 'paid-with-sell-addon': 'Paid orders with the sell kit add-on', 'sk-3x-missing-fields': 'Sell kit form incomplete', 'sk-4x-checkout-error': 'Checkout error (sell kit)' };
 let FD = null, FP = '7';
 function fmap(r) { const m = {}; for (const row of rows(r)) { const k = String(row.requestPath || '').replace(/^\/_f\//, ''); m[k] = { v: views(row), p: Number.isNaN(people(row)) ? views(row) : people(row) }; } return m; }
 function renderFunnel() {
   if (!FD) return; const m = fmap(FP === '7' ? FD.funnel7 : FD.funnel30);
-  for (const key of ['dv', 'tl']) {
+  for (const key of ['dv', 'tl', 'sk']) {
     const box = $('#f' + key); box.textContent = ''; let first = 0, prev = 0;
     STEPS[key].forEach(([ids, name], i) => {
       const n = [].concat(ids).reduce((a, id) => a + ((m[id] || {}).p || 0), 0);

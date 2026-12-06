@@ -15,6 +15,17 @@ function makeHandler({ fetchImpl = fetch } = {}) {
     if (c.product === 'dv' && e.status === 'no') return res.status(400).json({ error: `${e.title}. ${e.detail}` });
 
     if (!paypal.configured()) return res.status(500).json({ error: 'Payments are not configured yet.' });
+
+    // A report buyer adding the sell-ready kit later pays the add-on price. Only a paid order for the same car qualifies.
+    c.upgrade = false;
+    if (c.product === 'sk' && paypal.isOrderId(String(body.parent || ''))) {
+      try {
+        const parent = await paypal.getPaidOrder(String(body.parent), { fetchImpl });
+        const pv = parent && parent.paid ? paypal.orderCase(parent.order) : null;
+        const pc = pv && pv.value;
+        if (pc && pc.product !== 'sk' && !pc.sell && pc.year === c.year && pc.make.toLowerCase() === c.make.toLowerCase() && pc.model.toLowerCase() === c.model.toLowerCase()) c.upgrade = true;
+      } catch (e) { /* fall back to the full price */ }
+    }
     const origin = (process.env.SITE_URL || `https://${req.headers.host}`).replace(/\/$/, '');
     try {
       const order = await paypal.createOrder(c, { origin, method: body.method === 'paypal' ? 'paypal' : 'card', fetchImpl });
