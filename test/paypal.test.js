@@ -48,6 +48,9 @@ test('checkout: creates a $49 PayPal order and returns the approval link', async
   assert.equal(body.purchase_units[0].amount.value, '49.00');
   assert.equal(body.payment_source.paypal.experience_context.return_url, 'https://dvcopilot.example/report');
   assert.equal(paypal.decodeCase(body.purchase_units[0].reference_id).value.model, 'Camry');
+  assert.equal(body.payment_source.paypal.experience_context.landing_page, 'GUEST_CHECKOUT');
+  const f2 = fake(); await makeCheckout({ fetchImpl: f2.fetchImpl })({ method: 'POST', body: { ...CASE, method: 'paypal' }, headers: {} }, res());
+  assert.equal(JSON.parse(f2.calls.find(c => c[1].endsWith('/v2/checkout/orders'))[2]).payment_source.paypal.experience_context.landing_page, 'LOGIN');
 });
 
 test('checkout: refuses claims that cannot be made', async () => {

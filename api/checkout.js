@@ -17,7 +17,7 @@ function makeHandler({ fetchImpl = fetch } = {}) {
     if (!paypal.configured()) return res.status(500).json({ error: 'Payments are not configured yet.' });
     const origin = (process.env.SITE_URL || `https://${req.headers.host}`).replace(/\/$/, '');
     try {
-      const order = await paypal.createOrder(c, { origin, fetchImpl });
+      const order = await paypal.createOrder(c, { origin, method: body.method === 'paypal' ? 'paypal' : 'card', fetchImpl });
       return res.status(200).json({ url: order.url, orderId: order.id });
     } catch (err) {
       console.error('checkout failed', err && err.message);

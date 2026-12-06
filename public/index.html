@@ -267,7 +267,7 @@ dialog{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 24px
       <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
     </div>
     <p class="guarline"><b>Money-back guarantee:</b> if we can’t find at least 5 comparable cars for sale near you, you get your $49 back.</p>
-    <div class="row"><button class="cta" type="submit" id="pay">Continue to payment</button><button class="cta ghost" type="button" id="cl">Close</button><div id="msg" role="status" style="flex-basis:100%;margin-top:4px"></div></div>
+    <div class="row"><button class="cta" type="submit" id="pay" data-method="card" style="white-space:nowrap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pay by card</button><button class="cta ghost" type="submit" id="payPP" data-method="paypal" style="white-space:nowrap">Pay with PayPal</button><button class="cta ghost" type="button" id="cl">Close</button><div class="hint" style="flex-basis:100%;margin:2px 0 0;font-size:13px">Card payments are processed securely by PayPal. No PayPal account needed.</div><div id="msg" role="status" style="flex-basis:100%;margin-top:4px"></div></div>
   </form>
 </dialog>
 
@@ -422,21 +422,22 @@ async function loadModels(){
 }
 $('#wf').addEventListener('submit', async e => {
   e.preventDefault();
-  const msg = $('#msg'), btn = $('#pay');
+  const msg = $('#msg'), btn = $('#pay'), btn2 = $('#payPP');
+  const method = (e.submitter && e.submitter.dataset.method) || 'card';
   if (!YEARS.includes($('#yr').value.trim())) { $('#yr').setCustomValidity('Choose a model year from the list.'); $('#yr').reportValidity(); return; }
   const body = { vin: $('#vinI').value.trim(), year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
-    miles: String(num($('#mi').value)), value: String(num($('#val').value)) };
+    miles: String(num($('#mi').value)), value: String(num($('#val').value)), method };
   const v = verdict(body.state, body.fault);
   if (body.fault === 'me' || body.state === 'Nebraska') { msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
-  btn.disabled = true; msg.textContent = 'Starting secure checkout…';
+  btn.disabled = btn2.disabled = true; msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
   try {
     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.url) { location.href = j.url; return; }
     msg.textContent = j.error || 'Something went wrong. Please try again.';
   } catch (err) { msg.textContent = 'Checkout isn’t available on this preview. It works once the site is deployed.'; }
-  btn.disabled = false;
+  btn.disabled = btn2.disabled = false;
 });
 }
 </script>
