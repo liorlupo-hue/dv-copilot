@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>格落ち（評価損）計算ツール｜もらい事故の車の価値の下落を無料で計算｜格落ちナビ</title>
+<meta name="description" content="もらい事故で修理した車の格落ち（評価損）はいくら請求できる？修理費・年式・走行距離・修復歴から目安を無料で計算。証明書の取り方や保険会社との交渉の流れも解説します。">
+<link rel="canonical" href="https://kakuochi-navi.vercel.app">
+<link rel="alternate" hreflang="ja" href="https://kakuochi-navi.vercel.app">
+<link rel="alternate" hreflang="en" href="https://japan-car-help.vercel.app/diminished-value-japan">
+<meta property="og:type" content="website"><meta property="og:title" content="格落ち（評価損）計算ツール｜もらい事故の車の価値の下落を無料で計算｜格落ちナビ"><meta property="og:description" content="もらい事故で修理した車の格落ち（評価損）はいくら請求できる？修理費・年式・走行距離・修復歴から目安を無料で計算。証明書の取り方や保険会社との交渉の流れも解説します。"><meta property="og:url" content="https://kakuochi-navi.vercel.app"><meta property="og:site_name" content="格落ちナビ"><meta property="og:locale" content="ja_JP">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<style>.prose h2{margin-top:36px}.prose h2:first-child{margin-top:0}.callout{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0;background:var(--bg)}.prose table{width:100%;border-collapse:collapse;font-size:15px}.prose td,.prose th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "格落ち（評価損）計算ツール｜もらい事故の車の価値の下落を無料で計算｜格落ちナビ", "inLanguage": "ja", "url": "https://kakuochi-navi.vercel.app"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>格</i>格落ちナビ</a>
+  <nav><a href="/hyokason">評価損とは</a><a href="/shomeisho">証明書の取り方</a><a href="/kosho">交渉と請求</a><a class="pill" href="/#calc">無料で計算</a></nav>
+</header>
+<main>
+<section class="band"><div class="wrap">
+  
+  <h1 style="font-size:clamp(30px,4.6vw,48px);margin:8px 0 14px;max-width:22ch">もらい事故の「格落ち」、いくら請求できる？</h1>
+  <p class="lede" style="font-size:18px;color:var(--mut);max-width:62ch">修理しても、事故歴・修復歴がつくと車の価値は下がります。この「評価損（格落ち損）」は、条件によっては相手に請求できます。修理費や年式を入れるだけで、目安を無料で計算できます。入力内容はお使いの端末の外には送信されません。</p>
+</div></section>
+<section class="band soft" id="calc"><div class="wrap">
+  <div class="kgrid">
+    <form class="kpanel" id="kf" onsubmit="return false">
+      <h2>評価損（格落ち）の目安を計算</h2>
+      <div class="kg">
+        <div><label for="repair">修理費（円）</label><input id="repair" inputmode="numeric" value="800,000"></div>
+        <div><label for="years">初度登録からの年数</label><select id="years"><option value="0.5">1年未満</option><option value="1.5" selected>1〜2年</option><option value="2.5">2〜3年</option><option value="4">3〜5年</option><option value="6">5〜7年</option><option value="9">7年以上</option></select></div>
+        <div><label for="km">走行距離（km）</label><input id="km" inputmode="numeric" value="20,000"></div>
+        <div><label for="type">車種</label><select id="type"><option value="import">輸入車・国産高級車</option><option value="popular" selected>国産の人気車種</option><option value="other">その他の国産車・軽自動車</option></select></div>
+        <div class="full"><label for="frame">骨格部位（フレーム・ピラー等）の修理</label><select id="frame"><option value="yes">あり（修復歴がつく）</option><option value="unknown" selected>わからない</option><option value="no">なし（バンパー・ドア等の外板のみ）</option></select><div class="hint">修理明細に「サイドメンバー」「ピラー」「フロアパネル」などがあれば「あり」です。</div></div>
+        <div class="full"><label for="fault">過失割合（相手：あなた）</label><select id="fault"><option value="0" selected>10：0（もらい事故）</option><option value="10">9：1</option><option value="20">8：2</option><option value="30">7：3</option><option value="40">6：4</option></select></div>
+      </div>
+    </form>
+    <aside class="kres" aria-live="polite">
+      <div class="kk">評価損の目安</div>
+      <div class="kbig" id="amt">—</div>
+      <div class="kpct" id="pct"></div>
+      <div class="klevel" id="lvl"></div>
+      <ul class="kwhy" id="why"></ul>
+      <a class="cta" href="/shomeisho" style="margin-top:8px">次にやること：証明書の取り方</a>
+      <p class="hint" style="margin-top:12px">裁判例の傾向をもとにした当サイト独自の目安です。保険会社や裁判所がこの金額を認めることを保証するものではありません。</p>
+    </aside>
+  </div>
+</div></section>
+<style>
+.kgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+@media(max-width:860px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+.kpanel{border:1.5px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.kpanel h2{font-size:clamp(20px,2.6vw,26px);margin:0 0 14px}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 16px}.kg .full{grid-column:1/-1}
+.kg label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.kg input,.kg select{width:100%;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);font-family:inherit}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.kres{border-radius:16px;padding:22px;background:#0b0c0c;color:#fff;position:sticky;top:84px}
+@media(max-width:860px){.kres{position:static}}
+.kk{font-size:14px;color:#b8f5d0;font-weight:700}.kbig{font:700 clamp(34px,5vw,52px)/1.1 "Hiragino Sans","Noto Sans JP",sans-serif;margin:6px 0}
+.kpct{color:rgba(255,255,255,.82);font-size:15px}.klevel{margin:14px 0 6px;font-weight:700;font-size:17px}
+.kwhy{margin:0 0 10px;padding-left:20px;font-size:15px;color:rgba(255,255,255,.88)}.kwhy li{margin-bottom:4px}
+.kres .hint{color:rgba(255,255,255,.7)}.kres .cta{background:#b8f5d0;color:#0b0c0c;border-color:#b8f5d0}
+</style>
+<section class="band"><div class="wrap prose">
+  <h2>評価損（格落ち）とは</h2>
+  <p>評価損とは、事故で損傷した車を修理しても、事故歴・修復歴があることで中古車市場での価値が下がる損害のことです。<sup><a href="#s1">1</a></sup> 修理費とは別の損害として、加害者側に請求できる場合があります。ただし、保険会社は評価損を簡単には認めないことが多く、根拠となる資料をそろえて請求することが大切です。<sup><a href="#s5">5</a></sup></p>
+  <h2>金額の目安</h2>
+  <p>裁判では、車種・走行距離・初度登録からの年数・損傷の部位と程度・修理の内容・事故当時の時価などを総合して金額が決まります。<sup><a href="#s1">1</a></sup> 実務では「修理費の何割か」で算定されることが多く、例えば東京地裁の判決（2024年6月）では、初度登録から約1年5か月のミニクーパーについて、修理費約136万円の約2割にあたる27万円が認められました。<sup><a href="#s2">2</a></sup> 一方、修理代約78万円の約3割を請求した事案で、10万円の評価損が認められた例もあります。<sup><a href="#s3">3</a></sup></p>
+  <div class="callout"><b>「査定額が100万円下がった」がそのまま認められるとは限りません。</b> 上記のミニクーパーの事例でも、中古車業者の査定書をもとにした50万円の請求は、算出方法が不明として認められませんでした。<sup><a href="#s2">2</a></sup></div>
+  <h2>請求までの流れ</h2>
+  <ol class="steps2">
+    <li><b>警察に届け出て、交通事故証明書を取る</b>物損事故でも警察への届出は法律上の義務です（道路交通法72条1項）。<sup><a href="#s7">7</a></sup> 証明書は保険請求に必要です。</li>
+    <li><b>修理明細と写真をそろえる</b>骨格部位（フレーム・ピラー等）の修理があるかを確認します。修復歴の有無が大きく影響します。<sup><a href="#s4">4</a></sup></li>
+    <li><b>事故減価額証明書を取得する</b>日本自動車査定協会（JAAI）が発行する、価値の下落を示す第三者の証明書です。<a href="/shomeisho">取り方はこちら</a>。</li>
+    <li><b>相手の保険会社に書面で請求する</b>断られても、資料を示して再度交渉します。<a href="/kosho">交渉のポイント</a></li>
+    <li><b>時効に注意</b>物損の損害賠償請求権は、損害と加害者を知った時から3年で時効になります。<sup><a href="#s6">6</a></sup></li>
+  </ol>
+</div></section><section class="band soft" id="partners" hidden><div class="wrap">
+  <h2 style="font-size:clamp(22px,3vw,30px)">次のステップに役立つサービス <small style="font-size:13px;color:var(--mut);font-weight:400">PR</small></h2>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="src">このボックスには広告（アフィリエイトリンク）が含まれます。リンク先で申し込みがあった場合、当サイトが報酬を受け取ることがあります。計算結果や記事の内容には影響しません。</p>
+</div></section>
+<script src="/partners.js"></script>
+<script>(function(){const P=window.KN_PARTNERS||[],g=document.getElementById('pgrid');const L=P.filter(p=>p.url);if(!L.length)return;for(const p of L){const a=document.createElement('a');a.className='pcard';a.href=p.url;a.rel='sponsored noopener';a.target='_blank';const b=document.createElement('b');b.textContent=p.title;const s=document.createElement('span');s.textContent=p.desc;a.append(b,s);g.append(a);}document.getElementById('partners').hidden=false;})();</script>
+<style>.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:14px 0}.pcard{display:block;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);text-decoration:none;color:var(--ink)}.pcard b{display:block;margin-bottom:6px}.pcard span{font-size:14px;color:var(--mut)}</style>
+<section class="band"><div class="wrap prose"><h2>出典・参考</h2><ol class="src"><li id="s1"><a href="https://www.daylight-law.jp/accident/qa/qa197/" rel="noopener">デイライト法律事務所「交通事故の評価損とは？賠償金額はいくらになる？」</a></li><li id="s2"><a href="https://financial-field.com/insurance/entry-525024" rel="noopener">ファイナンシャルフィールド「納車3ヶ月のアルファードが追突され修理代80万円…格落ち分も請求できる？」</a></li><li id="s3"><a href="https://www.courts.go.jp/app/files/hanrei_jp/694/037694_hanrei.pdf" rel="noopener">裁判所 裁判例（評価損の請求例：修理代の約3割を請求、10万円を認容）</a></li><li id="s4"><a href="https://car-me.jp/satei/articles/10485" rel="noopener">くるまのニュース等「修復歴車の正しい定義」（自動車公正取引協議会の基準）</a></li><li id="s5"><a href="https://crexgroup.com/ja/car-kaitori/?p=1874" rel="noopener">CREX「自動車査定協会で評価損証明書を発行する手順と費用」</a></li><li id="s6"><a href="https://www.daylight-law.jp/accident/qa/qa206/" rel="noopener">デイライト法律事務所「不法行為に基づく損害賠償請求の時効」</a></li><li id="s7"><a href="https://www.daylight-law.jp/accident/qa/qa263/" rel="noopener">デイライト法律事務所「物損事故とは？」（警察への届出義務：道路交通法72条1項）</a></li></ol><p class="src">個々の事案の結果を示すものではありません。最終確認：2026年12月。</p></div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+  <div class="cols">
+    <div><h4>格落ちナビ</h4><p style="margin:0;max-width:40ch">もらい事故で修理した車の「格落ち（評価損）」を、無料で計算・確認できる情報サイトです。</p></div>
+    <div><h4>ガイド</h4><ul><li><a href="/#calc">評価損の無料計算</a></li><li><a href="/hyokason">評価損（格落ち）とは</a></li><li><a href="/shomeisho">事故減価額証明書の取り方</a></li><li><a href="/kosho">保険会社に断られたら</a></li><li><a href="/baikyaku">事故車・修復歴車を売るとき</a></li></ul></div>
+    <div><h4>サイトについて</h4><ul><li><a href="/about">運営者情報・免責事項</a></li><li><a href="/about#privacy">プライバシーポリシー</a></li><li><a href="https://japan-car-help.vercel.app/">English (Japan Car Help)</a></li></ul></div>
+  </div>
+  <p class="legal">格落ちナビは一般的な情報と計算の目安を提供するサイトです。法律事務所・保険会社・査定機関ではなく、個別の法律相談や示談交渉は行いません。具体的な事案は弁護士にご相談ください。最終更新：2026年12月。</p>
+</div></footer>
+<script src="/calc.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
+  const yen = n => n.toLocaleString('ja-JP') + '円';
+  const LV = { high: '認められやすい条件です', mid: '認められる可能性があります', low: '認められにくい条件です', verylow: '認められにくい条件です' };
+  function calc(){
+    const e = KakuochiCalc.estimate({ repair: num($('#repair').value), years: Number($('#years').value), km: num($('#km').value), type: $('#type').value, frame: $('#frame').value, myFault: Number($('#fault').value) });
+    $('#amt').textContent = e.high ? (e.low ? yen(e.low) + '〜' + yen(e.high) : '0〜' + yen(e.high)) : '0円';
+    $('#pct').textContent = '修理費の' + Math.round(e.lo * 100) + '〜' + Math.round(e.hi * 100) + '%' + (e.share < 1 ? '（あなたの過失分を差し引き）' : '');
+    $('#lvl').textContent = LV[e.level];
+    const w = [];
+    const f = $('#frame').value;
+    if (f === 'yes') w.push('骨格部位の修理（修復歴）は、評価損が認められる重要な要素です。');
+    if (f === 'unknown') w.push('修理明細で骨格部位の修理があるか確認しましょう。あれば目安が上がります。');
+    if (f === 'no') w.push('外板だけの修理では、評価損が認められないことが多いです。');
+    w.push(e.young ? '初度登録からの年数・走行距離が少なく、評価損が認められやすい範囲です。' : '年式が古い、または走行距離が多いため、認められにくくなります。');
+    if (e.share < 1) w.push('あなたにも過失があるため、その割合分が減額されます（過失相殺）。');
+    const ul = $('#why'); ul.textContent = ''; for (const t of w) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
+  }
+  document.querySelectorAll('#kf input, #kf select').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  for (const id of ['#repair', '#km']) $(id).addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('ja-JP') : ''; });
+  calc();
+})();
+</script>
+</body>
+</html>
