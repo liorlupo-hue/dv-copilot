@@ -63,6 +63,7 @@
       : 'Value entered by the owner. Back it up with a Kelley Blue Book or NADA printout.';
     const rows = [
       ['Pre-accident market value', usd(r.value), src],
+      ...(r.claim ? [['What you can likely claim', 'About ' + usd(r.claim.mid), 'Likely range ' + usd(r.claim.low) + ' to ' + usd(r.claim.high) + ' (' + Math.round(r.claim.pctLow * 100) + '-' + Math.round(r.claim.pctHigh * 100) + '% of value, typical resale loss for this damage level)' + (r.formula17c ? '. About ' + usd(r.claim.mid - r.formula17c.offer) + ' more than the 17c offer.' : '')]] : []),
       ['Likely insurer offer (17c formula)', f ? usd(f.offer) : '-', f ? usd(r.value) + ' x 10% = ' + usd(f.base) + ', x ' + f.damageMultiplier.toFixed(2) + ' damage x ' + f.mileageMultiplier.toFixed(2) + ' mileage' + (f.capped ? ', limited to $3,000 in Michigan' : '') : ''],
     ];
     if (o.items.length && o.total > 0) {

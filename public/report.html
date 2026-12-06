@@ -87,6 +87,15 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .big{font:700 clamp(52px,8vw,100px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap;margin-top:6px}
 .mid{font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif;white-space:nowrap;margin-top:6px}
 .math{font-size:15px;margin-top:6px;max-width:46ch}
+.vs{display:grid;gap:0;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.vs-off{background:rgba(255,255,255,.55);padding:18px 20px}
+.vs-off .mid{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:color-mix(in srgb,var(--warn) 80%,transparent);opacity:.8}
+.vs-claim{background:var(--ink);color:#fff;padding:20px 20px 18px}
+.vs-claim .kicker{color:var(--mint)}.vs-claim .big{color:#fff;font-size:clamp(40px,6vw,76px)}
+.vs-claim .range{margin-top:8px;font-size:15px;color:rgba(255,255,255,.82);max-width:46ch}
+.vs-gap{background:var(--mintink);color:#fff;padding:12px 20px;font:700 17px "Space Grotesk",sans-serif}
+.vs-gap:empty{display:none}
+.mid.sm{font-size:clamp(26px,3vw,34px)}
 .warnline{color:var(--warn);font-weight:600}
 .guar{border:2px solid var(--ink);background:var(--mint);color:var(--mintink);border-radius:12px;padding:16px 18px;margin-bottom:16px;max-width:52ch}
 .guar b{display:block;font:700 18px "Space Grotesk",sans-serif;margin-bottom:4px}.guar p{margin:0 0 12px;font-size:15px}
@@ -107,8 +116,12 @@ a{color:inherit}button,select,input,textarea{font:inherit}
     <dl class="facts" id="facts"></dl>
   </div>
   <div class="right" aria-live="polite">
-    <div><div class="kicker">What the insurer will likely offer (17c formula)</div><div class="big" id="offer"></div><div class="math" id="math"></div></div>
-    <div><div class="kicker">Your car's pre-accident market value</div><div class="mid" id="value"></div><div class="math" id="vnote"></div></div>
+    <div class="vs">
+      <div class="vs-off"><div class="kicker">What the insurer will likely offer (17c formula)</div><div class="mid" id="offer"></div><div class="math" id="math"></div></div>
+      <div class="vs-claim"><div class="kicker">What you can likely claim</div><div class="big" id="claim"></div><div class="range" id="crange"></div></div>
+      <div class="vs-gap" id="cgap"></div>
+    </div>
+    <div><div class="kicker">Your car's pre-accident market value</div><div class="mid sm" id="value"></div><div class="math" id="vnote"></div></div>
   </div>
 </section>
 
@@ -320,7 +333,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
   <p class="hint" style="margin-top:16px">For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence. <a href="/support?topic=appraisal">Ask us for an appraiser referral</a>.</p>
 </div></section>
 <div class="nextbar" data-tab="summary"><span></span><a class="cta" href="#value" data-go="value">Next: Market value →</a></div>
-<footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The likely claim range is an estimate based on typical resale losses, not a promise of payment. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
 </main>
 
 <script src="letters.js"></script>
@@ -359,6 +372,9 @@ const SAMPLE = {orderId:'cs_test_sample', vehicle:{year:2022,make:'Toyota',model
     {heading:'2022 Toyota Camry SE',price:24700,miles:29400,location:'Arlington, TX',url:null}]},
   value:24990, valueSource:'market', formula17c:{base:2499,damageMultiplier:0.5,mileageMultiplier:0.8,offer:1000,capped:false}};
 
+const MLOSS = { severe: [0.20, 0.25], major: [0.15, 0.20], moderate: [0.10, 0.15], minor: [0.05, 0.10], none: [0.02, 0.05] };
+function claimEst(value, damage, state){ const [lo, hi] = MLOSS[damage] || MLOSS.none, cap = state === 'Michigan' ? 3000 : Infinity, r = n => Math.min(cap, Math.round(n / 50) * 50);
+  return { low: r(value * lo), high: r(value * hi), mid: r(value * (lo + hi) / 2), pctLow: lo, pctHigh: hi, capped: cap !== Infinity && value * hi > cap }; }
 function show(id){ for (const s of ['loading','failed','report']) $('#'+s).hidden = s !== id; }
 function fail(title, msg, retry){ $('#ft').textContent = title; $('#fm').textContent = msg; $('#retry').hidden = !retry; show('failed'); }
 
@@ -398,6 +414,10 @@ function render(d){
   const f = d.formula17c;
   $('#offer').textContent = f ? usd(f.offer) : '—';
   $('#math').textContent = f ? `${usd(d.value)} × 10% cap = ${usd(f.base)}, × ${f.damageMultiplier.toFixed(2)} damage × ${f.mileageMultiplier.toFixed(2)} mileage${f.capped ? ', limited to $3,000 in Michigan' : ''}.` : 'We need your car’s value to run this.';
+  const cl = d.claim || (d.value ? claimEst(d.value, d.damage.key, d.state) : null);
+  $('#claim').textContent = cl ? 'About ' + usd(cl.mid) : '—';
+  $('#crange').textContent = cl ? `Likely range ${usd(cl.low)} to ${usd(cl.high)}: the ${Math.round(cl.pctLow * 100)}–${Math.round(cl.pctHigh * 100)}% of value that a reported accident at this damage level typically takes off resale${cl.capped ? ', limited to $3,000 in Michigan' : ''}. Back it with the comparable listings below or a certified appraisal.` : 'We need your car’s value to estimate this.';
+  $('#cgap').textContent = cl && f && cl.mid > f.offer ? `That’s about ${usd(cl.mid - f.offer)} more than the 17c offer. Don’t accept 17c as the final number.` : '';
   $('#value').textContent = usd(d.value);
   const note = $('#vnote');
   if (d.valueSource === 'market') { note.textContent = `Median asking price of ${d.market.found} comparable${d.market.cleanTitle === false ? '' : ' clean-title'} listings within ${d.market.radius} miles.`; note.className = 'math'; }
@@ -418,9 +438,11 @@ function render(d){
     const t4 = document.createElement('td'); t4.className = 'n'; t4.textContent = usd(c.price);
     tr.append(t1, t2, t3, t4); tb.append(tr);
   }
-  $('#dhint').textContent = f ? `The insurer's 17c math gives ${usd(f.offer)}, so treat that as your floor, not your ask. Appraisers often find a larger loss than 17c, and the amount you claim is your decision. For a figure backed by an expert, get a certified appraisal.` : 'The amount you claim is your decision.';
+  R.claim = cl;
+  $('#dhint').textContent = f ? `The insurer's 17c math gives ${usd(f.offer)}, so treat that as your floor, not your ask.${cl ? ' We pre-filled about ' + usd(cl.mid) + ', the middle of the likely range.' : ''} Appraisers often find a larger loss than 17c, and the amount you claim is your decision. For a figure backed by an expert, get a certified appraisal.` : 'The amount you claim is your decision.';
   restore();
   if (!$('#vin').value && v.vin) $('#vin').value = v.vin;
+  if (!$('#demand').value && cl && cl.mid) $('#demand').value = cl.mid.toLocaleString('en-US');
   runEstimate(false); renderTrack(); update();
   const g = d.guarantee;
   $('#guar').hidden = !(g && g.eligible) || demo;

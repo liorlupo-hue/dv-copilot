@@ -27,6 +27,15 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-heigh
 a{color:inherit}button,select,input{font:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vs{display:grid;border-radius:16px;overflow:hidden}
+.vs-off{background:rgba(255,255,255,.55);padding:16px 18px}
+.vs .mid{font:700 clamp(30px,4vw,42px)/1 "Space Grotesk",sans-serif;white-space:nowrap;margin-top:6px;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:color-mix(in srgb,var(--warn) 80%,transparent);opacity:.8}
+.vs-off .math{margin-top:6px}
+.vs-claim{background:var(--ink);color:#fff;padding:18px 18px 16px}
+.vs-claim .kicker{color:var(--mint)}.vs-claim .big{color:#fff;margin-top:6px;font-size:clamp(40px,6vw,76px)}
+.vs-claim .range{margin-top:8px;font-size:15px;color:rgba(255,255,255,.82)}
+.vs-gap{background:var(--mintink);color:#fff;padding:12px 18px;font:700 17px "Space Grotesk",sans-serif}
+.vs-gap:empty{display:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I claim diminished value in my state?","acceptedAnswer":{"@type":"Answer","text":"If the other driver was at fault, usually yes. Nebraska is the exception. Michigan limits these claims to $3,000, Massachusetts courts have ruled against them, and New York appeals courts generally don't award lost value after a full repair. Georgia also lets you claim from your own insurer."}},{"@type":"Question","name":"What is the 17c formula?","acceptedAnswer":{"@type":"Answer","text":"A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage."}}]}</script>
 </head>
@@ -84,9 +93,11 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
     </form>
   </section>
   <section class="right" aria-live="polite" aria-labelledby="k">
-    <div class="kicker" id="k">What the insurer will likely offer, using the 17c formula</div>
-    <div class="big" id="offer">$0</div>
-    <div class="math" id="math"></div>
+    <div class="vs">
+      <div class="vs-off"><div class="kicker" id="k">What the insurer will likely offer (17c formula)</div><div class="mid" id="offer">$0</div><div class="math" id="math"></div></div>
+      <div class="vs-claim"><div class="kicker">What you can likely claim</div><div class="big" id="claim">$0</div><div class="range" id="crange"></div></div>
+      <div class="vs-gap" id="cgap"></div>
+    </div>
     <div class="verdict" id="verdict"></div>
     <ul class="why">
       <li>17c caps your loss at 10% of the car's value before anything else is applied.</li>
@@ -232,7 +243,7 @@ dialog{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 24px
     <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Complete guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers/">Guides by insurer</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li><li><a href="/diminished-value/">All states</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="#check">Free check</a></li><li><a href="/report.html?demo=1">Sample case file</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
-  <p class="legal">DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The 17c estimate shows how many insurers calculate diminished value; your actual loss and your insurer's offer may differ. Laws change. Check your state's rules and deadlines before you file.</p>
+  <p class="legal">DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The 17c estimate shows how many insurers calculate diminished value. The likely claim range is an estimate based on typical resale losses for each damage level, not a promise of what you’ll be paid; your actual loss and your insurer’s offer may differ. Laws change. Check your state's rules and deadlines before you file.</p>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dh">
@@ -286,6 +297,12 @@ function calc(){
   const state = st.value, fault = $('#fault').value;
   if (state === 'Michigan') offer = Math.min(offer, 3000);
   $('#offer').textContent = usd(offer);
+  const [lo, hi] = ({ '1': [.20, .25], '0.75': [.15, .20], '0.5': [.10, .15], '0.25': [.05, .10], '0': [.02, .05] })[String(d)] || [.02, .05];
+  const cap = state === 'Michigan' ? 3000 : Infinity, rr = n => Math.min(cap, Math.round(n / 50) * 50);
+  const cMid = rr(value * (lo + hi) / 2);
+  $('#claim').textContent = value ? 'About ' + usd(cMid) : '$0';
+  $('#crange').textContent = value ? `Likely range ${usd(rr(value * lo))} to ${usd(rr(value * hi))}, the ${Math.round(lo * 100)}–${Math.round(hi * 100)}% a reported accident at this damage level typically takes off resale. Your $49 case file backs it with real listings.` : 'Enter your car’s value to see it.';
+  $('#cgap').textContent = value && cMid > offer ? `About ${usd(cMid - offer)} more than the 17c offer.` : '';
   $('#math').textContent = `${usd(value)} × 10% cap × ${d.toFixed(2)} damage × ${m.toFixed(2)} mileage${state === 'Michigan' && value * 0.1 * d * m > 3000 ? ', limited to $3,000' : ''}`;
   const [h, t] = verdict(state, fault);
   const v = $('#verdict'); v.textContent = '';

@@ -250,3 +250,10 @@ test('report: emails the owner once per sale', async () => {
   assert.match(sent[0].subject, /New sale: \$49\.00 .*2022 Toyota Camry.*\[TEST\]/); assert.match(sent[0].text, /a@b\.co/);
   delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
 });
+
+test('claim estimate: market-loss range by damage level, Michigan cap', () => {
+  assert.deepEqual(dv.claimEstimate(32000, 'moderate', 'Texas'), { low: 3200, high: 4800, mid: 4000, pctLow: 0.10, pctHigh: 0.15, capped: false });
+  const mi = dv.claimEstimate(60000, 'severe', 'Michigan');
+  assert.equal(mi.high, 3000); assert.equal(mi.capped, true);
+  assert.ok(dv.claimEstimate(25000, 'minor', 'Florida').mid > dv.formula17c(25000, 'minor', 28000, 'Florida').offer);
+});

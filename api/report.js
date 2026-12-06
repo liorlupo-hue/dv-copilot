@@ -1,6 +1,6 @@
 // GET /api/report?session_id=cs_...  -> the paid report, after Stripe confirms payment.
 const Stripe = require('stripe');
-const { validateCase, eligibility, formula17c, DAMAGE } = require('../lib/dv');
+const { validateCase, eligibility, formula17c, claimEstimate, DAMAGE } = require('../lib/dv');
 const { findComps, MIN_COMPS } = require('../lib/marketcheck');
 const { send, mailer } = require('../lib/mail');
 
@@ -77,6 +77,7 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
       // Money-back guarantee: fewer than MIN_COMPS comparable listings means a full refund (see /api/refund).
       guarantee: { minComps: MIN_COMPS, eligible: !enough },
       formula17c: value ? formula17c(value, c.damage, c.miles, c.state) : null,
+      claim: value ? claimEstimate(value, c.damage, c.state) : null,
       generatedAt: new Date().toISOString(),
     });
   };
