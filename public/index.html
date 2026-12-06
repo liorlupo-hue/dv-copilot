@@ -470,5 +470,6 @@ $('#wf').addEventListener('submit', async e => {
 (function(){ const r = document.getElementById('rev'), k = document.getElementById('sellx'), t = document.getElementById('tot'); if (!r || !t) return;
   const upd = () => { t.querySelector('b').textContent = '$' + (49 + (r.checked ? 24 : 0) + (k && k.checked ? 19 : 0)); }; r.addEventListener('change', upd); if (k) k.addEventListener('change', upd); upd(); })();
 </script>
+<script src="/chat.js" defer></script>
 </body>
 </html>

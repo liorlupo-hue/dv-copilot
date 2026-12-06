@@ -72,6 +72,7 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
 </div></section>
 </main>
 {foot}
+<script src="/chat.js" defer></script>
 </body>
 </html>
 '''
