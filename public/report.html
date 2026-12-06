@@ -69,7 +69,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 <nav class="tabbar" aria-label="Case file sections"><ol>
   <li><a href="#summary" data-go="summary" aria-current="page"><span>1</span>Summary</a></li>
   <li><a href="#value" data-go="value"><span>2</span>Market value</a></li>
-  <li><a href="#estimate" data-go="estimate"><span>3</span>Repair estimate</a></li>
+  <li><a href="#estimate" data-go="estimate"><span>3</span>Estimate &amp; photos</a></li>
   <li><a href="#letters" data-go="letters"><span>4</span>Letters</a></li>
   <li><a href="#court" data-go="court"><span>5</span>Track &amp; small claims</a></li>
 </ol></nav>
@@ -122,7 +122,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
   <p class="lead" id="clead"></p>
   <div class="scroll" id="compwrap"><table class="stack" id="comps"><thead><tr><th>Listing</th><th>Location</th><th class="n">Mileage</th><th class="n">Asking price</th></tr></thead><tbody></tbody></table></div>
 </div></section>
-<div class="nextbar" data-tab="value"><a class="cta ghost" href="#summary" data-go="summary">← Summary</a><a class="cta" href="#estimate" data-go="estimate">Next: Repair estimate →</a></div>
+<div class="nextbar" data-tab="value"><a class="cta ghost" href="#summary" data-go="summary">← Summary</a><a class="cta" href="#estimate" data-go="estimate">Next: Estimate &amp; photos →</a></div>
 
 <style>
 .est textarea{min-height:150px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
@@ -148,6 +148,25 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
     </div>
     <div class="estres" id="estRes" aria-live="polite"><h3>What we found</h3><p class="hint" style="font-size:15px">Paste your estimate and press Check estimate. Tip: in a PDF, select all the text and copy it.</p></div>
   </div>
+</div></section>
+<style>
+.photos .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:#fff}
+.photos .drop:hover,.photos .drop.over{border-color:var(--ink)}
+.photos .drop b{font-size:17px}.photos .drop span{color:var(--mut);font-size:14px}
+.photos input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px;padding:0;list-style:none}
+.pgrid li{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.pgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pgrid input{border:0;border-top:1px solid var(--line);border-radius:0;min-height:40px;font-size:13px;padding:8px 10px;width:100%}
+.pgrid button{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:999px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;cursor:pointer}
+</style>
+<section class="band sec photos" id="photosec" data-tab="estimate"><div class="wrap">
+  <h2>Photos of the damage (Exhibit B)</h2>
+  <p class="lead">Add photos from the accident scene, the body shop and the repaired car. They go into your PDF case file as Exhibit B. Add a short caption to each, like “Rear quarter panel before repair”. Photos stay on this device until you download or email the PDF.</p>
+  <label class="drop" id="pdrop" for="pfile"><b>Add photos</b><span>Tap to choose, or drag them here. Up to 12 photos.</span></label>
+  <input type="file" id="pfile" accept="image/*" multiple>
+  <p class="hint" id="pmsg" role="status"></p>
+  <ul class="pgrid" id="pgrid"></ul>
 </div></section>
 <div class="nextbar" data-tab="estimate"><a class="cta ghost" href="#value" data-go="value">← Market value</a><a class="cta" href="#letters" data-go="letters">Next: Letters →</a></div>
 
@@ -243,13 +262,13 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
       <div id="letter" role="tabpanel" aria-live="polite"></div>
       <div class="acts"><button class="cta" id="copy">Copy letter</button><button class="cta ghost" id="print">Print letter</button></div>
       <p class="hint" id="cmsg" role="status"></p>
-      <div class="pdfbox" id="pdfbox"><h3>Done filling in your details?</h3><p>Get the whole case file as one PDF: vehicle, market value, comparable listings, 17c math, estimate findings and your demand letter, ready to send.</p>
+      <div class="pdfbox" id="pdfbox"><h3>Done filling in your details?</h3><p>Get the whole case file as one PDF: vehicle, market value, comparable listings, 17c math, estimate findings, your photos and your demand letter, ready to send.</p>
         <div class="acts"><button class="cta" type="button" id="pdfMail">Email me my case file (PDF)</button><button class="cta ghost" type="button" id="pdfGet">Download PDF</button></div>
         <p class="hint" id="pdfMsg" role="status"></p></div>
     </div>
   </div>
 </div></section>
-<div class="nextbar" data-tab="letters" style="background:var(--soft);max-width:none;padding-inline:max(5vw,16px)"><a class="cta ghost" href="#estimate" data-go="estimate">← Repair estimate</a><a class="cta" href="#court" data-go="court">Next: Track &amp; small claims →</a></div>
+<div class="nextbar" data-tab="letters" style="background:var(--soft);max-width:none;padding-inline:max(5vw,16px)"><a class="cta ghost" href="#estimate" data-go="estimate">← Estimate &amp; photos</a><a class="cta" href="#court" data-go="court">Next: Track &amp; small claims →</a></div>
 
 <style>
 .kit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:24px}
@@ -559,6 +578,53 @@ $('#copy').addEventListener('click', async () => {
   catch (e) { $('#cmsg').textContent = 'Copy was blocked. Select the letter text and copy it.'; }
 });
 $('#print').addEventListener('click', () => { go('letters'); try { window.print(); } catch (e) { $('#cmsg').textContent = 'Printing isn’t available here. Copy the letter instead.'; } });
+// Damage photos: resized on the device and kept in IndexedDB, then placed in the PDF as Exhibit B.
+const PMAX = 12, PKEY = 'photos:' + (demo ? 'demo' : sid);
+let PHOTOS = [];
+function idb(){ return new Promise((ok, no) => { const r = indexedDB.open('dvc', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); }
+async function pstore(val){ try { const db = await idb(); await new Promise((ok, no) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(val, PKEY); t.oncomplete = ok; t.onerror = () => no(t.error); }); } catch (e) { $('#pmsg').textContent = 'Photos couldn’t be saved on this device; they’ll stay until you leave the page.'; } }
+async function pload(){ try { const db = await idb(); PHOTOS = await new Promise(ok => { const r = db.transaction('kv').objectStore('kv').get(PKEY); r.onsuccess = () => ok(r.result || []); r.onerror = () => ok([]); }); } catch (e) { PHOTOS = []; } prender(); }
+function shrink(file){
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, 1100 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok({ src: c.toDataURL('image/jpeg', 0.62), w: c.width, h: c.height, caption: '', date: file.lastModified ? new Date(file.lastModified).toISOString().slice(0, 10) : '' }); };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('not an image')); };
+    img.src = url;
+  });
+}
+async function padd(files){
+  const list = [...files].filter(f => /^image\//.test(f.type));
+  const room = PMAX - PHOTOS.length;
+  if (!list.length) { $('#pmsg').textContent = 'Choose image files (JPG, PNG or HEIC from an iPhone saved as JPG).'; return; }
+  if (room <= 0) { $('#pmsg').textContent = 'You already have ' + PMAX + ' photos. Remove one to add another.'; return; }
+  $('#pmsg').textContent = 'Adding photos…';
+  let bad = 0;
+  for (const f of list.slice(0, room)) { try { PHOTOS.push(await shrink(f)); } catch (e) { bad++; } }
+  await pstore(PHOTOS); prender();
+  $('#pmsg').textContent = (list.length > room ? 'Added ' + room + '; the limit is ' + PMAX + '. ' : '') + (bad ? bad + ' file(s) couldn’t be read; on iPhone, share them as JPG. ' : '') + PHOTOS.length + ' photo' + (PHOTOS.length === 1 ? '' : 's') + ' in your case file.';
+}
+function prender(){
+  const ul = $('#pgrid'); ul.textContent = '';
+  PHOTOS.forEach((p, i) => {
+    const li = document.createElement('li'), im = document.createElement('img'), cap = document.createElement('input'), x = document.createElement('button');
+    im.src = p.src; im.alt = p.caption || 'Damage photo ' + (i + 1);
+    cap.value = p.caption; cap.placeholder = 'Caption, e.g. Rear bumper before repair'; cap.maxLength = 120; cap.setAttribute('aria-label', 'Caption for photo ' + (i + 1));
+    cap.addEventListener('change', () => { p.caption = cap.value; pstore(PHOTOS); });
+    x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+    x.addEventListener('click', () => { PHOTOS.splice(i, 1); pstore(PHOTOS); prender(); $('#pmsg').textContent = 'Photo removed.'; });
+    li.append(im, cap, x); ul.append(li);
+  });
+}
+$('#pfile').addEventListener('change', e => { padd(e.target.files); e.target.value = ''; });
+const pdrop = $('#pdrop');
+pdrop.addEventListener('dragover', e => { e.preventDefault(); pdrop.classList.add('over'); });
+pdrop.addEventListener('dragleave', () => pdrop.classList.remove('over'));
+pdrop.addEventListener('drop', e => { e.preventDefault(); pdrop.classList.remove('over'); padd(e.dataTransfer.files); });
+pload();
+
 // PDF case file: built in the browser, then downloaded or emailed to the checkout address.
 let pdfLibs;
 function loadScript(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); }); }
@@ -568,7 +634,7 @@ async function makePdf(){
   const d = formData(), sc = SC[R.state], total = DVLetters.totalOf(d);
   let court = null;
   if (sc) { court = R.state + ' small claims limit: ' + usd(sc.limit) + '. ' + sc.note + ' Deadline to sue: ' + sc.years + ' years from the accident' + (d.accidentDate ? ' (' + d.accidentDate + ')' : '') + '.'; }
-  return DVPdf.build({ report: R, form: d, items: d.demand ? DVLetters.items(d) : [], total: d.demand ? total : 0, estimate: EST, letter: DVLetters.demand(d), court, link: demo ? null : location.href.split('#')[0] });
+  return DVPdf.build({ report: R, form: d, items: d.demand ? DVLetters.items(d) : [], total: d.demand ? total : 0, estimate: EST, photos: PHOTOS, letter: DVLetters.demand(d), court, link: demo ? null : location.href.split('#')[0] });
 }
 const pdfName = () => 'DV-case-file-' + String(R.orderId).slice(-8) + '.pdf';
 $('#pdfGet').addEventListener('click', async () => {
@@ -582,6 +648,7 @@ $('#pdfMail').addEventListener('click', async () => {
   try {
     const doc = await makePdf();
     const pdf = doc.output('datauristring').split(',')[1];
+    if (pdf.length > 4.2e6) { doc.save(pdfName()); m.textContent = 'With all your photos the PDF is too large to email, so it was downloaded instead. Remove a few photos to email it.'; b.disabled = false; return; }
     const r = await fetch('/api/email-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sid, pdf }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.sent) m.textContent = 'Sent to ' + j.to + '. Check your inbox (and spam folder) in a minute.';

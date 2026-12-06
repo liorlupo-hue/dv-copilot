@@ -85,6 +85,22 @@
       table(['Repair type', 'Lines from your estimate'], o.estimate.groups.map(g => [g.label + ' (' + g.lines.length + ')', g.lines.slice(0, 3).join('\n')]), { 0: { cellWidth: 160, fontStyle: 'bold' } });
     }
 
+    const photos = o.photos || [];
+    if (photos.length) {
+      h2('Photos of the damage (Exhibit B)');
+      const gap = 14, colW = (CW - gap) / 2, boxH = 190;
+      photos.forEach((ph, i) => {
+        const col = i % 2;
+        if (col === 0) need(boxH + 34);
+        const k = Math.min(colW / ph.w, boxH / ph.h), w = ph.w * k, h = ph.h * k, x = M + col * (colW + gap);
+        try { doc.addImage(ph.src, 'JPEG', x + (colW - w) / 2, y + (boxH - h) / 2, w, h); } catch (e) {}
+        doc.setDrawColor(220, 228, 225); doc.setLineWidth(0.6); doc.rect(x, y, colW, boxH);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor.apply(doc, MUT);
+        doc.text(doc.splitTextToSize(clean('B' + (i + 1) + '. ' + (ph.caption || 'Damage photo') + (ph.date ? ' (' + ph.date + ')' : '')), colW).slice(0, 2), x, y + boxH + 12);
+        if (col === 1 || i === photos.length - 1) y += boxH + 34;
+      });
+    }
+
     h2('Demand letter');
     para('Fill in anything in [brackets], sign it, and send it by certified mail or email with Exhibits A to D.', 10, { color: MUT });
     y += 6;
