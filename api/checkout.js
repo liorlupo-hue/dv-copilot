@@ -12,7 +12,7 @@ function makeHandler({ fetchImpl = fetch } = {}) {
 
     // Don't sell a report the driver can't use.
     const e = eligibility(c.state, c.fault);
-    if (e.status === 'no') return res.status(400).json({ error: `${e.title}. ${e.detail}` });
+    if (c.product === 'dv' && e.status === 'no') return res.status(400).json({ error: `${e.title}. ${e.detail}` });
 
     if (!paypal.configured()) return res.status(500).json({ error: 'Payments are not configured yet.' });
     const origin = (process.env.SITE_URL || `https://${req.headers.host}`).replace(/\/$/, '');

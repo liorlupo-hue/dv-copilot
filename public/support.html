@@ -93,7 +93,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
         <label for="co">Order number (optional)</label><input id="co" placeholder="Last 8 characters, e.g. 4f8a2c1d">
         <label for="ctp">Topic</label>
         <select id="ctp"><option>My value report didn’t open</option><option value="Certified appraiser referral">Certified appraiser referral</option><option>I lost my value report link</option><option>Payment or refund</option><option>Letters or tools</option><option>Something else</option></select>
-        <label for="cm">Message</label><textarea id="cm" required></textarea>
+        <div id="apf" hidden>
+          <label for="car">Your car (year, make, model)</label><input id="car" placeholder="2022 Toyota Camry">
+          <label for="cst">State</label><input id="cst" autocomplete="address-level1" placeholder="Texas">
+          <label for="cof">What the insurer offered so far (optional)</label><input id="cof" inputmode="numeric" placeholder="$1,200">
+          <label for="cph">Phone (optional)</label><input id="cph" type="tel" autocomplete="tel">
+          <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px"><input type="checkbox" id="ccon" style="width:20px;height:20px;min-height:0;flex:none;margin-top:2px"> <span>I agree that DV Copilot may share these details with a licensed diminished value appraiser in my state, who will contact me with a quote. Appraisers set their own fees.</span></label>
+        </div>
+        <label for="cm">Message</label><textarea id="cm"></textarea>
+        <input type="text" id="cweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button class="cta" type="submit">Send message</button>
         <p id="cmsg" role="status"></p>
       </form>
@@ -118,26 +126,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 
 <script>
 {
-// Set this to the inbox that should receive support messages.
-const SUPPORT_EMAIL = '';
 const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 if (q.get('order')) $('#co').value = q.get('order');
-if (q.get('topic') === 'appraisal') { $('#ctp').value = 'Certified appraiser referral'; $('#cm').placeholder = 'Your car (year, make, model), your state, and roughly what the insurer offered. We’ll connect you with a licensed diminished value appraiser.'; }
-if (!SUPPORT_EMAIL) $('#cintro').textContent = 'Fastest way to reach us: reply to the email with your PDF value report, or write to us through your PayPal receipt. You can also write your message here and send it from your email app.';
+const apUpd = () => { const on = $('#ctp').value === 'Certified appraiser referral'; $('#apf').hidden = !on; $('#cm').required = !on;
+  $('#cm').placeholder = on ? 'Anything else the appraiser should know (optional)' : ''; $('#ce').previousElementSibling.textContent = on ? 'Your email' : 'Email you paid with'; };
+$('#ctp').addEventListener('change', apUpd);
+if (q.get('topic') === 'appraisal') { $('#ctp').value = 'Certified appraiser referral'; }
+apUpd();
+if (q.get('car')) $('#car').value = q.get('car').slice(0, 80);
+if (q.get('state')) $('#cst').value = q.get('state').slice(0, 30);
 
-$('#cf').addEventListener('submit', e => {
+$('#cf').addEventListener('submit', async e => {
   e.preventDefault();
-  const body = [`Name: ${$('#cn').value}`, `Email: ${$('#ce').value}`, `Order: ${$('#co').value || 'not given'}`, `Topic: ${$('#ctp').value}`, '', $('#cm').value, '', '---', `Page: ${location.href}`, `Browser: ${navigator.userAgent}`].join('\n');
-  const subject = 'DV Copilot support: ' + $('#ctp').value;
-  if (SUPPORT_EMAIL) {
-    location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    $('#cmsg').textContent = 'Your email app should open with the message ready. Press send there.';
-  } else {
-    navigator.clipboard?.writeText(subject + '\n\n' + body).then(
-      () => { $('#cmsg').textContent = 'Message copied. Paste it into a reply to the email with your PDF value report.'; },
-      () => { $('#cmsg').textContent = 'Reply to the email with your PDF value report and paste your message there.'; });
-  }
+  const btn = $('#cf button[type=submit]'), msg = $('#cmsg');
+  const data = { name: $('#cn').value, email: $('#ce').value, order: $('#co').value, topic: $('#ctp').value, message: $('#cm').value,
+    car: $('#car').value, state: $('#cst').value, offer: $('#cof').value, phone: $('#cph').value, consent: $('#ccon').checked, website: $('#cweb').value };
+  btn.disabled = true; msg.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { msg.textContent = data.topic === 'Certified appraiser referral' ? 'Thanks. We’ll connect you with an appraiser and email you within one business day.' : 'Thanks, your message was sent. We usually reply within one business day.'; $('#cf').reset(); apUpd(); }
+    else msg.textContent = j.error || 'We couldn’t send your message. Try again in a few minutes.';
+  } catch (err) { msg.textContent = 'Connection problem. Try again.'; }
+  btn.disabled = false;
 });
 
 $('#run').addEventListener('click', async () => {

@@ -36,6 +36,9 @@ a{color:inherit}button,select,input{font:inherit}
 .vs-claim .range{margin-top:8px;font-size:15px;color:rgba(255,255,255,.82)}
 .vs-gap{background:var(--mintink);color:#fff;padding:12px 18px;font:700 17px "Space Grotesk",sans-serif}
 .vs-gap:empty{display:none}
+.addon{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 6px;cursor:pointer;font-size:15px;line-height:1.4}
+.addon input{width:22px;height:22px;min-height:0;padding:0;border:0;background:none;box-shadow:none;margin-top:2px;flex:none;accent-color:#0b0c0c;appearance:auto}.addon:has(input:checked){border-color:var(--ink);background:var(--soft,#f4f6f5)}
+.total{margin:6px 0 0;font-size:16px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I claim diminished value in my state?","acceptedAnswer":{"@type":"Answer","text":"If the other driver was at fault, usually yes. Nebraska is the exception. Michigan limits these claims to $3,000, Massachusetts courts have ruled against them, and New York appeals courts generally don't award lost value after a full repair. Georgia also lets you claim from your own insurer."}},{"@type":"Question","name":"What is the 17c formula?","acceptedAnswer":{"@type":"Answer","text":"A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage."}}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -267,6 +270,8 @@ dialog{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 24px
       <div><label for="tr">Trim (optional)</label><input id="tr" placeholder="SE"></div>
       <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
     </div>
+    <label class="addon"><input type="checkbox" id="rev"> <span><b>Add an expert letter review: +$24</b><br>We read your finished demand letter and value report and email you suggested fixes within 2 business days.</span></label>
+    <p class="total" id="tot">Total: <b>$49</b></p>
     <p class="guarline"><b>Money-back guarantee:</b> if we can’t find at least 5 comparable cars for sale near you, you get your $49 back.</p>
     <div class="row"><button class="cta" type="submit" id="pay" data-method="card" style="white-space:nowrap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pay by card</button><button class="cta ghost" type="submit" id="payPP" data-method="paypal" style="white-space:nowrap">Pay with PayPal</button><button class="cta ghost" type="button" id="cl">Close</button><div class="hint" style="flex-basis:100%;margin:2px 0 0;font-size:13px">Card payments are processed securely by PayPal. No PayPal account needed.</div><div id="msg" role="status" style="flex-basis:100%;margin-top:4px"></div></div>
   </form>
@@ -428,7 +433,7 @@ $('#wf').addEventListener('submit', async e => {
   if (!YEARS.includes($('#yr').value.trim())) { $('#yr').setCustomValidity('Choose a model year from the list.'); $('#yr').reportValidity(); return; }
   const body = { vin: $('#vinI').value.trim(), year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
-    miles: String(num($('#mi').value)), value: String(num($('#val').value)), method };
+    miles: String(num($('#mi').value)), value: String(num($('#val').value)), method, review: $('#rev').checked };
   const v = verdict(body.state, body.fault);
   if (body.fault === 'me' || body.state === 'Nebraska') { msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
   btn.disabled = btn2.disabled = true; msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
@@ -441,6 +446,10 @@ $('#wf').addEventListener('submit', async e => {
   btn.disabled = btn2.disabled = false;
 });
 }
+</script>
+<script>
+(function(){ const r = document.getElementById('rev'), t = document.getElementById('tot'); if (!r || !t) return;
+  const upd = () => { t.querySelector('b').textContent = r.checked ? '$73' : '$49'; }; r.addEventListener('change', upd); upd(); })();
 </script>
 </body>
 </html>

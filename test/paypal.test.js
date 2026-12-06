@@ -129,3 +129,42 @@ test('indexnow: submits the sitemap URLs with the key', async () => {
   const r = res(); await makeHandler({ fetchImpl })({}, r);
   assert.equal(r.code, 200); assert.equal(r.body.submitted, 2); assert.equal(sent.host, 'dvcopilot.example'); assert.match(sent.keyLocation, /\/[0-9a-f]{32}\.txt$/);
 });
+
+test('review add-on: $73 order, and only paid reviews reach the owner', async () => {
+  paypal._reset();
+  let f = fake(); await makeCheckout({ fetchImpl: f.fetchImpl })({ method: 'POST', body: { ...CASE, review: true }, headers: {} }, res());
+  const body = JSON.parse(f.calls.find(c => c[1].endsWith('/v2/checkout/orders'))[2]);
+  assert.equal(body.purchase_units[0].amount.value, '73.00'); assert.match(body.purchase_units[0].description, /expert letter review/);
+  assert.equal(paypal.decodeCase(body.purchase_units[0].reference_id).value.review, true);
+  process.env.SMTP_USER = 'me@gmail.com'; process.env.SMTP_PASS = 'x';
+  const pdf = Buffer.from('%PDF-1.3\n' + 'x'.repeat(200)).toString('base64'); const sent = [];
+  let r = res(); await makeEmail({ fetchImpl: fake({ status: 'COMPLETED' }).fetchImpl, sendImpl: async m => sent.push(m) })({ method: 'POST', body: { order_id: ID, pdf, mode: 'review' } }, r);
+  assert.equal(r.code, 403); assert.equal(sent.length, 0);
+  // An order that included the review
+  const withReview = fake({ status: 'COMPLETED' });
+  const orig = withReview.fetchImpl;
+  const fetchImpl = async (u, o) => { const x = await orig(u, o); if (String(u).includes('/v2/checkout/orders/')) { const j = await x.json(); j.purchase_units[0].reference_id = paypal.encodeCase(dv.validateCase({ ...CASE, review: true }).value); return { ...x, json: async () => j }; } return x; };
+  r = res(); await makeEmail({ fetchImpl, sendImpl: async m => sent.push(m) })({ method: 'POST', body: { order_id: ID, pdf, mode: 'review', note: 'please check' } }, r);
+  assert.equal(r.code, 200); assert.equal(sent[0].to, 'lior.lupo@gmail.com'); assert.equal(sent[0].replyTo, 'buyer@x.com'); assert.match(sent[0].text, /please check/);
+  delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
+});
+
+test('total loss orders: offer required, no fault gate', () => {
+  assert.match(dv.validateCase({ ...CASE, product: 'tl', fault: '', damage: '' }).error, /total loss offer/);
+  const v = dv.validateCase({ ...CASE, product: 'tl', fault: '', damage: '', offer: '21,500' }).value;
+  assert.equal(v.offer, 21500); assert.equal(v.fault, 'no');
+  assert.equal(paypal.decodeCase(paypal.encodeCase(v)).value.product, 'tl');
+  assert.equal(paypal.decodeCase('v1|2022|Toyota|Camry|SE|75201|' + dv.STATES.indexOf('Texas') + '|no|moderate|28000|32000|').value.product, 'dv');
+});
+
+test('contact: appraiser referral needs consent, emails owner with reply-to, traps bots', async () => {
+  const { makeHandler } = require('../api/contact');
+  process.env.SMTP_USER = 'me@gmail.com'; process.env.SMTP_PASS = 'x'; const sent = [];
+  const h = makeHandler({ sendImpl: async m => sent.push(m) });
+  const base = { name: 'Pat', email: 'pat@x.com', topic: 'Certified appraiser referral', car: '2022 Camry', state: 'Texas' };
+  let r = res(); await h({ method: 'POST', body: base, headers: {} }, r); assert.equal(r.code, 400);
+  r = res(); await h({ method: 'POST', body: { ...base, consent: true }, headers: {} }, r); assert.equal(r.code, 200);
+  assert.equal(sent[0].replyTo, 'pat@x.com'); assert.match(sent[0].subject, /Appraiser referral: 2022 Camry, Texas/);
+  r = res(); await h({ method: 'POST', body: { ...base, consent: true, website: 'spam' }, headers: {} }, r); assert.equal(sent.length, 1);
+  delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
+});

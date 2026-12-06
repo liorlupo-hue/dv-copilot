@@ -278,7 +278,15 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
       <p class="hint" id="cmsg" role="status"></p>
       <div class="pdfbox" id="pdfbox"><h3>Done filling in your details?</h3><p>Get the whole value report as one PDF: vehicle, market value, comparable listings, 17c math, estimate findings, your photos and your demand letter, ready to send.</p>
         <div class="acts"><button class="cta" type="button" id="pdfMail">Email me my value report (PDF)</button><button class="cta ghost" type="button" id="pdfGet">Download PDF</button></div>
-        <p class="hint" id="pdfMsg" role="status"></p></div>
+        <p class="hint" id="pdfMsg" role="status"></p>
+        <div id="revbox" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+          <h3>Your expert letter review</h3>
+          <p>You added the expert review. When your letter is ready, send it here. We’ll email suggested fixes to your PayPal email within 2 business days.</p>
+          <label for="revNote" class="lbl">Anything we should know? (optional)</label>
+          <textarea id="revNote" rows="3" maxlength="2000" placeholder="e.g. The adjuster already offered $900 and said 17c is their policy."></textarea>
+          <div class="acts"><button class="cta" type="button" id="revSend">Send my letter for review</button></div>
+          <p class="hint" id="revMsg" role="status"></p>
+        </div></div>
     </div>
   </div>
 </div></section>
@@ -348,6 +356,18 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
       <p class="hint" style="margin-top:10px">Structural repairs (frame, welding, cut panels, airbags) cut resale value the most. <a href="#estimate" data-go="estimate">Add your photos and check your estimate</a>.</p></div>
   </div>
 </div></section>
+<style>
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.pcard h3{margin:0;font-size:18px}.pcard p{margin:0;color:var(--mut);font-size:15px}.pcard a.cta{align-self:flex-start;margin-top:auto}
+.pdisc{font-size:12px;color:var(--mut);margin-top:10px}
+</style>
+<section class="band sec" id="partnersec" data-tab="summary" hidden><div class="wrap">
+  <h2>Helpful next steps</h2>
+  <p class="lead">Optional tools other drivers use after an accident.</p>
+  <div class="partners" id="partners"></div>
+  <p class="pdisc" id="pdisc" hidden>Some of these are partner links: if you buy through them, DV Copilot may earn a commission at no extra cost to you. It doesn’t change your report.</p>
+</div></section>
 <section class="band sec next" data-tab="summary"><div class="wrap">
   <h2>Your path, step by step</h2>
   <p class="lead">Work through the tabs in order. Everything you type is saved on this device, so you can stop and come back.</p>
@@ -357,12 +377,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
     <li><a href="#letters" data-go="letters"><b>Send the demand letter</b><small>Fill in the claim details once. Then reply to a low offer, or send a final notice.</small></a></li>
     <li><a href="#court" data-go="court"><b>Track it, and go to court if needed</b><small>Your progress, a 30-day reminder, and a small claims kit with a court script.</small></a></li>
   </ol>
-  <p class="hint" style="margin-top:16px">For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence. <a href="/support?topic=appraisal">Ask us for an appraiser referral</a>.</p>
+  <p class="hint" style="margin-top:16px">For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence. <a href="/support?topic=appraisal" id="apLink">Ask us for an appraiser referral</a>.</p>
 </div></section>
 <div class="nextbar" data-tab="summary"><span></span><a class="cta" href="#value" data-go="value">Next: Market value →</a></div>
 <footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The likely claim range is an estimate based on typical resale losses, not a promise of payment. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
 </main>
 
+<script src="partners.js"></script>
 <script src="letters.js"></script>
 <script src="estimate.js"></script>
 <script>
@@ -425,6 +446,21 @@ function renderLoss(d, cl, f, elig){
   for (const [k, t, desc] of SEV) { const li = document.createElement('li'); if (k === d.damage.key) { li.className = 'on'; li.setAttribute('aria-current', 'true'); }
     const i = document.createElement('i'); const dv = document.createElement('div'); const b = document.createElement('b'); b.textContent = t + (k === d.damage.key ? ' (your car)' : ''); dv.append(b, document.createTextNode(desc)); li.append(i, dv); ol.append(li); }
 }
+function renderPartners(){
+  const P = window.DV_PARTNERS; if (!P) return;
+  const box = $('#partners'); box.textContent = ''; let aff = false;
+  const groups = [['history', 'Vehicle history report'], ['insurance', 'Compare car insurance']];
+  for (const [k, title] of groups) for (const p of (P[k] || []).slice(0, k === 'history' ? 2 : 1)) {
+    if (!/^https:\/\//.test(p.url || '')) continue;
+    const c = document.createElement('div'); c.className = 'pcard';
+    const h = document.createElement('h3'); h.textContent = title + ': ' + p.name;
+    const t = document.createElement('p'); t.textContent = p.text || '';
+    const a = document.createElement('a'); a.className = 'cta ghost'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener' + (p.affiliate ? ' sponsored' : ''); a.textContent = 'Open ' + p.name;
+    c.append(h, t, a); box.append(c); if (p.affiliate) aff = true;
+  }
+  $('#partnersec').dataset.ready = box.children.length ? '1' : '';
+  $('#pdisc').hidden = !aff;
+}
 function show(id){ for (const s of ['loading','failed','report']) $('#'+s).hidden = s !== id; }
 function fail(title, msg, retry){ $('#ft').textContent = title; $('#fm').textContent = msg; $('#retry').hidden = !retry; show('failed'); }
 
@@ -449,6 +485,9 @@ $('#retry').addEventListener('click', load);
 
 function render(d){
   R = d; show('report');
+  $('#revbox').hidden = !(d.review || demo);
+  renderPartners();
+  try { $('#apLink').href = '/support?' + new URLSearchParams({ topic: 'appraisal', order: String(d.orderId || '').slice(-8), car: [d.vehicle.year, d.vehicle.make, d.vehicle.model].join(' '), state: d.state }); } catch (e) {}
   const v = d.vehicle;
   $('#ord').textContent = 'Order ' + String(d.orderId).slice(-8);
   $('#ord2').textContent = String(d.orderId).slice(-8);
@@ -731,6 +770,19 @@ $('#pdfMail').addEventListener('click', async () => {
     if (r.ok && j.sent) m.textContent = 'Sent to ' + j.to + '. Check your inbox (and spam folder) in a minute.';
     else { m.textContent = (j.error || 'We couldn’t send it.') + (j.fallback ? ' Downloading it now.' : ''); if (j.fallback) doc.save(pdfName()); }
   } catch (e) { m.textContent = 'Connection problem. Use Download PDF instead.'; }
+  b.disabled = false;
+});
+$('#revSend').addEventListener('click', async () => {
+  const b = $('#revSend'), m = $('#revMsg');
+  if (demo) { m.textContent = 'In a real order with the review add-on, this sends your PDF to our reviewer.'; return; }
+  b.disabled = true; m.textContent = 'Creating your PDF and sending it…';
+  try {
+    const pdf = (await makePdf()).output('datauristring').split(',')[1];
+    if (pdf.length > 4.2e6) { m.textContent = 'With all your photos the PDF is too large. Remove a few photos and try again.'; b.disabled = false; return; }
+    const r = await fetch('/api/email-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: sid, pdf, mode: 'review', note: $('#revNote').value }) });
+    const j = await r.json().catch(() => ({}));
+    m.textContent = r.ok ? 'Sent. We’ll reply to your PayPal email within 2 business days.' : (j.error || 'We couldn’t send it. Try again in a few minutes.');
+  } catch (e) { m.textContent = 'Connection problem. Try again.'; }
   b.disabled = false;
 });
 // Tabs: one task per tab, with the URL hash so Back and shared links work.

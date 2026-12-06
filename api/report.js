@@ -12,8 +12,10 @@ async function notifyOwner(order, capture, c, sendImpl) {
   const site = process.env.SITE_URL || 'https://dv-copilot.vercel.app';
   try {
     await sendImpl({ to: process.env.OWNER_EMAIL || 'lior.lupo@gmail.com',
-      subject: 'New sale: ' + amount + ' DV value report (' + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (test ? ' [TEST]' : ''),
-      text: ['A customer just paid for a value report.', '',
+      subject: 'New sale: ' + amount + (c.product === 'tl' ? ' total loss report (' : ' DV value report (') + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (test ? ' [TEST]' : ''),
+      text: ['A customer just paid for a ' + (c.product === 'tl' ? 'total loss report.' : 'value report.'), '',
+        ...(c.review ? ['*** EXPERT REVIEW ADD-ON PAID: the customer will send their letter for review. Reply within 2 business days. ***', ''] : []),
+        ...(c.product === 'tl' && c.offer ? ['Insurer total loss offer: $' + Number(c.offer).toLocaleString('en-US'), ''] : []),
         'Amount: ' + amount + (test ? ' (PayPal sandbox)' : ''),
         'Customer email: ' + (paypal.payerEmail(order) || 'not given'),
         'Car: ' + [c.year, c.make, c.model, c.trim].filter(Boolean).join(' ') + ', ' + Number(c.miles).toLocaleString('en-US') + ' miles',
@@ -72,6 +74,7 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
       guarantee: { minComps: MIN_COMPS, eligible: !enough },
       formula17c: value ? formula17c(value, c.damage, c.miles, c.state) : null,
       claim: value ? claimEstimate(value, c.damage, c.state) : null,
+      product: c.product, review: c.review, offer: c.offer || null,
       generatedAt: new Date().toISOString(),
     });
   };
