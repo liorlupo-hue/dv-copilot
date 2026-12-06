@@ -7,6 +7,9 @@
 <meta name="description" content="Not at fault in a car accident? Check what the other driver's insurer will likely offer for your car's lost value, and why it's usually too low.">
 <meta name="google-site-verification" content="H-gofzUVbcUS3KZQArH-TD5BoYG3ZAXN8LUlvadk6CM">
 <link rel="canonical" href="https://dv-copilot.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://dv-copilot.vercel.app/">
+<link rel="alternate" hreflang="es" href="https://dv-copilot.vercel.app/es/">
+<link rel="alternate" hreflang="x-default" href="https://dv-copilot.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:title" content="DV Copilot: what the insurer owes you for your car's lost value"><meta property="og:description" content="Not at fault in a car accident? Check what the other driver's insurer will likely offer for your car's lost value, free."><meta property="og:url" content="https://dv-copilot.vercel.app/"><meta property="og:site_name" content="DV Copilot">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +50,7 @@ a{color:inherit}button,select,input{font:inherit}
 
 <header class="top">
   <a class="logo" href="/"><i>DV</i>DV Copilot</a>
-  <nav><a href="/diminished-value-guide">Guide</a><a href="/diminished-value/" class="keep">By state</a><a href="/insurers/">Insurers</a><a href="/total-loss-calculator">Total loss</a><a href="#pricing">Pricing</a><a href="/support">Help</a><a class="pill" href="#check">Free check</a></nav>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/diminished-value/" class="keep">By state</a><a href="/insurers/">Insurers</a><a href="/total-loss-calculator">Total loss</a><a href="#pricing">Pricing</a><a href="/support">Help</a><a href="/es/" lang="es">Español</a><a class="pill" href="#check">Free check</a></nav>
 </header>
 
 <style>
@@ -336,6 +339,8 @@ calc();
 
 const dlg = $('#dlg');
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
+// Links from other pages (e.g. the Spanish page) can open checkout directly with ?buy=1.
+if (new URLSearchParams(location.search).get('buy') === '1') setTimeout(() => { try { dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
 $('#cl').addEventListener('click', () => dlg.close());
 const DMG = {'1':'severe','0.75':'major','0.5':'moderate','0.25':'minor','0':'none'};
 
