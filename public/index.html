@@ -266,15 +266,16 @@ input.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15
   <h3 id="dh">Your full value report, $49</h3>
   <p>A few details about the car so we can find listings like it. You'll pay securely with PayPal, by card or PayPal account, then land on your value report.</p>
   <form id="wf" novalidate>
+    <p class="reqnote"><span class="req" aria-hidden="true">*</span> Required</p>
     <div class="vinrow"><label for="vinI">VIN <span class="opt">(optional, fills in the car for you)</span></label>
       <div class="vinbox"><input id="vinI" maxlength="17" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="On your registration or insurance card"><button type="button" class="cta ghost" id="vinGo">Look up</button></div>
       <div class="hint" id="vinH"></div></div>
     <div class="g2">
-      <div class="combo" data-combo="yr"><label for="yr">Model year</label><input id="yr" required placeholder="Select year" inputmode="numeric" maxlength="4" autocomplete="off"></div>
-      <div class="combo" data-combo="mk"><label for="mk">Make</label><input id="mk" required placeholder="Select make" autocomplete="off"></div>
-      <div class="full2"><div class="combo" data-combo="md"><label for="md">Model</label><input id="md" required placeholder="Select year and make first" autocomplete="off" disabled></div><div class="hint" id="mdh"></div></div>
+      <div class="combo" data-combo="yr"><label for="yr">Model year <span class="req" aria-hidden="true">*</span></label><input id="yr" required placeholder="Select year" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+      <div class="combo" data-combo="mk"><label for="mk">Make <span class="req" aria-hidden="true">*</span></label><input id="mk" required placeholder="Select make" autocomplete="off"></div>
+      <div class="full2"><div class="combo" data-combo="md"><label for="md">Model <span class="req" aria-hidden="true">*</span></label><input id="md" required placeholder="Select year and make first" autocomplete="off" disabled></div><div class="hint" id="mdh"></div></div>
       <div><label for="tr">Trim (optional)</label><input id="tr" placeholder="SE"></div>
-      <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
+      <div><label for="zip">ZIP code <span class="req" aria-hidden="true">*</span></label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
     </div>
     <label class="addon"><input type="checkbox" id="rev"> <span><b>Add a letter review: +$24</b><br>Check your finished letter before you send it: in about a minute you get a written review of what to fix, what evidence to add, and a stronger rewrite. Automated, AI-assisted.</span></label>
     <p class="total" id="tot">Total: <b>$49</b></p>

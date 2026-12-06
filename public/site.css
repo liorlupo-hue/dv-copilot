@@ -64,3 +64,8 @@ a{color:inherit}button,select,input{font:inherit}
 .soft{background:var(--soft)}
 .others{display:flex;flex-wrap:wrap;gap:10px}.others a{text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}.others a:hover{border-color:var(--ink)}
 @media(max-width:860px){.shero,.two{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
+
+.req{color:#c0392b;font-weight:700;margin-left:2px}
+.reqnote{font-size:13px;color:var(--mut);margin:0 0 8px}
+input.bad,select.bad,textarea.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
