@@ -44,6 +44,7 @@ a{color:inherit}button,select,input{font:inherit}
 .total{margin:6px 0 0;font-size:16px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I claim diminished value in my state?","acceptedAnswer":{"@type":"Answer","text":"If the other driver was at fault, usually yes. Nebraska is the exception. Michigan limits these claims to $3,000, Massachusetts courts have ruled against them, and New York appeals courts generally don't award lost value after a full repair. Georgia also lets you claim from your own insurer."}},{"@type":"Question","name":"What is the 17c formula?","acceptedAnswer":{"@type":"Answer","text":"A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage."}}]}</script>
+<script src="/funnel.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -339,9 +340,9 @@ function calc(){
 calc();
 
 const dlg = $('#dlg');
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { window.dvTrack && dvTrack('dv-2-checkout-open', true); $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
 // Links from other pages (e.g. the Spanish page) can open checkout directly with ?buy=1.
-if (new URLSearchParams(location.search).get('buy') === '1') setTimeout(() => { try { dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
+if (new URLSearchParams(location.search).get('buy') === '1') setTimeout(() => { try { window.dvTrack && dvTrack('dv-2-checkout-open', true); window.dvTrack && dvTrack('dv-from-buy-link', true); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
 $('#cl').addEventListener('click', () => dlg.close());
 const DMG = {'1':'severe','0.75':'major','0.5':'moderate','0.25':'minor','0':'none'};
 
@@ -433,6 +434,8 @@ async function loadModels(){
     mdC.set([]); md.placeholder = 'Type the model'; hint.textContent = 'The model list didn’t load. Type the model instead.';
   }
 }
+document.querySelector('#f').addEventListener('input', () => window.dvTrack && dvTrack('dv-1-calculator-used', true));
+document.querySelector('#f').addEventListener('change', () => window.dvTrack && dvTrack('dv-1-calculator-used', true));
 $('#wf').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#msg'), btn = $('#pay'), btn2 = $('#payPP');
@@ -442,18 +445,19 @@ $('#wf').addEventListener('submit', async e => {
     ['#mk', !!$('#mk').value.trim(), 'Enter the make (for example Toyota).'],
     ['#md', !!$('#md').value.trim(), 'Enter the model (for example Camry).'],
     ['#zip', /^\d{5}$/.test($('#zip').value.trim()), 'Enter your 5-digit ZIP code.']].find(x => !x[1]);
-  if (need) { msg.textContent = need[2]; const f = $(need[0]); if (f) { f.scrollIntoView({ block: 'center' }); f.classList.add('bad'); f.addEventListener('input', () => f.classList.remove('bad'), { once: true }); if (!f.closest('.combo') && !f.disabled) f.focus({ preventScroll: true }); } return; }
+  if (need) { window.dvTrack && dvTrack('dv-3x-missing-' + need[0].slice(1), true); msg.textContent = need[2]; const f = $(need[0]); if (f) { f.scrollIntoView({ block: 'center' }); f.classList.add('bad'); f.addEventListener('input', () => f.classList.remove('bad'), { once: true }); if (!f.closest('.combo') && !f.disabled) f.focus({ preventScroll: true }); } return; }
   const body = { vin: $('#vinI').value.trim(), year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
     miles: String(num($('#mi').value)), value: String(num($('#val').value)), method, review: $('#rev').checked };
   const v = verdict(body.state, body.fault);
-  if (body.fault === 'me' || body.state === 'Nebraska') { msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
+  if (body.fault === 'me' || body.state === 'Nebraska') { window.dvTrack && dvTrack('dv-3x-not-eligible'); msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
+  window.dvTrack && dvTrack('dv-3-pay-click-' + method); if (body.review) window.dvTrack && dvTrack('dv-3-with-review');
   btn.disabled = btn2.disabled = true; msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
   try {
     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.url) { location.href = j.url; return; }
-    msg.textContent = j.error || 'Something went wrong. Please try again.';
+    if (r.ok && j.url) { window.dvTrack && dvTrack('dv-4-sent-to-paypal'); setTimeout(() => { location.href = j.url; }, 150); return; }
+    window.dvTrack && dvTrack('dv-4x-checkout-error'); msg.textContent = j.error || 'Something went wrong. Please try again.';
   } catch (err) { msg.textContent = 'Checkout isn’t available on this preview. It works once the site is deployed.'; }
   btn.disabled = btn2.disabled = false;
 });

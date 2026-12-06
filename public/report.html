@@ -28,6 +28,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 @media print{body *{visibility:hidden}#letter,#letter *{visibility:visible}#letter{position:absolute;inset:0;border:0;padding:0;font:12pt/1.5 Georgia,serif;color:#000;background:#fff;white-space:pre-wrap}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="/funnel.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -499,6 +500,7 @@ async function load(){
     try { const old = JSON.parse(localStorage.getItem('dvc:demo') || '{}'); localStorage.setItem('dvc:demo', JSON.stringify(Object.assign({ demand: '3,200', insurer: 'Sample Mutual Insurance', claimNo: 'SM-2026-0417', adjuster: 'Pat Rivera', insuredName: 'Alex Morgan',
       accidentDate: '2026-10-02', louDays: '12', louRate: '45', oop: '150', useStruct: true, name: 'Jordan Lee',
       estText: '1  Frame setup & pull, 3-D measuring        4.5 hrs\n2  LT Quarter panel outer, cut & replace   6.8 hrs\n3  Rear body panel sectioning, MIG weld   2.0 hrs\n4  LT rear door blend & clear coat        3.2 hrs\n5  LT rear lower control arm replace      0.8 hrs\n6  Blind spot radar calibration           1.0 hrs\nGrand Total                              $4,635.50' }, Object.fromEntries(Object.entries(old).filter(([, v]) => v !== '' && v != null))))); } catch (e) {}
+    window.dvTrack && dvTrack(demoTL ? 'sample-tl-report' : 'sample-dv-report', true);
     return render(demoTL ? Object.assign({}, SAMPLE, { product: 'tl', offer: 21500, formula17c: null, claim: null }) : SAMPLE);
   }
   if (!sid) return fail('No order found', 'Open this page from the link you received after payment.');
@@ -506,6 +508,7 @@ async function load(){
     const r = await fetch('/api/report?order_id=' + encodeURIComponent(sid));
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return fail(r.status === 402 ? 'Payment not completed' : 'We couldn’t load your report', j.error || 'Please try again.', r.status >= 500);
+    window.dvTrack && dvTrack((j.product === 'tl' ? 'tl' : 'dv') + '-5-paid-report-opened', true); if (j.review) window.dvTrack && dvTrack('paid-with-review', true);
     render(j);
   } catch (e) { fail('Connection problem', 'Check your connection and try again.', true); }
 }

@@ -21,19 +21,31 @@
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:26px}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 h2{font-size:20px;margin:0 0 8px}
-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}form input{flex:1;min-width:220px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!important}form input{flex:1;min-width:220px}
 .err{color:var(--warn);margin-top:10px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;font-size:14px}
+.seg button{border:0;background:none;padding:5px 12px;font:inherit;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:0 0 10px}
+.fs .l{font-size:15px}.fs .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.fs .bar{grid-column:1/-1;height:10px;border-radius:6px;background:var(--soft,#f1f1ee);overflow:hidden}
+.fs .bar i{display:block;height:100%;background:#0f8a5f;border-radius:6px}
+.fs .p{grid-column:1/-1;font-size:12.5px;color:var(--mut)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> DV Copilot</a><span style="color:var(--mut);font-size:14px">Visitors (private)</span></div></header>
-<main class="wrap" style="padding:28px 0 60px">
+<main class="wrap" style="padding-top:28px;padding-bottom:60px">
   <h1 style="font-size:clamp(28px,4vw,40px)">Who’s visiting the site</h1>
   <p class="lead" id="sub">Numbers from Vercel Web Analytics. Visitors are counted without cookies, by country, not by IP address.</p>
   <form id="login" hidden><input type="password" id="k" placeholder="Stats password (STATS_KEY)" autocomplete="current-password" aria-label="Stats password"><button class="cta" type="submit">Show numbers</button></form>
   <p class="err" id="err" role="alert"></p>
   <section id="out" hidden>
     <div class="tiles" id="tiles"></div>
+    <h2 style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">Sales funnel <span class="seg"><button type="button" data-fp="7" aria-pressed="true">7 days</button><button type="button" data-fp="30" aria-pressed="false">30 days</button></span></h2>
+    <p class="hint" style="margin:0 0 12px">How many visitors reached each step on the way to paying. “People” counts each visitor once per step.</p>
+    <div class="grid2"><div><h3>Diminished value report</h3><div id="fdv"></div></div><div><h3>Total loss report</h3><div id="ftl"></div></div></div>
+    <h3 style="margin-top:18px">Where people get stuck</h3><table id="fother"></table>
     <h2>Last 30 days</h2>
     <div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div>
     <div class="grid2">
@@ -84,8 +96,43 @@ function render(d) {
   table($('#ctry'), rows(d.countries), 'country', 'Country');
   table($('#dev'), rows(d.devices), 'deviceType', 'Device');
   $('#gen').textContent = 'Updated ' + new Date(d.generatedAt).toLocaleString();
+  FD = d; renderFunnel();
   $('#out').hidden = false; $('#login').hidden = true;
 }
+
+// ---- Sales funnel
+const STEPS = {
+  dv: [['dv-1-calculator-used', 'Used the free calculator'], ['dv-2-checkout-open', 'Opened checkout'], [['dv-3-pay-click-card', 'dv-3-pay-click-paypal'], 'Clicked pay'], ['dv-4-sent-to-paypal', 'Reached PayPal'], ['dv-5-paid-report-opened', 'Paid and opened report']],
+  tl: [['tl-1-calculator-used', 'Used the total loss calculator'], ['tl-2-order-form-started', 'Started the order form'], [['tl-3-pay-click-card', 'tl-3-pay-click-paypal'], 'Clicked pay'], ['tl-4-sent-to-paypal', 'Reached PayPal'], ['tl-5-paid-report-opened', 'Paid and opened report']],
+};
+const OTHER = { 'dv-3x-missing-yr': 'Checkout blocked: no model year', 'dv-3x-missing-mk': 'Checkout blocked: no make', 'dv-3x-missing-md': 'Checkout blocked: no model', 'dv-3x-missing-zip': 'Checkout blocked: no ZIP',
+  'dv-3x-not-eligible': 'Told not eligible (at fault or Nebraska)', 'dv-4x-checkout-error': 'Checkout error (DV)', 'tl-3x-missing-fields': 'Total loss form incomplete', 'tl-4x-checkout-error': 'Checkout error (total loss)',
+  'dv-3-pay-click-card': 'Chose card (DV)', 'dv-3-pay-click-paypal': 'Chose PayPal (DV)', 'dv-3-with-review': 'Added the $24 review (DV)', 'tl-3-with-review': 'Added the $24 review (total loss)', 'paid-with-review': 'Paid orders with the review',
+  'dv-from-buy-link': 'Arrived from a “buy” link', 'es-cta-click': 'Spanish page: clicked to buy', 'sample-dv-report': 'Viewed the sample DV report', 'sample-tl-report': 'Viewed the sample total loss report' };
+let FD = null, FP = '7';
+function fmap(r) { const m = {}; for (const row of rows(r)) { const k = String(row.requestPath || '').replace(/^\/_f\//, ''); m[k] = { v: views(row), p: Number.isNaN(people(row)) ? views(row) : people(row) }; } return m; }
+function renderFunnel() {
+  if (!FD) return; const m = fmap(FP === '7' ? FD.funnel7 : FD.funnel30);
+  for (const key of ['dv', 'tl']) {
+    const box = $('#f' + key); box.textContent = ''; let first = 0, prev = 0;
+    STEPS[key].forEach(([ids, name], i) => {
+      const n = [].concat(ids).reduce((a, id) => a + ((m[id] || {}).p || 0), 0);
+      if (i === 0) first = n;
+      const el = document.createElement('div'); el.className = 'fs';
+      const l = document.createElement('span'); l.className = 'l'; l.textContent = (i + 1) + '. ' + name;
+      const c = document.createElement('span'); c.className = 'n'; c.textContent = fmt(n);
+      const bar = document.createElement('div'); bar.className = 'bar'; const fill = document.createElement('i'); fill.style.width = (first ? Math.max(n ? 2 : 0, n / first * 100) : 0) + '%'; bar.append(fill);
+      const pc = document.createElement('div'); pc.className = 'p'; pc.textContent = i === 0 ? 'Starting point' : (prev ? Math.round(n / prev * 100) + '% of the step before' : '—');
+      el.append(l, c, bar, pc); box.append(el); prev = n;
+    });
+  }
+  const t = $('#fother'); t.textContent = '';
+  const hr = document.createElement('tr'); for (const [h, n] of [['Signal', false], ['Times', true], ['People', true]]) { const th = document.createElement('th'); th.textContent = h; if (n) th.className = 'n'; hr.append(th); } t.append(hr);
+  const list = Object.keys(OTHER).filter(k => m[k]).sort((a, b) => m[b].v - m[a].v);
+  if (!list.length) { const r = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.textContent = 'Nothing recorded yet'; td.style.color = 'var(--mut)'; r.append(td); t.append(r); }
+  for (const k of list) { const r = document.createElement('tr'); for (const [x, n] of [[OTHER[k], false], [fmt(m[k].v), true], [fmt(m[k].p), true]]) { const td = document.createElement('td'); td.textContent = x; if (n) td.className = 'n'; r.append(td); } t.append(r); }
+}
+document.querySelectorAll('[data-fp]').forEach(b => b.addEventListener('click', () => { FP = b.dataset.fp; document.querySelectorAll('[data-fp]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderFunnel(); }));
 async function load() {
   $('#err').textContent = ''; if (!KEY) { $('#login').hidden = false; return; }
   try {

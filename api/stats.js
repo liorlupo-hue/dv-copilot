@@ -12,7 +12,9 @@ function safeEqual(a, b) {
 }
 
 function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
+  const NOT_FUNNEL = "not startswith(requestPath, '/_f/')", FUNNEL = "startswith(requestPath, '/_f/')";
   async function q(path, params) {
+    params = Object.assign({ filter: NOT_FUNNEL }, params);
     const u = new URL(API + path);
     for (const [k, v] of Object.entries(Object.assign({ projectId: PROJECT, teamId: TEAM }, params))) {
       for (const x of [].concat(v)) u.searchParams.append(k, x);
@@ -35,7 +37,7 @@ function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
     const ago = d => new Date(t.getTime() - d * 864e5).toISOString();
     const startOfToday = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())).toISOString();
     try {
-      const [today, week, month, daily, pages, referrers, countries, devices] = await Promise.all([
+      const [today, week, month, daily, pages, referrers, countries, devices, funnel7, funnel30] = await Promise.all([
         q('count', { since: startOfToday, until }),
         q('count', { since: ago(7), until }),
         q('count', { since: ago(30), until }),
@@ -44,8 +46,10 @@ function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
         q('aggregate', { by: 'referrerHostname', since: ago(30), until, limit: 10 }),
         q('aggregate', { by: 'country', since: ago(30), until, limit: 10 }),
         q('aggregate', { by: 'deviceType', since: ago(30), until, limit: 5 }),
+        q('aggregate', { by: 'requestPath', since: ago(7), until, limit: 60, filter: FUNNEL }),
+        q('aggregate', { by: 'requestPath', since: ago(30), until, limit: 60, filter: FUNNEL }),
       ]);
-      return res.status(200).json({ generatedAt: t.toISOString(), today, week, month, daily, pages, referrers, countries, devices });
+      return res.status(200).json({ generatedAt: t.toISOString(), today, week, month, daily, pages, referrers, countries, devices, funnel7, funnel30 });
     } catch (err) {
       const msg = String(err && err.message || err);
       console.error('stats failed', msg);

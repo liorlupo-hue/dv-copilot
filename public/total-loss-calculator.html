@@ -65,6 +65,7 @@ input:focus{border-color:var(--ink);outline:none}
 #tlf .combo .tog svg{width:18px;height:18px;display:block}
 .hint{font-size:13px;color:var(--mut);margin-top:4px;min-height:1em}
 </style>
+<script src="/funnel.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -223,19 +224,22 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
   const upd = () => { $('#ttot').textContent = $('#trev').checked ? '$73' : '$49'; }; $('#trev').addEventListener('change', upd);
   const off = document.getElementById('offer'); if (off) { const sync = () => { if (!$('#tof').dataset.touched) $('#tof').value = off.value; }; off.addEventListener('input', sync); sync(); }
   $('#tof').addEventListener('input', () => { $('#tof').dataset.touched = '1'; });
+  document.querySelectorAll('#tlf input, #tlf select').forEach(el => el.addEventListener('focus', () => window.dvTrack && dvTrack('tl-2-order-form-started', true)));
+  document.querySelectorAll('input:not([type=checkbox])').forEach(el => { if (!el.closest('#tlf')) el.addEventListener('input', () => window.dvTrack && dvTrack('tl-1-calculator-used', true)); });
   $('#tlf').addEventListener('submit', async e => {
     e.preventDefault();
     const method = (e.submitter && e.submitter.dataset.method) || 'card', msg = $('#tmsg');
     const body = { product: 'tl', year: $('#tyr').value.trim(), make: $('#tmk').value.trim(), model: $('#tmd').value.trim(), trim: $('#ttr').value.trim(),
       zip: $('#tzip').value.trim(), state: $('#tst').value, miles: String(num($('#tmi').value)), offer: String(num($('#tof').value)), review: $('#trev').checked, method };
-    if (!(window.DVCar ? DVCar.YEARS.includes(body.year) : body.year) || !body.make || !body.model || !/^\d{5}$/.test(body.zip) || !body.state || !num(body.offer)) { msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
+    if (!(window.DVCar ? DVCar.YEARS.includes(body.year) : body.year) || !body.make || !body.model || !/^\d{5}$/.test(body.zip) || !body.state || !num(body.offer)) { window.dvTrack && dvTrack('tl-3x-missing-fields', true); msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
+    window.dvTrack && dvTrack('tl-3-pay-click-' + method); if (body.review) window.dvTrack && dvTrack('tl-3-with-review');
     const btns = [...document.querySelectorAll('#tlf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
     try {
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.url) { location.href = j.url; return; }
-      msg.textContent = j.error || 'Could not start the payment. Please try again.';
+      if (r.ok && j.url) { window.dvTrack && dvTrack('tl-4-sent-to-paypal'); setTimeout(() => { location.href = j.url; }, 150); return; }
+      window.dvTrack && dvTrack('tl-4x-checkout-error'); msg.textContent = j.error || 'Could not start the payment. Please try again.';
     } catch (err) { msg.textContent = 'Connection problem. Please try again.'; }
     btns.forEach(b => b.disabled = false);
   });

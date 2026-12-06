@@ -114,7 +114,9 @@ test('stats: password required, queries Vercel Web Analytics with the token', as
   process.env.STATS_KEY = 'secret123'; process.env.VERCEL_TOKEN = 'vt';
   let r = res(); await makeHandler({ fetchImpl })({ headers: {}, query: { key: 'nope' } }, r); assert.equal(r.code, 401); assert.equal(seen.length, 0);
   r = res(); await makeHandler({ fetchImpl })({ headers: { 'x-stats-key': 'secret123' }, query: {} }, r);
-  assert.equal(r.code, 200); assert.equal(seen.length, 8); assert.equal(seen[0][1], 'Bearer vt');
+  assert.equal(r.code, 200); assert.equal(seen.length, 10); assert.equal(seen[0][1], 'Bearer vt');
+  // Funnel steps (/_f/...) are kept out of normal page counts and queried separately.
+  assert.match(String(seen[0][0]), /filter=not\+startswith/); assert.ok(seen.some(x => /filter=startswith/.test(String(x[0]))));
   assert.match(seen[3][0], /visits\/aggregate\?.*by=day/); assert.equal(r.body.pages.data[0].total, 5);
   delete process.env.STATS_KEY; delete process.env.VERCEL_TOKEN;
 });
