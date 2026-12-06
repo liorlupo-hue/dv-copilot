@@ -6,38 +6,9 @@ const Stripe = require('stripe');
 const MAX_SENDS = 5;            // per order, counted on the PaymentIntent's metadata
 const MAX_BYTES = 3.2 * 1024 * 1024; // base64 must stay under Vercel's 4.5 MB request limit
 
-// Also accept the STMP_ spelling, as set in this project's Vercel settings.
-for (const k of ['USER', 'PASS', 'HOST', 'PORT']) if (!process.env['SMTP_' + k] && process.env['STMP_' + k]) process.env['SMTP_' + k] = process.env['STMP_' + k];
+const { send, mailer } = require('../lib/mail');
 
 function safeJson(s) { try { return JSON.parse(s); } catch (e) { return {}; } }
-
-function mailer() {
-  if (process.env.RESEND_API_KEY && process.env.EMAIL_FROM) return 'resend';
-  if (process.env.SMTP_USER && process.env.SMTP_PASS) return 'smtp';
-  return null;
-}
-
-async function send({ to, subject, text, filename, pdf, fetchImpl }) {
-  const kind = mailer();
-  const replyTo = process.env.SUPPORT_EMAIL || process.env.SMTP_USER || undefined;
-  if (kind === 'resend') {
-    const r = await fetchImpl('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [to], reply_to: replyTo, subject, text,
-        attachments: [{ filename, content: pdf.toString('base64') }] }),
-    });
-    if (!r.ok) throw new Error('resend ' + r.status + ' ' + (await r.text()).slice(0, 200));
-    return;
-  }
-  const nodemailer = require('nodemailer');
-  const t = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.gmail.com', port: Number(process.env.SMTP_PORT || 465), secure: Number(process.env.SMTP_PORT || 465) === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-  });
-  await t.sendMail({ from: process.env.EMAIL_FROM || ('DV Copilot <' + process.env.SMTP_USER + '>'), to, replyTo, subject, text,
-    attachments: [{ filename, content: pdf, contentType: 'application/pdf' }] });
-}
 
 function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KEY), fetchImpl = fetch, sendImpl = send } = {}) {
   return async function handler(req, res) {

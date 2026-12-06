@@ -236,3 +236,17 @@ test('email-report: sends the PDF only to the checkout email, and caps resends',
   await makeHandler({ stripeFactory: stripe(0) })({ method: 'POST', body: { session_id: paidSession.id, pdf } }, r);
   assert.equal(r.code, 503); assert.equal(r.body.fallback, true);
 });
+
+test('report: emails the owner once per sale', async () => {
+  process.env.SMTP_USER = 'me@gmail.com'; process.env.SMTP_PASS = 'x'; process.env.STRIPE_SECRET_KEY = 'sk_test_x'; process.env.MARKETCHECK_API_KEY = 'k';
+  const sent = [], meta = {};
+  const session = () => ({ ...paidSession, amount_total: 4900, livemode: false, payment_intent: { id: 'pi_9', metadata: { ...meta } } });
+  const stripe = () => ({ checkout: { sessions: { retrieve: async () => session() } }, paymentIntents: { update: async (id, p) => Object.assign(meta, p.metadata) } });
+  const fetchImpl = async () => ({ ok: true, json: async () => ({ num_found: 9, listings: [], stats: { price: { median: 30000 } } }) });
+  const h = makeReport({ stripeFactory: stripe, fetchImpl, sendImpl: async m => sent.push(m) });
+  let r = res(); await h({ query: { session_id: paidSession.id } }, r); assert.equal(r.code, 200);
+  r = res(); await h({ query: { session_id: paidSession.id } }, r); assert.equal(r.code, 200);
+  assert.equal(sent.length, 1); assert.equal(sent[0].to, 'lior.lupo@gmail.com');
+  assert.match(sent[0].subject, /New sale: \$49\.00 .*2022 Toyota Camry.*\[TEST\]/); assert.match(sent[0].text, /a@b\.co/);
+  delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
+});

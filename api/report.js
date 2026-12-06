@@ -2,8 +2,33 @@
 const Stripe = require('stripe');
 const { validateCase, eligibility, formula17c, DAMAGE } = require('../lib/dv');
 const { findComps, MIN_COMPS } = require('../lib/marketcheck');
+const { send, mailer } = require('../lib/mail');
 
-function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KEY), fetchImpl = fetch } = {}) {
+// Tells the owner about each new sale, once: the first time the paid case file opens
+// (Stripe sends every buyer straight here). A flag on the PaymentIntent prevents repeats.
+async function notifyOwner(stripe, session, c, sendImpl) {
+  const to = process.env.OWNER_EMAIL || 'lior.lupo@gmail.com';
+  const pi = session.payment_intent && typeof session.payment_intent === 'object' ? session.payment_intent : null;
+  if (!pi || (pi.metadata || {}).owner_notified || !mailer()) return;
+  try { await stripe.paymentIntents.update(pi.id, { metadata: { owner_notified: '1' } }); } catch (e) { return; }
+  const amount = session.amount_total != null ? '$' + (session.amount_total / 100).toFixed(2) : '$49';
+  const site = process.env.SITE_URL || 'https://dv-copilot.vercel.app';
+  try {
+    await sendImpl({ to,
+      subject: 'New sale: ' + amount + ' DV case file (' + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (session.livemode ? '' : ' [TEST]'),
+      text: ['A customer just paid for a case file.', '',
+        'Amount: ' + amount + (session.livemode ? '' : ' (Stripe test mode)'),
+        'Customer email: ' + ((session.customer_details && session.customer_details.email) || 'not given'),
+        'Car: ' + [c.year, c.make, c.model, c.trim].filter(Boolean).join(' ') + ', ' + Number(c.miles).toLocaleString('en-US') + ' miles',
+        'State / ZIP: ' + c.state + ' / ' + c.zip,
+        'Paid: ' + new Date((session.created || Date.now() / 1000) * 1000).toUTCString(),
+        'Order: ' + session.id, '',
+        'Their case file: ' + site + '/report?session_id=' + session.id,
+        'Stripe: https://dashboard.stripe.com/' + (session.livemode ? '' : 'test/') + 'payments/' + pi.id].join('\n') });
+  } catch (e) { console.error('owner notify failed', e && e.message); }
+}
+
+function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KEY), fetchImpl = fetch, sendImpl = send } = {}) {
   return async function handler(req, res) {
     const id = String((req.query && req.query.session_id) || '');
     if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(id)) return res.status(400).json({ error: 'Missing or invalid order link.' });
@@ -12,8 +37,9 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
     }
 
     let session;
+    const stripe = stripeFactory();
     try {
-      session = await stripeFactory().checkout.sessions.retrieve(id);
+      session = await stripe.checkout.sessions.retrieve(id, { expand: ['payment_intent'] });
     } catch (err) {
       return res.status(404).json({ error: 'We couldn’t find this order.' });
     }
@@ -22,6 +48,7 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
     const v = validateCase(session.metadata || {});
     if (v.error) return res.status(500).json({ error: 'The order is missing case details.' });
     const c = v.value;
+    await notifyOwner(stripe, session, c, sendImpl);
 
     let market;
     try {
