@@ -90,7 +90,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .vs{display:grid;gap:0;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .vs-off{background:rgba(255,255,255,.55);padding:18px 20px}
 .vs-off .mid{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:color-mix(in srgb,var(--warn) 80%,transparent);opacity:.8}
-.vs-claim{background:var(--ink);color:#fff;padding:20px 20px 18px}
+.vs-claim{background:#0b0c0c;color:#fff;padding:20px 20px 18px}
 .vs-claim .kicker{color:var(--mint)}.vs-claim .big{color:#fff;font-size:clamp(40px,6vw,76px)}
 .vs-claim .range{margin-top:8px;font-size:15px;color:rgba(255,255,255,.82);max-width:46ch}
 .vs-gap{background:var(--mintink);color:#fff;padding:12px 20px;font:700 17px "Space Grotesk",sans-serif}
@@ -321,6 +321,32 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 .next ol{padding-left:20px;max-width:70ch}.next li{margin:8px 0}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 </style>
+<style>
+.lossviz{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.lossviz{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:14px}
+.bar .lbl{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}.bar .lbl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .trk{position:relative;height:30px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--ink)}
+.bar .fill.after{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.bar .fill.loss{left:auto;right:0;background:repeating-linear-gradient(135deg,var(--warn) 0 6px,color-mix(in srgb,var(--warn) 55%,transparent) 6px 12px);border-radius:0 8px 8px 0}
+.bar .fill.c17{background:color-mix(in srgb,var(--warn) 70%,transparent)}.bar .fill.claim{background:light-dark(#0c6b3a,#7fe0a8)}
+.bar small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.sev{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sev li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--mut)}
+.sev li i{width:14px;height:14px;border-radius:999px;margin-top:3px;border:2px solid var(--line)}
+.sev li b{display:block;color:var(--ink);font-size:15px}
+.sev li.on{border:2px solid var(--ink);color:var(--ink);background:var(--soft)}.sev li.on i{background:var(--warn);border-color:var(--warn)}
+</style>
+<section class="band sec" id="lossviz" data-tab="summary"><div class="wrap">
+  <h2>How much value your car lost</h2>
+  <p class="lead" id="lvlead"></p>
+  <div class="lossviz">
+    <div class="bars" id="lvbars" role="img"></div>
+    <div><h3 style="font-size:18px;margin:0 0 10px">Your damage level</h3><ol class="sev" id="lvsev"></ol>
+      <p class="hint" style="margin-top:10px">Structural repairs (frame, welding, cut panels, airbags) cut resale value the most. <a href="#estimate" data-go="estimate">Add your photos and check your estimate</a>.</p></div>
+  </div>
+</div></section>
 <section class="band sec next" data-tab="summary"><div class="wrap">
   <h2>Your path, step by step</h2>
   <p class="lead">Work through the tabs in order. Everything you type is saved on this device, so you can stop and come back.</p>
@@ -377,6 +403,27 @@ const SAMPLE = {orderId:'cs_test_sample', vehicle:{year:2022,make:'Toyota',model
 const MLOSS = { severe: [0.20, 0.25], major: [0.15, 0.20], moderate: [0.10, 0.15], minor: [0.05, 0.10], none: [0.02, 0.05] };
 function claimEst(value, damage, state){ const [lo, hi] = MLOSS[damage] || MLOSS.none, cap = state === 'Michigan' ? 3000 : Infinity, r = n => Math.min(cap, Math.round(n / 50) * 50);
   return { low: r(value * lo), high: r(value * hi), mid: r(value * (lo + hi) / 2), pctLow: lo, pctHigh: hi, capped: cap !== Infinity && value * hi > cap }; }
+const SEV = [['severe','Severe structural damage','Frame straightening, major welding, airbags deployed'],['major','Major structural and panel damage','Structural parts replaced, several panels'],['moderate','Moderate structural and panel damage','Some structural repair plus panel replacement'],['minor','Minor structural and panel damage','Light structural work, a panel or two'],['none','No structural damage','Cosmetic: paint, bumper covers, trim']];
+function renderLoss(d, cl, f, elig){
+  const box = $('#lvbars'); box.textContent = '';
+  if (!(d.value && cl)) { $('#lvlead').textContent = 'We need your car’s value to show this.'; $('#lvsev').textContent = ''; return; }
+  const after = d.value - cl.mid, max = d.value;
+  $('#lvlead').textContent = elig === 'no' ? 'Your car still lost value, but in ' + d.state + ' this usually can’t be claimed from the other driver’s insurer.'
+    : `A reported accident typically takes ${Math.round(cl.pctLow * 100)}–${Math.round(cl.pctHigh * 100)}% off the resale price of a car with ${d.damage.label.toLowerCase()}. For your car that’s about ${usd(cl.mid)}, while the insurer’s 17c formula offers ${f ? usd(f.offer) : 'little'}.`;
+  const bar = (label, amount, pct, cls, note, lossPct) => { const w = document.createElement('div'); w.className = 'bar';
+    const l = document.createElement('div'); l.className = 'lbl'; const a = document.createElement('span'); a.textContent = label; const b = document.createElement('b'); b.textContent = amount; l.append(a, b);
+    const t = document.createElement('div'); t.className = 'trk'; const fl = document.createElement('div'); fl.className = 'fill ' + cls; fl.style.width = Math.max(1.5, pct) + '%'; t.append(fl);
+    if (lossPct) { const ls = document.createElement('div'); ls.className = 'fill loss'; ls.style.width = lossPct + '%'; t.append(ls); }
+    w.append(l, t); if (note) { const n = document.createElement('small'); n.textContent = note; w.append(n); } box.append(w); };
+  bar('Market value before the accident', usd(d.value), 100, '', d.valueSource === 'market' ? 'Median of ' + d.market.found + ' comparable cars for sale near you' : 'The value you entered');
+  bar('Likely value now, with the accident on record', usd(after), after / max * 100, 'after', 'Striped part: about ' + usd(cl.mid) + ' of lost value', cl.mid / max * 100);
+  if (f) bar('Insurer’s likely offer (17c formula)', usd(f.offer), f.offer / max * 100, 'c17', 'What many insurers pay if you don’t push back');
+  if (elig !== 'no') bar('What you can likely claim', 'About ' + usd(cl.mid), cl.mid / max * 100, 'claim', 'Range ' + usd(cl.low) + ' to ' + usd(cl.high));
+  box.setAttribute('aria-label', `Market value ${usd(d.value)}; likely value now ${usd(after)}; insurer 17c offer ${f ? usd(f.offer) : 'n/a'}; likely claim ${usd(cl.mid)}.`);
+  const ol = $('#lvsev'); ol.textContent = '';
+  for (const [k, t, desc] of SEV) { const li = document.createElement('li'); if (k === d.damage.key) { li.className = 'on'; li.setAttribute('aria-current', 'true'); }
+    const i = document.createElement('i'); const dv = document.createElement('div'); const b = document.createElement('b'); b.textContent = t + (k === d.damage.key ? ' (your car)' : ''); dv.append(b, document.createTextNode(desc)); li.append(i, dv); ol.append(li); }
+}
 function show(id){ for (const s of ['loading','failed','report']) $('#'+s).hidden = s !== id; }
 function fail(title, msg, retry){ $('#ft').textContent = title; $('#fm').textContent = msg; $('#retry').hidden = !retry; show('failed'); }
 
@@ -445,6 +492,7 @@ function render(d){
     tr.append(t1, t2, t3, t4); tb.append(tr);
   }
   R.claim = cl;
+  renderLoss(d, cl, f, elig);
   $('#dhint').textContent = f ? `The insurer's 17c math gives ${usd(f.offer)}, so treat that as your floor, not your ask.${cl ? ' We pre-filled about ' + usd(cl.mid) + ', the middle of the likely range.' : ''} Appraisers often find a larger loss than 17c, and the amount you claim is your decision. For a figure backed by an expert, get a certified appraisal.` : 'The amount you claim is your decision.';
   restore();
   if (!$('#vin').value && v.vin) $('#vin').value = v.vin;

@@ -39,7 +39,7 @@
     // Cover band
     doc.setFillColor.apply(doc, MINT); doc.rect(0, 0, W, 118, 'F');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor.apply(doc, ACC); doc.text('DV COPILOT', M, 44);
-    doc.setFontSize(22); doc.setTextColor.apply(doc, INK); doc.text('Diminished Value Value Report', M, 74);
+    doc.setFontSize(22); doc.setTextColor.apply(doc, INK); doc.text('Diminished Value Report', M, 74);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, MUT);
     doc.text(clean('Order ' + String(r.orderId).slice(-8) + '  |  Prepared ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })), M, 96);
     y = 146;
@@ -56,6 +56,13 @@
       ['Insurer / claim no.', [o.form.insurer, o.form.claimNo].filter(Boolean).join(' / ') || 'Not entered'],
     ], { 0: { cellWidth: 150, fontStyle: 'bold' } });
     para(r.eligibility.title + '. ' + r.eligibility.detail, 10.5);
+    const ph0 = (o.photos || [])[0];
+    if (ph0) {
+      need(170); const k = Math.min(CW / ph0.w, 150 / ph0.h), w = ph0.w * k, h = ph0.h * k;
+      try { doc.addImage(ph0.src, 'JPEG', M, y + 4, w, h); } catch (e) {}
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUT);
+      doc.text(clean('Photo B1: ' + (ph0.caption || 'damage to the vehicle') + '. All photos are in Exhibit B.'), M, y + h + 16); y += h + 26;
+    }
 
     h2('The numbers');
     const f = r.formula17c;
@@ -71,6 +78,27 @@
       rows.push(['Your total claim', usd(o.total), 'Treat the 17c figure as the floor, not your ask.']);
     }
     table(['Item', 'Amount', 'How it was worked out'], rows, { 0: { cellWidth: 150, fontStyle: 'bold' }, 1: { cellWidth: 80, halign: 'right' } });
+
+    // Value-loss chart: before, after, the insurer's 17c offer, and the likely claim.
+    if (r.value && r.claim) {
+      need(190); y += 6;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor.apply(doc, INK); doc.text('How much value the car lost', M, y + 10); y += 22;
+      const after = r.value - r.claim.mid, lw = 190, bw = CW - lw - 70, WARN = [154, 58, 0];
+      const rowsV = [['Market value before the accident', r.value, INK, 0], ['Likely value now (accident on record)', after, [150, 158, 155], r.claim.mid]];
+      if (f) rowsV.push(['Insurer\'s likely 17c offer', f.offer, [214, 140, 96], 0]);
+      rowsV.push(['What you can likely claim', r.claim.mid, ACC, 0]);
+      for (const [label, amt, col, loss] of rowsV) {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor.apply(doc, INK); doc.text(clean(label), M, y + 11);
+        doc.setFillColor(238, 242, 240); doc.rect(M + lw, y, bw, 16, 'F');
+        doc.setFillColor.apply(doc, col); doc.rect(M + lw, y, Math.max(2, bw * amt / r.value), 16, 'F');
+        if (loss) { doc.setFillColor.apply(doc, WARN); doc.rect(M + lw + bw * amt / r.value, y, bw * loss / r.value, 16, 'F'); }
+        doc.setFont('helvetica', 'bold'); doc.text(usd(amt), W - M, y + 11, { align: 'right' });
+        y += 24;
+      }
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUT);
+      doc.text(clean('Orange: about ' + usd(r.claim.mid) + ' of lost value (' + Math.round(r.claim.pctLow * 100) + '-' + Math.round(r.claim.pctHigh * 100) + '% of value, typical for ' + r.damage.label.toLowerCase() + ').'), M, y + 4);
+      y += 14;
+    }
 
     const comps = (r.market && r.market.comps) || [];
     h2('Comparable listings (Exhibit C)');
