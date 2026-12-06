@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /stats
 Allow: /
 Disallow: /report.html
 Sitemap: https://dv-copilot.vercel.app/sitemap.xml

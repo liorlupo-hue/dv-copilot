@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitors · DV Copilot</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/site.css">
+<style>
+.wrap{max-width:1000px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:18px 0 26px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.tile small{display:block;color:var(--mut);font-size:14px}
+.tile b{display:block;font:700 40px/1.1 "Space Grotesk",sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.tile span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:180px;border-bottom:1px solid var(--line);padding-top:10px;margin-bottom:6px}
+.chart div{flex:1;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart div:hover::after{content:attr(data-tip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;padding:3px 7px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
+.axis{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:26px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+h2{font-size:20px;margin:0 0 8px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}form input{flex:1;min-width:220px}
+.err{color:var(--warn);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> DV Copilot</a><span style="color:var(--mut);font-size:14px">Visitors (private)</span></div></header>
+<main class="wrap" style="padding:28px 0 60px">
+  <h1 style="font-size:clamp(28px,4vw,40px)">Who’s visiting the site</h1>
+  <p class="lead" id="sub">Numbers from Vercel Web Analytics. Visitors are counted without cookies, by country, not by IP address.</p>
+  <form id="login" hidden><input type="password" id="k" placeholder="Stats password (STATS_KEY)" autocomplete="current-password" aria-label="Stats password"><button class="cta" type="submit">Show numbers</button></form>
+  <p class="err" id="err" role="alert"></p>
+  <section id="out" hidden>
+    <div class="tiles" id="tiles"></div>
+    <h2>Last 30 days</h2>
+    <div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div>
+    <div class="grid2">
+      <div><h2>Top pages</h2><table id="pages"></table></div>
+      <div><h2>Where they came from</h2><table id="refs"></table></div>
+      <div><h2>Countries</h2><table id="ctry"></table></div>
+      <div><h2>Devices</h2><table id="dev"></table></div>
+    </div>
+    <p class="hint" style="margin-top:20px"><a href="#" id="refresh">Refresh</a> · <a href="#" id="logout">Forget password on this device</a> · <span id="gen"></span></p>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+let KEY = ''; try { KEY = localStorage.getItem('dvc-stats-key') || ''; } catch (e) {}
+// The API's row shape: a label field plus counts. Pick them defensively.
+const rows = r => (r && (r.data || r.rows || r.results)) || [];
+const label = (row, dim) => String(row[dim] ?? row.key ?? row.value ?? row.name ?? Object.values(row).find(v => typeof v === 'string') ?? '—') || '(direct)';
+const views = row => Number(row.total ?? row.pageviews ?? row.pageViews ?? row.count ?? row.visits ?? 0);
+const people = row => Number(row.devices ?? row.visitors ?? row.uniques ?? NaN);
+const num = r => { if (r == null) return { v: 0, p: NaN }; if (typeof r === 'number') return { v: r, p: NaN }; const d = r.data ?? r; const o = Array.isArray(d) ? d[0] || {} : d; return { v: views(o), p: people(o) }; };
+function table(el, list, dim, head) {
+  el.textContent = '';
+  const tr = document.createElement('tr'); for (const [h, n] of [[head, false], ['Views', true], ['Visitors', true]]) { const th = document.createElement('th'); th.textContent = h; if (n) th.className = 'n'; tr.append(th); } el.append(tr);
+  if (!list.length) { const r = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.textContent = 'No data yet'; td.style.color = 'var(--mut)'; r.append(td); el.append(r); return; }
+  for (const row of list) { const r = document.createElement('tr'); const p = people(row);
+    for (const [t, n] of [[label(row, dim), false], [fmt(views(row)), true], [Number.isNaN(p) ? '—' : fmt(p), true]]) { const td = document.createElement('td'); td.textContent = t; if (n) td.className = 'n'; r.append(td); }
+    el.append(r); }
+}
+function render(d) {
+  const tiles = $('#tiles'); tiles.textContent = '';
+  for (const [t, r] of [['Today', d.today], ['Last 7 days', d.week], ['Last 30 days', d.month]]) {
+    const x = num(r), el = document.createElement('div'); el.className = 'tile';
+    const s = document.createElement('small'); s.textContent = t; const b = document.createElement('b'); b.textContent = fmt(Number.isNaN(x.p) ? x.v : x.p);
+    const sp = document.createElement('span'); sp.textContent = Number.isNaN(x.p) ? 'page views' : 'visitors · ' + fmt(x.v) + ' page views';
+    el.append(s, b, sp); tiles.append(el);
+  }
+  const days = rows(d.daily); const ch = $('#chart'); ch.textContent = '';
+  const max = Math.max(1, ...days.map(views));
+  for (const row of days) { const bar = document.createElement('div'); bar.style.height = (views(row) / max * 100) + '%';
+    const day = String(row.day ?? row.key ?? row.timestamp ?? '').slice(0, 10); bar.dataset.tip = day + ': ' + fmt(views(row)) + ' views'; ch.append(bar); }
+  ch.setAttribute('aria-label', 'Daily page views, last 30 days: ' + days.map(r => fmt(views(r))).join(', '));
+  $('#axis').textContent = ''; if (days.length) { const a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = String(days[0].day ?? days[0].key ?? '').slice(0, 10); b.textContent = String(days[days.length - 1].day ?? days[days.length - 1].key ?? '').slice(0, 10); $('#axis').append(a, b); }
+  else { $('#axis').textContent = 'No visits recorded yet. Counting started today; numbers appear within a minute of a visit.'; }
+  table($('#pages'), rows(d.pages), 'requestPath', 'Page');
+  table($('#refs'), rows(d.referrers), 'referrerHostname', 'Source');
+  table($('#ctry'), rows(d.countries), 'country', 'Country');
+  table($('#dev'), rows(d.devices), 'deviceType', 'Device');
+  $('#gen').textContent = 'Updated ' + new Date(d.generatedAt).toLocaleString();
+  $('#out').hidden = false; $('#login').hidden = true;
+}
+async function load() {
+  $('#err').textContent = ''; if (!KEY) { $('#login').hidden = false; return; }
+  try {
+    const r = await fetch('/api/stats', { headers: { 'x-stats-key': KEY } }); const j = await r.json().catch(() => ({}));
+    if (!r.ok) { $('#err').textContent = j.error || 'Couldn’t load the numbers.'; if (r.status === 401) { KEY = ''; try { localStorage.removeItem('dvc-stats-key'); } catch (e) {} $('#login').hidden = false; } return; }
+    render(j);
+  } catch (e) { $('#err').textContent = 'Connection problem. Try again.'; }
+}
+$('#login').addEventListener('submit', e => { e.preventDefault(); KEY = $('#k').value.trim(); try { localStorage.setItem('dvc-stats-key', KEY); } catch (er) {} load(); });
+$('#refresh').addEventListener('click', e => { e.preventDefault(); load(); });
+$('#logout').addEventListener('click', e => { e.preventDefault(); KEY = ''; try { localStorage.removeItem('dvc-stats-key'); } catch (er) {} $('#out').hidden = true; $('#login').hidden = false; });
+load();
+</script>
+</body>
+</html>

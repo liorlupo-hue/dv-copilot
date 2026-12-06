@@ -106,3 +106,15 @@ test('email-report: sends only to the PayPal buyer, rejects non-PDFs, falls back
   r = res(); await makeEmail({ fetchImpl: fake().fetchImpl })({ method: 'POST', body: { order_id: ID, pdf } }, r);
   assert.equal(r.code, 503); assert.equal(r.body.fallback, true);
 });
+
+test('stats: password required, queries Vercel Web Analytics with the token', async () => {
+  const { makeHandler } = require('../api/stats');
+  const seen = [];
+  const fetchImpl = async (u, opt) => { seen.push([String(u), opt.headers.Authorization]); return { ok: true, status: 200, json: async () => ({ data: [{ key: '/', total: 5, devices: 3 }] }) }; };
+  process.env.STATS_KEY = 'secret123'; process.env.VERCEL_TOKEN = 'vt';
+  let r = res(); await makeHandler({ fetchImpl })({ headers: {}, query: { key: 'nope' } }, r); assert.equal(r.code, 401); assert.equal(seen.length, 0);
+  r = res(); await makeHandler({ fetchImpl })({ headers: { 'x-stats-key': 'secret123' }, query: {} }, r);
+  assert.equal(r.code, 200); assert.equal(seen.length, 8); assert.equal(seen[0][1], 'Bearer vt');
+  assert.match(seen[3][0], /visits\/aggregate\?.*by=day/); assert.equal(r.body.pages.data[0].total, 5);
+  delete process.env.STATS_KEY; delete process.env.VERCEL_TOKEN;
+});
