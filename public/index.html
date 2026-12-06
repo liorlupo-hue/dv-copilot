@@ -263,7 +263,7 @@ dialog{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 24px
 <dialog id="dlg" aria-labelledby="dh">
   <h3 id="dh">Your full value report, $49</h3>
   <p>A few details about the car so we can find listings like it. You'll pay securely with PayPal, by card or PayPal account, then land on your value report.</p>
-  <form id="wf">
+  <form id="wf" novalidate>
     <div class="vinrow"><label for="vinI">VIN <span class="opt">(optional, fills in the car for you)</span></label>
       <div class="vinbox"><input id="vinI" maxlength="17" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="On your registration or insurance card"><button type="button" class="cta ghost" id="vinGo">Look up</button></div>
       <div class="hint" id="vinH"></div></div>
@@ -436,7 +436,12 @@ $('#wf').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#msg'), btn = $('#pay'), btn2 = $('#payPP');
   const method = (e.submitter && e.submitter.dataset.method) || 'card';
-  if (!YEARS.includes($('#yr').value.trim())) { $('#yr').setCustomValidity('Choose a model year from the list.'); $('#yr').reportValidity(); return; }
+  // Check fields ourselves: phone browsers often block a submit silently when a field is invalid.
+  const need = [['#yr', YEARS.includes($('#yr').value.trim()), 'Choose the model year from the list.'],
+    ['#mk', !!$('#mk').value.trim(), 'Enter the make (for example Toyota).'],
+    ['#md', !!$('#md').value.trim(), 'Enter the model (for example Camry).'],
+    ['#zip', /^\d{5}$/.test($('#zip').value.trim()), 'Enter your 5-digit ZIP code.']].find(x => !x[1]);
+  if (need) { msg.textContent = need[2]; const f = $(need[0]); if (f && !f.disabled) { f.focus(); f.scrollIntoView({ block: 'center' }); } return; }
   const body = { vin: $('#vinI').value.trim(), year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
     miles: String(num($('#mi').value)), value: String(num($('#val').value)), method, review: $('#rev').checked };
