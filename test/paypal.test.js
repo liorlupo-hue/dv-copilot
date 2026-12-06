@@ -130,22 +130,34 @@ test('indexnow: submits the sitemap URLs with the key', async () => {
   assert.equal(r.code, 200); assert.equal(r.body.submitted, 2); assert.equal(sent.host, 'dvcopilot.example'); assert.match(sent.keyLocation, /\/[0-9a-f]{32}\.txt$/);
 });
 
-test('review add-on: $73 order, and only paid reviews reach the owner', async () => {
+test('review add-on: $73 order, automatic AI review emailed to the buyer', async () => {
   paypal._reset();
   let f = fake(); await makeCheckout({ fetchImpl: f.fetchImpl })({ method: 'POST', body: { ...CASE, review: true }, headers: {} }, res());
   const body = JSON.parse(f.calls.find(c => c[1].endsWith('/v2/checkout/orders'))[2]);
-  assert.equal(body.purchase_units[0].amount.value, '73.00'); assert.match(body.purchase_units[0].description, /expert letter review/);
+  assert.equal(body.purchase_units[0].amount.value, '73.00'); assert.match(body.purchase_units[0].description, /letter review/);
   assert.equal(paypal.decodeCase(body.purchase_units[0].reference_id).value.review, true);
   process.env.SMTP_USER = 'me@gmail.com'; process.env.SMTP_PASS = 'x';
-  const pdf = Buffer.from('%PDF-1.3\n' + 'x'.repeat(200)).toString('base64'); const sent = [];
-  let r = res(); await makeEmail({ fetchImpl: fake({ status: 'COMPLETED' }).fetchImpl, sendImpl: async m => sent.push(m) })({ method: 'POST', body: { order_id: ID, pdf, mode: 'review' } }, r);
-  assert.equal(r.code, 403); assert.equal(sent.length, 0);
+  const { makeHandler: makeReview } = require('../api/review');
+  const letter = 'Dear claims adjuster, '.repeat(20) + 'I claim $4,000 for diminished value.';
+  const sent = [], prompts = [];
+  const chatImpl = async ({ system, user }) => { prompts.push(user); return 'Overall\nLooks good. This review is automated guidance, not legal advice.'; };
+  // An order without the add-on is refused, and the AI is never called.
+  let r = res(); await makeReview({ fetchImpl: fake({ status: 'COMPLETED' }).fetchImpl, sendImpl: async m => sent.push(m), chatImpl })({ method: 'POST', body: { order_id: ID, letter } }, r);
+  assert.equal(r.code, 403); assert.equal(prompts.length, 0);
   // An order that included the review
   const withReview = fake({ status: 'COMPLETED' });
   const orig = withReview.fetchImpl;
   const fetchImpl = async (u, o) => { const x = await orig(u, o); if (String(u).includes('/v2/checkout/orders/')) { const j = await x.json(); j.purchase_units[0].reference_id = paypal.encodeCase(dv.validateCase({ ...CASE, review: true }).value); return { ...x, json: async () => j }; } return x; };
-  r = res(); await makeEmail({ fetchImpl, sendImpl: async m => sent.push(m) })({ method: 'POST', body: { order_id: ID, pdf, mode: 'review', note: 'please check' } }, r);
-  assert.equal(r.code, 200); assert.equal(sent[0].to, 'lior.lupo@gmail.com'); assert.equal(sent[0].replyTo, 'buyer@x.com'); assert.match(sent[0].text, /please check/);
+  r = res(); await makeReview({ fetchImpl, sendImpl: async m => sent.push(m), chatImpl })({ method: 'POST', body: { order_id: ID, letter: 'too short' } }, r);
+  assert.equal(r.code, 400);
+  r = res(); await makeReview({ fetchImpl, sendImpl: async m => sent.push(m), chatImpl })({ method: 'POST', body: { order_id: ID, letter, letterType: 'Demand', note: 'adjuster offered $900', facts: { value: 32000, offer17c: 1280 } } }, r);
+  assert.equal(r.code, 200); assert.match(r.body.review, /Looks good/); assert.match(r.body.emailed, /^b\*\*\*@x\.com$/);
+  assert.match(prompts[0], /State: Texas/); assert.match(prompts[0], /adjuster offered \$900/); assert.match(prompts[0], /\$1,280/);
+  assert.equal(sent[0].to, 'buyer@x.com'); assert.match(sent[0].text, /Looks good/); assert.equal(sent[1].to, 'lior.lupo@gmail.com');
+  // If the AI fails, the letter goes to the owner instead and the customer is told.
+  sent.length = 0;
+  r = res(); await makeReview({ fetchImpl, sendImpl: async m => sent.push(m), chatImpl: async () => { throw new Error('down'); } })({ method: 'POST', body: { order_id: ID, letter } }, r);
+  assert.equal(r.code, 202); assert.equal(sent[0].to, 'lior.lupo@gmail.com'); assert.equal(sent[0].replyTo, 'buyer@x.com');
   delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
 });
 

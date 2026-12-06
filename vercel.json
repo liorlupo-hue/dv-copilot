@@ -1,5 +1,6 @@
 {
   "outputDirectory": "public",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": { "api/review.js": { "maxDuration": 60 } }
 }

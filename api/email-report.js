@@ -34,24 +34,6 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
     const v = paypal.orderCase(p.order);
     const car = v.value ? [v.value.year, v.value.make, v.value.model].join(' ') : 'your car';
 
-    // Expert review add-on: the PDF goes to the owner, and a reply goes straight to the buyer.
-    if (body.mode === 'review') {
-      if (!(v.value && v.value.review)) return res.status(403).json({ error: 'The expert review wasn’t part of this order.' });
-      const note = String(body.note || '').slice(0, 2000);
-      try {
-        await sendImpl({ to: process.env.OWNER_EMAIL || 'lior.lupo@gmail.com', replyTo: to, fetchImpl, pdf,
-          subject: 'Expert review request: ' + car + ' (order ' + id.slice(-8) + ')',
-          filename: 'DV-review-' + id.slice(-8) + '.pdf',
-          text: ['A customer sent their letter for the paid expert review.', '', 'Customer: ' + to, 'Order: ' + id,
-            'Their online report: ' + link, '', 'Their note:', note || '(none)', '',
-            'Reply to this email to answer them directly. Promised turnaround: 2 business days.'].join('\n') });
-      } catch (err) {
-        console.error('review send failed', err && err.message);
-        return res.status(502).json({ error: 'We couldn’t send it right now. Try again in a few minutes.' });
-      }
-      recent.push(Date.now()); sends.set(id, recent);
-      return res.status(200).json({ sent: true, review: true });
-    }
     try {
       await sendImpl({
         to, fetchImpl, pdf,

@@ -280,12 +280,14 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
         <div class="acts"><button class="cta" type="button" id="pdfMail">Email me my value report (PDF)</button><button class="cta ghost" type="button" id="pdfGet">Download PDF</button></div>
         <p class="hint" id="pdfMsg" role="status"></p>
         <div id="revbox" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
-          <h3>Your expert letter review</h3>
-          <p>You added the expert review. When your letter is ready, send it here. We’ll email suggested fixes to your PayPal email within 2 business days.</p>
+          <h3>Your letter review</h3>
+          <p>You added the letter review. Fill in your details, choose the letter you want checked above, and press the button. In about a minute you’ll get a written review here and by email: problems to fix, missing details and evidence, and a rewrite of the weakest paragraphs. You can review up to 4 versions a day.</p>
           <label for="revNote" class="lbl">Anything we should know? (optional)</label>
           <textarea id="revNote" rows="3" maxlength="2000" placeholder="e.g. The adjuster already offered $900 and said 17c is their policy."></textarea>
-          <div class="acts"><button class="cta" type="button" id="revSend">Send my letter for review</button></div>
+          <div class="acts"><button class="cta" type="button" id="revSend">Review my letter</button></div>
           <p class="hint" id="revMsg" role="status"></p>
+          <div id="revOut" class="revout" hidden></div>
+          <p class="hint" id="revDisc" hidden>Automated review written by AI from your letter and report. It’s guidance, not legal advice; you decide what to send.</p>
         </div></div>
     </div>
   </div>
@@ -293,6 +295,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 <div class="nextbar" data-tab="letters" style="background:var(--soft);max-width:none;padding-inline:max(5vw,16px)"><a class="cta ghost" href="#estimate" data-go="estimate">← Estimate &amp; photos</a><a class="cta" href="#court" data-go="court">Next: Track &amp; small claims →</a></div>
 
 <style>
+.revout{white-space:pre-wrap;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:12px;background:#fff;font-size:15px;line-height:1.55;max-height:70vh;overflow:auto}
 .kit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:24px}
 .kit .card{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
 .kit .card .k{font-size:13px;color:var(--mut);font-weight:600}.kit .card .v{font:700 24px "Space Grotesk",sans-serif;margin:4px 0}.kit .card p{margin:0;font-size:14px;color:var(--mut)}
@@ -799,15 +802,22 @@ $('#pdfMail').addEventListener('click', async () => {
   b.disabled = false;
 });
 $('#revSend').addEventListener('click', async () => {
-  const b = $('#revSend'), m = $('#revMsg');
-  if (demo) { m.textContent = 'In a real order with the review add-on, this sends your PDF to our reviewer.'; return; }
-  b.disabled = true; m.textContent = 'Creating your PDF and sending it…';
+  const b = $('#revSend'), m = $('#revMsg'), out = $('#revOut');
+  if (demo) { m.textContent = 'In a real order with the letter review, this checks your letter and shows the review here in about a minute.'; return; }
+  const letter = $('#letter').textContent || '';
+  const type = (document.querySelector('.tabs button[aria-selected="true"]') || {}).textContent || 'letter';
+  const f = (R && R.formula17c) || {}, cl = (R && R.claim) || {};
+  const facts = { value: R && R.value, valueSource: R && R.valueSource, comps: R && R.market && R.market.found,
+    offer17c: f.offer, claimLow: cl.low, claimHigh: cl.high, theirOffer: num($('#theirOffer').value) || null };
+  b.disabled = true; out.hidden = true; m.textContent = 'Reviewing your letter… this takes about a minute.';
   try {
-    const pdf = (await makePdf()).output('datauristring').split(',')[1];
-    if (pdf.length > 4.2e6) { m.textContent = 'With all your photos the PDF is too large. Remove a few photos and try again.'; b.disabled = false; return; }
-    const r = await fetch('/api/email-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: sid, pdf, mode: 'review', note: $('#revNote').value }) });
+    const r = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ order_id: sid, letter, letterType: type.replace(/^\d+\.\s*/, ''), note: $('#revNote').value, facts }) });
     const j = await r.json().catch(() => ({}));
-    m.textContent = r.ok ? 'Sent. We’ll reply to your PayPal email within 2 business days.' : (j.error || 'We couldn’t send it. Try again in a few minutes.');
+    if (r.ok && j.review) {
+      out.textContent = j.review; out.hidden = false; $('#revDisc').hidden = false;
+      m.textContent = j.emailed ? 'Done. A copy was emailed to ' + j.emailed + '.' : 'Done.';
+    } else m.textContent = j.message || j.error || 'We couldn’t review it. Try again in a few minutes.';
   } catch (e) { m.textContent = 'Connection problem. Try again.'; }
   b.disabled = false;
 });

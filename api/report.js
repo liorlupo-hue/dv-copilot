@@ -14,7 +14,7 @@ async function notifyOwner(order, capture, c, sendImpl) {
     await sendImpl({ to: process.env.OWNER_EMAIL || 'lior.lupo@gmail.com',
       subject: 'New sale: ' + amount + (c.product === 'tl' ? ' total loss report (' : ' DV value report (') + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (test ? ' [TEST]' : ''),
       text: ['A customer just paid for a ' + (c.product === 'tl' ? 'total loss report.' : 'value report.'), '',
-        ...(c.review ? ['*** EXPERT REVIEW ADD-ON PAID: the customer will send their letter for review. Reply within 2 business days. ***', ''] : []),
+        ...(c.review ? ['Letter review add-on paid: the review is automatic (you get a copy by email). Nothing to do.', ''] : []),
         ...(c.product === 'tl' && c.offer ? ['Insurer total loss offer: $' + Number(c.offer).toLocaleString('en-US'), ''] : []),
         'Amount: ' + amount + (test ? ' (PayPal sandbox)' : ''),
         'Customer email: ' + (paypal.payerEmail(order) || 'not given'),
