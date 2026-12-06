@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Your case file · DV Copilot</title>
+<title>Your value report · DV Copilot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a case file the driver works from, calm and exact
+/* VOICE: a value report the driver works from, calm and exact
    IDEA: the insurer's worksheet, filled in with the driver's own numbers
    PICTURE: the 17c number in the mint field beside the market value and its listings
    COLOUR and TYPE: black and white plus one mint field; Space Grotesk 700 + Inter
@@ -40,9 +40,9 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .state{padding:56px max(5vw,16px);max-width:720px}.state h1{font-size:32px;margin-bottom:10px}.state p{color:var(--mut)}
 .sample{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:8px 16px}
 </style>
-<header class="top"><a class="logo" href="/">DV Copilot</a><span class="hdr"><span class="ord" id="ord"></span><button class="lnk" id="savelink" type="button" hidden>Copy link to this case file</button><a class="lnk" href="/support">Help</a></span></header>
+<header class="top"><a class="logo" href="/">DV Copilot</a><span class="hdr"><span class="ord" id="ord"></span><button class="lnk" id="savelink" type="button" hidden>Copy link to this value report</button><a class="lnk" href="/support">Help</a></span></header>
 <div id="sample" class="sample" hidden>Sample report with made-up data, for preview only.</div>
-<section id="loading" class="state"><h1>Preparing your case file…</h1><p>We're confirming your payment and pulling market listings for your car. This takes a few seconds.</p></section>
+<section id="loading" class="state"><h1>Preparing your value report…</h1><p>We're confirming your payment and pulling market listings for your car. This takes a few seconds.</p></section>
 <section id="failed" class="state" hidden><h1 id="ft">Something went wrong</h1><p id="fm"></p><p>If you were charged and this keeps happening, see <a href="/support">Help</a> or reply to your payment receipt email and we'll sort it out.</p><button class="cta" id="retry" hidden>Try again</button></section>
 
 <main id="report" hidden data-active="summary">
@@ -66,7 +66,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .path a::before{content:counter(p);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px "Space Grotesk",sans-serif;margin-bottom:10px}
 .path b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px}.path small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
 </style>
-<nav class="tabbar" aria-label="Case file sections"><ol>
+<nav class="tabbar" aria-label="Value report sections"><ol>
   <li><a href="#summary" data-go="summary" aria-current="page"><span>1</span>Summary</a></li>
   <li><a href="#value" data-go="value"><span>2</span>Market value</a></li>
   <li><a href="#estimate" data-go="estimate"><span>3</span>Estimate &amp; photos</a></li>
@@ -104,11 +104,11 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 </style>
 <section class="hero" data-tab="summary">
   <div class="left">
-    <h1>Your diminished value case file</h1>
+    <h1>Your diminished value value report</h1>
     <div class="car" id="car"></div>
     <div class="guar" id="guar" hidden>
       <b>Money-back guarantee: you qualify for a full refund</b>
-      <p>We found fewer than <span id="gmin">5</span> comparable listings near you, so your $49 comes back. You keep the case file and the letters.</p>
+      <p>We found fewer than <span id="gmin">5</span> comparable listings near you, so your $49 comes back. You keep the value report and the letters.</p>
       <button class="cta" type="button" id="refund">Refund my $49</button>
       <p class="gmsg" id="gmsg" role="status"></p>
     </div>
@@ -175,7 +175,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
 </style>
 <section class="band sec photos" id="photosec" data-tab="estimate"><div class="wrap">
   <h2>Photos of the damage (Exhibit B)</h2>
-  <p class="lead">Add photos from the accident scene, the body shop and the repaired car. They go into your PDF case file as Exhibit B. Add a short caption to each, like “Rear quarter panel before repair”. Photos stay on this device until you download or email the PDF.</p>
+  <p class="lead">Add photos from the accident scene, the body shop and the repaired car. They go into your PDF value report as Exhibit B. Add a short caption to each, like “Rear quarter panel before repair”. Photos stay on this device until you download or email the PDF.</p>
   <label class="drop" id="pdrop" for="pfile"><b>Add photos</b><span>Tap to choose, or drag them here. Up to 12 photos.</span></label>
   <input type="file" id="pfile" accept="image/*" multiple>
   <p class="hint" id="pmsg" role="status"></p>
@@ -275,8 +275,8 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
       <div id="letter" role="tabpanel" aria-live="polite"></div>
       <div class="acts"><button class="cta" id="copy">Copy letter</button><button class="cta ghost" id="print">Print letter</button></div>
       <p class="hint" id="cmsg" role="status"></p>
-      <div class="pdfbox" id="pdfbox"><h3>Done filling in your details?</h3><p>Get the whole case file as one PDF: vehicle, market value, comparable listings, 17c math, estimate findings, your photos and your demand letter, ready to send.</p>
-        <div class="acts"><button class="cta" type="button" id="pdfMail">Email me my case file (PDF)</button><button class="cta ghost" type="button" id="pdfGet">Download PDF</button></div>
+      <div class="pdfbox" id="pdfbox"><h3>Done filling in your details?</h3><p>Get the whole value report as one PDF: vehicle, market value, comparable listings, 17c math, estimate findings, your photos and your demand letter, ready to send.</p>
+        <div class="acts"><button class="cta" type="button" id="pdfMail">Email me my value report (PDF)</button><button class="cta ghost" type="button" id="pdfGet">Download PDF</button></div>
         <p class="hint" id="pdfMsg" role="status"></p></div>
     </div>
   </div>
@@ -308,7 +308,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
     <div><h3>Bring these to court</h3><ol class="exhibits">
       <li><b>Exhibit A:</b> repair estimate and final invoice</li>
       <li><b>Exhibit B:</b> photos of the damage and the repaired car</li>
-      <li><b>Exhibit C:</b> this case file’s comparable listings, printed</li>
+      <li><b>Exhibit C:</b> this value report’s comparable listings, printed</li>
       <li><b>Exhibit D:</b> rental quotes and receipts for other costs</li>
       <li><b>Exhibit E:</b> your letters and the insurer’s replies</li>
       <li>The police or accident report, if there is one</li>
@@ -333,7 +333,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
   <p class="hint" style="margin-top:16px">For a high-value car or a stubborn insurer, a certified appraisal from a licensed appraiser gives you expert evidence. <a href="/support?topic=appraisal">Ask us for an appraiser referral</a>.</p>
 </div></section>
 <div class="nextbar" data-tab="summary"><span></span><a class="cta" href="#value" data-go="value">Next: Market value →</a></div>
-<footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The likely claim range is an estimate based on typical resale losses, not a promise of payment. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The likely claim range is an estimate based on typical resale losses, not a promise of payment. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
 </main>
 
 <script src="letters.js"></script>
@@ -431,7 +431,7 @@ function render(d){
   const comps = (d.market && d.market.comps) || [];
   $('#compwrap').hidden = !comps.length;
   $('#clead').textContent = d.market ? `${d.market.found} used ${[v.year, v.make, v.model].join(' ')} listings${d.market.cleanTitle === false ? '' : ' with clean titles'}${d.market.anyMileage ? ' (any mileage)' : ' and mileage within 15,000 of yours'}, ${d.market.radius} miles around ${v.zip}${d.market.trimMatched ? ', same trim' : ''}. Asking prices, not completed sales. Print this list and send it with your letter.` : '';
-  if (!comps.length) $('#clead').textContent = 'We didn’t find enough comparable listings near you, so this case file uses the value you entered. Print a Kelley Blue Book or NADA valuation and send it with your letter.';
+  if (!comps.length) $('#clead').textContent = 'We didn’t find enough comparable listings near you, so this value report uses the value you entered. Print a Kelley Blue Book or NADA valuation and send it with your letter.';
   const tb = $('#comps tbody'); tb.textContent = '';
   for (const c of comps) {
     const tr = document.createElement('tr');
@@ -630,7 +630,7 @@ async function padd(files){
   let bad = 0;
   for (const f of list.slice(0, room)) { try { PHOTOS.push(await shrink(f)); } catch (e) { bad++; } }
   await pstore(PHOTOS); prender();
-  $('#pmsg').textContent = (list.length > room ? 'Added ' + room + '; the limit is ' + PMAX + '. ' : '') + (bad ? bad + ' file(s) couldn’t be read; on iPhone, share them as JPG. ' : '') + PHOTOS.length + ' photo' + (PHOTOS.length === 1 ? '' : 's') + ' in your case file.';
+  $('#pmsg').textContent = (list.length > room ? 'Added ' + room + '; the limit is ' + PMAX + '. ' : '') + (bad ? bad + ' file(s) couldn’t be read; on iPhone, share them as JPG. ' : '') + PHOTOS.length + ' photo' + (PHOTOS.length === 1 ? '' : 's') + ' in your value report.';
 }
 function prender(){
   const ul = $('#pgrid'); ul.textContent = '';
@@ -651,7 +651,7 @@ pdrop.addEventListener('dragleave', () => pdrop.classList.remove('over'));
 pdrop.addEventListener('drop', e => { e.preventDefault(); pdrop.classList.remove('over'); padd(e.dataTransfer.files); });
 pload();
 
-// PDF case file: built in the browser, then downloaded or emailed to the checkout address.
+// PDF value report: built in the browser, then downloaded or emailed to the checkout address.
 let pdfLibs;
 function loadScript(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); }); }
 function pdfReady(){ return pdfLibs || (pdfLibs = loadScript('/vendor/jspdf.umd.min.js').then(() => loadScript('/vendor/jspdf.plugin.autotable.min.js')).then(() => loadScript('/pdf.js')).catch(e => { pdfLibs = null; throw e; })); }
@@ -669,7 +669,7 @@ $('#pdfGet').addEventListener('click', async () => {
 });
 $('#pdfMail').addEventListener('click', async () => {
   const b = $('#pdfMail'), m = $('#pdfMsg');
-  if (demo) { m.textContent = 'In a real case file this emails the PDF to the address you paid with. Downloading the sample instead.'; try { (await makePdf()).save(pdfName()); } catch (e) {} return; }
+  if (demo) { m.textContent = 'In a real value report this emails the PDF to the address you paid with. Downloading the sample instead.'; try { (await makePdf()).save(pdfName()); } catch (e) {} return; }
   b.disabled = true; m.textContent = 'Creating and sending your PDF…';
   try {
     const doc = await makePdf();

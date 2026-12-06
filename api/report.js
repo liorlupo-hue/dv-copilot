@@ -4,7 +4,7 @@ const { validateCase, eligibility, formula17c, claimEstimate, DAMAGE } = require
 const { findComps, MIN_COMPS } = require('../lib/marketcheck');
 const { send, mailer } = require('../lib/mail');
 
-// Tells the owner about each new sale, once: the first time the paid case file opens
+// Tells the owner about each new sale, once: the first time the paid value report opens
 // (Stripe sends every buyer straight here). A flag on the PaymentIntent prevents repeats.
 async function notifyOwner(stripe, session, c, sendImpl) {
   const to = process.env.OWNER_EMAIL || 'lior.lupo@gmail.com';
@@ -15,15 +15,15 @@ async function notifyOwner(stripe, session, c, sendImpl) {
   const site = process.env.SITE_URL || 'https://dv-copilot.vercel.app';
   try {
     await sendImpl({ to,
-      subject: 'New sale: ' + amount + ' DV case file (' + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (session.livemode ? '' : ' [TEST]'),
-      text: ['A customer just paid for a case file.', '',
+      subject: 'New sale: ' + amount + ' DV value report (' + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (session.livemode ? '' : ' [TEST]'),
+      text: ['A customer just paid for a value report.', '',
         'Amount: ' + amount + (session.livemode ? '' : ' (Stripe test mode)'),
         'Customer email: ' + ((session.customer_details && session.customer_details.email) || 'not given'),
         'Car: ' + [c.year, c.make, c.model, c.trim].filter(Boolean).join(' ') + ', ' + Number(c.miles).toLocaleString('en-US') + ' miles',
         'State / ZIP: ' + c.state + ' / ' + c.zip,
         'Paid: ' + new Date((session.created || Date.now() / 1000) * 1000).toUTCString(),
         'Order: ' + session.id, '',
-        'Their case file: ' + site + '/report?session_id=' + session.id,
+        'Their value report: ' + site + '/report?session_id=' + session.id,
         'Stripe: https://dashboard.stripe.com/' + (session.livemode ? '' : 'test/') + 'payments/' + pi.id].join('\n') });
   } catch (e) { console.error('owner notify failed', e && e.message); }
 }

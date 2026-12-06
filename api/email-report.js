@@ -1,4 +1,4 @@
-// POST /api/email-report {session_id, pdf}  -> emails the PDF case file to the address used at checkout.
+// POST /api/email-report {session_id, pdf}  -> emails the PDF value report to the address used at checkout.
 // The recipient always comes from Stripe, never from the browser, so this can't be used to mail strangers.
 // Sending: Resend (RESEND_API_KEY + EMAIL_FROM) or any SMTP account such as Gmail (SMTP_USER + SMTP_PASS).
 const Stripe = require('stripe');
@@ -31,7 +31,7 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
 
     const pi = session.payment_intent && typeof session.payment_intent === 'object' ? session.payment_intent : null;
     const sent = pi ? Number((pi.metadata || {}).pdf_emails || 0) : 0;
-    if (sent >= MAX_SENDS) return res.status(429).json({ error: 'This case file has already been emailed ' + MAX_SENDS + ' times. Use Download PDF instead.', fallback: true });
+    if (sent >= MAX_SENDS) return res.status(429).json({ error: 'This value report has already been emailed ' + MAX_SENDS + ' times. Use Download PDF instead.', fallback: true });
 
     const m = session.metadata || {};
     const car = [m.year, m.make, m.model].filter(Boolean).join(' ') || 'your car';
@@ -39,13 +39,13 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
     try {
       await sendImpl({
         to, fetchImpl, pdf,
-        subject: 'Your diminished value case file: ' + car,
+        subject: 'Your diminished value value report: ' + car,
         filename: 'DV-case-file-' + id.slice(-8) + '.pdf',
         text: [
           'Hi,', '',
-          'Your diminished value case file for the ' + car + ' is attached as a PDF. It includes the market value, the comparable listings (Exhibit C), the insurer’s likely 17c offer and your demand letter.', '',
+          'Your diminished value value report for the ' + car + ' is attached as a PDF. It includes the market value, the comparable listings (Exhibit C), the insurer’s likely 17c offer and your demand letter.', '',
           'Next: fill in anything in [brackets], sign the letter and send it to the insurer with your repair estimate, photos and receipts.', '',
-          'Your online case file, with the reply letters, estimate checker and small claims kit, stays here:', link, '',
+          'Your online value report, with the reply letters, estimate checker and small claims kit, stays here:', link, '',
           'Questions? Just reply to this email.', '', 'DV Copilot', '',
           'DV Copilot is not a law firm and this is not legal advice.',
         ].join('\n'),

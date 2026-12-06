@@ -1,4 +1,4 @@
-// Builds the downloadable PDF case file from the report data and the owner's form entries.
+// Builds the downloadable PDF value report from the report data and the owner's form entries.
 // Loaded on demand; needs vendor/jspdf.umd.min.js and vendor/jspdf.plugin.autotable.min.js.
 (function (root) {
   // The built-in PDF fonts cover Latin-1 only, so swap typographic characters for plain ones.
@@ -39,7 +39,7 @@
     // Cover band
     doc.setFillColor.apply(doc, MINT); doc.rect(0, 0, W, 118, 'F');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor.apply(doc, ACC); doc.text('DV COPILOT', M, 44);
-    doc.setFontSize(22); doc.setTextColor.apply(doc, INK); doc.text('Diminished Value Case File', M, 74);
+    doc.setFontSize(22); doc.setTextColor.apply(doc, INK); doc.text('Diminished Value Value Report', M, 74);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, MUT);
     doc.text(clean('Order ' + String(r.orderId).slice(-8) + '  |  Prepared ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })), M, 96);
     y = 146;
@@ -78,7 +78,7 @@
       para(r.market.found + ' used ' + [v.year, v.make, v.model].join(' ') + ' listings' + (r.market.cleanTitle === false ? '' : ' with clean titles') + (r.market.anyMileage ? ' (any mileage)' : '') + ' near ' + v.zip + '. Asking prices, not completed sales.', 10, { color: MUT });
       table(['Listing', 'Location', 'Mileage', 'Asking price'], comps.map(c => [c.heading + (c.url ? '\n' + c.url : ''), c.location || '', c.miles ? Number(c.miles).toLocaleString('en-US') : '', usd(c.price)]),
         { 0: { cellWidth: 230 }, 2: { halign: 'right' }, 3: { halign: 'right' } });
-    } else para('Too few comparable listings were found near you, so this case file uses the value you entered. Attach a Kelley Blue Book or NADA valuation as Exhibit C.', 10.5);
+    } else para('Too few comparable listings were found near you, so this value report uses the value you entered. Attach a Kelley Blue Book or NADA valuation as Exhibit C.', 10.5);
 
     if (o.estimate && o.estimate.groups && o.estimate.groups.length) {
       h2('Repair estimate findings');
@@ -114,18 +114,18 @@
     h2('Next steps');
     const steps = [
       'Send the demand letter with the repair estimate (A), photos (B), this list of comparables (C) and receipts (D).',
-      'Give the insurer 30 days to reply. If the offer is low, use the counter-offer letter in your online case file.',
+      'Give the insurer 30 days to reply. If the offer is low, use the counter-offer letter in your online value report.',
       'If there is still no fair offer, send the final notice, then file in small claims court.',
     ];
     if (o.court) steps.push(o.court);
     steps.forEach((s, i) => para((i + 1) + '. ' + s, 10.5));
-    if (o.link) { y += 4; para('Your online case file (letters, estimate checker, tracker): ' + o.link, 9.5, { color: MUT }); }
+    if (o.link) { y += 4; para('Your online value report (letters, estimate checker, tracker): ' + o.link, 9.5, { color: MUT }); }
 
     // Footer on every page
     const pages = doc.getNumberOfPages();
     for (let i = 1; i <= pages; i++) {
       doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, MUT);
-      doc.text(doc.splitTextToSize('DV Copilot provides information and self-help tools. It is not a law firm, insurer, public adjuster or licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales.', CW - 60), M, H - 34);
+      doc.text(doc.splitTextToSize('DV Copilot provides information and self-help tools and does not file or handle claims. It is not a law firm, insurer, public adjuster or licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales.', CW - 60), M, H - 34);
       doc.text('Page ' + i + ' of ' + pages, W - M, H - 34, { align: 'right' });
     }
     return doc;

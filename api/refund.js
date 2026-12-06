@@ -1,5 +1,5 @@
 // POST /api/refund {session_id} -> full refund under the money-back guarantee.
-// Guarantee: if the case file can't find at least MIN_COMPS comparable listings, the $49 comes back.
+// Guarantee: if the value report can't find at least MIN_COMPS comparable listings, the $49 comes back.
 // We re-run the search here, so the decision never relies on what the browser says.
 const Stripe = require('stripe');
 const { validateCase } = require('../lib/dv');

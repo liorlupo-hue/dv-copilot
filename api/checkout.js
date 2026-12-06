@@ -26,7 +26,7 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
           price_data: {
             currency: 'usd',
             unit_amount: PRICE_CENTS,
-            product_data: { name: 'DV Copilot full case file', description: `${c.year} ${c.make} ${c.model}, ${c.state}` },
+            product_data: { name: 'DV Copilot vehicle value report and letter templates (self-help)', description: `${c.year} ${c.make} ${c.model}, ${c.state}` },
           },
         }],
         allow_promotion_codes: true,
