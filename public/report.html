@@ -24,6 +24,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.pdfbox{margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff}.pdfbox h3{margin:0 0 6px}.pdfbox p{margin:0 0 12px;color:var(--mut);font-size:15px}
 @media print{body *{visibility:hidden}#letter,#letter *{visibility:visible}#letter{position:absolute;inset:0;border:0;padding:0;font:12pt/1.5 Georgia,serif;color:#000;background:#fff;white-space:pre-wrap}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -240,8 +241,11 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
       </div>
       <div class="gap" id="gap" hidden></div>
       <div id="letter" role="tabpanel" aria-live="polite"></div>
-      <div class="acts"><button class="cta" id="copy">Copy letter</button><button class="cta ghost" id="print">Print or save as PDF</button></div>
+      <div class="acts"><button class="cta" id="copy">Copy letter</button><button class="cta ghost" id="print">Print letter</button></div>
       <p class="hint" id="cmsg" role="status"></p>
+      <div class="pdfbox" id="pdfbox"><h3>Done filling in your details?</h3><p>Get the whole case file as one PDF: vehicle, market value, comparable listings, 17c math, estimate findings and your demand letter, ready to send.</p>
+        <div class="acts"><button class="cta" type="button" id="pdfMail">Email me my case file (PDF)</button><button class="cta ghost" type="button" id="pdfGet">Download PDF</button></div>
+        <p class="hint" id="pdfMsg" role="status"></p></div>
     </div>
   </div>
 </div></section>
@@ -517,14 +521,18 @@ function restore(){ try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'
 function save(){ try { const s = {}; for (const k of FIELDS) { const el = $('#'+k); s[k] = el.type === 'checkbox' ? el.checked : el.value; } localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 const fmtDate = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'}) : '';
 
-function update(){
-  if (!R) return;
+function formData(){
   const d = {}; for (const k of FIELDS) d[k] = $('#'+k).type === 'checkbox' ? $('#'+k).checked : $('#'+k).value;
   d.demand = num(d.demand) || ''; d.repairCost = num(d.repairCost) || ''; d.theirOffer = num(d.theirOffer) || ''; d.theirBase = num(d.theirBase) || '';
   d.accidentDate = fmtDate(d.accidentDate); d.demandDate = fmtDate(d.demandDate); d.vin = d.vin.toUpperCase();
   for (const k of ['louDays','louRate','oop','appraisalFee']) d[k] = num(d[k]);
   d.structural = $('#useStruct').checked && EST ? EST.groups : [];
   d.report = R;
+  return d;
+}
+function update(){
+  if (!R) return;
+  const d = formData();
   const total = DVLetters.totalOf(d);
   $('#total').textContent = usd(total);
   renderKit(total);
@@ -551,6 +559,36 @@ $('#copy').addEventListener('click', async () => {
   catch (e) { $('#cmsg').textContent = 'Copy was blocked. Select the letter text and copy it.'; }
 });
 $('#print').addEventListener('click', () => { go('letters'); try { window.print(); } catch (e) { $('#cmsg').textContent = 'Printing isn’t available here. Copy the letter instead.'; } });
+// PDF case file: built in the browser, then downloaded or emailed to the checkout address.
+let pdfLibs;
+function loadScript(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); }); }
+function pdfReady(){ return pdfLibs || (pdfLibs = loadScript('/vendor/jspdf.umd.min.js').then(() => loadScript('/vendor/jspdf.plugin.autotable.min.js')).then(() => loadScript('/pdf.js')).catch(e => { pdfLibs = null; throw e; })); }
+async function makePdf(){
+  await pdfReady();
+  const d = formData(), sc = SC[R.state], total = DVLetters.totalOf(d);
+  let court = null;
+  if (sc) { court = R.state + ' small claims limit: ' + usd(sc.limit) + '. ' + sc.note + ' Deadline to sue: ' + sc.years + ' years from the accident' + (d.accidentDate ? ' (' + d.accidentDate + ')' : '') + '.'; }
+  return DVPdf.build({ report: R, form: d, items: d.demand ? DVLetters.items(d) : [], total: d.demand ? total : 0, estimate: EST, letter: DVLetters.demand(d), court, link: demo ? null : location.href.split('#')[0] });
+}
+const pdfName = () => 'DV-case-file-' + String(R.orderId).slice(-8) + '.pdf';
+$('#pdfGet').addEventListener('click', async () => {
+  const m = $('#pdfMsg'); m.textContent = 'Creating your PDF…';
+  try { (await makePdf()).save(pdfName()); m.textContent = 'PDF downloaded.'; } catch (e) { m.textContent = 'The PDF couldn’t be created. Try again, or use Print letter.'; }
+});
+$('#pdfMail').addEventListener('click', async () => {
+  const b = $('#pdfMail'), m = $('#pdfMsg');
+  if (demo) { m.textContent = 'In a real case file this emails the PDF to the address you paid with. Downloading the sample instead.'; try { (await makePdf()).save(pdfName()); } catch (e) {} return; }
+  b.disabled = true; m.textContent = 'Creating and sending your PDF…';
+  try {
+    const doc = await makePdf();
+    const pdf = doc.output('datauristring').split(',')[1];
+    const r = await fetch('/api/email-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sid, pdf }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.sent) m.textContent = 'Sent to ' + j.to + '. Check your inbox (and spam folder) in a minute.';
+    else { m.textContent = (j.error || 'We couldn’t send it.') + (j.fallback ? ' Downloading it now.' : ''); if (j.fallback) doc.save(pdfName()); }
+  } catch (e) { m.textContent = 'Connection problem. Use Download PDF instead.'; }
+  b.disabled = false;
+});
 // Tabs: one task per tab, with the URL hash so Back and shared links work.
 const TABS = ['summary','value','estimate','letters','court'];
 function go(t, scroll){

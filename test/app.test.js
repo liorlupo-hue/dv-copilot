@@ -214,3 +214,25 @@ test('models: drops partial make matches (Ford vs Bradford)', async () => {
   const r = res(); await makeModels({ fetchImpl: async () => ({ ok: true, json: async () => ({ Results: rows }) }) })({ query: { make: 'Ford', year: '2021' } }, r);
   assert.deepEqual(r.body.models, ['F-150', 'Mustang']);
 });
+
+test('email-report: sends the PDF only to the checkout email, and caps resends', async () => {
+  const { makeHandler } = require('../api/email-report');
+  process.env.STRIPE_SECRET_KEY = 'sk_test_x'; process.env.SMTP_USER = 'me@gmail.com'; process.env.SMTP_PASS = 'x';
+  const pdf = Buffer.from('%PDF-1.3\n' + 'x'.repeat(200)).toString('base64');
+  const sent = [], updates = [];
+  const stripe = (count) => () => ({ checkout: { sessions: { retrieve: async () => ({ ...paidSession, payment_intent: { id: 'pi_1', metadata: { pdf_emails: String(count) } } }) } },
+    paymentIntents: { update: async (id, p) => { updates.push(p); } } });
+  let r = res();
+  await makeHandler({ stripeFactory: stripe(0), sendImpl: async (m) => sent.push(m) })({ method: 'POST', body: { session_id: paidSession.id, pdf, to: 'evil@x.com' } }, r);
+  assert.equal(r.code, 200); assert.equal(sent[0].to, 'a@b.co'); assert.equal(updates[0].metadata.pdf_emails, '1');
+  r = res();
+  await makeHandler({ stripeFactory: stripe(5), sendImpl: async (m) => sent.push(m) })({ method: 'POST', body: { session_id: paidSession.id, pdf } }, r);
+  assert.equal(r.code, 429); assert.equal(sent.length, 1);
+  r = res();
+  await makeHandler({ stripeFactory: stripe(0), sendImpl: async () => {} })({ method: 'POST', body: { session_id: paidSession.id, pdf: Buffer.from('hello').toString('base64') } }, r);
+  assert.equal(r.code, 400);
+  delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
+  r = res();
+  await makeHandler({ stripeFactory: stripe(0) })({ method: 'POST', body: { session_id: paidSession.id, pdf } }, r);
+  assert.equal(r.code, 503); assert.equal(r.body.fallback, true);
+});

@@ -1,0 +1,120 @@
+// Builds the downloadable PDF case file from the report data and the owner's form entries.
+// Loaded on demand; needs vendor/jspdf.umd.min.js and vendor/jspdf.plugin.autotable.min.js.
+(function (root) {
+  // The built-in PDF fonts cover Latin-1 only, so swap typographic characters for plain ones.
+  const clean = s => String(s == null ? '' : s)
+    .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-')
+    .replace(/•/g, '-').replace(/…/g, '...').replace(/→/g, '->').replace(/[^\x00-\xff]/g, '');
+  const usd = n => Number.isFinite(n) ? '$' + Math.round(n).toLocaleString('en-US') : '-';
+
+  function build(o) {
+    const { jsPDF } = root.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 54, CW = W - M * 2;
+    const INK = [16, 32, 28], MUT = [90, 104, 100], MINT = [214, 245, 232], ACC = [10, 122, 90];
+    let y = M;
+    const r = o.report, v = r.vehicle;
+
+    const need = h => { if (y + h > H - M - 20) { doc.addPage(); y = M; } };
+    const para = (t, size, opts) => {
+      opts = opts || {};
+      doc.setFont('helvetica', opts.bold ? 'bold' : 'normal'); doc.setFontSize(size || 10.5);
+      doc.setTextColor.apply(doc, opts.color || INK);
+      const lines = doc.splitTextToSize(clean(t), opts.width || CW), lh = (size || 10.5) * 1.4;
+      for (const l of lines) { need(lh); doc.text(l, opts.x || M, y + size * 0.9 || y + 9); y += lh; }
+    };
+    const h2 = t => {
+      need(48); y += 14;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor.apply(doc, INK);
+      doc.text(clean(t), M, y + 12); y += 20;
+      doc.setDrawColor.apply(doc, ACC); doc.setLineWidth(1.2); doc.line(M, y, M + 36, y); y += 10;
+    };
+    const table = (head, body, colStyles) => {
+      doc.autoTable({ startY: y, margin: { left: M, right: M, bottom: M + 20 }, head: [head.map(clean)], body: body.map(rw => rw.map(clean)),
+        theme: 'grid', styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 5, textColor: INK, lineColor: [220, 228, 225] },
+        headStyles: { fillColor: MINT, textColor: INK, fontStyle: 'bold' }, columnStyles: colStyles || {} });
+      y = doc.lastAutoTable.finalY + 8;
+    };
+
+    // Cover band
+    doc.setFillColor.apply(doc, MINT); doc.rect(0, 0, W, 118, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor.apply(doc, ACC); doc.text('DV COPILOT', M, 44);
+    doc.setFontSize(22); doc.setTextColor.apply(doc, INK); doc.text('Diminished Value Case File', M, 74);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, MUT);
+    doc.text(clean('Order ' + String(r.orderId).slice(-8) + '  |  Prepared ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })), M, 96);
+    y = 146;
+
+    para([v.year, v.make, v.model, v.trim].filter(Boolean).join(' '), 16, { bold: true });
+    y += 2;
+    table(['Detail', ''], [
+      ['Mileage', Number(v.miles).toLocaleString('en-US') + ' miles'],
+      ['VIN', o.form.vin || v.vin || 'Not entered'],
+      ['State / ZIP', r.state + ' / ' + v.zip],
+      ['Damage level', r.damage.label],
+      ['At fault', r.fault === 'no' ? 'The other driver' : 'Shared or unclear'],
+      ['Accident date', o.form.accidentDate || 'Not entered'],
+      ['Insurer / claim no.', [o.form.insurer, o.form.claimNo].filter(Boolean).join(' / ') || 'Not entered'],
+    ], { 0: { cellWidth: 150, fontStyle: 'bold' } });
+    para(r.eligibility.title + '. ' + r.eligibility.detail, 10.5);
+
+    h2('The numbers');
+    const f = r.formula17c;
+    const src = r.valueSource === 'market' ? 'Median asking price of ' + r.market.found + ' comparable clean-title listings within ' + r.market.radius + ' miles.'
+      : 'Value entered by the owner. Back it up with a Kelley Blue Book or NADA printout.';
+    const rows = [
+      ['Pre-accident market value', usd(r.value), src],
+      ['Likely insurer offer (17c formula)', f ? usd(f.offer) : '-', f ? usd(r.value) + ' x 10% = ' + usd(f.base) + ', x ' + f.damageMultiplier.toFixed(2) + ' damage x ' + f.mileageMultiplier.toFixed(2) + ' mileage' + (f.capped ? ', limited to $3,000 in Michigan' : '') : ''],
+    ];
+    if (o.items.length && o.total > 0) {
+      for (const [k, n] of o.items) rows.push([k, usd(n), '']);
+      rows.push(['Your total claim', usd(o.total), 'Treat the 17c figure as the floor, not your ask.']);
+    }
+    table(['Item', 'Amount', 'How it was worked out'], rows, { 0: { cellWidth: 150, fontStyle: 'bold' }, 1: { cellWidth: 80, halign: 'right' } });
+
+    const comps = (r.market && r.market.comps) || [];
+    h2('Comparable listings (Exhibit C)');
+    if (comps.length) {
+      para(r.market.found + ' used ' + [v.year, v.make, v.model].join(' ') + ' listings with clean titles near ' + v.zip + '. Asking prices, not completed sales.', 10, { color: MUT });
+      table(['Listing', 'Location', 'Mileage', 'Asking price'], comps.map(c => [c.heading + (c.url ? '\n' + c.url : ''), c.location || '', c.miles ? Number(c.miles).toLocaleString('en-US') : '', usd(c.price)]),
+        { 0: { cellWidth: 230 }, 2: { halign: 'right' }, 3: { halign: 'right' } });
+    } else para('Too few comparable listings were found near you, so this case file uses the value you entered. Attach a Kelley Blue Book or NADA valuation as Exhibit C.', 10.5);
+
+    if (o.estimate && o.estimate.groups && o.estimate.groups.length) {
+      h2('Repair estimate findings');
+      para('Your estimate suggests: ' + o.estimate.levelText + '. Quote these lines if the insurer rates the damage lower.', 10.5);
+      table(['Repair type', 'Lines from your estimate'], o.estimate.groups.map(g => [g.label + ' (' + g.lines.length + ')', g.lines.slice(0, 3).join('\n')]), { 0: { cellWidth: 160, fontStyle: 'bold' } });
+    }
+
+    h2('Demand letter');
+    para('Fill in anything in [brackets], sign it, and send it by certified mail or email with Exhibits A to D.', 10, { color: MUT });
+    y += 6;
+    doc.setFont('times', 'normal');
+    for (const block of clean(o.letter).split('\n')) {
+      const lines = block ? doc.splitTextToSize(block, CW) : [''];
+      for (const l of lines) { need(15); doc.setFont('times', 'normal'); doc.setFontSize(11); doc.setTextColor.apply(doc, INK); doc.text(l, M, y + 10); y += 15; }
+    }
+
+    h2('Next steps');
+    const steps = [
+      'Send the demand letter with the repair estimate (A), photos (B), this list of comparables (C) and receipts (D).',
+      'Give the insurer 30 days to reply. If the offer is low, use the counter-offer letter in your online case file.',
+      'If there is still no fair offer, send the final notice, then file in small claims court.',
+    ];
+    if (o.court) steps.push(o.court);
+    steps.forEach((s, i) => para((i + 1) + '. ' + s, 10.5));
+    if (o.link) { y += 4; para('Your online case file (letters, estimate checker, tracker): ' + o.link, 9.5, { color: MUT }); }
+
+    // Footer on every page
+    const pages = doc.getNumberOfPages();
+    for (let i = 1; i <= pages; i++) {
+      doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, MUT);
+      doc.text(doc.splitTextToSize('DV Copilot provides information and self-help tools. It is not a law firm, insurer, public adjuster or licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales.', CW - 60), M, H - 34);
+      doc.text('Page ' + i + ' of ' + pages, W - M, H - 34, { align: 'right' });
+    }
+    return doc;
+  }
+
+  const api = { build, clean };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.DVPdf = api;
+})(typeof window !== 'undefined' ? window : globalThis);
