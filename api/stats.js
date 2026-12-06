@@ -29,7 +29,9 @@ function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
     if (!process.env.STATS_KEY || !process.env.VERCEL_TOKEN) return res.status(503).json({ error: 'Stats aren’t set up yet: add STATS_KEY and VERCEL_TOKEN in Vercel.' });
     if (!safeEqual(key, process.env.STATS_KEY)) return res.status(401).json({ error: 'Wrong password.' });
 
-    const t = now(), until = t.toISOString();
+    // Vercel rounds 'until' down to the start of a day, so ask for tomorrow to include today.
+    const t = now();
+    const until = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + 1, 23, 59)).toISOString();
     const ago = d => new Date(t.getTime() - d * 864e5).toISOString();
     const startOfToday = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())).toISOString();
     try {
@@ -43,7 +45,7 @@ function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
         q('aggregate', { by: 'country', since: ago(30), until, limit: 10 }),
         q('aggregate', { by: 'deviceType', since: ago(30), until, limit: 5 }),
       ]);
-      return res.status(200).json({ generatedAt: until, today, week, month, daily, pages, referrers, countries, devices });
+      return res.status(200).json({ generatedAt: t.toISOString(), today, week, month, daily, pages, referrers, countries, devices });
     } catch (err) {
       const msg = String(err && err.message || err);
       console.error('stats failed', msg);
