@@ -72,8 +72,8 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
       value, valueSource,
       // Money-back guarantee: fewer than MIN_COMPS comparable listings means a full refund (see /api/refund).
       guarantee: { minComps: MIN_COMPS, eligible: !enough },
-      formula17c: value ? formula17c(value, c.damage, c.miles, c.state) : null,
-      claim: value ? claimEstimate(value, c.damage, c.state) : null,
+      formula17c: value && c.product !== 'tl' ? formula17c(value, c.damage, c.miles, c.state) : null,
+      claim: value && c.product !== 'tl' ? claimEstimate(value, c.damage, c.state) : null,
       product: c.product, review: c.review, offer: c.offer || null,
       generatedAt: new Date().toISOString(),
     });

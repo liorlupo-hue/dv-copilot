@@ -156,7 +156,49 @@
     return lines.join('\n');
   }
 
-  const api = { demand, counter, finalNotice, courtScript, items, totalOf };
+  // Total loss: a counter-offer to the insurer's actual cash value (ACV) offer.
+  function tlHeader(d) {
+    const h = header(d);
+    // A total loss can be a first-party claim, so don't assume an at-fault driver.
+    h[5] = 'Re: Claim ' + val(d.claimNo, '[claim number]') + ' — Total loss valuation — Date of loss: ' + val(d.accidentDate, '[date]');
+    return h;
+  }
+  function tlCounter(d) {
+    const r = d.report, v = r.vehicle, offer = Number(r.offer) || 0;
+    const market = r.valueSource === 'market' && r.value
+      ? 'I found ' + r.market.found + ' comparable ' + [v.year, v.make, v.model].join(' ') + ' vehicles listed for sale within ' + r.market.radius +
+        ' miles of ZIP ' + v.zip + ', with a median asking price of ' + usd(r.value) + '. The list is enclosed (Exhibit A).'
+      : 'Comparable vehicles listed for sale near ZIP ' + v.zip + ' are enclosed (Exhibit A).';
+    const gap = r.value && offer && r.value > offer ? ' Your offer is ' + usd(r.value - offer) + ' below that figure, before sales tax and fees.' : '';
+    return tlHeader(d).concat([
+      'Thank you for your total loss offer of ' + usd(offer) + ' for my ' + [v.year, v.make, v.model, v.trim].filter(Boolean).join(' ') + ' (' + Number(v.miles).toLocaleString('en-US') + ' miles). I do not accept it, because it is below the vehicle’s actual cash value.',
+      '',
+      market + gap,
+      '',
+      'Please send me:',
+      '1. The complete valuation report used for your offer, including every comparable vehicle, its source, mileage, options and each adjustment.',
+      '2. An explanation of any condition adjustment, with the inspection notes and photos it is based on.',
+      '3. Confirmation that the settlement includes applicable sales tax, title and registration fees as required by my policy and state law.',
+      '',
+      'I ask that you revise the settlement to at least ' + usd(Math.max(r.value || 0, offer)) + ' plus applicable sales tax and fees, or explain in writing, with documentation, why a lower figure is correct.',
+      '',
+      'If we cannot agree, I reserve my right to invoke the appraisal provision of my policy, where it applies, and to file a complaint with my state’s department of insurance.',
+      '',
+      'Please respond in writing within 15 days.',
+    ], footer(d, 'Exhibit A, comparable vehicle listings; photos of the vehicle before the loss, if available; maintenance and upgrade receipts.')).join('\n');
+  }
+  function tlAppraisal(d) {
+    const r = d.report;
+    return tlHeader(d).concat([
+      'We have not been able to agree on the actual cash value of my vehicle. Your offer is ' + usd(Number(r.offer) || 0) + '; the market evidence I sent supports at least ' + usd(Math.max(r.value || 0, Number(r.offer) || 0)) + ' plus applicable sales tax and fees.',
+      '',
+      'I am invoking the appraisal provision of my policy. My appraiser is ' + val(d.appraiserName, '[name and contact of your appraiser]') + '. Please name your appraiser within the time the policy allows, so the two appraisers can work toward an agreed value and, if needed, select an umpire.',
+      '',
+      'Please confirm in writing that you received this request, and do not close the claim while the appraisal is pending.',
+    ], footer(d, 'Copy of my previous counter-offer letter and its exhibits.')).join('\n');
+  }
+
+  const api = { demand, counter, finalNotice, courtScript, items, totalOf, tlCounter, tlAppraisal };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DVLetters = api;
 })(this);

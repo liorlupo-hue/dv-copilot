@@ -13,7 +13,7 @@
     const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 54, CW = W - M * 2;
     const INK = [16, 32, 28], MUT = [90, 104, 100], MINT = [214, 245, 232], ACC = [10, 122, 90];
     let y = M;
-    const r = o.report, v = r.vehicle;
+    const r = o.report, v = r.vehicle, TL = r.product === 'tl';
 
     const need = h => { if (y + h > H - M - 20) { doc.addPage(); y = M; } };
     const para = (t, size, opts) => {
@@ -39,7 +39,7 @@
     // Cover band
     doc.setFillColor.apply(doc, MINT); doc.rect(0, 0, W, 118, 'F');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor.apply(doc, ACC); doc.text('DV COPILOT', M, 44);
-    doc.setFontSize(22); doc.setTextColor.apply(doc, INK); doc.text('Diminished Value Report', M, 74);
+    doc.setFontSize(22); doc.setTextColor.apply(doc, INK); doc.text(TL ? 'Total Loss Value Report' : 'Diminished Value Report', M, 74);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, MUT);
     doc.text(clean('Order ' + String(r.orderId).slice(-8) + '  |  Prepared ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })), M, 96);
     y = 146;
@@ -50,12 +50,11 @@
       ['Mileage', Number(v.miles).toLocaleString('en-US') + ' miles'],
       ['VIN', o.form.vin || v.vin || 'Not entered'],
       ['State / ZIP', r.state + ' / ' + v.zip],
-      ['Damage level', r.damage.label],
-      ['At fault', r.fault === 'no' ? 'The other driver' : 'Shared or unclear'],
+      ...(TL ? [['Insurer’s total loss offer', usd(Number(r.offer) || 0)]] : [['Damage level', r.damage.label], ['At fault', r.fault === 'no' ? 'The other driver' : 'Shared or unclear']]),
       ['Accident date', o.form.accidentDate || 'Not entered'],
       ['Insurer / claim no.', [o.form.insurer, o.form.claimNo].filter(Boolean).join(' / ') || 'Not entered'],
     ], { 0: { cellWidth: 150, fontStyle: 'bold' } });
-    para(r.eligibility.title + '. ' + r.eligibility.detail, 10.5);
+    para(TL ? 'A total loss is settled at the car’s actual cash value: what it was worth just before the loss, usually plus applicable sales tax and fees.' : r.eligibility.title + '. ' + r.eligibility.detail, 10.5);
     const ph0 = (o.photos || [])[0];
     if (ph0) {
       need(170); const k = Math.min(CW / ph0.w, 150 / ph0.h), w = ph0.w * k, h = ph0.h * k;
@@ -68,12 +67,16 @@
     const f = r.formula17c;
     const src = r.valueSource === 'market' ? 'Median asking price of ' + r.market.found + ' comparable' + (r.market.cleanTitle === false ? '' : ' clean-title') + ' listings within ' + r.market.radius + ' miles.'
       : 'Value entered by the owner. Back it up with a Kelley Blue Book or NADA printout.';
-    const rows = [
+    const rows = TL ? [
+      ['Market value of cars like yours', r.valueSource === 'market' ? usd(r.value) : '-', r.valueSource === 'market' ? src : 'Too few comparable listings were found near you.'],
+      ['Insurer’s total loss offer', usd(Number(r.offer) || 0), 'Before your deductible, if any.'],
+      ...(r.valueSource === 'market' && r.value > (Number(r.offer) || 0) ? [['Gap to market', usd(r.value - Number(r.offer)), 'Before sales tax, title and registration fees.']] : []),
+    ] : [
       ['Pre-accident market value', usd(r.value), src],
       ...(r.claim ? [['What you can likely claim', 'About ' + usd(r.claim.mid), 'Likely range ' + usd(r.claim.low) + ' to ' + usd(r.claim.high) + ' (' + Math.round(r.claim.pctLow * 100) + '-' + Math.round(r.claim.pctHigh * 100) + '% of value, typical resale loss for this damage level)' + (r.formula17c ? '. About ' + usd(r.claim.mid - r.formula17c.offer) + ' more than the 17c offer.' : '')]] : []),
       ['Likely insurer offer (17c formula)', f ? usd(f.offer) : '-', f ? usd(r.value) + ' x 10% = ' + usd(f.base) + ', x ' + f.damageMultiplier.toFixed(2) + ' damage x ' + f.mileageMultiplier.toFixed(2) + ' mileage' + (f.capped ? ', limited to $3,000 in Michigan' : '') : ''],
     ];
-    if (o.items.length && o.total > 0) {
+    if (!TL && o.items.length && o.total > 0) {
       for (const [k, n] of o.items) rows.push([k, usd(n), '']);
       rows.push(['Your total claim', usd(o.total), 'Treat the 17c figure as the floor, not your ask.']);
     }
@@ -101,7 +104,7 @@
     }
 
     const comps = (r.market && r.market.comps) || [];
-    h2('Comparable listings (Exhibit C)');
+    h2(TL ? 'Comparable cars for sale (Exhibit A)' : 'Comparable listings (Exhibit C)');
     if (comps.length) {
       para(r.market.found + ' used ' + [v.year, v.make, v.model].join(' ') + ' listings' + (r.market.cleanTitle === false ? '' : ' with clean titles') + (r.market.anyMileage ? ' (any mileage)' : '') + ' near ' + v.zip + '. Asking prices, not completed sales.', 10, { color: MUT });
       table(['Listing', 'Location', 'Mileage', 'Asking price'], comps.map(c => [c.heading + (c.url ? '\n' + c.url : ''), c.location || '', c.miles ? Number(c.miles).toLocaleString('en-US') : '', usd(c.price)]),
@@ -130,8 +133,8 @@
       });
     }
 
-    h2('Demand letter');
-    para('Fill in anything in [brackets], sign it, and send it by certified mail or email with Exhibits A to D.', 10, { color: MUT });
+    h2(TL ? 'Counter-offer letter' : 'Demand letter');
+    para(TL ? 'Fill in anything in [brackets], sign it, and send it to the adjuster with the list of comparable cars (Exhibit A).' : 'Fill in anything in [brackets], sign it, and send it by certified mail or email with Exhibits A to D.', 10, { color: MUT });
     y += 6;
     doc.setFont('times', 'normal');
     for (const block of clean(o.letter).split('\n')) {
@@ -140,12 +143,16 @@
     }
 
     h2('Next steps');
-    const steps = [
+    const steps = TL ? [
+      'Ask the adjuster for the full valuation report (often from CCC, Mitchell or Audatex) and compare its comparables and adjustments with this list.',
+      'Send the counter-offer letter with the comparable listings. Ask for sales tax, title and registration fees where your state and policy require them.',
+      'If they won’t move, invoke the appraisal provision of your policy (letter 2 in your online report), or file a complaint with your state’s department of insurance.',
+    ] : [
       'Send the demand letter with the repair estimate (A), photos (B), this list of comparables (C) and receipts (D).',
       'Give the insurer 30 days to reply. If the offer is low, use the counter-offer letter in your online value report.',
       'If there is still no fair offer, send the final notice, then file in small claims court.',
     ];
-    if (o.court) steps.push(o.court);
+    if (o.court && !TL) steps.push(o.court);
     steps.forEach((s, i) => para((i + 1) + '. ' + s, 10.5));
     if (o.link) { y += 4; para('Your online value report (letters, estimate checker, tracker): ' + o.link, 9.5, { color: MUT }); }
 

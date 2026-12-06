@@ -40,6 +40,16 @@ input:focus{border-color:var(--ink);outline:none}
 .chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0}
 .chk input{width:22px;height:22px;min-height:22px;flex:none;margin-top:4px}.chk b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px}
 .note{border-left:4px solid var(--ink);background:var(--soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+.tlbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;border:1.5px solid var(--ink);border-radius:18px;padding:26px}
+@media(max-width:860px){.tlbox{grid-template-columns:minmax(0,1fr);padding:18px}}
+.tlul{padding-left:20px;margin:12px 0 0;display:grid;gap:6px}
+#tlf .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:480px){#tlf .g2{grid-template-columns:minmax(0,1fr)}}
+#tlf label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+#tlf select{width:100%;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+#tlf .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.addon{display:flex!important;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 6px;cursor:pointer;font-weight:400!important;font-size:15px!important;line-height:1.4}
+.addon input{width:22px;height:22px;min-height:0;padding:0;border:0;background:none;margin-top:2px;flex:none;accent-color:#0b0c0c;appearance:auto}
+.total{margin:6px 0 0}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -93,6 +103,38 @@ input:focus{border-color:var(--ink);outline:none}
   </div>
 </div></section>
 
+<section class="band" id="tlr" aria-labelledby="tlrh"><div class="wrap">
+  <div class="tlbox">
+    <div>
+      <h2 id="tlrh">Get the total loss report: $49</h2>
+      <p class="lead">We find real cars like yours for sale near you, set them against the insurer’s offer, and write the counter-offer letter for you to send.</p>
+      <ul class="tlul">
+        <li>Market value from live local listings, every listing linked</li>
+        <li>How far below market the offer is, with sales tax and fees</li>
+        <li>A counter-offer letter asking for the valuation report, tax and fees</li>
+        <li>How the appraisal clause works if they won’t move</li>
+        <li>PDF to download or email, and a money-back guarantee if we can’t find at least 5 comparable cars</li>
+      </ul>
+    </div>
+    <form id="tlf" novalidate>
+      <div class="g2">
+        <div><label for="tyr">Model year</label><input id="tyr" inputmode="numeric" maxlength="4" placeholder="2021" required></div>
+        <div><label for="tmi">Mileage</label><input id="tmi" inputmode="numeric" placeholder="42,000" required></div>
+        <div><label for="tmk">Make</label><input id="tmk" placeholder="Honda" autocomplete="off" required></div>
+        <div><label for="tmd">Model</label><input id="tmd" placeholder="Accord" autocomplete="off" required></div>
+        <div><label for="ttr">Trim (optional)</label><input id="ttr" placeholder="EX-L"></div>
+        <div><label for="tzip">ZIP code</label><input id="tzip" inputmode="numeric" maxlength="5" placeholder="33101" required></div>
+        <div><label for="tst">State</label><select id="tst" required><option value="">Choose…</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
+        <div><label for="tof">Insurer’s offer (USD)</label><input id="tof" inputmode="numeric" placeholder="18,500" required></div>
+      </div>
+      <label class="addon"><input type="checkbox" id="trev"> <span><b>Add an expert letter review: +$24</b><br>We read your counter-offer letter and report and email suggested fixes within 2 business days.</span></label>
+      <p class="total">Total: <b id="ttot">$49</b></p>
+      <div class="row"><button class="cta" type="submit" data-method="card">Pay by card</button><button class="cta ghost" type="submit" data-method="paypal">Pay with PayPal</button></div>
+      <p class="hint">Card payments are processed securely by PayPal. No PayPal account needed. Self-help tool, not legal advice. <a href="/report?demo=tl">See a sample report</a>.</p>
+      <p id="tmsg" role="status"></p>
+    </form>
+  </div>
+</div></section>
 <section class="band soft"><div class="wrap prose">
   <h2>Check the insurer’s valuation report, line by line</h2>
   <p>Ask the adjuster for the full valuation report (often from CCC, Mitchell or Audatex). Tick each item you’ve checked.</p>
@@ -158,6 +200,30 @@ document.querySelectorAll('input:not([type=checkbox])').forEach(i => { i.addEven
 calc();
 try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); document.querySelectorAll('#chk input').forEach((c, i) => { c.checked = !!saved[i]; c.addEventListener('change', () => localStorage.setItem('dvc:tlchk', JSON.stringify([...document.querySelectorAll('#chk input')].map(x => x.checked)))); }); } catch (e) {}
 }
+</script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
+  const upd = () => { $('#ttot').textContent = $('#trev').checked ? '$73' : '$49'; }; $('#trev').addEventListener('change', upd);
+  const off = document.getElementById('offer'); if (off) { const sync = () => { if (!$('#tof').dataset.touched) $('#tof').value = off.value; }; off.addEventListener('input', sync); sync(); }
+  $('#tof').addEventListener('input', () => { $('#tof').dataset.touched = '1'; });
+  $('#tlf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const method = (e.submitter && e.submitter.dataset.method) || 'card', msg = $('#tmsg');
+    const body = { product: 'tl', year: $('#tyr').value.trim(), make: $('#tmk').value.trim(), model: $('#tmd').value.trim(), trim: $('#ttr').value.trim(),
+      zip: $('#tzip').value.trim(), state: $('#tst').value, miles: String(num($('#tmi').value)), offer: String(num($('#tof').value)), review: $('#trev').checked, method };
+    if (!body.year || !body.make || !body.model || !/^\d{5}$/.test(body.zip) || !body.state || !num(body.offer)) { msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
+    const btns = [...document.querySelectorAll('#tlf button')]; btns.forEach(b => b.disabled = true);
+    msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
+    try {
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.url) { location.href = j.url; return; }
+      msg.textContent = j.error || 'Could not start the payment. Please try again.';
+    } catch (err) { msg.textContent = 'Connection problem. Please try again.'; }
+    btns.forEach(b => b.disabled = false);
+  });
+})();
 </script>
 </body>
 </html>

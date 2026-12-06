@@ -105,7 +105,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 </style>
 <section class="hero" data-tab="summary">
   <div class="left">
-    <h1>Your diminished value report</h1>
+    <h1 id="rh1">Your diminished value report</h1>
     <div class="car" id="car"></div>
     <div class="guar" id="guar" hidden>
       <b>Money-back guarantee: you qualify for a full refund</b>
@@ -118,11 +118,11 @@ a{color:inherit}button,select,input,textarea{font:inherit}
   </div>
   <div class="right" aria-live="polite">
     <div class="vs">
-      <div class="vs-off"><div class="kicker">What the insurer will likely offer (17c formula)</div><div class="mid" id="offer"></div><div class="math" id="math"></div></div>
+      <div class="vs-off"><div class="kicker" id="ok">What the insurer will likely offer (17c formula)</div><div class="mid" id="offer"></div><div class="math" id="math"></div></div>
       <div class="vs-claim"><div class="kicker" id="ck">What you can likely claim</div><div class="big" id="claim"></div><div class="range" id="crange"></div></div>
       <div class="vs-gap" id="cgap"></div>
     </div>
-    <div><div class="kicker">Your car's pre-accident market value</div><div class="mid sm" id="value"></div><div class="math" id="vnote"></div></div>
+    <div id="valwrap"><div class="kicker">Your car's pre-accident market value</div><div class="mid sm" id="value"></div><div class="math" id="vnote"></div></div>
   </div>
 </section>
 
@@ -395,7 +395,8 @@ const params = new URLSearchParams(location.search);
 const sid = (params.get('order') || params.get('token') || '').replace(/[^A-Z0-9]/g, '');
 // PayPal returns with ?token=ORDER&PayerID=…; keep a clean, shareable link instead.
 if (sid && !params.get('order')) try { history.replaceState(null, '', '/report?order=' + sid + location.hash); } catch (e) {}
-const demo = params.get('demo') === '1';
+const demo = params.get('demo') === '1' || params.get('demo') === 'tl';
+const demoTL = params.get('demo') === 'tl';
 const FIELDS = ['demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate','louDays','louRate','rentalCovered','oop','appraisalFee','useStruct','estText'];
 // Small claims limits and filing deadlines we have checked (see the state guides). Other states: we say so.
 const SC = {
@@ -461,6 +462,30 @@ function renderPartners(){
   $('#partnersec').dataset.ready = box.children.length ? '1' : '';
   $('#pdisc').hidden = !aff;
 }
+// Total loss orders: the insurer's ACV offer against the market, and total loss letters.
+function applyTL(d){
+  document.title = 'Your total loss report · DV Copilot';
+  $('#rh1').textContent = 'Your total loss report';
+  const offer = Number(d.offer) || 0, mkt = d.valueSource === 'market' ? d.value : null;
+  $('#ok').textContent = 'The insurer’s total loss offer';
+  $('#offer').textContent = usd(offer); $('#math').textContent = 'Before your deductible, if any.';
+  $('#ck').textContent = 'Market value of cars like yours';
+  $('#claim').textContent = mkt ? usd(mkt) : 'Too few listings';
+  $('#crange').textContent = mkt ? `Median asking price of ${d.market.found} comparable cars for sale within ${d.market.radius} miles of ${d.vehicle.zip}. Ask for sales tax, title and registration fees on top, where your state and policy require them.`
+    : 'We couldn’t find enough comparable cars for sale near you, so your money-back guarantee applies. The letters still help you ask for the insurer’s full valuation report.';
+  $('#cgap').textContent = mkt && mkt > offer ? `The offer is about ${usd(mkt - offer)} below market, before tax and fees.` : (mkt ? 'The offer is at or above the market median. Check their valuation report for missing tax and fees.' : '');
+  $('#valwrap').hidden = true;
+  const fx = $('#facts'); if (fx) { fx.textContent = ''; for (const [k, v] of [['Mileage', Number(d.vehicle.miles).toLocaleString('en-US') + ' miles'], ['ZIP', d.vehicle.zip], ['Insurer’s offer', usd(offer)], ['Comparable cars found', d.market ? String(d.market.found) : '0']]) {
+    const w = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; w.append(dt, dd); fx.append(w); } }
+  for (const el of ['#lossviz', '#estsec']) { const x = $(el); if (x) { x.dataset.tab = 'none'; x.hidden = true; } }
+  const v = $('#verdict'); if (v) v.textContent = 'A total loss is settled at the car’s actual cash value: what it was worth just before the accident, usually plus sales tax and fees. Insurers’ valuation tools often come in low. You can push back with real listings.';
+  const tabs = document.querySelectorAll('.tabs button');
+  if (tabs[0]) { tabs[0].dataset.t = 'tlCounter'; tabs[0].textContent = '1. Counter-offer'; }
+  if (tabs[1]) { tabs[1].dataset.t = 'tlAppraisal'; tabs[1].textContent = '2. Invoke appraisal'; }
+  for (const b of [...tabs].slice(2)) b.hidden = true;
+  if (tab === 'demand' || tab === 'counter' || tab === 'finalNotice') tab = 'tlCounter';
+  const dw = $('#demand'); if (dw) { const f = dw.closest('div'); if (f) f.hidden = true; }
+}
 function show(id){ for (const s of ['loading','failed','report']) $('#'+s).hidden = s !== id; }
 function fail(title, msg, retry){ $('#ft').textContent = title; $('#fm').textContent = msg; $('#retry').hidden = !retry; show('failed'); }
 
@@ -471,7 +496,7 @@ async function load(){
     try { const old = JSON.parse(localStorage.getItem('dvc:demo') || '{}'); localStorage.setItem('dvc:demo', JSON.stringify(Object.assign({ demand: '3,200', insurer: 'Sample Mutual Insurance', claimNo: 'SM-2026-0417', adjuster: 'Pat Rivera', insuredName: 'Alex Morgan',
       accidentDate: '2026-10-02', louDays: '12', louRate: '45', oop: '150', useStruct: true, name: 'Jordan Lee',
       estText: '1  Frame setup & pull, 3-D measuring        4.5 hrs\n2  LT Quarter panel outer, cut & replace   6.8 hrs\n3  Rear body panel sectioning, MIG weld   2.0 hrs\n4  LT rear door blend & clear coat        3.2 hrs\n5  LT rear lower control arm replace      0.8 hrs\n6  Blind spot radar calibration           1.0 hrs\nGrand Total                              $4,635.50' }, Object.fromEntries(Object.entries(old).filter(([, v]) => v !== '' && v != null))))); } catch (e) {}
-    return render(SAMPLE);
+    return render(demoTL ? Object.assign({}, SAMPLE, { product: 'tl', offer: 21500, formula17c: null, claim: null }) : SAMPLE);
   }
   if (!sid) return fail('No order found', 'Open this page from the link you received after payment.');
   try {
@@ -533,6 +558,7 @@ function render(d){
   }
   R.claim = cl;
   renderLoss(d, cl, f, elig);
+  if (d.product === 'tl') applyTL(d);
   $('#dhint').textContent = f ? `The insurer's 17c math gives ${usd(f.offer)}, so treat that as your floor, not your ask.${cl ? ' We pre-filled about ' + usd(cl.mid) + ', the middle of the likely range.' : ''} Appraisers often find a larger loss than 17c, and the amount you claim is your decision. For a figure backed by an expert, get a certified appraisal.` : 'The amount you claim is your decision.';
   restore();
   if (!$('#vin').value && v.vin) $('#vin').value = v.vin;
@@ -579,7 +605,7 @@ function runEstimate(user){
   const p = document.createElement('p'); p.style.margin = '0'; p.style.fontSize = '15px';
   if (rank[EST.level] > rank[chosen] && R.value) {
     const now = R.value * 0.1 * MULT[EST.level] * MILE(R.vehicle.miles);
-    p.textContent = `You chose “${R.damage.label}”. Your estimate points higher. At this level, 17c math alone would give ${usd(R.state === 'Michigan' ? Math.min(now, 3000) : now)} instead of ${usd(R.formula17c.offer)}. Quote these lines if the insurer rates the damage lower.`;
+    p.textContent = `You chose “${R.damage.label}”. Your estimate points higher. ${R.formula17c ? `At this level, 17c math alone would give ${usd(R.state === 'Michigan' ? Math.min(now, 3000) : now)} instead of ${usd(R.formula17c.offer)}.` : ''} Quote these lines if the insurer rates the damage lower.`;
   } else p.textContent = `This matches or is below the damage level you chose (“${R.damage.label}”).`;
   box.append(p);
   if (EST.total && !num($('#repairCost').value)) { $('#repairCost').value = Math.round(EST.total).toLocaleString('en-US'); }
@@ -750,7 +776,7 @@ async function makePdf(){
   const d = formData(), sc = SC[R.state], total = DVLetters.totalOf(d);
   let court = null;
   if (sc) { court = R.state + ' small claims limit: ' + usd(sc.limit) + '. ' + sc.note + ' Deadline to sue: ' + sc.years + ' years from the accident' + (d.accidentDate ? ' (' + d.accidentDate + ')' : '') + '.'; }
-  return DVPdf.build({ report: R, form: d, items: d.demand ? DVLetters.items(d) : [], total: d.demand ? total : 0, estimate: EST, photos: PHOTOS, letter: DVLetters.demand(d), court, link: demo ? null : location.href.split('#')[0] });
+  return DVPdf.build({ report: R, form: d, items: d.demand ? DVLetters.items(d) : [], total: d.demand ? total : 0, estimate: EST, photos: PHOTOS, letter: R.product === 'tl' ? DVLetters.tlCounter(d) : DVLetters.demand(d), court, link: demo ? null : location.href.split('#')[0] });
 }
 const pdfName = () => 'DV-case-file-' + String(R.orderId).slice(-8) + '.pdf';
 $('#pdfGet').addEventListener('click', async () => {
