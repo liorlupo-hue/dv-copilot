@@ -50,6 +50,20 @@ input:focus{border-color:var(--ink);outline:none}
 .addon{display:flex!important;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 6px;cursor:pointer;font-weight:400!important;font-size:15px!important;line-height:1.4}
 .addon input{width:22px;height:22px;min-height:0;padding:0;border:0;background:none;margin-top:2px;flex:none;accent-color:#0b0c0c;appearance:auto}
 .total{margin:6px 0 0}
+.combo{position:relative}
+.combo input{padding-right:40px}
+.combo input:disabled{opacity:.55;cursor:not-allowed}
+.combo .tog{position:absolute;right:4px;bottom:4px;width:36px;height:40px;border:0;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.combo .tog:disabled{cursor:not-allowed;opacity:.4}
+.combo .tog svg{width:18px;height:18px;transition:transform .15s}
+.combo.open .tog svg{transform:rotate(180deg)}
+.combo ul{position:absolute;z-index:50;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:240px;overflow:auto;background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
+.combo li{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.combo li[aria-selected="true"],.combo li:hover{background:var(--mint);color:var(--mintink)}
+.combo li.none{color:var(--mut);cursor:default;background:none}
+#tlf .combo .tog{position:absolute;right:4px;bottom:4px;width:36px;height:40px;min-height:0;min-width:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;color:var(--mut);display:grid;place-items:center}
+#tlf .combo .tog svg{width:18px;height:18px;display:block}
+.hint{font-size:13px;color:var(--mut);margin-top:4px;min-height:1em}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -118,10 +132,10 @@ input:focus{border-color:var(--ink);outline:none}
     </div>
     <form id="tlf" novalidate>
       <div class="g2">
-        <div><label for="tyr">Model year</label><input id="tyr" inputmode="numeric" maxlength="4" placeholder="2021" required></div>
+        <div class="combo"><label for="tyr">Model year</label><input id="tyr" inputmode="numeric" maxlength="4" placeholder="Select year" autocomplete="off" required></div>
         <div><label for="tmi">Mileage</label><input id="tmi" inputmode="numeric" placeholder="42,000" required></div>
-        <div><label for="tmk">Make</label><input id="tmk" placeholder="Honda" autocomplete="off" required></div>
-        <div><label for="tmd">Model</label><input id="tmd" placeholder="Accord" autocomplete="off" required></div>
+        <div class="combo"><label for="tmk">Make</label><input id="tmk" placeholder="Select make" autocomplete="off" required></div>
+        <div><div class="combo"><label for="tmd">Model</label><input id="tmd" placeholder="Select year and make first" autocomplete="off" required disabled></div><div class="hint" id="tmdh"></div></div>
         <div><label for="ttr">Trim (optional)</label><input id="ttr" placeholder="EX-L"></div>
         <div><label for="tzip">ZIP code</label><input id="tzip" inputmode="numeric" maxlength="5" placeholder="33101" required></div>
         <div><label for="tst">State</label><select id="tst" required><option value="">Choose…</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
@@ -196,14 +210,16 @@ function calc(){
   if (fair && loan > payout) say.textContent += ` Your loan is ${usd(loan - payout)} more than the payout; gap insurance, if you have it, may cover the difference.`;
   $('#gapline').textContent = comps.length ? `Median of ${comps.length} listing${comps.length > 1 ? 's' : ''}` : '';
 }
-document.querySelectorAll('input:not([type=checkbox])').forEach(i => { i.addEventListener('input', calc); if (i.id !== 'tax') i.addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : (e.target.placeholder ? '' : '0'); }); });
+document.querySelectorAll('input:not([type=checkbox])').forEach(i => { const order = !!i.closest('#tlf'); if (!order) i.addEventListener('input', calc); if (i.id !== 'tax' && (!order || i.id === 'tmi' || i.id === 'tof')) i.addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : (e.target.placeholder ? '' : '0'); }); });
 calc();
 try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); document.querySelectorAll('#chk input').forEach((c, i) => { c.checked = !!saved[i]; c.addEventListener('change', () => localStorage.setItem('dvc:tlchk', JSON.stringify([...document.querySelectorAll('#chk input')].map(x => x.checked)))); }); } catch (e) {}
 }
 </script>
+<script src="/carpick.js"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
+  if (window.DVCar) DVCar.attach({ yr: '#tyr', mk: '#tmk', md: '#tmd', hint: '#tmdh' });
   const upd = () => { $('#ttot').textContent = $('#trev').checked ? '$73' : '$49'; }; $('#trev').addEventListener('change', upd);
   const off = document.getElementById('offer'); if (off) { const sync = () => { if (!$('#tof').dataset.touched) $('#tof').value = off.value; }; off.addEventListener('input', sync); sync(); }
   $('#tof').addEventListener('input', () => { $('#tof').dataset.touched = '1'; });
@@ -212,8 +228,8 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
     const method = (e.submitter && e.submitter.dataset.method) || 'card', msg = $('#tmsg');
     const body = { product: 'tl', year: $('#tyr').value.trim(), make: $('#tmk').value.trim(), model: $('#tmd').value.trim(), trim: $('#ttr').value.trim(),
       zip: $('#tzip').value.trim(), state: $('#tst').value, miles: String(num($('#tmi').value)), offer: String(num($('#tof').value)), review: $('#trev').checked, method };
-    if (!body.year || !body.make || !body.model || !/^\d{5}$/.test(body.zip) || !body.state || !num(body.offer)) { msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
-    const btns = [...document.querySelectorAll('#tlf button')]; btns.forEach(b => b.disabled = true);
+    if (!(window.DVCar ? DVCar.YEARS.includes(body.year) : body.year) || !body.make || !body.model || !/^\d{5}$/.test(body.zip) || !body.state || !num(body.offer)) { msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
+    const btns = [...document.querySelectorAll('#tlf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
     try {
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
