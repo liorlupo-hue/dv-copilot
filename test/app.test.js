@@ -84,7 +84,7 @@ test('report: widens the search, then falls back to the owner value', async () =
   const fetchImpl = async () => { calls++; return { ok: true, json: async () => ({ num_found: 2, listings: listings(2) }) }; };
   const r = res();
   await makeReport({ stripeFactory: stripeWith(paidSession), fetchImpl })({ query: { session_id: paidSession.id } }, r);
-  assert.equal(calls, 2); // free plan: trim, then model, both within 100 miles
+  assert.equal(calls, 3); // free plan: trim, then model, then any mileage, all within 100 miles
   assert.equal(r.body.valueSource, 'owner');
   assert.equal(r.body.value, 32000);
 });
