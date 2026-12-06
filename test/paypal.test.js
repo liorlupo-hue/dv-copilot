@@ -118,3 +118,14 @@ test('stats: password required, queries Vercel Web Analytics with the token', as
   assert.match(seen[3][0], /visits\/aggregate\?.*by=day/); assert.equal(r.body.pages.data[0].total, 5);
   delete process.env.STATS_KEY; delete process.env.VERCEL_TOKEN;
 });
+
+test('indexnow: submits the sitemap URLs with the key', async () => {
+  const { makeHandler } = require('../api/indexnow');
+  let sent;
+  const fetchImpl = async (u, opt) => {
+    if (String(u).endsWith('/sitemap.xml')) return { text: async () => '<urlset><url><loc>https://dvcopilot.example/</loc></url><url><loc>https://dvcopilot.example/diminished-value/texas</loc></url><url><loc>https://evil.example/x</loc></url></urlset>' };
+    sent = JSON.parse(opt.body); return { status: 202 };
+  };
+  const r = res(); await makeHandler({ fetchImpl })({}, r);
+  assert.equal(r.code, 200); assert.equal(r.body.submitted, 2); assert.equal(sent.host, 'dvcopilot.example'); assert.match(sent.keyLocation, /\/[0-9a-f]{32}\.txt$/);
+});
