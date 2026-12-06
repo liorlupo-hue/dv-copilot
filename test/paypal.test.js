@@ -1,0 +1,105 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const dv = require('../lib/dv');
+const paypal = require('../lib/paypal');
+const { makeHandler: makeCheckout } = require('../api/checkout');
+const { makeHandler: makeReport } = require('../api/report');
+const { makeHandler: makeRefund } = require('../api/refund');
+const { makeHandler: makeEmail } = require('../api/email-report');
+
+const res = () => ({ code: 0, body: null, headers: {}, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, setHeader(k, v) { this.headers[k] = v; } });
+const CASE = { year: '2022', make: 'Toyota', model: 'Camry', trim: 'SE', zip: '75201', state: 'Texas', fault: 'no', damage: 'moderate', miles: '28000', value: '32000' };
+const ID = 'ABC123DEF456GHI78';
+const listings = n => Array.from({ length: n }, (_, i) => ({ heading: '2022 Toyota Camry SE', price: 24000 + i * 100, miles: 25000 + i * 500, vdp_url: 'https://dealer.example/' + i, dealer: { city: 'Dallas', state: 'TX' } }));
+
+process.env.PAYPAL_CLIENT_ID = 'cid'; process.env.PAYPAL_CLIENT_SECRET = 'sec'; process.env.MARKETCHECK_API_KEY = 'mc'; process.env.SITE_URL = 'https://dvcopilot.example';
+
+// A fake PayPal + MarketCheck behind one fetch.
+function fake({ status = 'APPROVED', capStatus = 'COMPLETED', comps = 37, refundedAlready = false } = {}) {
+  const calls = [];
+  const order = () => ({ id: ID, status, payer: { email_address: 'buyer@x.com' }, purchase_units: [{ reference_id: paypal.encodeCase(dv.validateCase(CASE).value),
+    payments: status === 'COMPLETED' ? { captures: [{ id: 'CAP1', status: refundedAlready ? 'REFUNDED' : capStatus, amount: { value: '49.00' }, create_time: '2026-12-06T09:00:00Z' }] } : undefined }] });
+  const j = (code, body) => ({ ok: code < 300, status: code, json: async () => body, text: async () => JSON.stringify(body) });
+  const fetchImpl = async (url, opt = {}) => {
+    calls.push([opt.method || 'GET', url, opt.body, opt.headers]);
+    if (url.includes('/v1/oauth2/token')) return j(200, { access_token: 'tok', expires_in: 3600 });
+    if (url.endsWith('/v2/checkout/orders') && opt.method === 'POST') return j(201, { id: ID, links: [{ rel: 'payer-action', href: 'https://www.paypal.com/checkoutnow?token=' + ID }] });
+    if (url.endsWith('/capture')) { status = 'COMPLETED'; return j(201, order()); }
+    if (url.includes('/v2/checkout/orders/')) return j(200, order());
+    if (url.includes('/refund')) return j(201, { id: 'R1', status: 'COMPLETED' });
+    if (url.includes('marketcheck')) return j(200, { num_found: comps, listings: listings(Math.min(comps, 20)), stats: comps ? { price: { median: 24990 } } : {} });
+    throw new Error('unexpected ' + url);
+  };
+  return { fetchImpl, calls };
+}
+
+test('paypal: case survives the round trip through reference_id', () => {
+  const c = dv.validateCase({ ...CASE, vin: '1HGCM82633A004352', make: 'Mercedes|Benz' }).value;
+  const back = paypal.decodeCase(paypal.encodeCase(c)).value;
+  assert.equal(back.make, 'Mercedes Benz'); assert.equal(back.state, 'Texas'); assert.equal(back.vin, '1HGCM82633A004352'); assert.equal(back.value, 32000);
+  assert.ok(paypal.encodeCase({ ...c, make: 'x'.repeat(40), model: 'y'.repeat(40), trim: 'z'.repeat(40) }).length <= 256);
+});
+
+test('checkout: creates a $49 PayPal order and returns the approval link', async () => {
+  paypal._reset(); const f = fake(); const r = res();
+  await makeCheckout({ fetchImpl: f.fetchImpl })({ method: 'POST', body: CASE, headers: {} }, r);
+  assert.equal(r.code, 200); assert.match(r.body.url, /paypal\.com\/checkoutnow/);
+  const body = JSON.parse(f.calls.find(c => c[1].endsWith('/v2/checkout/orders'))[2]);
+  assert.equal(body.purchase_units[0].amount.value, '49.00');
+  assert.equal(body.payment_source.paypal.experience_context.return_url, 'https://dvcopilot.example/report');
+  assert.equal(paypal.decodeCase(body.purchase_units[0].reference_id).value.model, 'Camry');
+});
+
+test('checkout: refuses claims that cannot be made', async () => {
+  const r = res();
+  await makeCheckout({ fetchImpl: async () => { throw new Error('no'); } })({ method: 'POST', body: { ...CASE, state: 'Nebraska' }, headers: {} }, r);
+  assert.equal(r.code, 400); assert.match(r.body.error, /Nebraska/);
+});
+
+test('report: captures on first visit, notifies the owner once, returns the market value', async () => {
+  paypal._reset(); const f = fake(); const sent = [];
+  process.env.SMTP_USER = 'me@gmail.com'; process.env.SMTP_PASS = 'x';
+  const h = makeReport({ fetchImpl: f.fetchImpl, sendImpl: async m => sent.push(m) });
+  let r = res(); await h({ query: { order_id: ID } }, r);
+  assert.equal(r.code, 200); assert.equal(r.body.value, 24990); assert.equal(r.body.valueSource, 'market'); assert.equal(r.body.formula17c.offer, 1000); assert.equal(r.body.email, 'buyer@x.com');
+  assert.equal(f.calls.filter(c => c[1].endsWith('/capture')).length, 1);
+  assert.equal(f.calls.find(c => c[1].endsWith('/capture'))[3]['PayPal-Request-Id'], 'dvc-cap-' + ID);
+  r = res(); await h({ query: { order_id: ID } }, r);
+  assert.equal(r.code, 200); assert.equal(f.calls.filter(c => c[1].endsWith('/capture')).length, 1);
+  assert.equal(sent.length, 1); assert.equal(sent[0].to, 'lior.lupo@gmail.com'); assert.match(sent[0].subject, /New sale: \$49\.00 .*2022 Toyota Camry/); assert.match(sent[0].text, /buyer@x\.com/);
+  delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
+});
+
+test('report: falls back to the owner value, rejects bad ids, unpaid and pending', async () => {
+  paypal._reset();
+  let r = res(); await makeReport({ fetchImpl: fake({ comps: 2 }).fetchImpl })({ query: { order_id: ID } }, r);
+  assert.equal(r.body.valueSource, 'owner'); assert.equal(r.body.value, 32000);
+  r = res(); await makeReport({ fetchImpl: fake().fetchImpl })({ query: { order_id: 'cs_test_x' } }, r); assert.equal(r.code, 400);
+  r = res(); await makeReport({ fetchImpl: fake({ status: 'CREATED' }).fetchImpl })({ query: { order_id: ID } }, r); assert.equal(r.code, 402);
+  r = res(); await makeReport({ fetchImpl: fake({ status: 'COMPLETED', capStatus: 'PENDING' }).fetchImpl })({ query: { order_id: ID } }, r); assert.equal(r.code, 402); assert.equal(r.body.retry, true);
+});
+
+test('refund: only with too few listings, idempotent, once', async () => {
+  paypal._reset();
+  const req = { method: 'POST', body: { order_id: ID } };
+  let f = fake({ status: 'COMPLETED', comps: 2 }); let r = res(); await makeRefund({ fetchImpl: f.fetchImpl })(req, r);
+  assert.equal(r.code, 200); assert.equal(r.body.refunded, true);
+  const call = f.calls.find(c => c[1].includes('/v2/payments/captures/CAP1/refund')); assert.ok(call); assert.equal(call[3]['PayPal-Request-Id'], 'dvc-guarantee-' + ID);
+  f = fake({ status: 'COMPLETED', comps: 30 }); r = res(); await makeRefund({ fetchImpl: f.fetchImpl })(req, r);
+  assert.equal(r.code, 409); assert.ok(!f.calls.some(c => c[1].includes('/refund')));
+  f = fake({ status: 'COMPLETED', refundedAlready: true }); r = res(); await makeRefund({ fetchImpl: f.fetchImpl })(req, r);
+  assert.equal(r.body.already, true);
+  r = res(); await makeRefund({ fetchImpl: fake({ status: 'CREATED' }).fetchImpl })(req, r); assert.equal(r.code, 402);
+});
+
+test('email-report: sends only to the PayPal buyer, rejects non-PDFs, falls back without email setup', async () => {
+  paypal._reset(); process.env.SMTP_USER = 'me@gmail.com'; process.env.SMTP_PASS = 'x';
+  const pdf = Buffer.from('%PDF-1.3\n' + 'x'.repeat(200)).toString('base64'); const sent = [];
+  let r = res(); await makeEmail({ fetchImpl: fake({ status: 'COMPLETED' }).fetchImpl, sendImpl: async m => sent.push(m) })({ method: 'POST', body: { order_id: ID, pdf, to: 'evil@x.com' } }, r);
+  assert.equal(r.code, 200); assert.equal(sent[0].to, 'buyer@x.com');
+  r = res(); await makeEmail({ fetchImpl: fake({ status: 'COMPLETED' }).fetchImpl, sendImpl: async () => {} })({ method: 'POST', body: { order_id: ID, pdf: Buffer.from('hi').toString('base64') } }, r);
+  assert.equal(r.code, 400);
+  delete process.env.SMTP_USER; delete process.env.SMTP_PASS;
+  r = res(); await makeEmail({ fetchImpl: fake().fetchImpl })({ method: 'POST', body: { order_id: ID, pdf } }, r);
+  assert.equal(r.code, 503); assert.equal(r.body.fallback, true);
+});

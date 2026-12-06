@@ -104,7 +104,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 </style>
 <section class="hero" data-tab="summary">
   <div class="left">
-    <h1>Your diminished value value report</h1>
+    <h1>Your diminished value report</h1>
     <div class="car" id="car"></div>
     <div class="guar" id="guar" hidden>
       <b>Money-back guarantee: you qualify for a full refund</b>
@@ -344,7 +344,9 @@ const $ = s => document.querySelector(s);
 const usd = n => Number.isFinite(n) ? '$' + Math.round(n).toLocaleString('en-US') : '—';
 const num = v => Number(String(v || '').replace(/[^0-9.]/g, '')) || 0;
 const params = new URLSearchParams(location.search);
-const sid = params.get('session_id') || '';
+const sid = (params.get('order') || params.get('token') || '').replace(/[^A-Z0-9]/g, '');
+// PayPal returns with ?token=ORDER&PayerID=…; keep a clean, shareable link instead.
+if (sid && !params.get('order')) try { history.replaceState(null, '', '/report?order=' + sid + location.hash); } catch (e) {}
 const demo = params.get('demo') === '1';
 const FIELDS = ['demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate','louDays','louRate','rentalCovered','oop','appraisalFee','useStruct','estText'];
 // Small claims limits and filing deadlines we have checked (see the state guides). Other states: we say so.
@@ -389,7 +391,7 @@ async function load(){
   }
   if (!sid) return fail('No order found', 'Open this page from the link you received after payment.');
   try {
-    const r = await fetch('/api/report?session_id=' + encodeURIComponent(sid));
+    const r = await fetch('/api/report?order_id=' + encodeURIComponent(sid));
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return fail(r.status === 402 ? 'Payment not completed' : 'We couldn’t load your report', j.error || 'Please try again.', r.status >= 500);
     render(j);
@@ -456,7 +458,7 @@ function render(d){
 $('#refund').addEventListener('click', async () => {
   const b = $('#refund'), m = $('#gmsg'); b.disabled = true; m.textContent = 'Processing your refund…';
   try {
-    const r = await fetch('/api/refund', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sid }) });
+    const r = await fetch('/api/refund', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: sid }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.refunded) { b.hidden = true; m.textContent = j.already ? 'This order was already refunded.' : 'Refund issued. It reaches your card in 5 to 10 business days.'; try { localStorage.setItem('dvr:' + sid, '1'); } catch (e) {} return; }
     m.textContent = j.error || 'Something went wrong. Contact support.';
@@ -675,7 +677,7 @@ $('#pdfMail').addEventListener('click', async () => {
     const doc = await makePdf();
     const pdf = doc.output('datauristring').split(',')[1];
     if (pdf.length > 4.2e6) { doc.save(pdfName()); m.textContent = 'With all your photos the PDF is too large to email, so it was downloaded instead. Remove a few photos to email it.'; b.disabled = false; return; }
-    const r = await fetch('/api/email-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sid, pdf }) });
+    const r = await fetch('/api/email-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: sid, pdf }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.sent) m.textContent = 'Sent to ' + j.to + '. Check your inbox (and spam folder) in a minute.';
     else { m.textContent = (j.error || 'We couldn’t send it.') + (j.fallback ? ' Downloading it now.' : ''); if (j.fallback) doc.save(pdfName()); }

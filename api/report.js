@@ -1,59 +1,52 @@
-// GET /api/report?session_id=cs_...  -> the paid report, after Stripe confirms payment.
-const Stripe = require('stripe');
-const { validateCase, eligibility, formula17c, claimEstimate, DAMAGE } = require('../lib/dv');
+// GET /api/report?order_id=...  -> the paid report. Captures an approved PayPal order on first visit.
+const { eligibility, formula17c, claimEstimate, DAMAGE } = require('../lib/dv');
 const { findComps, MIN_COMPS } = require('../lib/marketcheck');
 const { send, mailer } = require('../lib/mail');
+const paypal = require('../lib/paypal');
 
-// Tells the owner about each new sale, once: the first time the paid value report opens
-// (Stripe sends every buyer straight here). A flag on the PaymentIntent prevents repeats.
-async function notifyOwner(stripe, session, c, sendImpl) {
-  const to = process.env.OWNER_EMAIL || 'lior.lupo@gmail.com';
-  const pi = session.payment_intent && typeof session.payment_intent === 'object' ? session.payment_intent : null;
-  if (!pi || (pi.metadata || {}).owner_notified || !mailer()) return;
-  try { await stripe.paymentIntents.update(pi.id, { metadata: { owner_notified: '1' } }); } catch (e) { return; }
-  const amount = session.amount_total != null ? '$' + (session.amount_total / 100).toFixed(2) : '$49';
+// Tells the owner about each new sale, once: right after the payment is captured.
+async function notifyOwner(order, capture, c, sendImpl) {
+  if (!mailer()) return;
+  const test = process.env.PAYPAL_ENV === 'sandbox';
+  const amount = capture && capture.amount ? '$' + capture.amount.value : '$49.00';
   const site = process.env.SITE_URL || 'https://dv-copilot.vercel.app';
   try {
-    await sendImpl({ to,
-      subject: 'New sale: ' + amount + ' DV value report (' + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (session.livemode ? '' : ' [TEST]'),
+    await sendImpl({ to: process.env.OWNER_EMAIL || 'lior.lupo@gmail.com',
+      subject: 'New sale: ' + amount + ' DV value report (' + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (test ? ' [TEST]' : ''),
       text: ['A customer just paid for a value report.', '',
-        'Amount: ' + amount + (session.livemode ? '' : ' (Stripe test mode)'),
-        'Customer email: ' + ((session.customer_details && session.customer_details.email) || 'not given'),
+        'Amount: ' + amount + (test ? ' (PayPal sandbox)' : ''),
+        'Customer email: ' + (paypal.payerEmail(order) || 'not given'),
         'Car: ' + [c.year, c.make, c.model, c.trim].filter(Boolean).join(' ') + ', ' + Number(c.miles).toLocaleString('en-US') + ' miles',
         'State / ZIP: ' + c.state + ' / ' + c.zip,
-        'Paid: ' + new Date((session.created || Date.now() / 1000) * 1000).toUTCString(),
-        'Order: ' + session.id, '',
-        'Their value report: ' + site + '/report?session_id=' + session.id,
-        'Stripe: https://dashboard.stripe.com/' + (session.livemode ? '' : 'test/') + 'payments/' + pi.id].join('\n') });
+        'Paid: ' + new Date(capture && capture.create_time || Date.now()).toUTCString(),
+        'PayPal order: ' + order.id + (capture ? ' (transaction ' + capture.id + ')' : ''), '',
+        'Their value report: ' + site + '/report?order=' + order.id,
+        'PayPal activity: https://www.' + (test ? 'sandbox.' : '') + 'paypal.com/activities'].join('\n') });
   } catch (e) { console.error('owner notify failed', e && e.message); }
 }
 
-function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KEY), fetchImpl = fetch, sendImpl = send } = {}) {
+function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
   return async function handler(req, res) {
-    const id = String((req.query && req.query.session_id) || '');
-    if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(id)) return res.status(400).json({ error: 'Missing or invalid order link.' });
-    if (!process.env.STRIPE_SECRET_KEY || !process.env.MARKETCHECK_API_KEY) {
-      return res.status(500).json({ error: 'The report service is not configured yet.' });
-    }
+    const id = String((req.query && (req.query.order_id || req.query.token)) || '');
+    if (!paypal.isOrderId(id)) return res.status(400).json({ error: 'Missing or invalid order link.' });
+    if (!paypal.configured() || !process.env.MARKETCHECK_API_KEY) return res.status(500).json({ error: 'The report service is not configured yet.' });
 
-    let session;
-    const stripe = stripeFactory();
-    try {
-      session = await stripe.checkout.sessions.retrieve(id, { expand: ['payment_intent'] });
-    } catch (err) {
-      return res.status(404).json({ error: 'We couldn’t find this order.' });
-    }
-    if (session.payment_status !== 'paid') return res.status(402).json({ error: 'This order hasn’t been paid yet.' });
+    let p;
+    try { p = await paypal.getPaidOrder(id, { fetchImpl }); }
+    catch (err) { console.error('paypal failed', err && err.message); return res.status(503).json({ error: 'We couldn’t confirm the payment with PayPal. Please reload in a minute.', retry: true }); }
+    if (p.notFound) return res.status(404).json({ error: 'We couldn’t find this order.' });
+    if (p.declined) return res.status(402).json({ error: 'PayPal didn’t complete the payment (' + p.declined + '). Go back and try another card or PayPal account.' });
+    if (p.pending) return res.status(402).json({ error: 'PayPal is still processing your payment. Reload this page in a few minutes.', retry: true });
+    if (!p.paid) return res.status(402).json({ error: 'This order hasn’t been paid yet.' });
 
-    const v = validateCase(session.metadata || {});
+    const v = paypal.orderCase(p.order);
     if (v.error) return res.status(500).json({ error: 'The order is missing case details.' });
     const c = v.value;
-    await notifyOwner(stripe, session, c, sendImpl);
+    if (p.justCaptured) await notifyOwner(p.order, p.capture, c, sendImpl);
 
     let market;
-    try {
-      market = await findComps(c, { apiKey: process.env.MARKETCHECK_API_KEY, fetchImpl });
-    } catch (err) {
+    try { market = await findComps(c, { apiKey: process.env.MARKETCHECK_API_KEY, fetchImpl }); }
+    catch (err) {
       console.error('marketcheck failed', err && err.message);
       return res.status(503).json({ error: 'Market data is temporarily unavailable. Please reload in a few minutes.', retry: true });
     }
@@ -64,9 +57,10 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
 
     res.setHeader('Cache-Control', 'private, no-store');
     return res.status(200).json({
-      orderId: session.id,
-      paidAt: session.created ? new Date(session.created * 1000).toISOString() : null,
-      email: (session.customer_details && session.customer_details.email) || null,
+      orderId: p.order.id,
+      paidAt: (p.capture && p.capture.create_time) || null,
+      email: paypal.payerEmail(p.order),
+      refunded: Boolean(p.capture && p.capture.status === 'REFUNDED'),
       vehicle: { year: c.year, make: c.make, model: c.model, trim: c.trim || null, miles: c.miles, zip: c.zip, vin: c.vin || null },
       state: c.state,
       fault: c.fault,

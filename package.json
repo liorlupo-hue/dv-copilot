@@ -2,7 +2,7 @@
   "name": "dv-copilot",
   "version": "1.0.0",
   "private": true,
-  "description": "Diminished value case files: Stripe checkout, market comps, claim letters.",
+  "description": "Diminished value reports: PayPal checkout, market comps, letter templates.",
   "scripts": {
     "test": "node --test test/*.test.js"
   },
@@ -10,7 +10,6 @@
     "node": ">=18"
   },
   "dependencies": {
-    "stripe": "^17.0.0",
     "nodemailer": "^6.9.16"
   }
 }

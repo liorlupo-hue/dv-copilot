@@ -47,12 +47,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
   <div>
     <div class="crumbs"><a href="/">Home</a> / Help</div>
     <h1>Help and technical support</h1>
-    <p class="lead lede">Most problems are solved below in a minute. If not, send us a message and include your order number. It’s at the top of your value report and on your Stripe receipt.</p>
+    <p class="lead lede">Most problems are solved below in a minute. If not, send us a message and include your order number. It’s at the top of your value report and in the email with your PDF report.</p>
 
     <div class="cat">Payment and your value report</div>
     <details><summary>I paid, but my value report didn’t open</summary>
-      <p>After payment, Stripe sends you straight to your value report. If the page closed or showed an error:</p>
-      <ul><li>Check your email for the Stripe receipt, so you know the payment went through.</li>
+      <p>After payment, PayPal sends you straight to your value report. If the page closed or showed an error:</p>
+      <ul><li>Check your email for the PayPal receipt, so you know the payment went through.</li>
       <li>If the value report page showed “We couldn’t load your report”, press <b>Try again</b> after a minute.</li>
       <li>Still stuck? Contact us with the email you paid with. We’ll find your order and send you the link.</li></ul></details>
     <details><summary>I lost the link to my value report</summary>
@@ -60,7 +60,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
     <details><summary>The value report found few or no comparable listings</summary>
       <p>That happens with rare cars, very new models, or rural ZIP codes. The value report then uses the value you entered. Back it up with a Kelley Blue Book or NADA printout. If the value report wasn’t useful because of this, contact us.</p></details>
     <details><summary>My payment was declined</summary>
-      <p>Payments are handled by Stripe; we never see your card. Check the card details and billing ZIP, or try another card. Some banks block online payments to new merchants; a quick call to your bank fixes that.</p></details>
+      <p>Payments are handled by PayPal; we never see your card. Check the card details and billing ZIP, or try another card. Some banks block online payments to new merchants; a quick call to your bank fixes that.</p></details>
     <details><summary>Can I get a refund?</summary>
       <p><b>Money-back guarantee:</b> if your value report finds fewer than 5 comparable cars for sale near you, a <b>Refund my $49</b> button appears at the top of the Summary tab. One click refunds the full amount to your card; it arrives in 5 to 10 business days, and you keep the value report. If anything else went wrong on our side, contact us and we’ll fix it or refund you.</p></details>
 
@@ -79,7 +79,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
     <details><summary>Is this legal advice?</summary>
       <p>No. DV Copilot gives you information, market evidence and letter templates. It isn’t a law firm, an insurer, a public adjuster or a licensed appraiser. For a large claim or a refusal to pay, consider a lawyer or a certified appraisal.</p></details>
     <details><summary>What data do you keep?</summary>
-      <p>Your order details (car, ZIP, state and email) are stored with Stripe to process the payment and build your value report. Letter details and estimate text stay on your device.</p></details>
+      <p>Your order details (car, ZIP, state and email) are stored with PayPal to process the payment and build your value report. Letter details and estimate text stay on your device.</p></details>
   </div>
 
   <aside>
@@ -123,7 +123,7 @@ const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 if (q.get('order')) $('#co').value = q.get('order');
 if (q.get('topic') === 'appraisal') { $('#ctp').value = 'Certified appraiser referral'; $('#cm').placeholder = 'Your car (year, make, model), your state, and roughly what the insurer offered. We’ll connect you with a licensed diminished value appraiser.'; }
-if (!SUPPORT_EMAIL) $('#cintro').textContent = 'Fastest way to reach us: reply to your Stripe payment receipt email. You can also write your message here and send it from your email app.';
+if (!SUPPORT_EMAIL) $('#cintro').textContent = 'Fastest way to reach us: reply to the email with your PDF value report, or write to us through your PayPal receipt. You can also write your message here and send it from your email app.';
 
 $('#cf').addEventListener('submit', e => {
   e.preventDefault();
@@ -134,8 +134,8 @@ $('#cf').addEventListener('submit', e => {
     $('#cmsg').textContent = 'Your email app should open with the message ready. Press send there.';
   } else {
     navigator.clipboard?.writeText(subject + '\n\n' + body).then(
-      () => { $('#cmsg').textContent = 'Message copied. Paste it into a reply to your Stripe receipt email.'; },
-      () => { $('#cmsg').textContent = 'Reply to your Stripe receipt email and paste your message there.'; });
+      () => { $('#cmsg').textContent = 'Message copied. Paste it into a reply to the email with your PDF value report.'; },
+      () => { $('#cmsg').textContent = 'Reply to the email with your PDF value report and paste your message there.'; });
   }
 });
 
