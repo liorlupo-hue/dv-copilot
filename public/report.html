@@ -118,7 +118,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
   <div class="right" aria-live="polite">
     <div class="vs">
       <div class="vs-off"><div class="kicker">What the insurer will likely offer (17c formula)</div><div class="mid" id="offer"></div><div class="math" id="math"></div></div>
-      <div class="vs-claim"><div class="kicker">What you can likely claim</div><div class="big" id="claim"></div><div class="range" id="crange"></div></div>
+      <div class="vs-claim"><div class="kicker" id="ck">What you can likely claim</div><div class="big" id="claim"></div><div class="range" id="crange"></div></div>
       <div class="vs-gap" id="cgap"></div>
     </div>
     <div><div class="kicker">Your car's pre-accident market value</div><div class="mid sm" id="value"></div><div class="math" id="vnote"></div></div>
@@ -415,9 +415,13 @@ function render(d){
   $('#offer').textContent = f ? usd(f.offer) : '—';
   $('#math').textContent = f ? `${usd(d.value)} × 10% cap = ${usd(f.base)}, × ${f.damageMultiplier.toFixed(2)} damage × ${f.mileageMultiplier.toFixed(2)} mileage${f.capped ? ', limited to $3,000 in Michigan' : ''}.` : 'We need your car’s value to run this.';
   const cl = d.claim || (d.value ? claimEst(d.value, d.damage.key, d.state) : null);
-  $('#claim').textContent = cl ? 'About ' + usd(cl.mid) : '—';
+  const elig = (d.eligibility && d.eligibility.status) || 'yes';
+  $('#ck').textContent = elig === 'no' ? 'What you can likely claim' : elig === 'unclear' ? 'What you could ask for (hard to win in ' + d.state + ')' : 'What you can likely claim';
+  $('#claim').textContent = elig === 'no' ? '$0' : cl ? 'About ' + usd(cl.mid) : '—';
   $('#crange').textContent = cl ? `Likely range ${usd(cl.low)} to ${usd(cl.high)}: the ${Math.round(cl.pctLow * 100)}–${Math.round(cl.pctHigh * 100)}% of value that a reported accident at this damage level typically takes off resale${cl.capped ? ', limited to $3,000 in Michigan' : ''}. Back it with the comparable listings below or a certified appraisal.` : 'We need your car’s value to estimate this.';
-  $('#cgap').textContent = cl && f && cl.mid > f.offer ? `That’s about ${usd(cl.mid - f.offer)} more than the 17c offer. Don’t accept 17c as the final number.` : '';
+  if (elig === 'no') $('#crange').textContent = d.eligibility.detail;
+  else if (elig === 'unclear') $('#crange').textContent += ' Courts here often reject these claims, so the insurer may pay less or nothing.';
+  $('#cgap').textContent = elig !== 'no' && cl && f && cl.mid > f.offer ? `That’s about ${usd(cl.mid - f.offer)} more than the 17c offer. Don’t accept 17c as the final number.` : '';
   $('#value').textContent = usd(d.value);
   const note = $('#vnote');
   if (d.valueSource === 'market') { note.textContent = `Median asking price of ${d.market.found} comparable${d.market.cleanTitle === false ? '' : ' clean-title'} listings within ${d.market.radius} miles.`; note.className = 'math'; }

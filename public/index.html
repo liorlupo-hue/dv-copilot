@@ -95,7 +95,7 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
   <section class="right" aria-live="polite" aria-labelledby="k">
     <div class="vs">
       <div class="vs-off"><div class="kicker" id="k">What the insurer will likely offer (17c formula)</div><div class="mid" id="offer">$0</div><div class="math" id="math"></div></div>
-      <div class="vs-claim"><div class="kicker">What you can likely claim</div><div class="big" id="claim">$0</div><div class="range" id="crange"></div></div>
+      <div class="vs-claim"><div class="kicker" id="ck">What you can likely claim</div><div class="big" id="claim">$0</div><div class="range" id="crange"></div></div>
       <div class="vs-gap" id="cgap"></div>
     </div>
     <div class="verdict" id="verdict"></div>
@@ -300,9 +300,18 @@ function calc(){
   const [lo, hi] = ({ '1': [.20, .25], '0.75': [.15, .20], '0.5': [.10, .15], '0.25': [.05, .10], '0': [.02, .05] })[String(d)] || [.02, .05];
   const cap = state === 'Michigan' ? 3000 : Infinity, rr = n => Math.min(cap, Math.round(n / 50) * 50);
   const cMid = rr(value * (lo + hi) / 2);
-  $('#claim').textContent = value ? 'About ' + usd(cMid) : '$0';
-  $('#crange').textContent = value ? `Likely range ${usd(rr(value * lo))} to ${usd(rr(value * hi))}, the ${Math.round(lo * 100)}–${Math.round(hi * 100)}% a reported accident at this damage level typically takes off resale. Your $49 case file backs it with real listings.` : 'Enter your car’s value to see it.';
-  $('#cgap').textContent = value && cMid > offer ? `About ${usd(cMid - offer)} more than the 17c offer.` : '';
+  const blocked = fault === 'me' || state === 'Nebraska';
+  const hard = state === 'Massachusetts' || state === 'New York' || (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state));
+  $('#ck').textContent = blocked ? 'What you can likely claim' : hard ? 'What you could ask for (hard to win here)' : state === 'Michigan' ? 'What you can likely claim (up to $3,000 in Michigan)' : 'What you can likely claim';
+  if (blocked) {
+    $('#claim').textContent = '$0';
+    $('#crange').textContent = fault === 'me' ? 'Diminished value is claimed from the at-fault driver’s insurer, so there’s usually no one to claim from.' : 'Nebraska courts don’t allow diminished value claims against the at-fault driver’s insurer.';
+    $('#cgap').textContent = '';
+  } else {
+    $('#claim').textContent = value ? 'About ' + usd(cMid) : '$0';
+    $('#crange').textContent = value ? `Likely range ${usd(rr(value * lo))} to ${usd(rr(value * hi))}, the ${Math.round(lo * 100)}–${Math.round(hi * 100)}% a reported accident at this damage level typically takes off resale.${hard ? ' Courts in ' + state + (fault === 'part' ? ' can bar your claim if you were even partly at fault' : ' often reject these claims') + ', so insurers may pay less or nothing.' : ' Your $49 case file backs it with real listings.'}` : 'Enter your car’s value to see it.';
+    $('#cgap').textContent = value && cMid > offer ? `About ${usd(cMid - offer)} more than the 17c offer.` : '';
+  }
   $('#math').textContent = `${usd(value)} × 10% cap × ${d.toFixed(2)} damage × ${m.toFixed(2)} mileage${state === 'Michigan' && value * 0.1 * d * m > 3000 ? ', limited to $3,000' : ''}`;
   const [h, t] = verdict(state, fault);
   const v = $('#verdict'); v.textContent = '';
