@@ -257,3 +257,35 @@ test('Japan site chats: FAQ fallback in the right language, AI path, validation'
     r = res(); await up({ method: 'POST', headers: {}, body: {} }, r); assert.equal(r.code, 400);
   }
 });
+
+test('reviews: only paid orders, private until approved with a signed link, public view hides order and email', async () => {
+  const { makeHandler, _sig } = require('../api/reviews');
+  process.env.STATS_KEY = 'k'.repeat(20); process.env.PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID || 'id'; process.env.PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET || 'sec';
+  const mem = new Map();
+  const store = { configured: () => true, put: async (p, o) => mem.set(p, JSON.parse(JSON.stringify(o))), get: async p => mem.get(p) || null, del: async p => mem.delete(p), list: async pre => [...mem.keys()].filter(k => k.startsWith(pre)) };
+  const sent = [];
+  const good = { order_id: ID, rating: 5, text: 'The comps made my letter easy and they paid.', name: 'Maria Lopez <b>', outcome: 'paid', amount: '$2,400', consent: true };
+  // unpaid order is refused
+  paypal._reset();
+  let r = res(); await makeHandler({ fetchImpl: fake({ status: 'CREATED' }).fetchImpl, sendImpl: async m => sent.push(m), store })({ method: 'POST', body: good }, r);
+  assert.equal(r.code, 402); assert.equal(mem.size, 0);
+  const h = makeHandler({ fetchImpl: fake({ status: 'COMPLETED' }).fetchImpl, sendImpl: async m => sent.push(m), store });
+  r = res(); await h({ method: 'POST', body: { ...good, consent: false } }, r); assert.equal(r.code, 400);
+  r = res(); await h({ method: 'POST', body: { ...good, rating: 6 } }, r); assert.equal(r.code, 400);
+  r = res(); await h({ method: 'POST', body: good }, r); assert.equal(r.code, 200);
+  const pend = mem.get('reviews/pending/' + ID + '.json');
+  assert.equal(pend.name, 'Maria L.'); assert.equal(pend.state, 'Texas'); assert.equal(pend.amount, 2400);
+  assert.match(sent[0].text, /action=approve/); assert.match(sent[0].text, /including negative/); assert.equal(sent[0].replyTo, 'buyer@x.com');
+  // not public yet
+  r = res(); await h({ method: 'GET', query: {} }, r); assert.equal(r.body.count, 0);
+  // a wrong signature does nothing
+  const html = () => { const o = res(); o.end = function (b) { this.html = b; }; o.statusCode = 200; return o; };
+  r = html(); await h({ method: 'GET', query: { action: 'approve', id: ID, sig: 'x'.repeat(32) } }, r); assert.equal(r.statusCode, 403);
+  r = html(); await h({ method: 'GET', query: { action: 'approve', id: ID, sig: _sig('approve', ID) } }, r); assert.match(r.html, /Published/);
+  r = res(); await h({ method: 'GET', query: {} }, r);
+  assert.equal(r.body.count, 1); assert.equal(r.body.avg, 5);
+  const pub = r.body.reviews[0]; assert.equal(pub.name, 'Maria L.'); assert.equal(pub.outcome, 'Got paid'); assert.equal(pub.amount, 2400);
+  assert.ok(!JSON.stringify(r.body).includes(ID)); assert.ok(!JSON.stringify(r.body).includes('buyer@x.com'));
+  // already published
+  r = res(); await h({ method: 'POST', body: good }, r); assert.equal(r.code, 409);
+});

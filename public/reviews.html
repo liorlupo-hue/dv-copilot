@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer reviews | DV Copilot</title>
+<meta name="description" content="Reviews from verified DV Copilot customers. Only people who paid for a report can leave one, and we publish genuine reviews whether good or bad.">
+<link rel="canonical" href="https://dv-copilot.vercel.app/reviews">
+<meta property="og:type" content="website"><meta property="og:title" content="Customer reviews | DV Copilot"><meta property="og:description" content="Reviews from verified DV Copilot customers. Only people who paid for a report can leave one, and we publish genuine reviews whether good or bad."><meta property="og:url" content="https://dv-copilot.vercel.app/reviews"><meta property="og:site_name" content="DV Copilot">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>.prose h2{margin-top:36px}.prose h2:first-child{margin-top:0}.callout{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0;background:var(--bg)}</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>DV</i>DV Copilot</a>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/total-loss-guide">Total loss</a><a href="/insurers" class="keep">Insurers</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a></nav>
+</header>
+
+<main>
+<style>
+.rvsum{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;margin:8px 0 24px}
+.rvsum b{font:700 44px/1 "Space Grotesk",sans-serif}
+.rvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.rv{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.st{color:#e0a400;font-size:20px;letter-spacing:2px}.st i{color:var(--line);font-style:normal}
+.rv p{margin:10px 0}.rv .who{font-weight:600}.rv .meta{color:var(--mut);font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--okbg,#e6fbef);color:var(--ok,#0c6b3a)}
+.out{display:inline-block;font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-left:6px}
+.trust{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}
+.trust div{border:1px solid var(--line);border-radius:16px;padding:18px 20px}.trust h3{margin:0 0 6px;font-size:18px}.trust p{margin:0 0 10px;color:var(--mut)}
+.rvmore{margin-top:16px}
+</style>
+<section class="band"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / Reviews</div>
+  <h1>Customer reviews</h1>
+  <p class="lede">Every review here comes from someone who paid for a DV Copilot report. We check each one against its order, and we publish genuine reviews whether they’re good or bad.</p>
+  <div id="rvState" aria-live="polite"><p class="meta">Loading reviews…</p></div>
+  <div class="rvlist" id="rvList"></div>
+  <div class="acts rvmore" id="rvMoreBox" hidden><button class="cta ghost" type="button" id="rvMore">Show more reviews</button></div>
+</div></section>
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Check it before you buy</h2>
+  <div class="trust">
+    <div><h3>See a full sample report</h3><p>Open a complete sample, with the market evidence, the letters and the small claims kit, before you pay anything.</p><a href="/report?demo=1">Sample value report</a> · <a href="/report?demo=tl">Total loss sample</a></div>
+    <div><h3>Money-back guarantee</h3><p>If we can’t find at least 5 comparable cars for sale near you, you get a full refund from a button on your report.</p><a href="/#pricing">Pricing</a></div>
+    <div><h3>Evidence you can check</h3><p>Your car’s value comes from real cars listed for sale near you, and each listing is linked so you and the insurer can see it.</p><a href="/diminished-value-guide">How it works</a></div>
+    <div><h3>Free to try first</h3><p>The free check shows the insurer’s likely 17c offer and what your state allows, with no sign-up.</p><a href="/#check">Run the free check</a></div>
+  </div>
+  <p class="meta" style="margin-top:20px">Reviews describe individual experiences. Results depend on your car, your state and your insurer, and a review is not a promise of what you’ll get. DV Copilot is self-help software, not a law firm or insurer. Bought a report? You can leave a review at the bottom of your report page.</p>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+  <div class="cols">
+    <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report?demo=1">Sample value report</a></li><li><a href="/report?demo=tl">Sample total loss report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/support">Help and support</a></li></ul></div>
+  </div>
+  <p class="legal">DV Copilot is independent and not affiliated with any insurer named on this site. It provides information and self-help tools, is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Last reviewed December 2026.</p>
+</div></footer>
+<script>
+(function(){
+  var list = document.getElementById('rvList'), state = document.getElementById('rvState'), more = document.getElementById('rvMoreBox'), all = [], shown = 0;
+  function el(t, c, txt){ var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
+  function stars(n){ var s = el('div', 'st'); s.setAttribute('aria-label', n + ' out of 5 stars'); s.appendChild(document.createTextNode('★'.repeat(n))); var g = el('i', null, '★'.repeat(5 - n)); g.setAttribute('aria-hidden', 'true'); s.appendChild(g); return s; }
+  function card(r){
+    var d = el('article', 'rv'); d.appendChild(stars(r.rating));
+    d.appendChild(el('p', null, '“' + r.text + '”'));
+    var w = el('div', 'who', r.name + (r.state ? ', ' + r.state : '')); d.appendChild(w);
+    var m = el('div', 'meta', [r.product, r.car, r.date].filter(Boolean).join(' · ')); d.appendChild(m);
+    var b = el('div'); b.style.marginTop = '10px'; b.appendChild(el('span', 'badge', 'Verified purchase'));
+    if (r.outcome) b.appendChild(el('span', 'out', r.outcome + (r.amount ? ': $' + Number(r.amount).toLocaleString('en-US') : '')));
+    d.appendChild(b); return d;
+  }
+  function page(){ all.slice(shown, shown + 12).forEach(function(r){ list.appendChild(card(r)); }); shown = Math.min(all.length, shown + 12); more.hidden = shown >= all.length; }
+  document.getElementById('rvMore').addEventListener('click', page);
+  fetch('/api/reviews').then(function(r){ return r.json(); }).then(function(j){
+    all = (j && j.reviews) || []; state.textContent = '';
+    if (!all.length) { state.appendChild(el('p', null, 'No reviews yet. DV Copilot is new, and reviews appear here once customers who bought a report share how it went. In the meantime, you can check the product yourself below.')); return; }
+    var s = el('div', 'rvsum'); s.appendChild(el('b', null, j.avg.toFixed(1))); s.appendChild(stars(Math.round(j.avg)));
+    s.appendChild(el('span', 'meta', j.count + (j.count === 1 ? ' verified review' : ' verified reviews'))); state.appendChild(s); page();
+  }).catch(function(){ state.textContent = 'Reviews couldn’t load right now. Please try again later.'; });
+})();
+</script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

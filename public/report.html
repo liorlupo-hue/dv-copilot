@@ -459,6 +459,39 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
   </div>
 </div></section>
 <div class="nextbar" data-tab="sell"><a class="cta ghost" href="#summary" data-go="summary">← Summary</a><span></span></div>
+<section class="band" id="rvw" hidden style="border-top:1px solid var(--line)"><div class="wrap" style="max-width:720px">
+<style>
+#rvw .lbl{display:block;font-weight:600;margin:14px 0 6px}
+#rvw input[type=text],#rvw textarea,#rvw select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+#rvw .stars{display:flex;gap:4px;border:0;padding:0;margin:0}
+#rvw .stars label{font-size:34px;line-height:1;cursor:pointer;color:var(--line);padding:2px}
+#rvw .stars input{position:absolute;opacity:0;width:1px;height:1px}
+#rvw .stars label.on{color:#e0a400}
+#rvw .stars input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+#rvw .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){#rvw .row2{grid-template-columns:1fr}}
+#rvw .ck{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:15px}
+#rvw .ck input{margin-top:4px;width:18px;height:18px;flex:none}
+</style>
+<h2 style="margin-top:0">How did DV Copilot work for you?</h2>
+<p id="rvwIntro">Your review helps other drivers decide. It appears on our <a href="/reviews" target="_blank" rel="noopener">reviews page</a> with a “Verified purchase” label, your first name and your state, never your email or order details.</p>
+<form id="rvwForm" novalidate>
+  <p class="reqnote"><span class="req">*</span> Required</p>
+  <fieldset class="stars" id="rvStars"><legend class="lbl" style="margin-top:0">Your rating<span class="req">*</span></legend></fieldset>
+  <label class="lbl" for="rvText">Your review<span class="req">*</span></label>
+  <textarea id="rvText" rows="4" maxlength="1000" placeholder="What helped? What could be better?"></textarea>
+  <div class="row2">
+    <div><label class="lbl" for="rvOut">Where is your claim now?</label>
+      <select id="rvOut"><option value="">Choose (optional)</option><option value="paid">I got paid</option><option value="waiting">Waiting to hear back</option><option value="denied">The insurer said no</option><option value="notyet">I haven’t sent it yet</option></select></div>
+    <div id="rvAmtBox" hidden><label class="lbl" for="rvAmt">How much did you get? (optional)</label><input type="text" id="rvAmt" inputmode="numeric" placeholder="$"></div>
+  </div>
+  <label class="lbl" for="rvName">First name to show (optional)</label>
+  <input type="text" id="rvName" maxlength="30" autocomplete="given-name" placeholder="Leave empty to show “Verified customer”">
+  <label class="ck"><input type="checkbox" id="rvOk"><span>I agree that DV Copilot can publish this review with my first name and state.<span class="req">*</span></span></label>
+  <div class="acts"><button class="cta" type="submit" id="rvSend">Send my review</button></div>
+  <p class="hint" id="rvMsg" role="status"></p>
+</form>
+</div></section>
 <footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The likely claim range is an estimate based on typical resale losses, not a promise of payment. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
 </main>
 
@@ -676,6 +709,35 @@ async function load(){
   } catch (e) { fail('Connection problem', 'Check your connection and try again.', true); }
 }
 $('#retry').addEventListener('click', load);
+// Customer review (verified by the paid order; published only after the owner approves it).
+(function(){
+  const box = $('#rvStars'); let rating = 0;
+  for (let i = 1; i <= 5; i++) { const l = document.createElement('label'); l.innerHTML = '<input type="radio" name="rvs" value="' + i + '"><span aria-hidden="true">★</span>'; l.title = i + (i > 1 ? ' stars' : ' star'); l.querySelector('input').setAttribute('aria-label', l.title); box.appendChild(l); }
+  const paint = () => box.querySelectorAll('label').forEach((l, i) => l.classList.toggle('on', i < rating));
+  box.addEventListener('change', e => { rating = Number(e.target.value); box.classList.remove('bad'); paint(); });
+  $('#rvOut').addEventListener('change', () => { $('#rvAmtBox').hidden = $('#rvOut').value !== 'paid'; });
+  const done = () => { $('#rvwForm').hidden = true; $('#rvwIntro').textContent = 'Thanks for your review! It will appear on the reviews page once it’s checked, usually within a day.'; };
+  try { if (localStorage.getItem('dvc:reviewed:' + sid)) done(); } catch (e) {}
+  $('#rvwForm').addEventListener('submit', async e => {
+    e.preventDefault(); const m = $('#rvMsg'); m.textContent = '';
+    for (const el of ['#rvText', '#rvOk']) $(el).classList.remove('bad');
+    const text = $('#rvText').value.trim(), miss = [];
+    if (!rating) { miss.push('a star rating'); }
+    if (text.length < 15) { miss.push('a sentence about your experience'); $('#rvText').classList.add('bad'); }
+    if (!$('#rvOk').checked) { miss.push('your OK to publish'); $('#rvOk').classList.add('bad'); }
+    if (miss.length) { m.textContent = 'Please add ' + miss.join(', ') + '.'; return; }
+    if (demo) { m.textContent = 'In a real report this sends your review for approval. Sample reports can’t leave reviews.'; return; }
+    const b = $('#rvSend'); b.disabled = true; m.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: sid, rating, text, name: $('#rvName').value, outcome: $('#rvOut').value, amount: $('#rvAmt').value, consent: true }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok || r.status === 409) { try { localStorage.setItem('dvc:reviewed:' + sid, '1'); } catch (e) {} window.dvTrack && dvTrack('review-submitted', true); done(); }
+      else m.textContent = j.error || 'Something went wrong. Please try again.';
+    } catch (e) { m.textContent = 'Connection problem. Please try again.'; }
+    b.disabled = false;
+  });
+})();
+
 
 function render(d){
   R = d; show('report');
@@ -686,6 +748,7 @@ function render(d){
   $('#ord').textContent = 'Order ' + String(d.orderId).slice(-8);
   $('#ord2').textContent = String(d.orderId).slice(-8);
   $('#savelink').hidden = demo;
+  $('#rvw').hidden = false;
   $('#car').textContent = [v.year, v.make, v.model, v.trim].filter(Boolean).join(' ') + ' · ' + v.miles.toLocaleString('en-US') + ' miles · ' + d.state;
   const ver = $('#verdict'); ver.textContent = '';
   const b = document.createElement('b'); b.textContent = d.eligibility.title; ver.append(b, document.createTextNode(d.eligibility.detail));
