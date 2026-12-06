@@ -8,7 +8,7 @@
 <meta name="google-site-verification" content="H-gofzUVbcUS3KZQArH-TD5BoYG3ZAXN8LUlvadk6CM">
 <link rel="canonical" href="https://dv-copilot.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://dv-copilot.vercel.app/">
-<link rel="alternate" hreflang="es" href="https://dv-copilot.vercel.app/es/">
+<link rel="alternate" hreflang="es" href="https://dv-copilot.vercel.app/es">
 <link rel="alternate" hreflang="x-default" href="https://dv-copilot.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:title" content="DV Copilot: what the insurer owes you for your car's lost value"><meta property="og:description" content="Not at fault in a car accident? Check what the other driver's insurer will likely offer for your car's lost value, free."><meta property="og:url" content="https://dv-copilot.vercel.app/"><meta property="og:site_name" content="DV Copilot">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -50,7 +50,7 @@ a{color:inherit}button,select,input{font:inherit}
 
 <header class="top">
   <a class="logo" href="/"><i>DV</i>DV Copilot</a>
-  <nav><a href="/diminished-value-guide">Guide</a><a href="/diminished-value/" class="keep">By state</a><a href="/insurers/">Insurers</a><a href="/total-loss-calculator">Total loss</a><a href="#pricing">Pricing</a><a href="/support">Help</a><a href="/es/" lang="es">Español</a><a class="pill" href="#check">Free check</a></nav>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/diminished-value" class="keep">By state</a><a href="/insurers">Insurers</a><a href="/total-loss-calculator">Total loss</a><a href="#pricing">Pricing</a><a href="/support">Help</a><a href="/es" lang="es">Español</a><a class="pill" href="#check">Free check</a></nav>
 </header>
 
 <style>
@@ -174,7 +174,7 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
     <a class="scard" href="/diminished-value/new-york"><span class="chip hard">Hard to win</span><h3>New York</h3><p>Courts generally don’t award lost value after a full repair. Collector cars differ.</p><span class="go">New York guide →</span></a>
   </div>
   <p class="sub" style="margin-top:18px">More state guides: <a href="/diminished-value/georgia">Georgia</a> · <a href="/diminished-value/north-carolina">North Carolina</a> · <a href="/diminished-value/washington">Washington</a> · <a href="/diminished-value/pennsylvania">Pennsylvania</a> · <a href="/diminished-value/illinois">Illinois</a> · <a href="/diminished-value/arizona">Arizona</a></p>
-  <p class="sub" style="margin-top:6px"><a href="/diminished-value/">All states →</a> · <a href="/diminished-value-guide">The complete diminished value guide →</a></p>
+  <p class="sub" style="margin-top:6px"><a href="/diminished-value">All states →</a> · <a href="/diminished-value-guide">The complete diminished value guide →</a></p>
 </div></section>
 
 <style>
@@ -212,7 +212,7 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
 <section id="faq" class="band faq"><div class="wrap">
   <h2>Questions drivers ask</h2>
   <dl>
-    <div><dt>Can I claim diminished value in my state?</dt><dd>If the other driver was at fault, usually yes. Nebraska is the exception. Michigan limits these claims to $3,000, Massachusetts courts have ruled against them, and New York appeals courts generally don’t award lost value after a full repair. Georgia also lets you claim from your own insurer. <a href="/diminished-value/">See the state guides</a>.</dd></div>
+    <div><dt>Can I claim diminished value in my state?</dt><dd>If the other driver was at fault, usually yes. Nebraska is the exception. Michigan limits these claims to $3,000, Massachusetts courts have ruled against them, and New York appeals courts generally don’t award lost value after a full repair. Georgia also lets you claim from your own insurer. <a href="/diminished-value">See the state guides</a>.</dd></div>
     <div><dt>What is the 17c formula?</dt><dd>A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage. Appraisers have long argued it understates real losses.</dd></div>
     <div><dt>What if you can’t find cars like mine?</dt><dd>Then you get your money back. If the value report finds fewer than 5 comparable cars for sale near you, a refund button appears at the top of your value report, and the full $49 goes back to your card. You keep the letters.</dd></div>
     <div><dt>Do you negotiate with the insurer for me?</dt><dd>No. You send the letters yourself, which keeps you in control and keeps our price flat. If you want someone to represent you, talk to an attorney.</dd></div>
@@ -235,6 +235,7 @@ dialog{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 24px
 #dlg .row{flex-wrap:wrap}#dlg .row #pay{flex:1}#dlg .row #cl{flex:none}
 .vinbox input::placeholder{text-transform:none;letter-spacing:0}
 @media(max-width:520px){dialog{padding:22px}#dlg .row{bottom:-22px;margin:14px -22px -22px;padding:12px 22px 16px}#dlg h3{font-size:21px}#dlg>p{font-size:15px;margin-bottom:12px}}
+input.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
 .combo{position:relative}
 .combo input{padding-right:40px}
 .combo input:disabled{opacity:.55;cursor:not-allowed}
@@ -254,7 +255,7 @@ dialog{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 24px
 <footer class="band foot"><div class="wrap">
   <div class="cols">
     <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
-    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Complete guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers/">Guides by insurer</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li><li><a href="/diminished-value/">All states</a></li></ul></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Complete guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li><li><a href="/diminished-value">All states</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="#check">Free check</a></li><li><a href="/report.html?demo=1">Sample value report</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
   <p class="legal">DV Copilot is self-help software: it calculates values from public listing data and generates letter templates that you review and send yourself. We don’t file, negotiate or handle claims, contact insurers for you, or act on your behalf. DV Copilot is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The 17c estimate shows how many insurers calculate diminished value. The likely claim range is an estimate based on typical resale losses for each damage level, not a promise of what you’ll be paid; your actual loss and your insurer’s offer may differ. Laws change. Check your state's rules and deadlines before you file.</p>
@@ -301,9 +302,9 @@ function verdict(state, fault){
   if (state === 'New York') return ['Hard to win in New York', 'New York appeals courts generally don’t award lost resale value once a car is fully repaired, except for rare cars that were rising in value. Insurers may still negotiate, but a court is unlikely to order it.'];
   let base = state === 'Michigan' ? ['You can claim, up to $3,000', 'Michigan limits this claim to $3,000 under its mini-tort law.'] : ['You can likely claim', 'Your state allows diminished value claims against the at-fault driver’s insurer.'];
   if (state === 'Georgia') base[1] += ' Georgia also lets you claim from your own insurer.';
-  if (fault === 'part') base[1] += ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state)
-    ? ` ${state} uses contributory negligence: if you were even partly at fault, you may recover nothing.`
-    : ' Shared fault can reduce or rule out what you recover, depending on your state.';
+  if (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state))
+    return ['Shared fault may block this claim', `${state} uses contributory negligence: if you were even partly at fault, you may recover nothing. If the other driver was clearly at fault, choose “The other driver” above.`];
+  if (fault === 'part') base[1] += ' Shared fault can reduce or rule out what you recover, depending on your state.';
   return base;
 }
 
@@ -441,7 +442,7 @@ $('#wf').addEventListener('submit', async e => {
     ['#mk', !!$('#mk').value.trim(), 'Enter the make (for example Toyota).'],
     ['#md', !!$('#md').value.trim(), 'Enter the model (for example Camry).'],
     ['#zip', /^\d{5}$/.test($('#zip').value.trim()), 'Enter your 5-digit ZIP code.']].find(x => !x[1]);
-  if (need) { msg.textContent = need[2]; const f = $(need[0]); if (f && !f.disabled) { f.focus(); f.scrollIntoView({ block: 'center' }); } return; }
+  if (need) { msg.textContent = need[2]; const f = $(need[0]); if (f) { f.scrollIntoView({ block: 'center' }); f.classList.add('bad'); f.addEventListener('input', () => f.classList.remove('bad'), { once: true }); if (!f.closest('.combo') && !f.disabled) f.focus({ preventScroll: true }); } return; }
   const body = { vin: $('#vinI').value.trim(), year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
     miles: String(num($('#mi').value)), value: String(num($('#val').value)), method, review: $('#rev').checked };

@@ -83,7 +83,7 @@
     table(['Item', 'Amount', 'How it was worked out'], rows, { 0: { cellWidth: 150, fontStyle: 'bold' }, 1: { cellWidth: 80, halign: 'right' } });
 
     // Value-loss chart: before, after, the insurer's 17c offer, and the likely claim.
-    if (r.value && r.claim) {
+    if (!TL && r.value && r.claim) {
       need(190); y += 6;
       doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor.apply(doc, INK); doc.text('How much value the car lost', M, y + 10); y += 22;
       const after = r.value - r.claim.mid, lw = 190, bw = CW - lw - 70, WARN = [154, 58, 0];
@@ -111,7 +111,7 @@
         { 0: { cellWidth: 230 }, 2: { halign: 'right' }, 3: { halign: 'right' } });
     } else para('Too few comparable listings were found near you, so this value report uses the value you entered. Attach a Kelley Blue Book or NADA valuation as Exhibit C.', 10.5);
 
-    if (o.estimate && o.estimate.groups && o.estimate.groups.length) {
+    if (!TL && o.estimate && o.estimate.groups && o.estimate.groups.length) {
       h2('Repair estimate findings');
       para('Your estimate suggests: ' + o.estimate.levelText + '. Quote these lines if the insurer rates the damage lower.', 10.5);
       table(['Repair type', 'Lines from your estimate'], o.estimate.groups.map(g => [g.label + ' (' + g.lines.length + ')', g.lines.slice(0, 3).join('\n')]), { 0: { cellWidth: 160, fontStyle: 'bold' } });

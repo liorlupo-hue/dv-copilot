@@ -14,15 +14,15 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
     oth = ''.join(f'<a href="{u}">{t}</a>' for t, u in others)
     crumb = ' / '.join(f'<a href="{u}">{t}</a>' if u else t for t, u in crumbs)
     es = lang == 'es'
-    nav = ('<a href="/es/" class="keep">Inicio</a><a href="/es/guia-valor-disminuido">Guía</a><a href="/total-loss-guide" lang="en">English</a><a class="pill" href="/total-loss-calculator#tlr">Informe</a>' if es else
-           '<a href="/diminished-value-guide">Guide</a><a href="/total-loss-guide">Total loss</a><a href="/insurers/" class="keep">Insurers</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a>')
+    nav = ('<a href="/es" class="keep">Inicio</a><a href="/es/guia-valor-disminuido">Guía</a><a href="/total-loss-guide" lang="en">English</a><a class="pill" href="/total-loss-calculator#tlr">Informe</a>' if es else
+           '<a href="/diminished-value-guide">Guide</a><a href="/total-loss-guide">Total loss</a><a href="/insurers" class="keep">Insurers</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a>')
     foot = ('''<footer class="band foot"><div class="wrap">
-  <p>© 2026 DV Copilot · <a href="/es/">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/support">Ayuda</a></p>
+  <p>© 2026 DV Copilot · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/support">Ayuda</a></p>
   <p class="legal">DV Copilot es software de autoayuda, independiente y sin relación con ninguna aseguradora. No presentamos, negociamos ni manejamos reclamos, y no somos abogados, aseguradora, ajustadores ni tasadores. Nada aquí es asesoría legal. Revisado en diciembre de 2026.</p>
 </div></footer>''' if es else '''<footer class="band foot"><div class="wrap">
   <div class="cols">
     <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
-    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers/">Guides by insurer</a></li><li><a href="/diminished-value/">Guides by state</a></li></ul></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report?demo=1">Sample value report</a></li><li><a href="/report?demo=tl">Sample total loss report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
   <p class="legal">DV Copilot is independent and not affiliated with any insurer named on this site. It provides information and self-help tools, is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Last reviewed December 2026.</p>
@@ -48,7 +48,7 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="{'/es/' if es else '/'}"><i>DV</i>DV Copilot</a>
+  <a class="logo" href="{'/es' if es else '/'}"><i>DV</i>DV Copilot</a>
   <nav>{nav}</nav>
 </header>
 
@@ -87,8 +87,8 @@ TL_ASIDE = ('Check your total loss offer',
   '<p>Free calculator first. Then, for a flat $49: comparable cars for sale near you, the gap to the insurer’s offer, and a counter-offer letter and an appraisal-clause letter, ready to send.</p><a class="cta" href="/total-loss-calculator#tlr">Get the total loss report</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=tl">See a sample total loss report</a></p>',
   '<a class="cta" href="/total-loss-calculator">Check my offer, free</a>')
 page('/total-loss-guide',
-  'Car totaled? How to check and challenge a total loss offer | DV Copilot',
-  'How insurers value a totaled car, what to check in the valuation report, the taxes and fees you may be owed, and how to push back with comparables or the appraisal clause.',
+  'Car totaled? How to challenge the offer | DV Copilot',
+  'How insurers value a totaled car, what to check in the valuation report, the taxes and fees you may be owed, and how to push back on a low offer.',
   'Car totaled? How to check and challenge the offer',
   'When your car is declared a total loss, the insurer pays its “actual cash value”: what a car like yours sold for just before the crash. That number comes from a valuation report, and you can check every line of it.',
   'The one thing to do first',
@@ -163,7 +163,7 @@ DV_ASIDE = ('Answer the low offer with evidence',
   '<p>Free check first. Then, for a flat $49: comparable cars for sale near you, the 17c math laid bare, a reply-to-a-low-offer letter and a final notice. Add a $24 letter review to check your reply before you send it.</p><a class="cta" href="/#check">Start the free check</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=1">See a sample value report</a></p>',
   '<a class="cta" href="/#check">Check my claim, free</a>')
 page('/diminished-value-offer-too-low',
-  'Diminished value offer too low? How to answer the 17c formula | DV Copilot',
+  'Diminished value offer too low? Answer 17c | DV Copilot',
   'Got a low diminished value offer? How to spot the 17c formula, why it pays so little, and how to reply in writing with market evidence.',
   'Diminished value offer too low? How to answer 17c',
   'If the at-fault driver’s insurer offered a few hundred dollars for your car’s lost value, the number almost always comes from a formula called 17c. You don’t have to accept it, and you don’t have to argue about the formula: answer it with evidence.',
@@ -215,8 +215,8 @@ AP_ASIDE = ('Start with the evidence, add an appraiser if needed',
   '<p>Our $49 value report gives you local comparable cars, the 17c math and ready-to-send letters, which is enough for many claims. If yours needs more, ask us for a referral to a certified appraiser.</p><a class="cta" href="/#check">Start the free check</a><p style="margin:12px 0 0;font-size:14px"><a href="/support?topic=appraisal">Ask for an appraiser referral</a></p>',
   '<a class="cta" href="/support?topic=appraisal">Ask for an appraiser referral</a>')
 page('/diminished-value-appraisal',
-  'Do you need a diminished value appraisal? When it’s worth paying for | DV Copilot',
-  'When your own market evidence is enough for a diminished value claim, when a certified appraisal is worth it, how to choose an appraiser, and how it differs from the appraisal clause.',
+  'Do you need a diminished value appraisal? | DV Copilot',
+  'When your own evidence is enough for a diminished value claim, when a certified appraisal is worth paying for, and how to choose an appraiser.',
   'Do you need a diminished value appraisal?',
   'A diminished value appraisal is a written report from an independent appraiser on how much value your car lost. It can be strong evidence, but it costs money, so it pays to know when you need one.',
   'Rule of thumb',
@@ -255,7 +255,7 @@ page('/diminished-value-appraisal',
    ('FenderBender: The appraisal clause, what body shops need to know (2017)', 'https://www.fenderbender.com/33028364'),
    ('Insure.com: Diminished car value, with State Farm’s statement', 'https://www.insure.com/car-insurance/diminished-car-value.html'),
    ('Repairer Driven News: Appeals court denies class action in Georgia DV suit against State Farm (2022)', 'https://www.repairerdrivennews.com/2022/09/26/appeals-court-denies-class-action-bid-in-georgia-dv-suit-against-state-farm-but-acknowledges-fundamental-flaws-in-formula/')],
-  [('Offer too low? Answer 17c', '/diminished-value-offer-too-low'), ('Diminished value guide', '/diminished-value-guide'), ('Total loss guide', '/total-loss-guide'), ('Guides by state', '/diminished-value/')],
+  [('Offer too low? Answer 17c', '/diminished-value-offer-too-low'), ('Diminished value guide', '/diminished-value-guide'), ('Total loss guide', '/total-loss-guide'), ('Guides by state', '/diminished-value')],
   [('Home', '/'), ('Guide', '/diminished-value-guide'), ('Appraisal', None)])
 
 # ---------------------------------------------------------------- GEICO
@@ -264,7 +264,7 @@ INS_ASIDE = lambda name: (f'Build your claim against {name}',
   '<a class="cta" href="/#check">Check my claim, free</a>')
 STEPS = lambda name: f'''<h2>How to claim diminished value from {name}</h2><ol class="steps2"><li><b>Use the claim already opened</b>Diminished value is part of the property damage claim against the at-fault driver’s policy. Have the claim number and adjuster’s name ready.</li><li><b>Wait for repairs to finish</b>Then collect the final invoice, the estimate with every line, and photos.</li><li><b>Price your car before the crash</b>Comparable listings near you are the evidence adjusters find hardest to dismiss.</li><li><b>Send a written demand</b>Ask for a specific amount and, if they disagree, for their full calculation in writing.</li><li><b>Answer the reply</b>Rebut a 17c offer point by point (see <a href="/diminished-value-offer-too-low">how to answer a low offer</a>). If they go quiet, send a final notice, then consider small claims court against their insured.</li></ol>'''
 page('/insurers/geico',
-  'GEICO diminished value and total loss claims: what to expect | DV Copilot',
+  'GEICO diminished value and total loss claims | DV Copilot',
   'How to claim diminished value from GEICO when its driver hit you, and what public court records show about GEICO total loss payouts, taxes and fees.',
   'GEICO diminished value and total loss claims',
   'GEICO is one of the largest auto insurers in the US, so if another driver hit you there’s a good chance it’s their insurer. Here’s how to make a diminished value claim, and what court records show about how GEICO has paid totaled cars.',
@@ -282,13 +282,13 @@ page('/insurers/geico',
    ('Insurance Journal: GEICO $5.1M Georgia ad valorem tax settlement (2023)', 'https://www.insurancejournal.com/news/southeast/2023/12/08/751267.htm'),
    ('Insurance Business: GEICO faces claims it underpaid Ohio total loss settlements', 'https://www.insurancebusinessmag.com/us/news/claims/geico-faces-claims-it-underpaid-ohio-total-loss-settlements-with-hidden-deductions-554995.aspx'),
    ('Insurance Journal: GEICO avoids class action over totaled vehicle payouts in New Jersey (2026)', 'https://www.insurancejournal.com/magazines/mag-features/2026/09/21/885525.htm')],
-  [('State Farm', '/insurers/state-farm'), ('Progressive', '/insurers/progressive'), ('Allstate', '/insurers/allstate'), ('USAA', '/insurers/usaa'), ('All insurers', '/insurers/')],
-  [('Home', '/'), ('Insurers', '/insurers/'), ('GEICO', None)])
+  [('State Farm', '/insurers/state-farm'), ('Progressive', '/insurers/progressive'), ('Allstate', '/insurers/allstate'), ('USAA', '/insurers/usaa'), ('All insurers', '/insurers')],
+  [('Home', '/'), ('Insurers', '/insurers'), ('GEICO', None)])
 
 # ---------------------------------------------------------------- USAA
 page('/insurers/usaa',
-  'USAA diminished value claim: how to file as a non-member | DV Copilot',
-  'How to claim diminished value from USAA when one of its members hit you: filing a third-party claim, what USAA says about diminished value, and how to answer a low offer.',
+  'USAA diminished value claim for non-members | DV Copilot',
+  'Hit by a USAA member? How to file a third-party diminished value claim, what USAA says about these claims, and how to answer a low offer.',
   'USAA diminished value claims',
   'You don’t need to be a USAA member to claim from USAA. If a USAA member caused the accident, you file a third-party claim against their policy, and diminished value is part of it.',
   'Our tip for USAA claims',
@@ -305,13 +305,13 @@ page('/insurers/usaa',
    ('ABC11: Why a Durham driver’s diminished value claim went from $413 to $6,000 (2025)', 'https://abc11.com/post/diminished-value-nc-drivers-claim-went-413-6000-20k-damage-car-wasnt-fault/16240852/'),
    ('Insurance Journal: USAA settles Mississippi total loss class action (2022)', 'https://www.insurancejournal.com/news/southeast/2022/08/29/682331.htm'),
    ('USAA: Third-party auto insurance claims', 'https://www.usaa.com/inet/wc/non-policyholder-auto-claims')],
-  [('State Farm', '/insurers/state-farm'), ('GEICO', '/insurers/geico'), ('Progressive', '/insurers/progressive'), ('Allstate', '/insurers/allstate'), ('All insurers', '/insurers/')],
-  [('Home', '/'), ('Insurers', '/insurers/'), ('USAA', None)])
+  [('State Farm', '/insurers/state-farm'), ('GEICO', '/insurers/geico'), ('Progressive', '/insurers/progressive'), ('Allstate', '/insurers/allstate'), ('All insurers', '/insurers')],
+  [('Home', '/'), ('Insurers', '/insurers'), ('USAA', None)])
 
 # ---------------------------------------------------------------- Spanish total loss
 page('/es/perdida-total',
-  'Pérdida total de su carro: cómo revisar y reclamar la oferta | DV Copilot',
-  'Si la aseguradora declaró su carro pérdida total: cómo calcula la oferta, qué revisar en el informe de valuación, los impuestos y cargos que le pueden deber, y cómo reclamar.',
+  'Pérdida total: cómo reclamar la oferta | DV Copilot',
+  '¿Su carro es pérdida total? Cómo calculan la oferta, qué revisar en el informe de valuación, los impuestos y cargos que le deben, y cómo reclamar.',
   'Pérdida total: cómo revisar y reclamar la oferta',
   'Cuando la aseguradora declara su carro pérdida total (“total loss”), le debe su valor real en efectivo (“actual cash value”): lo que costaba un carro como el suyo justo antes del choque. Ese número sale de un informe que usted puede revisar línea por línea.',
   'Lo primero que debe hacer',
@@ -351,6 +351,6 @@ page('/es/perdida-total',
    ('Colorado Revised Statutes § 10-4-639 (inglés)', 'https://codes.findlaw.com/co/title-10-insurance/co-rev-st-sect-10-4-639/'),
    ('Illinois Department of Insurance: Total loss auto claims (inglés)', 'https://idoi.illinois.gov/consumers/consumerinsurance/total-loss-auto-claim.html'),
    ('Maine Bureau of Insurance: What is the appraisal clause? (inglés)', 'https://www.maine.gov/pfr/insurance/frequently-asked-questions/auto-claims')],
-  [('Guía de valor disminuido', '/es/guia-valor-disminuido'), ('Revisión gratis', '/es/#calculadora'), ('Total loss guide (English)', '/total-loss-guide')],
-  [('Inicio', '/es/'), ('Pérdida total', None)], lang='es',
+  [('Guía de valor disminuido', '/es/guia-valor-disminuido'), ('Revisión gratis', '/es#calculadora'), ('Total loss guide (English)', '/total-loss-guide')],
+  [('Inicio', '/es'), ('Pérdida total', None)], lang='es',
   alt=[('en', '/total-loss-guide'), ('es', '/es/perdida-total'), ('x-default', '/total-loss-guide')])

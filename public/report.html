@@ -781,7 +781,7 @@ async function makePdf(){
   if (sc) { court = R.state + ' small claims limit: ' + usd(sc.limit) + '. ' + sc.note + ' Deadline to sue: ' + sc.years + ' years from the accident' + (d.accidentDate ? ' (' + d.accidentDate + ')' : '') + '.'; }
   return DVPdf.build({ report: R, form: d, items: d.demand ? DVLetters.items(d) : [], total: d.demand ? total : 0, estimate: EST, photos: PHOTOS, letter: R.product === 'tl' ? DVLetters.tlCounter(d) : DVLetters.demand(d), court, link: demo ? null : location.href.split('#')[0] });
 }
-const pdfName = () => 'DV-case-file-' + String(R.orderId).slice(-8) + '.pdf';
+const pdfName = () => (R.product === 'tl' ? 'Total-loss-report-' : 'DV-value-report-') + [(R.vehicle||{}).year, (R.vehicle||{}).make, (R.vehicle||{}).model].filter(Boolean).join('-').replace(/[^A-Za-z0-9-]+/g, '-') + '-' + String(R.orderId || 'sample').slice(-6) + '.pdf';
 $('#pdfGet').addEventListener('click', async () => {
   const m = $('#pdfMsg'); m.textContent = 'Creating your PDF…';
   try { (await makePdf()).save(pdfName()); m.textContent = 'PDF downloaded.'; } catch (e) { m.textContent = 'The PDF couldn’t be created. Try again, or use Print letter.'; }
