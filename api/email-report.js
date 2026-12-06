@@ -6,6 +6,9 @@ const Stripe = require('stripe');
 const MAX_SENDS = 5;            // per order, counted on the PaymentIntent's metadata
 const MAX_BYTES = 3 * 1024 * 1024;
 
+// Also accept the STMP_ spelling, as set in this project's Vercel settings.
+for (const k of ['USER', 'PASS', 'HOST', 'PORT']) if (!process.env['SMTP_' + k] && process.env['STMP_' + k]) process.env['SMTP_' + k] = process.env['STMP_' + k];
+
 function safeJson(s) { try { return JSON.parse(s); } catch (e) { return {}; } }
 
 function mailer() {
