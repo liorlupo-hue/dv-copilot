@@ -381,13 +381,13 @@ function render(d){
   $('#math').textContent = f ? `${usd(d.value)} × 10% cap = ${usd(f.base)}, × ${f.damageMultiplier.toFixed(2)} damage × ${f.mileageMultiplier.toFixed(2)} mileage${f.capped ? ', limited to $3,000 in Michigan' : ''}.` : 'We need your car’s value to run this.';
   $('#value').textContent = usd(d.value);
   const note = $('#vnote');
-  if (d.valueSource === 'market') { note.textContent = `Median asking price of ${d.market.found} comparable clean-title listings within ${d.market.radius} miles.`; note.className = 'math'; }
+  if (d.valueSource === 'market') { note.textContent = `Median asking price of ${d.market.found} comparable${d.market.cleanTitle === false ? '' : ' clean-title'} listings within ${d.market.radius} miles.`; note.className = 'math'; }
   else if (d.valueSource === 'owner') { note.textContent = 'Too few comparable listings near you, so this uses the value you entered. Back it up with a Kelley Blue Book or NADA printout.'; note.className = 'math warnline'; }
   else { note.textContent = 'Too few comparable listings near you. Add a valuation guide printout to your letter.'; note.className = 'math warnline'; }
 
   const comps = (d.market && d.market.comps) || [];
   $('#compwrap').hidden = !comps.length;
-  $('#clead').textContent = d.market ? `${d.market.found} used ${[v.year, v.make, v.model].join(' ')} listings with clean titles and mileage within 15,000 of yours, ${d.market.radius} miles around ${v.zip}${d.market.trimMatched ? ', same trim' : ''}. Asking prices, not completed sales. Print this list and send it with your letter.` : '';
+  $('#clead').textContent = d.market ? `${d.market.found} used ${[v.year, v.make, v.model].join(' ')} listings${d.market.cleanTitle === false ? '' : ' with clean titles'}${d.market.anyMileage ? ' (any mileage)' : ' and mileage within 15,000 of yours'}, ${d.market.radius} miles around ${v.zip}${d.market.trimMatched ? ', same trim' : ''}. Asking prices, not completed sales. Print this list and send it with your letter.` : '';
   if (!comps.length) $('#clead').textContent = 'We didn’t find enough comparable listings near you, so this case file uses the value you entered. Print a Kelley Blue Book or NADA valuation and send it with your letter.';
   const tb = $('#comps tbody'); tb.textContent = '';
   for (const c of comps) {

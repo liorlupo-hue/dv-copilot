@@ -45,7 +45,7 @@ function makeHandler({ stripeFactory = () => Stripe(process.env.STRIPE_SECRET_KE
       fault: c.fault,
       damage: { key: c.damage, label: DAMAGE[c.damage].label },
       eligibility: eligibility(c.state, c.fault),
-      market: market ? { found: market.found, radius: market.radius, trimMatched: market.trimMatched, comps: market.comps } : null,
+      market: market ? { found: market.found, radius: market.radius, trimMatched: market.trimMatched, anyMileage: market.anyMileage, cleanTitle: market.cleanTitle, comps: market.comps } : null,
       value, valueSource,
       // Money-back guarantee: fewer than MIN_COMPS comparable listings means a full refund (see /api/refund).
       guarantee: { minComps: MIN_COMPS, eligible: !enough },

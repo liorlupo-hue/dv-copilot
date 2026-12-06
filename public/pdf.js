@@ -59,7 +59,7 @@
 
     h2('The numbers');
     const f = r.formula17c;
-    const src = r.valueSource === 'market' ? 'Median asking price of ' + r.market.found + ' comparable clean-title listings within ' + r.market.radius + ' miles.'
+    const src = r.valueSource === 'market' ? 'Median asking price of ' + r.market.found + ' comparable' + (r.market.cleanTitle === false ? '' : ' clean-title') + ' listings within ' + r.market.radius + ' miles.'
       : 'Value entered by the owner. Back it up with a Kelley Blue Book or NADA printout.';
     const rows = [
       ['Pre-accident market value', usd(r.value), src],
@@ -74,7 +74,7 @@
     const comps = (r.market && r.market.comps) || [];
     h2('Comparable listings (Exhibit C)');
     if (comps.length) {
-      para(r.market.found + ' used ' + [v.year, v.make, v.model].join(' ') + ' listings with clean titles near ' + v.zip + '. Asking prices, not completed sales.', 10, { color: MUT });
+      para(r.market.found + ' used ' + [v.year, v.make, v.model].join(' ') + ' listings' + (r.market.cleanTitle === false ? '' : ' with clean titles') + (r.market.anyMileage ? ' (any mileage)' : '') + ' near ' + v.zip + '. Asking prices, not completed sales.', 10, { color: MUT });
       table(['Listing', 'Location', 'Mileage', 'Asking price'], comps.map(c => [c.heading + (c.url ? '\n' + c.url : ''), c.location || '', c.miles ? Number(c.miles).toLocaleString('en-US') : '', usd(c.price)]),
         { 0: { cellWidth: 230 }, 2: { halign: 'right' }, 3: { halign: 'right' } });
     } else para('Too few comparable listings were found near you, so this case file uses the value you entered. Attach a Kelley Blue Book or NADA valuation as Exhibit C.', 10.5);
