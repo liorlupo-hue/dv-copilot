@@ -24,8 +24,8 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
-.pdfbox{margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff}.pdfbox h3{margin:0 0 6px}.pdfbox p{margin:0 0 12px;color:var(--mut);font-size:15px}
-@media print{body *{visibility:hidden}#letter,#letter *{visibility:visible}#letter{position:absolute;inset:0;border:0;padding:0;font:12pt/1.5 Georgia,serif;color:#000;background:#fff;white-space:pre-wrap}}
+.pdfbox{margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.pdfbox h3{margin:0 0 6px}.pdfbox p{margin:0 0 12px;color:var(--mut);font-size:15px}
+@media print{body *{visibility:hidden}#letter,#letter *{visibility:visible}#letter{position:absolute;inset:0;border:0;padding:0;font:12pt/1.5 Georgia,serif;color:#000;background:var(--bg);white-space:pre-wrap}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="/funnel.js"></script>
@@ -91,12 +91,12 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .mid{font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif;white-space:nowrap;margin-top:6px}
 .math{font-size:15px;margin-top:6px;max-width:46ch}
 .vs{display:grid;gap:0;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04)}
-.vs-off{background:rgba(255,255,255,.55);padding:18px 20px}
+.vs-off{background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.38));padding:18px 20px}
 .vs-off .mid{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:color-mix(in srgb,var(--warn) 80%,transparent);opacity:.8}
 .vs-claim{background:#0b0c0c;color:#fff;padding:20px 20px 18px}
-.vs-claim .kicker{color:var(--mint)}.vs-claim .big{color:#fff;font-size:clamp(40px,6vw,76px)}
+.vs-claim .kicker{color:#b8f5d0}.vs-claim .big{color:#fff;font-size:clamp(40px,6vw,76px)}
 .vs-claim .range{margin-top:8px;font-size:15px;color:rgba(255,255,255,.82);max-width:46ch}
-.vs-gap{background:var(--mintink);color:#fff;padding:12px 20px;font:700 17px "Space Grotesk",sans-serif}
+.vs-gap{background:var(--mintink);color:var(--bg);padding:12px 20px;font:700 17px "Space Grotesk",sans-serif}
 .vs-gap:empty{display:none}
 .mid.sm{font-size:clamp(26px,3vw,34px)}
 .warnline{color:var(--warn);font-weight:600}
@@ -166,12 +166,12 @@ th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-s
   </div>
 </div></section>
 <style>
-.photos .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:#fff}
+.photos .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--bg)}
 .photos .drop:hover,.photos .drop.over{border-color:var(--ink)}
 .photos .drop b{font-size:17px}.photos .drop span{color:var(--mut);font-size:14px}
 .photos input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px;padding:0;list-style:none}
-.pgrid li{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.pgrid li{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
 .pgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .pgrid input{border:0;border-top:1px solid var(--line);border-radius:0;min-height:40px;font-size:13px;padding:8px 10px;width:100%}
 .pgrid button{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:999px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;cursor:pointer}
@@ -297,7 +297,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 <div class="nextbar" data-tab="letters" style="background:var(--soft);max-width:none;padding-inline:max(5vw,16px)"><a class="cta ghost" href="#estimate" data-go="estimate">← Estimate &amp; photos</a><a class="cta" href="#court" data-go="court">Next: Track &amp; small claims →</a></div>
 
 <style>
-.revout{white-space:pre-wrap;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:12px;background:#fff;font-size:15px;line-height:1.55;max-height:70vh;overflow:auto}
+.revout{white-space:pre-wrap;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:12px;background:var(--bg);font-size:15px;line-height:1.55;max-height:70vh;overflow:auto}
 .kit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:24px}
 .kit .card{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
 .kit .card .k{font-size:13px;color:var(--mut);font-weight:600}.kit .card .v{font:700 24px "Space Grotesk",sans-serif;margin:4px 0}.kit .card p{margin:0;font-size:14px;color:var(--mut)}
@@ -390,7 +390,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .stabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
 .stabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
-.scard{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.scard{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
 .scard h3{margin:0 0 10px}
 .schan td{padding:8px 4px}.schan tr:first-child td{background:var(--mint)}
 .sdl{margin:10px 0 0}.sdl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.sdl dt{color:var(--mut)}.sdl dd{margin:0;font-weight:700}
@@ -400,7 +400,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .schecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
 .schecks label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
 .schecks input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:#0b0c0c}
-.sout{white-space:pre-wrap;font:15px/1.55 Inter,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;margin:12px 0}
+.sout{white-space:pre-wrap;font:15px/1.55 Inter,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg);margin:12px 0}
 .tlul{margin:0 0 16px;padding-left:20px}.tlul li{margin-bottom:6px}
 </style>
 <section class="band sec sellsec" id="sellsec" data-tab="sell"><div class="wrap">
@@ -581,6 +581,7 @@ function applySK(d){
   $('#rh1').textContent = 'Your sell-ready kit';
   const se = d.sell, ch = se ? Object.fromEntries(se.channels.map(c => [c.key, c])) : {};
   $('#ok').textContent = 'Dealer trade-in, roughly';
+  $('#offer').style.textDecoration = 'none'; $('#offer').style.opacity = '1';
   $('#offer').textContent = se ? usd(ch.tradeIn.low) + ' – ' + usd(ch.tradeIn.high) : '—'; $('#math').textContent = 'Dealers price in the accident and their resale margin.';
   $('#ck').textContent = 'Private sale with repair records';
   $('#claim').textContent = se ? usd(ch.privateDocs.low) + ' – ' + usd(ch.privateDocs.high) : '—';

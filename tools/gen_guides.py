@@ -42,7 +42,7 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
-<style>.prose h2{{margin-top:36px}}.prose h2:first-child{{margin-top:0}}.callout{{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0;background:#fff}}</style>
+<style>.prose h2{{margin-top:36px}}.prose h2:first-child{{margin-top:0}}.callout{{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0;background:var(--bg)}}</style>
 <script type="application/ld+json">{ld}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
