@@ -291,7 +291,7 @@ test('reviews: only paid orders, private until approved with a signed link, publ
 });
 
 test('feedback: emails owner, validates, honeypot, CORS only for our sites', async () => {
-  const { makeHandler } = require('../api/feedback');
+  const { makeHandler } = require('../lib/feedback');
   const sent = []; const h = makeHandler({ sendImpl: async m => sent.push(m) });
   let r = res(); r.end = () => {}; await h({ method: 'POST', headers: { origin: 'https://kakuochi-navi.vercel.app' }, body: { kind: 'bug', message: 'カレンダーが動かない', email: 'a@b.jp', page: '/kosho', site: 'kn' } }, r);
   assert.equal(r.code, 200); assert.match(sent[0].subject, /Kakuochi Navi.*broken/); assert.equal(sent[0].replyTo, 'a@b.jp'); assert.match(sent[0].text, /\/kosho/);
@@ -301,4 +301,10 @@ test('feedback: emails owner, validates, honeypot, CORS only for our sites', asy
   r = res(); await h({ method: 'POST', headers: {}, body: { message: '' } }, r); assert.equal(r.code, 400);
   r = res(); await h({ method: 'POST', headers: {}, body: { message: 'hello', email: 'nope' } }, r); assert.equal(r.code, 400);
   const n = sent.length; r = res(); await h({ method: 'POST', headers: {}, body: { message: 'spam', website: 'x' } }, r); assert.equal(sent.length, n);
+});
+
+test('contact endpoint hands /api/feedback requests to the feedback handler', async () => {
+  const seen = []; const h = require('../api/contact').makeHandler({ feedbackHandler: async (req, r) => { seen.push(req.url); r.status(200).json({ ok: true }); } });
+  const r = res(); await h({ method: 'POST', url: '/api/contact?feedback=1', query: { feedback: '1' }, headers: {}, body: { message: 'hi' } }, r);
+  assert.equal(seen.length, 1);
 });

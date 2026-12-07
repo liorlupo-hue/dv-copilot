@@ -2,5 +2,18 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
-  "functions": { "api/review.js": { "maxDuration": 60 }, "api/chat.js": { "maxDuration": 30 } }
+  "functions": {
+    "api/review.js": {
+      "maxDuration": 60
+    },
+    "api/chat.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/feedback",
+      "destination": "/api/contact?feedback=1"
+    }
+  ]
 }

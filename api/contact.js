@@ -6,8 +6,12 @@ const hits = new Map(); // per warm instance: max 5 messages per IP per hour
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n);
 function safeJson(s) { try { return JSON.parse(s); } catch (e) { return {}; } }
 
-function makeHandler({ sendImpl = send } = {}) {
+const feedback = require('../lib/feedback');
+
+function makeHandler({ sendImpl = send, feedbackHandler = feedback } = {}) {
   return async function handler(req, res) {
+    // Website feedback from the chat bubble (all three sites) arrives here via the /api/feedback rewrite.
+    if ((req.query && req.query.feedback) || /^\/api\/feedback/.test(String(req.url || ''))) return feedbackHandler(req, res);
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
     const b = typeof req.body === 'string' ? safeJson(req.body) : (req.body || {});
     if (b.website) return res.status(200).json({ sent: true }); // bot trap
