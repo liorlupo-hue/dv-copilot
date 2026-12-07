@@ -45,6 +45,7 @@
       <div class="fld"><label for="mo">Move-out date</label><input id="mo" type="date"></div>
       <div class="fld"><label for="hd">Date you got a refund or list of deductions</label><input id="hd" type="date"><span class="h">Leave empty if you’ve heard nothing.</span></div>
     </div>
+    <button class="cta" type="submit" id="go" style="width:100%;margin-top:18px">Check my deposit</button>
     <div class="result" id="res" aria-live="polite">
       <div class="hint" style="color:var(--mut)">Your result appears here as you type.</div>
     </div>
@@ -152,6 +153,16 @@
     track('db-1-check-used', true);
   }
   ['#st', '#dep', '#ret', '#mo', '#hd'].forEach(s => { $(s).addEventListener('input', render); $(s).addEventListener('change', render); });
+  // The button (and Go/Enter on a phone keyboard) shows the result instead of reloading the page.
+  $('#check').addEventListener('submit', e => {
+    e.preventDefault();
+    try { document.activeElement && document.activeElement.blur(); } catch (er) {}
+    const i = input();
+    const miss = !i.state ? '#st' : !i.deposit ? '#dep' : !i.moveOut ? '#mo' : '';
+    render(); track('db-1b-check-button', true);
+    if (miss) { const f = $(miss); f.classList.add('bad'); f.addEventListener('input', () => f.classList.remove('bad'), { once: true }); f.addEventListener('change', () => f.classList.remove('bad'), { once: true }); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    else setTimeout(() => $('#res').scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
+  });
   ['#dep', '#ret'].forEach(s => $(s).addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? '$' + n.toLocaleString('en-US') : ''; }));
   render();
 
