@@ -5,7 +5,7 @@ import html, json, os, re, sys
 
 HERE = os.path.dirname(__file__)
 OUT = os.path.join(HERE, '..', 'sites', 'deposit-back')
-SITE = 'https://deposit-back.vercel.app'
+SITE = 'https://my-deposit-back.vercel.app'
 DATA = json.load(open(os.path.join(HERE, 'deposit-data.json')))
 SC = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else json.load(open(os.path.join(HERE, 'small-claims.json')))
 e = lambda s: html.escape(str(s if s is not None else ''), quote=True)

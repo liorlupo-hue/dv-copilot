@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /kit
 Disallow: /api/
-Sitemap: https://deposit-back.vercel.app/sitemap.xml
+Sitemap: https://my-deposit-back.vercel.app/sitemap.xml
