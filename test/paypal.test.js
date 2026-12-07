@@ -289,3 +289,16 @@ test('reviews: only paid orders, private until approved with a signed link, publ
   // already published
   r = res(); await h({ method: 'POST', body: good }, r); assert.equal(r.code, 409);
 });
+
+test('feedback: emails owner, validates, honeypot, CORS only for our sites', async () => {
+  const { makeHandler } = require('../api/feedback');
+  const sent = []; const h = makeHandler({ sendImpl: async m => sent.push(m) });
+  let r = res(); r.end = () => {}; await h({ method: 'POST', headers: { origin: 'https://kakuochi-navi.vercel.app' }, body: { kind: 'bug', message: 'カレンダーが動かない', email: 'a@b.jp', page: '/kosho', site: 'kn' } }, r);
+  assert.equal(r.code, 200); assert.match(sent[0].subject, /Kakuochi Navi.*broken/); assert.equal(sent[0].replyTo, 'a@b.jp'); assert.match(sent[0].text, /\/kosho/);
+  assert.equal(r.headers['Access-Control-Allow-Origin'], 'https://kakuochi-navi.vercel.app');
+  r = res(); await h({ method: 'POST', headers: { origin: 'https://evil.example' }, body: { message: 'hi there' } }, r);
+  assert.equal(r.headers['Access-Control-Allow-Origin'], undefined);
+  r = res(); await h({ method: 'POST', headers: {}, body: { message: '' } }, r); assert.equal(r.code, 400);
+  r = res(); await h({ method: 'POST', headers: {}, body: { message: 'hello', email: 'nope' } }, r); assert.equal(r.code, 400);
+  const n = sent.length; r = res(); await h({ method: 'POST', headers: {}, body: { message: 'spam', website: 'x' } }, r); assert.equal(sent.length, n);
+});
