@@ -1,0 +1,5350 @@
+[
+ {
+  "state": "Alabama",
+  "slug": "alabama",
+  "cite": "Ala. Code § 35-9A-201",
+  "cap": {
+   "text": "1 month's rent (extra deposits allowed for pets, changes to the premises, or added liability risk)",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 60,
+   "from": "after the tenancy ends and the tenant gives back possession",
+   "itemized_days": 60,
+   "detail": "The landlord must refund the deposit, or send an itemized list of what was kept, within 60 days after the tenancy ends and the tenant moves out.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Any amount kept for unpaid rent or damage must be itemized in a written notice sent within the same 60 days.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the right to keep deductions. Instead, a landlord who misses the 60-day deadline owes double the original deposit.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": null,
+   "detail": "If the landlord does not send a refund or accounting within 60 days, the landlord must pay the tenant double the original deposit.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "The deposit statute does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The tenant must give a written forwarding address when moving out. If none is given, the landlord mails the refund or accounting to the last known address, or to the rental if there is none.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    2
+   ]
+  },
+  "notes": [
+   {
+    "text": "A refund or check that goes unclaimed for 90 days is forfeited by the tenant.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Mailing the refund or accounting by first-class mail within the 60 days counts as on time.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "The 'double' penalty is based on the tenant's original deposit, not just the amount withheld.",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ala. Code § 35-9A-201 (Justia, 2021 code)",
+    "url": "https://law.justia.com/codes/alabama/2021/title-35/chapter-9a/article-2/section-35-9a-201"
+   },
+   {
+    "title": "Ala. Code § 35-9A-201 (CounselStack)",
+    "url": "https://law.counselstack.com/statute/al/35-9A-201"
+   }
+  ],
+  "uncertain": "Read via Justia (2021 code) and CounselStack, not the Alabama Legislature's own site; no later amendment found. § 35-9A-201 has no attorney-fee clause, so fees is null (other law or the lease may allow fees). The section does not mention normal wear and tear. It does not say whether the double penalty still applies if the tenant gave no forwarding address."
+ },
+ {
+  "state": "Alaska",
+  "slug": "alaska",
+  "cite": "Alaska Stat. § 34.03.070",
+  "cap": {
+   "text": "2 months' rent (deposit plus prepaid rent); no cap if rent is over $2,000/month; extra pet deposit up to 1 month's rent",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "deadline": {
+   "days": 14,
+   "from": "after the tenancy ends and the tenant gives back possession, if the tenant gave proper notice",
+   "itemized_days": 30,
+   "detail": "The landlord has 14 days if the tenant gave proper notice to end the tenancy; 30 days if the landlord deducts for damage, or if the tenant did not give proper notice.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Deductions for unpaid rent or damage must be listed in a written, itemized notice mailed to the tenant's last known address with any refund.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say a late landlord loses the right to keep deductions; the remedy is the penalty for willful noncompliance.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": null,
+   "detail": "If the landlord willfully fails to itemize and refund on time, the tenant may recover up to twice the amount withheld.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "Deposits must be kept in a trust account, but the statute does not require paying interest to the tenant.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required. The landlord mails to the last known address; if the landlord lacks a mailing address but knows how to reach the tenant, it must make a reasonable effort to deliver.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1,
+    2
+   ]
+  },
+  "notes": [
+   {
+    "text": "Deposits must be kept in a trust account and not mixed with the landlord's other money; each tenant's money is accounted for separately.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "If the tenant did not give proper notice, the 30 days can start when the landlord learns the unit was abandoned.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "The state handbook says automatic forfeiture clauses and 'nonrefundable cleaning fees' are unlawful.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "No pet deposit may be charged for a service animal.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Alaska Stat. § 34.03.070 (Justia, 2024 statutes)",
+    "url": "https://law.justia.com/codes/alaska/title-34/chapter-03/article-3/section-34-03-070"
+   },
+   {
+    "title": "Alaska Landlord & Tenant Act handbook, Alaska Department of Law (2024)",
+    "url": "https://law.alaska.gov/pdf/consumer/LandlordTenant_web.pdf"
+   },
+   {
+    "title": "Alaska Stat. § 34.03.070 (touchngo, older copy)",
+    "url": "https://touchngo.com/lglcntr/akstats/statutes/title34/chapter03/section070.htm"
+   }
+  ],
+  "uncertain": "Read via Justia (2024 statutes) and the 2024 state handbook, not the legislature's site; no 2025-2026 amendment found. The penalty needs 'willful' noncompliance; that is treated as bad_faith_required=true. § 34.03.070 has no attorney-fee clause, so fees is null."
+ },
+ {
+  "state": "Arizona",
+  "slug": "arizona",
+  "cite": "Ariz. Rev. Stat. § 33-1321",
+  "cap": {
+   "text": "1.5 months' rent (including prepaid rent); a tenant may choose to prepay more rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 14,
+   "from": "business days after the tenancy ends, the tenant gives back possession, and the tenant asks for the deposit",
+   "itemized_days": 14,
+   "detail": "Within 14 days (not counting weekends and legal holidays) after the tenancy ends, possession is returned and the tenant asks for the deposit, the landlord must send an itemized list of deductions and any refund.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "An itemized list of deductions must be mailed with any refund to the tenant's last known address. If the tenant does not dispute it within 60 days, it becomes final.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses all deductions; the remedy is the deposit owed plus damages.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": null,
+   "detail": "If the landlord does not follow the refund and itemizing rules, the tenant may recover the money owed plus damages of twice the amount wrongfully withheld.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "§ 33-1321 does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No forwarding-address rule, but the 14 days only start after the tenant asks for the deposit. The list is mailed to the last known residence unless agreed otherwise in writing.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "At move-in, the landlord must give a signed lease, a form listing existing damage, and written notice that the tenant may attend the move-out inspection.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The purpose of any nonrefundable fee must be stated in writing; a fee not labeled nonrefundable is refundable.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "If the tenant does not dispute the itemized list within 60 days of mailing, it becomes final and further claims are waived.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ariz. Rev. Stat. § 33-1321, Security deposits (Arizona Legislature)",
+    "url": "https://azleg.gov/ars/33/01321.htm"
+   }
+  ],
+  "uncertain": "§ 33-1321 has no attorney-fee clause; other Arizona statutes may allow fees, but that was not confirmed, so fees is null. § 33-1321 does not mention normal wear and tear."
+ },
+ {
+  "state": "Arkansas",
+  "slug": "arkansas",
+  "cite": "Ark. Code Ann. §§ 18-16-301 to 18-16-306",
+  "cap": {
+   "text": "2 months' rent (does not apply to individual landlords who own 5 or fewer units, unless managed by a paid third party)",
+   "src": [
+    2,
+    4
+   ]
+  },
+  "deadline": {
+   "days": 60,
+   "from": "after the tenancy ends and the tenant gives back possession",
+   "itemized_days": 60,
+   "detail": "The landlord must return the deposit, minus itemized deductions, within 60 days after the tenancy ends and the tenant moves out.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Deductions for unpaid rent and damage must be itemized in a written notice delivered to the tenant within 60 days.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say a late landlord loses the right to keep deductions; the remedy is double the amount wrongfully withheld.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "The tenant may recover the money due, plus twice the amount wrongfully withheld, costs, and reasonable attorney fees. A landlord who proves a good-faith dispute or an honest error owes only the amount wrongly kept and costs.",
+   "src": [
+    3
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No statewide interest requirement.",
+   "src": [
+    4
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required. Mailing by first-class mail to the tenant's last known address counts as on time.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "The deposit rules do not cover an individual (with spouse and minor children) who owns 5 or fewer units, unless a paid third party manages them.",
+    "src": [
+     4,
+     5
+    ]
+   },
+   {
+    "text": "If a mailed refund is returned and the tenant cannot be found after reasonable effort, the money becomes the landlord's 180 days after mailing.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "In a lawsuit, the landlord must prove a good-faith dispute or a bona fide error to avoid the double penalty.",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ark. Code § 18-16-305 (Justia, 2018 code)",
+    "url": "https://law.justia.com/codes/arkansas/2018/title-18/subtitle-2/chapter-16/subchapter-3/section-18-16-305/"
+   },
+   {
+    "title": "Landlord and Tenant Rights, Arkansas Attorney General",
+    "url": "https://arkansasag.gov/divisions/public-protection/homes/landlord-and-tenant-rights/"
+   },
+   {
+    "title": "Ark. Code § 18-16-306 (CounselStack)",
+    "url": "https://law.counselstack.com/statute/ar/18-16-306"
+   },
+   {
+    "title": "Overview of Landlord-Tenant Laws in Arkansas (Nolo)",
+    "url": "https://www.nolo.com/legal-encyclopedia/overview-landlord-tenant-laws-arkansas.html"
+   },
+   {
+    "title": "Ark. Code § 18-16-303 (Justia, 2015 code)",
+    "url": "https://law.justia.com/codes/arkansas/2015/title-18/subtitle-2/chapter-16/subchapter-3/section-18-16-303/index.html"
+   },
+   {
+    "title": "Ark. Code § 18-16-305 (CounselStack)",
+    "url": "https://law.counselstack.com/statute/ar/18-16-305"
+   }
+  ],
+  "uncertain": "The cap (§ 18-16-304) was confirmed only through the Attorney General's page and Nolo, not the statute text. Statute text was read on Justia (2015/2018) and CounselStack, not the legislature's site; no later amendment to the deposit sections was found. The no-interest point comes from Nolo only. The deposit sections do not mention normal wear and tear."
+ },
+ {
+  "state": "California",
+  "slug": "california",
+  "cite": "Cal. Civ. Code § 1950.5",
+  "cap": {
+   "text": "1 month's rent (since July 1, 2024); small landlords (individuals or all-individual LLCs owning no more than 2 properties with 4 or fewer units total) may charge 2 months, but not to service members",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "deadline": {
+   "days": 21,
+   "from": "after the tenant moves out",
+   "itemized_days": 21,
+   "detail": "Within 21 days after the tenant moves out, the landlord must return the deposit or send an itemized statement with the remaining refund.",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Repair and cleaning deductions need receipts or invoices (or work, hours and hourly rate) plus photos. If those deductions total $125 or less, documents are only needed if the tenant asks within 14 days.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "A landlord who in bad faith fails to follow the itemizing rules loses the right to keep any of the deposit; an ordinary late or incomplete statement does not by itself cause forfeiture.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": null,
+   "detail": "For bad-faith withholding, a court may award up to twice the deposit as a penalty, plus actual damages.",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "Not required by state law; some cities require interest on deposits.",
+   "src": [
+    3
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required. The landlord mails to the address the tenant gives; if none, to the rental unit.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1,
+    2
+   ]
+  },
+  "notes": [
+   {
+    "text": "The tenant may ask for a pre-move-out inspection up to 2 weeks before moving out, so problems can be fixed to avoid deductions.",
+    "src": [
+     1,
+     3
+    ]
+   },
+   {
+    "text": "Photos: from April 1, 2025, the landlord must photograph the unit after move-out (before and after repairs); for tenancies starting on or after July 1, 2025, also at move-in.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "From January 1, 2026 (AB 414), if the deposit or rent was paid electronically, the deposit must be returned electronically unless both sides agree otherwise in writing.",
+    "src": [
+     4,
+     5
+    ]
+   },
+   {
+    "text": "Small claims court handles deposit cases up to $12,500.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Cal. Civ. Code § 1950.5 (Justia, 2024 code)",
+    "url": "https://law.justia.com/codes/california/code-civ/division-3/part-4/title-5/chapter-2/section-1950-5"
+   },
+   {
+    "title": "Guide to security deposits in California, California Courts Self-Help",
+    "url": "https://selfhelp.courts.ca.gov/guide-security-deposits"
+   },
+   {
+    "title": "Know Your Rights: Security Deposits, California Attorney General",
+    "url": "https://www.oag.ca.gov/system/files/media/Know-Your-Rights-Security-Deposits-English.pdf"
+   },
+   {
+    "title": "2025 End-of-Year Chaptered Bill Summaries, California DRE",
+    "url": "https://dre.ca.gov/Newsroom/DRE_Updates/2026_05_06_EOY_Bill_Summaries_2025.html"
+   },
+   {
+    "title": "New California Laws Effective 2026, CSULB Legal Resource Center",
+    "url": "https://www.csulb.edu/college-of-business/legal-resource-center/article/new-california-laws-effective-2026"
+   }
+  ],
+  "uncertain": "The official leginfo page could not be fetched; statute text read on Justia (2024 code, through SB 611), which may not yet show AB 414 (2025) wording. § 1950.5 has no attorney-fee clause (a lease fee clause or other law may apply), so fees is null."
+ },
+ {
+  "state": "Colorado",
+  "slug": "colorado",
+  "cite": "Colo. Rev. Stat. §§ 38-12-102.5, 38-12-103",
+  "cap": {
+   "text": "2 months' rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the lease ends or the tenant surrenders the unit, whichever is later",
+   "itemized_days": 30,
+   "detail": "From January 1, 2026, the landlord must return the deposit or a written statement of exact reasons within 30 days; a lease may allow longer, up to 60 days.",
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The landlord must send a written statement of the exact reasons for any amount kept, with the balance. If the tenant asks in writing, the landlord must give photos, receipts, invoices or estimates within 14 days.",
+   "src": [
+    2,
+    3,
+    5
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who misses the deadline or does not send the required statement loses the right to keep any part of the deposit.",
+   "src": [
+    2,
+    3,
+    5
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "For wrongful withholding, the landlord owes 3 times the amount wrongfully withheld plus attorney fees and costs, if the tenant gave 7 days' written notice of intent to sue first.",
+   "src": [
+    3,
+    4,
+    6
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No statewide interest requirement in § 38-12-103.",
+   "src": [
+    5
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required. Sending to the last known address (or a known email address) counts as on time.",
+   "src": [
+    5,
+    4
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    2,
+    5
+   ]
+  },
+  "notes": [
+   {
+    "text": "Since January 1, 2026, either side may ask for a move-out walk-through (in person or by video) to record damage beyond normal wear and tear.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "text": "Keeping 125% or more of actual damages is presumed unreasonable (bad faith); the landlord must prove its actual damages.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "text": "Carpet and paint deductions are limited; carpet not replaced in the 10 years before the lease ended cannot be counted as substantially damaged.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "If a refund payment comes back, the landlord must hold it for at least a year and pay it within 15 days of the tenant's request.",
+    "src": [
+     2,
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "C.R.S. § 38-12-102.5 (colorado.public.law)",
+    "url": "https://colorado.public.law/statutes/crs_38-12-102.5"
+   },
+   {
+    "title": "HB25-1249 summary, Colorado Division of Real Estate",
+    "url": "https://dre.colorado.gov/hb25-1249-summary"
+   },
+   {
+    "title": "HB25-1249 Tenant Security Deposit Protections, Colorado General Assembly",
+    "url": "https://leg.colorado.gov/bills/hb25-1249"
+   },
+   {
+    "title": "HB25-1249 revised bill text (second house)",
+    "url": "https://content.leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1249_rev.pdf"
+   },
+   {
+    "title": "C.R.S. § 38-12-103 (colorado.public.law, pre-2026 text)",
+    "url": "https://colorado.public.law/statutes/crs_38-12-103"
+   },
+   {
+    "title": "Colorado Security Deposit Law: 2026 Updates (Robinson & Henry)",
+    "url": "https://www.robinsonandhenry.com/colorado/real-estate/security-deposit-laws/"
+   },
+   {
+    "title": "Changes to the Colorado security deposit statute (Otten Johnson)",
+    "url": "https://www.ottenjohnson.com/news/changes-to-the-colorado-security-deposit-statute-to-take-effect-january-1-2026/"
+   }
+  ],
+  "uncertain": "The signed HB25-1249 and session law could not be fetched (site blocks automated access). The 2026 rules come from the state DRE summary, the legislature's bill summary, a revised (not final) bill text, and two law-firm summaries. The revised bill says treble damages apply to 'wrongful' retention (no longer 'willful'), with bad faith as one kind of wrongful retention; this was not checked against the final text. The revised bill's summary mentioned cutting the cap to 1 month, but neither final summary mentions a cap change, so the cap is left at 2 months (§ 38-12-102.5, since Aug 7, 2023)."
+ },
+ {
+  "state": "Connecticut",
+  "slug": "connecticut",
+  "cite": "Conn. Gen. Stat. § 47a-21",
+  "cap": {
+   "text": "2 months' rent; 1 month's rent if the tenant is 62 or older",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "deadline": {
+   "days": 21,
+   "from": "after the tenancy ends, or 15 days after the landlord gets the tenant's written forwarding address, whichever is later",
+   "itemized_days": 21,
+   "detail": "The landlord must return the deposit with interest, or the balance with a written itemized statement of damages, within 21 days after the tenancy ends or 15 days after receiving the tenant's written forwarding address, whichever is later.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The statement must itemize the nature and amount of each deduction, including unpaid rent or utilities.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses all deductions; the remedy is twice the deposit.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": null,
+   "detail": "A landlord who misses the rules owes twice the deposit; if only interest was unpaid, the greater of $10 or twice the interest.",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Yes, at least the yearly 'deposit index' rate set by the Banking Commissioner (0.49% for 2026), paid yearly or credited to rent.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The deadline runs to 15 days after the landlord receives a written forwarding address if that is later than 21 days after move-out.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Deposits must go into an escrow account; within 30 days the landlord must tell the tenant the amount and the bank's name and address.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "No interest is owed for a month the tenant paid rent more than 10 days late, unless the landlord charged a late fee for it.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A landlord who knowingly and willfully fails to return a deposit can also be fined up to $250 per offense.",
+    "src": [
+     1,
+     3
+    ]
+   },
+   {
+    "text": "The penalty is twice the whole deposit, not just the amount withheld.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Conn. Gen. Stat. § 47a-21 (FindLaw, current as of Jan 1, 2025)",
+    "url": "https://codes.findlaw.com/ct/title-47a-landlord-and-tenant/ct-gen-st-sect-47a-21/"
+   },
+   {
+    "title": "Rental Security Deposits, CT Department of Banking",
+    "url": "https://portal.ct.gov/dob/rental-security-deposits/rental-security-deposits/rental-security-deposits"
+   },
+   {
+    "title": "Overview of Landlord-Tenant Laws in Connecticut (Nolo)",
+    "url": "https://www.nolo.com/legal-encyclopedia/connecticut-security-deposits-36201.html"
+   },
+   {
+    "title": "Raised Bill 1265 (2025), proposal to remove deposit caps",
+    "url": "https://cga.ct.gov/2025/TOB/S/PDF/2025SB-01265-R00-SB.PDF"
+   }
+  ],
+  "uncertain": "The legislature's statute pages (cga.ct.gov) could not be fetched; statute text read on FindLaw (current to Jan 1, 2025). A 2025 bill (SB 1265) proposed repealing the caps; its final status was not confirmed, but the Department of Banking's 2026 page still states the caps. The text read has no attorney-fee clause, so fees is null. It does not mention normal wear and tear."
+ },
+ {
+  "state": "Delaware",
+  "slug": "delaware",
+  "cite": "Del. Code Ann. tit. 25, §§ 5514, 5514A",
+  "cap": {
+   "text": "1 month's rent for leases of 1 year or more (and month-to-month tenancies after 1 year); no cap for furnished units; pet deposit up to 1 more month",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 20,
+   "from": "after the lease ends or is terminated",
+   "itemized_days": 20,
+   "detail": "Within 20 days after the lease ends, the landlord must return any amount not owed and send an itemized list of damages with estimated repair costs.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "An itemized list of damages with estimated repair costs must be sent within 20 days.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "If the landlord does not send the itemized list within 20 days, that counts as admitting no damage is owed.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": null,
+   "detail": "If the landlord does not return what is owed within 20 days, the tenant is entitled to double the amount wrongfully withheld.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "§ 5514 does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "If the tenant gives no address, the landlord does not have to send notice and is not liable for the double penalty, but still owes any unused deposit; the tenant must claim it in writing within 1 year.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1,
+    2
+   ]
+  },
+  "notes": [
+   {
+    "text": "Deposits must be held in a deposits-only escrow account at a federally insured bank with an office in Delaware, and the landlord must tell the tenant where.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "If the tenant accepts a payment with an itemized list, the tenant is treated as agreeing unless they object in writing within 10 days.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A tenant may buy a surety bond instead of all or part of the deposit if the landlord agrees; bond plus deposit is capped at 1 month's rent.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "No pet deposit may be charged for a certified, trained support animal.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Del. Code tit. 25, § 5514 (Justia, 2024 code)",
+    "url": "https://law.justia.com/codes/delaware/title-25/chapter-55/section-5514"
+   },
+   {
+    "title": "Del. Code tit. 25, § 5514A (Justia, 2024 code)",
+    "url": "https://law.justia.com/codes/delaware/title-25/chapter-55/section-5514a"
+   },
+   {
+    "title": "SB 186 (153rd General Assembly), Plural Policy",
+    "url": "https://open.pluralpolicy.com/de/bills/153/SB186"
+   }
+  ],
+  "uncertain": "The official delcode.delaware.gov page could not be fetched; text read on Justia (2024 code). A 2025 bill (SB 186) on proof of sending and electronic deposit notices was only introduced as of the page read. § 5514 has no attorney-fee clause, so fees is null."
+ },
+ {
+  "state": "District of Columbia",
+  "slug": "district-of-columbia",
+  "cite": "D.C. Code § 42-3502.17; 14 DCMR §§ 308-311",
+  "cap": {
+   "text": "1 month's rent, charged only once (does not apply to government-leased or federally subsidized units)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "deadline": {
+   "days": 45,
+   "from": "after the tenancy ends",
+   "itemized_days": 45,
+   "detail": "Within 45 days after the tenancy ends, the landlord must return the deposit with interest or give written notice of what it intends to keep; any balance is then due within 30 days of that notice.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The notice must list amounts claimed for unpaid rent or damage beyond ordinary wear and tear, with photos or other support, and tell the tenant of the right to dispute within 30 days.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "If the landlord gives no proper notice, a court presumes the tenant is owed the full deposit plus interest, and the landlord must prove otherwise.",
+   "src": [
+    3
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": null,
+   "detail": "If a court finds the landlord withheld in bad faith, the tenant can recover 3 times the amount owed.",
+   "src": [
+    3
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Yes. Deposits must be held in an interest-bearing escrow account, and interest earned is paid to the tenant; the rate is posted for each 6-month period.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The landlord must ask for a forwarding mailing or email address at the end of the tenancy; notice goes to the last known address.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    2
+   ]
+  },
+  "notes": [
+   {
+    "text": "A landlord may not withhold for the replacement value of items damaged by ordinary wear and tear.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "The tenant has 30 calendar days after the landlord's notice to dispute charges, and the landlord must reply in writing within 10 days.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Complaints about unreturned deposits or unpaid interest can go to the Office of Administrative Hearings.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Units first rented before July 17, 1985 with no prior deposit generally cannot be charged one.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "14 DCMR § 308, Security deposits (regulation text copy)",
+    "url": "https://d1tvxue8o4w0fl.cloudfront.net/regulation/district-of-columbia-administrative-code/title-14-housing/chapter-14-3-landlord-and-tenant/rule-14-308-security-deposits"
+   },
+   {
+    "title": "D.C. Code § 42-3502.17, DC Council Law Library",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/42-3502.17"
+   },
+   {
+    "title": "Frequently Asked Questions about Security Deposits, LawHelp DC (reviewed 2017)",
+    "url": "https://www.lawhelp.org/dc/resource/frequently-asked-questions-about-security-dep"
+   }
+  ],
+  "uncertain": "14 DCMR §§ 309-311 (return deadline, penalties) could not be fetched; the 30-day balance deadline, the presumption, treble damages for bad faith, and interest payout come from a 2017 LawHelp DC guide. The D.C. Code page lists 2025 (D.C. Law 25-308, not yet implemented) and 2026 (D.C. Law 26-156) amendments whose exact changes and effective dates were not confirmed; the 45-day notice with photos and 30-day dispute rule appear in the current code text. No attorney-fee rule was confirmed, so fees is null."
+ },
+ {
+  "state": "Florida",
+  "slug": "florida",
+  "cite": "Fla. Stat. §§ 83.49, 83.491",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 15,
+   "from": "after the lease ends, if the landlord makes no claim",
+   "itemized_days": 30,
+   "detail": "With no claim, the deposit is due within 15 days after the lease ends; to keep any of it, the landlord must send written notice of the claim by certified mail or email within 30 days.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The notice of intent to claim must state the amount and reason; the tenant has 15 days after receiving it to object in writing, and any balance is due within 30 days of the notice.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "If the landlord does not send the claim notice within 30 days, it loses the right to make a claim on the deposit (but may still sue separately for damages).",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "No multiplier: the tenant can recover the deposit, and the winning side in court gets court costs and reasonable attorney fees.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "Only if the deposit is in an interest-bearing account (75% of the interest or 5% simple interest yearly) or the landlord posts a surety bond (5% simple interest).",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "If the tenant leaves without giving at least 7 days' written notice with a mailing address, the landlord is excused from the 30-day notice rule, though the tenant does not lose the deposit.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Within 30 days of receiving a deposit, the landlord must tell the tenant in writing where it is held and whether interest is paid (landlords with fewer than 5 units are exempt from this notice).",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Since July 1, 2023, landlords may offer a monthly fee in lieu of a deposit; it is not a security deposit, and the landlord must still give notice of damage claims within 30 days.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "The deposit must be kept in a separate Florida bank account or covered by a surety bond, not mixed with the landlord's own funds.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Fla. Stat. § 83.49 (2025 Florida Statutes, Florida Senate)",
+    "url": "https://www.flsenate.gov/laws/statutes/2025/83.49"
+   },
+   {
+    "title": "Fla. Stat. § 83.491 (2026 Florida Statutes, Florida Senate)",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2026/83.491"
+   },
+   {
+    "title": "SB 716 (2026), Florida Senate",
+    "url": "https://flsenate.gov/Session/Bill/2026/716"
+   }
+  ],
+  "uncertain": "§ 83.49 read from the 2025 Florida Statutes (amended through ch. 2025-16); the 2026 version could not be fetched. 2026 bills SB 716/HB 811 died and did not cite § 83.49. § 83.49 does not mention normal wear and tear (§ 83.491 does, for fee-in-lieu claims). The attorney-fee rule favors the winning side, landlord or tenant."
+ },
+ {
+  "state": "Georgia",
+  "slug": "georgia",
+  "cite": "O.C.G.A. §§ 44-7-30 to 44-7-37",
+  "cap": {
+   "text": "2 months' rent (for leases entered into or renewed on or after July 1, 2024)",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the landlord gets the unit back",
+   "itemized_days": null,
+   "detail": "The landlord must return the deposit, or send a written statement of the exact reasons for keeping part of it with any balance, within 30 days after obtaining possession of the unit.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "If money is kept for damage, the statement must include the move-out damage list with the estimated cost of each item. Mailing it first-class to the tenant's last known address counts.",
+   "src": [
+    2,
+    3,
+    5
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who fails to give the required lists and statement on time loses the right to keep any of the deposit and the right to sue the tenant for damage to the unit.",
+   "src": [
+    4
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "3× the amount improperly withheld + reasonable attorney's fees; the landlord owes only the amount withheld if it proves the error was unintentional and happened despite procedures to prevent it.",
+   "src": [
+    4
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "The deposit statutes reviewed do not require the landlord to pay interest.",
+   "src": []
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No forwarding-address step is required; the landlord complies by mailing to the tenant's last known address. Money returned as undeliverable becomes the landlord's after 90 days if the tenant can't be found.",
+   "src": [
+    3
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    2,
+    3
+   ]
+  },
+  "notes": [
+   {
+    "text": "Before taking a deposit, the landlord must give the tenant a written list of existing damage. Both sign it, and it is conclusive evidence of the unit's condition except for hidden defects.",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "Within 3 business days after move-out the landlord must inspect and list damage with estimated costs. The tenant may inspect within 5 business days. A tenant who signs the list, or does not dispute items in writing, may lose the right to sue over them if the list warned them of this.",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "Landlords who (with spouse and minor children) own 10 or fewer rental units and manage them without a paid third party are exempt from the escrow, move-in/move-out list and penalty sections (§§ 44-7-31 to -33 and -35), but not from the 30-day return rule in § 44-7-34.",
+    "src": [
+     6
+    ]
+   },
+   {
+    "text": "The 2-month cap was added by HB 404 (the Safe at Home Act, 2024 Ga. Laws 392), effective July 1, 2024.",
+    "src": [
+     1,
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "O.C.G.A. § 44-7-30.1 (Justia)",
+    "url": "https://law.justia.com/codes/georgia/title-44/chapter-7/article-2/section-44-7-30-1"
+   },
+   {
+    "title": "O.C.G.A. § 44-7-34 (Justia, 2022 Code)",
+    "url": "https://law.justia.com/codes/georgia/2022/title-44/chapter-7/article-2/section-44-7-34"
+   },
+   {
+    "title": "O.C.G.A. § 44-7-34 (FindLaw, current as of March 28, 2024)",
+    "url": "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-7-34/"
+   },
+   {
+    "title": "O.C.G.A. § 44-7-35 (Justia, 2022 Code)",
+    "url": "https://law.justia.com/codes/georgia/2022/title-44/chapter-7/article-2/section-44-7-35"
+   },
+   {
+    "title": "O.C.G.A. § 44-7-33 (Justia, 2022 Code)",
+    "url": "https://law.justia.com/codes/georgia/2022/title-44/chapter-7/article-2/section-44-7-33"
+   },
+   {
+    "title": "O.C.G.A. § 44-7-36 (FindLaw)",
+    "url": "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-7-36/"
+   },
+   {
+    "title": "Georgia Appleseed: Safe at Home Act (HB 404)",
+    "url": "https://gaappleseed.org/resource/hb404/"
+   }
+  ],
+  "uncertain": "Sections 44-7-33 to 44-7-36 were read from 2022 Justia and March 2024 FindLaw copies; the official legis.ga.gov code and 2024+ Justia pages for these sections could not be fetched, so any 2025-2026 amendment would not be reflected. The escrow-account duty (§ 44-7-31) was confirmed only from its section title, so it is not listed as a note. Interest 'not required' is based on the absence of an interest rule in the sections reviewed."
+ },
+ {
+  "state": "Hawaii",
+  "slug": "hawaii",
+  "cite": "Haw. Rev. Stat. § 521-44",
+  "cap": {
+   "text": "1 month's rent, plus an optional pet deposit of up to 1 more month's rent (no pet deposit for assistance animals)",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 14,
+   "from": "after the rental agreement ends",
+   "itemized_days": 14,
+   "detail": "The landlord must return the deposit, or the balance with a written notice explaining what was kept, within 14 days after the rental agreement ends.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The written notice must state the grounds for keeping money and include written evidence of costs, such as estimates, invoices or receipts. Mail postmarked by day 14 to an address the tenant supplied is presumed on time.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "If the landlord does not give the written notice within 14 days, the landlord may not keep any part of the deposit and must return all of it.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": false,
+   "detail": "3× the amount wrongfully kept + costs if the landlord acted wrongfully and willfully; if wrongful but not willful, the amount kept + costs.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "§ 521-44 does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required for the deadline, but mailing to an address the tenant supplied, postmarked by day 14, is presumed to meet it.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Deposit disputes go to small claims court, and neither side may be represented by an attorney there. A suit to recover the deposit must be filed within 1 year.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "A tenant absent for 20 or more days in a row without written notice and without paying rent is treated as having wrongfully quit, and the landlord may keep the whole deposit.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Before move-in the landlord must make a written inventory of the unit's condition, signed by both sides, with a copy to each tenant (§ 521-42).",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "The statute itself does not use the words 'wear and tear', but the state consumer agency's guide says landlords cannot deduct for normal wear and tear.",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Haw. Rev. Stat. § 521-44 (Hawaii State Legislature)",
+    "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0044.htm"
+   },
+   {
+    "title": "Hawaii DCCA: Residential Landlord-Tenant Code",
+    "url": "https://www.cca.hawaii.gov/?p=4932"
+   },
+   {
+    "title": "Haw. Rev. Stat. § 521-42 (Hawaii State Legislature)",
+    "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0042.htm"
+   },
+   {
+    "title": "Hawaii LRB: 2025 Acts list",
+    "url": "https://lrb.hawaii.gov/wp-content/uploads/2025_Acts.pdf"
+   },
+   {
+    "title": "Hawaii LRB: 2026 Acts list",
+    "url": "https://lrb.hawaii.gov/wp-content/uploads/2026_Acts.pdf"
+   }
+  ],
+  "uncertain": "The 2025 and 2026 Act lists show no Act whose title addresses security deposits, but the lists do not show which sections each Act amends. wear_tear is false only because the statute does not use the phrase; the DCCA guide says normal wear and tear cannot be deducted."
+ },
+ {
+  "state": "Idaho",
+  "slug": "idaho",
+  "cite": "Idaho Code §§ 6-321, 6-317, 6-320, 6-324",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "days": 21,
+   "from": "after the lease ends and the tenant surrenders the unit",
+   "itemized_days": null,
+   "detail": "The deposit is due within 21 days unless the lease sets another time, and never later than 30 days after the tenant surrenders the unit.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Any partial refund must come with a signed statement itemizing the deductions, their purposes and a detailed list of expenses.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say a landlord who misses the deadline loses the right to keep deductions.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "A court may award 3× actual damages in a tenant's action for failure to return a deposit; the prevailing party gets attorney's fees, except when treble damages are awarded.",
+   "src": [
+    3,
+    4,
+    5
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "§ 6-321 does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The statute does not require a forwarding address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Before suing, the tenant must give the landlord 3 days' written notice listing the problem and demanding it be fixed; the tenant may sue only if the landlord does not cure within 3 days.",
+    "src": [
+     5,
+     2
+    ]
+   },
+   {
+    "text": "Since a 2021 amendment, deposits held by a third-party property manager must be kept in a separate account at a federally insured institution (owners, owner-affiliated managers, real estate licensees and some nonprofits are exempt).",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "If the property is sold during the tenancy, the new owner is responsible for refunding deposits.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Idaho Code § 6-321 (Idaho Legislature)",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH3/SECT6-321"
+   },
+   {
+    "title": "Idaho Attorney General: Landlord and Tenant Manual (July 2026)",
+    "url": "https://www.ag.idaho.gov/content/uploads/2026/07/LandlordTenant.pdf"
+   },
+   {
+    "title": "Idaho Code § 6-317 (Idaho Legislature)",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH3/SECT6-317"
+   },
+   {
+    "title": "Idaho Code § 6-324 (Idaho Legislature)",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH3/SECT6-324"
+   },
+   {
+    "title": "Idaho Code § 6-320 (Idaho Legislature)",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH3/SECT6-320"
+   }
+  ],
+  "uncertain": "Treble damages are discretionary ('may') and are measured on actual damages; the AG manual describes them as 'three times the security deposit'. Whether fees and treble damages can both be awarded: § 6-324 says fees are not awarded where treble damages are."
+ },
+ {
+  "state": "Illinois",
+  "slug": "illinois",
+  "cite": "765 ILCS 710 (Security Deposit Return Act); 765 ILCS 715 (Security Deposit Interest Act)",
+  "cap": {
+   "text": "No statewide limit (local ordinances such as Chicago's may add rules)",
+   "src": [
+    1,
+    4
+   ]
+  },
+  "deadline": {
+   "days": 45,
+   "from": "after the tenant moves out",
+   "itemized_days": 30,
+   "detail": "To deduct for damage, the landlord must send an itemized statement with receipts within 30 days after the tenant moves out or the right of possession ends, whichever is later; otherwise the full deposit is due within 45 days after move-out.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The statement must list each damaged item with its estimated or actual repair cost and attach paid receipts; if estimates were used, receipts are due within 30 days after the statement. It can be delivered in person, by mail, or by email to a verified address the tenant gave.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "Without a proper itemized statement and receipts, the landlord may not keep any part of the deposit for property damage and must return the full deposit within 45 days.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "2× the deposit due + court costs + reasonable attorney's fees, if a court finds the landlord refused to give the statement or gave it in bad faith, and did not return the deposit on time.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Only for landlords with 25 or more units holding a deposit over 6 months; the rate matches the largest Illinois bank's minimum savings rate (0.005% for 2026).",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "If the tenant gave no mailing or email address, the landlord is not liable for damages or penalties caused by that omission.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Since January 1, 2024 (P.A. 103-224), the Act covers all residential landlords; before, it applied only to buildings with 5 or more units.",
+    "src": [
+     1,
+     4,
+     5
+    ]
+   },
+   {
+    "text": "A lease may set fixed amounts for cleaning or replacing certain items; the landlord may withhold those amounts only for damage beyond normal wear and tear, and must cite the lease and attach the relevant lease pages.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "If receipts are unavailable through no fault of the landlord, the landlord must give an itemized cost list, other proof of cost, and a verified statement explaining why.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Chicago, Evanston and Oak Park have their own deposit ordinances with stricter rules.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "765 ILCS 710/1 (Illinois General Assembly)",
+    "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/076507100K1.htm"
+   },
+   {
+    "title": "765 ILCS 715/1 (Illinois General Assembly)",
+    "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/076507150K1.htm"
+   },
+   {
+    "title": "IDFPR: 2026 interest rate under the Security Deposit Interest Act",
+    "url": "https://idfpr.illinois.gov/news/2026/interest-rates-affecting-security-deposit-act.html"
+   },
+   {
+    "title": "K&L Gates: New Illinois Laws for 2024 Affecting Real Estate",
+    "url": "https://www.klgates.com/thought-leadership/New-Illinois-Laws-for-2024-Affecting-Real-Estate-3-14-2024"
+   },
+   {
+    "title": "Public Act 103-0224 (Illinois General Assembly)",
+    "url": "https://ilga.gov/ftp/Public%20Acts/103/103-0224.htm"
+   },
+   {
+    "title": "Illinois Legal Aid Online: Getting or returning a security deposit",
+    "url": "https://www.illinoislegalaid.org/index.php/legal-information/getting-or-returning-security-deposit"
+   },
+   {
+    "title": "Security Deposit Return Act (ILGA act page)",
+    "url": "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2202"
+   }
+  ],
+  "uncertain": "wear_tear is false because the Act mentions normal wear and tear only for lease-specified amounts, not as a general rule. Penalty trigger is 'refused to supply the statement or supplied it in bad faith' plus late return, so bad_faith_required is an approximation. The 0.005% interest rate applies to leases starting in 2026. Penalties for violating the Interest Act were not reviewed."
+ },
+ {
+  "state": "Indiana",
+  "slug": "indiana",
+  "cite": "Ind. Code §§ 32-31-3-1 to 32-31-3-19",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "days": 45,
+   "from": "after the lease ends and the tenant gives up possession",
+   "itemized_days": 45,
+   "detail": "Within 45 days after the lease ends and the tenant hands back the unit, the landlord must mail an itemized list of damages with the balance of the deposit.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The list must give the estimated repair cost of each damaged item and the amount charged, with a check or money order for any balance.",
+   "src": [
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "If the landlord fails to send the damage notice, the law treats it as agreeing no damages are owed, and the full deposit must be returned immediately.",
+   "src": [
+    2
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "The deposit due + reasonable attorney's fees and court costs.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "The deposit chapter does not require interest.",
+   "src": [
+    2
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The landlord is not liable under the deposit law until the tenant gives a mailing address in writing.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    2
+   ]
+  },
+  "notes": [
+   {
+    "text": "Deductions are allowed only for unpaid rent, damage not caused by ordinary wear and tear, rent for early termination, the final rent period if a written agreement allows it, and unpaid utility or sewer charges.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Unless the parties agree, the tenant cannot use the deposit as the last month's rent.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Neither 2026 landlord-tenant bill reviewed (HB 1435, SB 127) changes the deposit chapter.",
+    "src": [
+     3,
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ind. Code § 32-31-3-12 (Justia, 2021)",
+    "url": "https://law.justia.com/codes/indiana/2021/title-32/article-31/chapter-3/section-32-31-3-12/"
+   },
+   {
+    "title": "Ind. Code ch. 32-31-3 (Justia PDF, 2014)",
+    "url": "https://statecodesfiles.justia.com/indiana/2014/title-32/article-31/chapter-3/chapter-3.pdf"
+   },
+   {
+    "title": "Indiana HB 1435 (2026), introduced",
+    "url": "https://billtexts.s3.amazonaws.com/_data/in/https-iga-in-gov-pdf-documents-124-2026-house-bills-HB1435-HB1435-01-INTR-pdf.pdf"
+   },
+   {
+    "title": "Indiana SB 127 (2026), introduced",
+    "url": "https://billtexts.s3.amazonaws.com/_data/in/https-iga-in-gov-pdf-documents-124-2026-senate-bills-SB0127-SB0127-01-INTR-pdf.pdf"
+   },
+   {
+    "title": "Ind. Code ch. 32-31-3 section list (Justia, 2023)",
+    "url": "https://law.justia.com/codes/indiana/title-32/article-31/chapter-3/"
+   }
+  ],
+  "uncertain": "Statute text was read from Justia copies (2014 and 2021); the official iga.in.gov code was not fetched, so a 2024-2026 amendment cannot be fully ruled out. 'No limit' is based on the absence of a cap in the chapter."
+ },
+ {
+  "state": "Iowa",
+  "slug": "iowa",
+  "cite": "Iowa Code § 562A.12",
+  "cap": {
+   "text": "2 months' rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends and the landlord receives the tenant's mailing address",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the tenancy ends and the landlord receives the tenant's mailing address or delivery instructions, the landlord must return the deposit or give a written statement of reasons for keeping any part.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Deductions for restoring the unit must state the nature of the damage; only amounts reasonably necessary may be kept. In a dispute the landlord must prove the reasons.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who does not give the written statement within 30 days forfeits all rights to withhold any part of the deposit.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": "punitive damages up to 2× the monthly rent",
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "Bad-faith retention: actual damages + punitive damages up to 2× the monthly rent; the court may award attorney's fees to the prevailing party.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "The deposit may be kept in an interest-bearing account; interest earned in the first 5 years of the tenancy belongs to the landlord.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The 30 days start only once the landlord has the tenant's mailing address; if none is given within 1 year after the tenancy ends, the deposit goes to the landlord.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Deposits must be held in a federally insured bank, savings and loan or credit union and may not be mixed with the landlord's personal funds.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A tenant who gets written notice of a deposit transfer to a new owner has 20 days to object to the stated amount.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Iowa Code § 562A.12 (2026, Iowa Legislature)",
+    "url": "https://www.legis.iowa.gov/docs/code/2026/562A.12.pdf"
+   }
+  ],
+  "uncertain": "The statute does not clearly say whether interest after 5 years belongs to the tenant; it is described here only as stated. Attorney's fees are discretionary and available to either prevailing party."
+ },
+ {
+  "state": "Kansas",
+  "slug": "kansas",
+  "cite": "K.S.A. 58-2550",
+  "cap": {
+   "text": "1 month's rent unfurnished; 1.5 months' rent furnished; plus up to 0.5 month's rent pet deposit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends, the tenant moves out and asks for the deposit",
+   "itemized_days": 14,
+   "detail": "The balance is due within 14 days after the landlord determines the deductions, and no later than 30 days after the tenancy ends, possession is delivered and the tenant demands it.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Deductions for unpaid rent and damage must be itemized in a written notice delivered to the tenant.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say a late landlord loses the right to keep deductions.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1.5,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": null,
+   "detail": "The amount due + damages equal to 1.5× the amount wrongfully withheld.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "K.S.A. 58-2550 does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No forwarding address rule, but the 30-day limit runs from the tenant's demand; if the tenant makes no demand within 30 days, the landlord must mail the balance to the last known address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Within 5 days of move-in, landlord and tenant must jointly inventory the unit in writing, both sign, and the tenant gets a copy (K.S.A. 58-2548).",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "Unless the lease says otherwise, a tenant who withholds the last month's rent to use up the deposit forfeits the deposit and still owes the rent.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "K.S.A. 58-2550 (Kansas Revisor of Statutes)",
+    "url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html"
+   },
+   {
+    "title": "K.S.A. 58-2550 PDF (Kansas Legislature)",
+    "url": "https://www.kslegislature.org/li/s/statute/058_000_0000_chapter/058_025_0000_article/058_025_0050_section/058_025_0050_k.pdf"
+   },
+   {
+    "title": "K.S.A. 58-2548 (Kansas Revisor of Statutes)",
+    "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0048.html"
+   }
+  ],
+  "uncertain": "Attorney fees: 58-2550 does not mention them, and other Kansas landlord-tenant sections were not reviewed, so fees is null. wear_tear is false because 58-2550 does not mention wear and tear. Last amendment shown is 1997."
+ },
+ {
+  "state": "Kentucky",
+  "slug": "kentucky",
+  "cite": "Ky. Rev. Stat. § 383.580 (applies only where the local government adopted the URLTA, KRS 383.500)",
+  "cap": {
+   "text": "No limit in KRS 383.580",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": null,
+   "from": null,
+   "itemized_days": null,
+   "detail": "No general return deadline. If no rent is owed, the landlord must send notice of the refund to the tenant's last known address and may keep the money if the tenant does not respond within 60 days; if last month's rent is unpaid and the tenant does not ask for the deposit, the landlord may apply it after 30 days.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "At move-out the landlord must inspect and prepare a list of damage to be charged, with estimated repair costs, which the tenant may inspect and sign or dispute in writing.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who did not keep the deposit in a separate account or did not give the move-in and move-out damage lists may not keep any part of the deposit.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": null,
+   "extra": null,
+   "bad_faith_required": null,
+   "fees": null,
+   "detail": "KRS 383.580 sets no penalty beyond forfeiture; the tenant may sue in District Court over disputed items.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "KRS 383.580 does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No forwarding rule; the landlord sends refund notice to the last known or reasonably findable address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "KRS 383.580 is part of the Uniform Residential Landlord and Tenant Act, which applies only in cities and counties that adopted it in full; elsewhere these rules may not apply.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "text": "Before taking a deposit, the landlord must give a signed list of existing damage with estimated repair costs, and tell the tenant where the separate deposit account is and its number.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A tenant who disputes the move-out list may sue only over items disputed in writing; a tenant who neither signs nor disputes the list cannot recover under this section.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "KRS 383.580 (FindLaw, current as of Jan. 1, 2025)",
+    "url": "https://codes.findlaw.com/ky/title-xxxii-ownership-and-conveyance-of-property/ky-rev-st-sect-383-580/"
+   },
+   {
+    "title": "KRS 383.500 (Justia PDF, 2022)",
+    "url": "https://statecodesfiles.justia.com/kentucky/2022/chapter-383/section-383-500/section-383-500.pdf"
+   },
+   {
+    "title": "National Law Review: Kentucky Law on Residential Security Deposits (2014)",
+    "url": "https://natlawreview.com/article/i-m-keeping-it-kentucky-law-residential-security-deposits"
+   },
+   {
+    "title": "KRS Chapter 383 index (Kentucky Legislature)",
+    "url": "https://apps.legislature.ky.gov/Law/statutes/chapter.aspx?id=39159"
+   }
+  ],
+  "uncertain": "The official statute page (apps.legislature.ky.gov/Law/statutes/statute.aspx?id=35733) could not be fetched; text is from FindLaw current to Jan. 1, 2025. No penalty multiplier or attorney-fee rule was found in 383.580; other URLTA remedy sections were not reviewed. No statewide deposit rules for non-URLTA areas were found."
+ },
+ {
+  "state": "Louisiana",
+  "slug": "louisiana",
+  "cite": "La. R.S. 9:3251–9:3254",
+  "cap": {
+   "text": "No limit in the deposit statutes",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": null,
+   "from": "after the lease ends",
+   "itemized_days": null,
+   "detail": "The deposit must be returned within one month after the lease ends; since Aug. 1, 2026 (Act 63), the itemized statement for any amount kept is due within one month, or within 15 days after that one-month date.",
+   "src": [
+    1,
+    3,
+    4
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "If any amount is kept, the landlord must send an itemized statement accounting for it and giving the reasons.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statutes do not say a late landlord loses the right to keep deductions.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": "or $300 if greater",
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "If the landlord willfully fails to comply: the amount wrongfully kept + the greater of $300 or 2× that amount; not paying within 30 days after a written demand counts as willful. The court may award costs and attorney's fees to the prevailing party.",
+   "src": [
+    2,
+    5
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "The deposit statutes do not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The tenant must give the landlord a forwarding address at the end of the lease.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Act 63 of 2026 (HB 292), effective Aug. 1, 2026, gave landlords an extra 15 days to send the itemized statement.",
+    "src": [
+     3,
+     4
+    ]
+   },
+   {
+    "text": "The one-month rule does not apply if the tenant abandons the unit or leaves without giving required notice.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Courts often require a written demand before awarding the penalty, so tenants should send one by a trackable method.",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "The landlord may keep only what is reasonably needed to fix a tenant default or 'unreasonable wear'.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "La. R.S. 9:3251 (Louisiana Legislature)",
+    "url": "https://www.legis.la.gov/legis/law.aspx?d=107468"
+   },
+   {
+    "title": "La. R.S. 9:3252 (Louisiana Legislature)",
+    "url": "https://legis.la.gov/Legis/Law.aspx?d=107469"
+   },
+   {
+    "title": "HB 292 (2026) bill page, Act 63",
+    "url": "https://legis.la.gov/legis/BillInfo.aspx?s=26RS&b=HB292&sbi=y"
+   },
+   {
+    "title": "Act 63 (2026) resume digest",
+    "url": "https://legis.la.gov/Legis/ViewDocument.aspx?d=1484270"
+   },
+   {
+    "title": "Loyola Pro Bono Desk Manual: Security Deposits",
+    "url": "https://probonodeskmanual.loyno.edu/book/export/html/923"
+   }
+  ],
+  "uncertain": "Deadline is 'one month', not a fixed number of days, so days and itemized_days are null. After Act 63 it is unclear whether a landlord who keeps part of the deposit may also pay the balance with the later statement. Attorney fees (R.S. 9:3253) were confirmed only from the Loyola manual, not the statute page. 'No limit' is based on the absence of a cap in the sections read."
+ },
+ {
+  "state": "Maine",
+  "slug": "maine",
+  "cite": "14 M.R.S. §§ 6031–6038",
+  "cap": {
+   "text": "2 months' rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends (time stated in a written lease, max 30 days)",
+   "itemized_days": null,
+   "detail": "Written lease: the deposit or itemized statement is due within the time the lease sets, up to 30 days; tenancy at will: within 21 days after the tenancy ends or the landlord accepts surrender, whichever is later.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Any amount kept needs a written itemized statement with payment of the balance; mailing to the last known address counts.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who misses the deadline forfeits the right to keep any part of the deposit.",
+   "src": [
+    2
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "2× the amount wrongfully withheld + reasonable attorney's fees and court costs.",
+   "src": [
+    3
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "The deposit chapter does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No forwarding rule; mailing to the tenant's last known address meets the deadline.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Before suing, the tenant must give the landlord at least 7 days' notice; if the landlord does not return the full deposit in that time, wrongful retention is presumed, and the landlord must prove any withholding was not wrongful.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "The chapter does not apply to buildings of 5 or fewer units where the landlord lives in one unit.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Deposits must be held in a bank account separate from the landlord's own money and protected from creditors; on request the landlord must tell the tenant the bank and account number.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "14 M.R.S. ch. 710-A (Maine Legislature, current through Oct. 1, 2026)",
+    "url": "https://www.legislature.maine.gov/statutes/14/title14ch710-A.pdf"
+   },
+   {
+    "title": "14 M.R.S. § 6033 (Maine Legislature)",
+    "url": "https://legislature.maine.gov/statutes/14/title14sec6033.html"
+   },
+   {
+    "title": "14 M.R.S. § 6034 (Maine Legislature)",
+    "url": "https://legislature.maine.gov/legis/statutes/14/title14sec6034.html"
+   }
+  ],
+  "uncertain": "For written leases, the statute ties the 30-day maximum to the time in the agreement; the start event is assumed to be the end of the tenancy, as for tenancies at will. 'Wrongful retention' is not defined, so whether intent is needed for double damages is not stated."
+ },
+ {
+  "state": "Maryland",
+  "slug": "maryland",
+  "cite": "Md. Code, Real Prop. §§ 8-203, 8-203.1",
+  "cap": {
+   "text": "1 month's rent. Up to 2 months' rent only if the tenant gets state utility assistance, pays utilities to the landlord under the lease, and both agree in writing. Rule in effect since Oct 1, 2024.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "deadline": {
+   "days": 45,
+   "from": "after the tenancy ends",
+   "itemized_days": 45,
+   "detail": "The landlord must return the deposit plus interest, and mail any list of damages with an itemized cost statement, within 45 days after the tenancy ends.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "A written list of damages plus an itemized statement of costs, sent by first-class mail to the tenant's last known address. Costs must be backed by documents; if an estimate is used, the landlord must later send the final invoice and refund any overcharge within 30 days after repairs.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "If the landlord does not send the itemized list within 45 days, it loses the right to withhold any part of the deposit for damages. It also loses that right if it ignores a tenant's proper request for a move-out inspection.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "Up to 3× the amount withheld plus reasonable attorney fees, if the landlord withheld without a reasonable basis.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Simple interest at the 1-year U.S. Treasury yield curve rate (as of the first business day of the year) or 1.5% a year, whichever is greater. Only on deposits of $50 or more held at least 6 months; no interest for partial months.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not needed for the 45-day deadline; the list goes to the last known address. A tenant who wants to attend the move-out inspection must send a certified letter at least 15 days before moving with the move date and new address. Evicted tenants or tenants who abandoned the unit must demand the deposit in writing with a new address within 45 days.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Before Oct 1, 2024 the cap was 2 months' rent; the Renters' Rights and Stabilization Act of 2024 (HB 693) cut it to 1 month's rent.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "The deposit must go into a separate, interest-bearing account at a federally insured institution with a Maryland branch within 30 days of receipt.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A tenant may buy a surety bond instead of a deposit if the landlord agrees; bond plus deposit cannot exceed 2 months' rent. The landlord cannot require a bond.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A tenant can sue over an excessive deposit during the tenancy or within 2 years after it ends, for up to 3× the excess plus attorney fees. Lease clauses waiving these rights are void.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Maryland Code, Real Property § 8-203 (Maryland General Assembly)",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/grp/8-203.html"
+   },
+   {
+    "title": "Maryland DHCD: HB 693 handout for renters (Renters' Rights and Stabilization Act of 2024)",
+    "url": "https://dhcd.maryland.gov/TurningTheKey/Documents/HB693-Handout-for-Renters.pdf"
+   }
+  ],
+  "uncertain": "The penalty standard is 'without a reasonable basis', not the words 'bad faith'; bad_faith_required=true reflects that the triple award needs an unreasonable withholding. § 8-203.1 (receipt contents) was not read in full."
+ },
+ {
+  "state": "Massachusetts",
+  "slug": "massachusetts",
+  "cite": "Mass. Gen. Laws ch. 186, § 15B",
+  "cap": {
+   "text": "1 month's rent (landlord may also collect first and last month's rent and the cost of a lock and key)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends",
+   "itemized_days": 30,
+   "detail": "The landlord must return the deposit (or balance) and give any sworn itemized list of damages within 30 days after the tenancy ends.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The list of damages must be sworn under penalty of perjury and come with written evidence such as estimates, bills, invoices or receipts. No deduction for damage already noted on the move-in condition statement.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "The landlord forfeits the right to keep any part of the deposit if it does not hold it in a proper separate account, misses the 30-day itemized list, uses a conflicting lease clause, fails to transfer it to a new owner, or fails to return it on time.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": "5% interest + court costs",
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "3× the deposit plus 5% interest, court costs and reasonable attorney fees, if the landlord failed to use a separate account, failed to transfer it to a new owner, or failed to return it within 30 days.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "5% a year, or the lower rate the bank actually paid; paid to the tenant each year, or within 30 days of the end of the tenancy.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The statute says the tenant should give a forwarding address, but does not make it a condition of the deadline or penalties.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Within 10 days the landlord must give a signed statement of the unit's condition; the tenant has 15 days to return it with a list of other damage.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "The deposit must be held in a separate, interest-bearing account at a bank in Massachusetts, protected from the landlord's creditors.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Mass.gov says the deposit rules do not apply to tenancies of 100 days or less or vacation rentals.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Lease terms that conflict with § 15B are void and unenforceable.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Mass. Gen. Laws ch. 186, § 15B (Massachusetts Legislature)",
+    "url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B"
+   },
+   {
+    "title": "Mass.gov: Learn about paying a security deposit",
+    "url": "https://www.mass.gov/info-details/learn-about-paying-a-security-deposit"
+   }
+  ],
+  "uncertain": "Whether treble damages also apply to deductions for improper purposes was not confirmed from the text read; only the separate-account, transfer and 30-day-return failures were confirmed."
+ },
+ {
+  "state": "Michigan",
+  "slug": "michigan",
+  "cite": "Mich. Comp. Laws §§ 554.601–554.616",
+  "cap": {
+   "text": "1.5 months' rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the tenancy ends, the landlord must mail an itemized list of damages with a check for any balance. Within 45 days, the landlord must either return the disputed amount or sue for it.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Must list each damage, the estimated repair cost and the basis for each charge, and tell the tenant in bold type to respond by mail within 7 days.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "If the landlord does not send the itemized list within 30 days, the law treats it as agreeing no damages are due, and it must return the full deposit at once.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": false,
+   "detail": "If the landlord does not follow the 45-day return-or-sue rule, it waives its damage claims and owes 2× the amount of deposit it kept.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "The Act does not require interest.",
+   "src": []
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The tenant must give a forwarding address in writing within 4 days after moving out. If not, the landlord does not have to send the damage notice, but the tenant can still claim the deposit. The duty applies only if the landlord gave the required move-in notice.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Within 14 days after move-in, the landlord must give written notice of its address, where the deposit is held, and the tenant's 4-day forwarding-address duty.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Landlords must use move-in and move-out inventory checklists; the tenant returns a completed move-in copy within 7 days.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "If the tenant disputes charges, the landlord cannot keep the disputed amount without first getting a court judgment, unless the tenant agrees in writing.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The deposit is the tenant's property until the landlord proves a right to it.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Michigan Compiled Laws, Act 348 of 1972 (Michigan Legislature)",
+    "url": "https://www.legislature.mi.gov/documents/mcl/pdf/MCL-ACT-348-OF-1972.pdf"
+   }
+  ],
+  "uncertain": "The Act does not mention attorney fees in the text read; fees=false means not provided by this Act. Interest not required was inferred from the absence of an interest rule in the Act. Deduction wording is 'damage beyond what normal habitation would reasonably cause', not 'wear and tear'."
+ },
+ {
+  "state": "Minnesota",
+  "slug": "minnesota",
+  "cite": "Minn. Stat. §§ 504B.178, 504B.182",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 21,
+   "from": "after the tenancy ends and the landlord gets the tenant's mailing address",
+   "itemized_days": 21,
+   "detail": "Within 3 weeks after the tenancy ends and the landlord receives the tenant's mailing address, the landlord must return the deposit with interest or give a written statement of the reasons for keeping it. If the building is condemned, the deadline is 5 days.",
+   "src": [
+    1,
+    4
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "A written statement showing the specific reason for withholding. The landlord has the burden of proving the reason.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses all rights to the deposit; it imposes a penalty instead.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": "up to $500 punitive damages if bad faith",
+   "bad_faith_required": false,
+   "fees": false,
+   "detail": "The amount withheld plus interest, plus an equal penalty; up to $500 more in punitive damages for bad faith. Bad faith is presumed if the landlord missed the deadline and does not return the deposit within 2 weeks after a lawsuit starts.",
+   "src": [
+    1,
+    4
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "1% simple interest a year; amounts under $1 are excluded.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The 3-week deadline starts only after the landlord receives the tenant's mailing address or delivery instructions.",
+   "src": [
+    1,
+    4
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Since 2023, landlords must tell tenants they can ask for a move-in inspection (at the start or within 14 days) and a move-out inspection; failing to give this notice triggers the same penalty as missing the deadline.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Tenants may not withhold the last month's rent and tell the landlord to use the deposit; doing so can cost a penalty.",
+    "src": [
+     1,
+     3
+    ]
+   },
+   {
+    "text": "When a building is sold, the landlord must transfer the deposit to the new owner (and tell the tenant) or return it within 60 days.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Tenants usually sue in conciliation court in the county where the rental is located.",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Minn. Stat. § 504B.178 (Minnesota Revisor of Statutes)",
+    "url": "https://www.revisor.mn.gov/statutes/?id=504B.178"
+   },
+   {
+    "title": "Minn. Stat. § 504B.182 (Minnesota Revisor of Statutes)",
+    "url": "https://www.revisor.mn.gov/statutes/cite/504B.182"
+   },
+   {
+    "title": "Minnesota Attorney General: Landlords and Tenants handbook, Chapter 1",
+    "url": "https://www.ag.state.mn.us/consumer/handbooks/LT/CH1.asp"
+   },
+   {
+    "title": "Minnesota Attorney General: Landlords and Tenants handbook, Chapter 3",
+    "url": "https://www.ag.state.mn.us/consumer/handbooks/LT/CH3.asp"
+   }
+  ],
+  "uncertain": "§ 504B.178 does not address attorney fees; fees=false means not provided by this section (another statute could apply). The exact effective date of § 504B.182 (2023 c 52) was not shown on the page."
+ },
+ {
+  "state": "Mississippi",
+  "slug": "mississippi",
+  "cite": "Miss. Code Ann. § 89-8-21",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 45,
+   "from": "after the tenancy ends, the tenant returns possession and demands the deposit",
+   "itemized_days": 45,
+   "detail": "The landlord must return any remaining deposit, with a written itemized notice of amounts kept, within 45 days after the tenancy ends, the tenant gives back possession and the tenant demands it.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The landlord's written notice claiming any part of the deposit must itemize the amounts claimed.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the deposit for missing the deadline.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": "up to $200",
+   "bad_faith_required": true,
+   "fees": false,
+   "detail": "Actual damages, plus up to $200 more if the landlord kept the deposit without good faith.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "The statute does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No forwarding-address rule, but the 45 days run only after the tenant has returned possession and demanded the deposit.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Allowed deductions: unpaid rent, damage beyond ordinary wear and tear, cleaning at move-out, and other reasonable costs from the tenant's default.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The tenant's claim to the deposit comes before the claims of the landlord's creditors.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Miss. Code Ann. § 89-8-21 (Justia, 2025 Mississippi Code)",
+    "url": "https://law.justia.com/codes/mississippi/title-89/chapter-8/section-89-8-21/"
+   }
+  ],
+  "uncertain": "Mississippi has no free official code site; text read from Justia's 2025 edition. No cap and no attorney-fee rule found in § 89-8-21; other Mississippi statutes were not checked."
+ },
+ {
+  "state": "Missouri",
+  "slug": "missouri",
+  "cite": "Mo. Rev. Stat. § 535.300",
+  "cap": {
+   "text": "2 months' rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the tenancy ends, the landlord must return the full deposit or give a written itemized list of damages with any balance.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Written itemized list of damages; mailing it to the tenant's last known address is enough.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the deposit; the remedy is double damages for wrongful withholding.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": false,
+   "detail": "2× the amount wrongfully withheld.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No. Interest earned on the deposit belongs to the landlord.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required; the landlord may mail to the last known address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "The landlord must give reasonable notice of the move-out inspection date and time, and the tenant has the right to be present.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Carpet cleaning may be deducted only if the lease contains the required notice, and the landlord must give a receipt within 30 days.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A tenant may not use the deposit as the last month's rent.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Pet deposits are not counted as security deposits.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Mo. Rev. Stat. § 535.300 (Revisor of Missouri)",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=535.300"
+   }
+  ],
+  "uncertain": "§ 535.300 has no attorney-fee rule; fees=false means not provided by this section."
+ },
+ {
+  "state": "Montana",
+  "slug": "montana",
+  "cite": "Mont. Code Ann. §§ 70-25-101 to 70-25-206",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    7
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends or the unit is surrendered, whichever is first",
+   "itemized_days": 30,
+   "detail": "The landlord must send a written list of charges with any refund within 30 days; if there are no damages, no cleaning and no unpaid rent or utilities, the full deposit is due within 10 days.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Written list of unpaid rent, damage and cleaning charges. Before deducting for cleaning, the landlord must give written notice of the cleaning needed and 24 hours to do it (not needed if the tenant left without notice).",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "A landlord who does not send the written list loses the right to withhold anything for damage or cleaning (other charges such as unpaid rent are not covered by this rule).",
+   "src": [
+    3
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "The amount wrongfully withheld; the court may award attorney fees to whichever side wins.",
+   "src": [
+    4
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest rule found in the deposit statutes.",
+   "src": []
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The tenant should give a new address in writing, but not doing so does not bar recovery; the landlord may then mail to the last known address.",
+   "src": [
+    1,
+    5
+   ]
+  },
+  "wear_tear": {
+   "excluded": null,
+   "src": []
+  },
+  "notes": [
+   {
+    "text": "The landlord must give a signed written statement of the unit's condition at move-in; without it, the landlord cannot recover for damage or cleaning unless it proves the tenant caused it by clear and convincing evidence.",
+    "src": [
+     6
+    ]
+   },
+   {
+    "text": "Either side may ask for an inspection within 1 week before the tenancy ends.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "A 2025 law (HB 444) let landlords refund by electronic transfer, cash or check and give cleaning notice by leaving it in the unit plus email, phone or text.",
+    "src": [
+     1,
+     8
+    ]
+   },
+   {
+    "text": "A tenant cannot sue until the landlord denies the claim in writing or the 30-day (or 10-day) period has passed.",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Mont. Code Ann. § 70-25-202 (Montana Code Annotated 2025)",
+    "url": "https://mca.legmt.gov/bills/mca/title_0700/chapter_0250/part_0020/section_0020/0700-0250-0020-0020.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 70-25-201",
+    "url": "https://mca.legmt.gov/bills/2024/mca/title_0700/chapter_0250/part_0020/section_0010/0700-0250-0020-0010.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 70-25-203",
+    "url": "https://mca.legmt.gov/bills/2024/mca/title_0700/chapter_0250/part_0020/section_0030/0700-0250-0020-0030.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 70-25-204",
+    "url": "https://mca.legmt.gov/bills/2024/mca/title_0700/chapter_0250/part_0020/section_0040/0700-0250-0020-0040.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 70-25-205",
+    "url": "https://mca.legmt.gov/bills/2024/mca/title_0700/chapter_0250/part_0020/section_0050/0700-0250-0020-0050.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 70-25-206",
+    "url": "https://mca.legmt.gov/bills/2024/mca/title_0700/chapter_0250/part_0020/section_0060/0700-0250-0020-0060.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 70-25-101 (definitions)",
+    "url": "https://mca.legmt.gov/bills/mca/title_0700/chapter_0250/part_0010/section_0010/0700-0250-0010-0010.html"
+   },
+   {
+    "title": "Montana 2025 HB 444 enrolled text (Ch. 656)",
+    "url": "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0656.pdf"
+   }
+  ],
+  "uncertain": "wear_tear is null: the deduction statute does not say 'wear and tear'; the definition of cleaning costs refers to cleaning beyond normal wear, and cyclical maintenance cannot be charged, but no explicit wear-and-tear bar on damage deductions was confirmed. No cap was found in the definitions or Part 2, but the whole chapter was not read. Sections 70-25-201 and 203–206 were read from the mca.legmt.gov '2024' path, not the 2025 edition. The 10-day full-refund deadline's start event is not stated in the text."
+ },
+ {
+  "state": "Nebraska",
+  "slug": "nebraska",
+  "cite": "Neb. Rev. Stat. § 76-1416",
+  "cap": {
+   "text": "1 month's rent, plus a pet deposit of up to 1/4 month's rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 14,
+   "from": "after the tenancy ends",
+   "itemized_days": 14,
+   "detail": "The landlord must deliver or mail any balance and a written itemization within 14 days after the tenancy ends.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "A written itemization of deductions for unpaid rent and damages from the tenant's noncompliance.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the deposit; it gives the tenant money, costs and fees instead.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": null,
+   "extra": "lesser of 1 month's rent or 2× the deposit, if willful and not in good faith",
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "The money owed plus court costs and reasonable attorney fees; if the failure was willful and not in good faith, also liquidated damages of 1 month's rent or 2× the deposit, whichever is less.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "§ 76-1416 does not require interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required; without a mailing address the landlord must mail to the last known address by first-class mail.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "If the mailed refund comes back undeliverable or goes unclaimed for 1 year, it is reported to the State Treasurer as unclaimed property.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Court annotations: a prevailing tenant gets reasonable attorney fees as of right, but must show the landlord ignored a demand for return.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Whoever holds the landlord's interest when the tenancy ends is bound by these rules.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Neb. Rev. Stat. § 76-1416 (Nebraska Legislature)",
+    "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=76-1416"
+   }
+  ],
+  "uncertain": "§ 76-1416 does not use the phrase 'wear and tear'; deductions are tied to tenant noncompliance under § 76-1421, which was not read. The liquidated damages are not a simple multiplier, so multiplier is null."
+ },
+ {
+  "state": "Nevada",
+  "slug": "nevada",
+  "cite": "Nev. Rev. Stat. §§ 118A.240–118A.250",
+  "cap": {
+   "text": "3 months' rent (deposit plus any surety bond, including last month's rent)",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the tenancy ends, the landlord must return any remaining deposit with an itemized written accounting, by hand or by mail to the tenant's present or last known address.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "An itemized, written accounting of how the deposit was used.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses all rights; it sets a penalty instead.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": false,
+   "detail": "If the landlord misses the 30-day deadline, the tenant may recover the full deposit plus up to an equal amount; the court weighs the landlord's good faith and the harm to the tenant.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest requirement.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required; the landlord mails to the present or last known address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "With the landlord's consent, a tenant may buy a surety bond instead of all or part of the deposit; the landlord cannot require one.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A lease cannot make the deposit nonrefundable, except for a reasonable, agreed nonrefundable cleaning charge.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The landlord must give a signed receipt for the deposit on request; the tenant may withhold rent until it is given.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "On a sale, the landlord must transfer the deposit or confirm in writing it was returned before recording the deed; the new owner cannot demand a new deposit during the lease.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "NRS Chapter 118A (Nevada Legislature, rev. 4/15/2026)",
+    "url": "https://www.leg.state.nv.us/NRS/NRS-118A.html"
+   }
+  ],
+  "uncertain": "The penalty is 'up to' the deposit amount at the court's discretion, so 2 is a maximum. No attorney-fee rule found in §§ 118A.240–118A.250; fees=false means not provided by these sections."
+ },
+ {
+  "state": "New Hampshire",
+  "slug": "new-hampshire",
+  "cite": "N.H. Rev. Stat. Ann. §§ 540-A:5–540-A:8",
+  "cap": {
+   "text": "1 month's rent or $100, whichever is greater",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends",
+   "itemized_days": 30,
+   "detail": "The landlord must return the deposit, plus any interest due, and give a written itemized list of any damages within 30 days after the tenancy ends.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The list must describe each repair and include evidence such as receipts for materials, labor estimates, bills or invoices.",
+   "src": [
+    1,
+    4
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute sets double damages rather than a forfeiture rule.",
+   "src": [
+    3
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": false,
+   "detail": "2× the deposit plus interest due, minus any lawful charges for damages, unpaid rent or tax share.",
+   "src": [
+    3
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "If held 1 year or more, at the rate paid on regular savings accounts at the New Hampshire bank where it is held.",
+   "src": [
+    2
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The landlord is not liable if its failure was caused by the tenant not giving a new address when the tenancy ended. Deposits unclaimed for 6 months become the landlord's.",
+   "src": [
+    3,
+    4
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Exempt: an owner renting a single-family home who owns no other rental, or units in an owner-occupied building of 5 units or less, except units occupied by someone 60 or older.",
+    "src": [
+     1,
+     4
+    ]
+   },
+   {
+    "text": "The landlord must give a receipt stating the amount and where the deposit is held (unless paid by check) and keep it in trust, separate from its own money.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "On sale of the building the landlord must transfer the deposit within 5 days and notify the tenant by certified or registered mail.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Unpaid rent, a lease-based share of property tax increases and other lawful charges may also be deducted.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "RSA Chapter 540-A, merged sections (NH General Court)",
+    "url": "https://gc.nh.gov/rsa/html/LV/540-A/540-A-mrg.htm"
+   },
+   {
+    "title": "RSA 540-A:6 (NH General Court)",
+    "url": "https://gc.nh.gov/rsa/html/LV/540-A/540-A-6.htm"
+   },
+   {
+    "title": "RSA 540-A:8 (NH General Court)",
+    "url": "https://gc.nh.gov/rsa/html/lv/540-a/540-a-8.htm"
+   },
+   {
+    "title": "NH Department of Justice consumer sourcebook: Renting",
+    "url": "https://doj.nh.gov/consumer/sourcebook/renting.htm"
+   }
+  ],
+  "uncertain": "No attorney-fee rule in RSA 540-A:8 for deposit claims; fees=false means not provided there (violations of 540-A:6 I–III are treated as consumer protection violations under RSA 358-A, which was not read). The DOJ guide says the tenant must give a new address within 30 days; the statute itself sets no day count."
+ },
+ {
+  "state": "New Jersey",
+  "slug": "new-jersey",
+  "cite": "N.J.S.A. §§ 46:8-19 to 46:8-26",
+  "cap": {
+   "text": "1.5 months' rent; any yearly increase is capped at 10% of the current deposit",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the lease ends",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the lease ends, the landlord must return the deposit plus the tenant's interest, minus lawful charges, with an itemized list. Shorter deadlines apply if the tenant is displaced by fire, flood, condemnation or evacuation (5 business days) or ends the lease under the domestic violence law (15 business days).",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Interest and every deduction must be itemized and sent by personal delivery, registered mail or certified mail.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the right to keep deductions for missing the deadline. The tenant's remedy is a lawsuit for double the amount owed.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "Double the amount wrongfully withheld, plus full court costs; the court may also award reasonable attorney fees.",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Yes. The deposit must be held in an interest-bearing account in New Jersey, and the interest belongs to the tenant. It is paid yearly in cash or as a rent credit.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The statute and the state guide do not make a forwarding address a condition for the deadline or penalty.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Owner-occupied buildings with no more than two rental units are exempt, unless the tenant gives the landlord 30 days' written notice that they invoke the law.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Within 30 days of receiving the deposit, the landlord must tell the tenant in writing the bank name and address, account type, interest rate and amount. If the landlord fails to do this, the tenant can ask in writing to apply the deposit plus 7% yearly interest toward rent.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Deposit disputes up to $5,000 can be heard in the Small Claims section of the Special Civil Part.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "The landlord may not take deductions from the deposit while the tenant still lives in the unit.",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "NJ DCA: Security Deposit Law, N.J.S.A. 46:8-19 to 26 (text)",
+    "url": "https://www.nj.gov/dca/codes/publications/pdf_lti/sdepsit_law.pdf"
+   },
+   {
+    "title": "NJ DCA: Truth in Renting security deposit bulletin (rev. July 2025)",
+    "url": "https://www.nj.gov/dca/codes/publications/pdf_lti/secty_deposit_bulletin.pdf"
+   },
+   {
+    "title": "Justia: N.J.S.A. 46:8-21.1",
+    "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8-21-1/"
+   }
+  ],
+  "uncertain": "The statute does not expressly mention normal wear and tear. The DCA bulletin says deductions are for damage beyond ordinary wear and tear, so wear_tear.excluded is false only because the statute text is silent. Attorney fees are at the court's discretion, not automatic. No 2024-2026 amendment to the deposit sections was found; the 2026 law P.L.2025 c.405 dealt with application fees, not deposits."
+ },
+ {
+  "state": "New Mexico",
+  "slug": "new-mexico",
+  "cite": "N.M. Stat. Ann. § 47-8-18",
+  "cap": {
+   "text": "1 month's rent for leases shorter than 1 year; no fixed cap for leases of 1 year or more, but the landlord must pay interest on any amount above 1 month's rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the rental agreement ends or the tenant leaves, whichever is later",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the rental agreement ends or the tenant moves out, whichever is later, the landlord must send the itemized list of deductions and any balance.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "If any amount is kept, the landlord must give a written, itemized list of deductions and the balance. Mailing it to the tenant's last known address counts.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who misses the 30-day deadline loses the right to keep any part of the deposit, loses any counterclaim in the tenant's lawsuit, and loses the right to sue separately for property damage.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": "$250",
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "The deposit itself, plus court costs and attorney fees if the landlord missed the deadline; a $250 civil penalty is added if the landlord kept the deposit in bad faith.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Only on leases of 1 year or more where the deposit is above 1 month's rent: yearly interest at the passbook rate.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No. The landlord complies by mailing the list and balance to the tenant's last known address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Last month's rent paid in advance under the lease is not counted as a security deposit.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "If the landlord misses the deadline, the landlord also loses the right to bring a separate lawsuit against the tenant for damage to the property.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A 2025 law (SB 267) cut the late-fee cap and limited screening fees, but did not change the deposit rules.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Justia: N.M. Stat. § 47-8-18 (Deposits)",
+    "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-8/section-47-8-18/"
+   },
+   {
+    "title": "GAAR: New Mexico Passes SB 267",
+    "url": "https://www.gaar.com/blog/article/new-mexico-passes-sb-267-what-property-managers-need-to-know"
+   }
+  ],
+  "uncertain": "Statute text was read on Justia (2023 code), not the official NMOneSource site. Subsection C runs the deadline from the later of termination or move-out, while the forfeiture rule in subsection D says 'termination of the tenancy'. SB 267 (2025) was checked only through a realtor association summary."
+ },
+ {
+  "state": "New York",
+  "slug": "new-york",
+  "cite": "N.Y. Gen. Oblig. Law §§ 7-103, 7-108",
+  "cap": {
+   "text": "1 month's rent; exceptions for seasonal-use units and owner-occupied co-op apartments",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "deadline": {
+   "days": 14,
+   "from": "after the tenant moves out",
+   "itemized_days": 14,
+   "detail": "Within 14 days after the tenant moves out, the landlord must give an itemized statement of any amount kept and return the rest.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The landlord must give an itemized statement showing the basis for each amount kept.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "If the landlord does not give the statement and the remaining deposit within 14 days, the landlord loses any right to keep any part of the deposit.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": false,
+   "detail": "For a willful violation, a court may award punitive damages of up to twice the deposit, in addition to the deposit itself.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Only in buildings with 6 or more units: the deposit must earn the prevailing bank rate, and the landlord may keep 1% a year as a fee.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No. The statute does not mention a forwarding address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1,
+    3
+   ]
+  },
+  "notes": [
+   {
+    "text": "The tenant can ask for an inspection before moving out. It must happen between 1 and 2 weeks before the tenancy ends, so the tenant can fix problems first.",
+    "src": [
+     1,
+     3
+    ]
+   },
+   {
+    "text": "The landlord must offer an inspection before move-in, and the landlord bears the burden of proving that any amount kept is reasonable.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Deposits are trust money in every building and cannot be mixed with the landlord's own money. When a building is sold, the deposit must be moved to the new owner within 5 days or returned.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "text": "The Attorney General's guide says the 14-day rule applies to non-rent-regulated units; for rent-regulated units the deposit is due at lease end or within a reasonable time.",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "NY Senate: General Obligations Law § 7-108",
+    "url": "https://www.nysenate.gov/legislation/laws/GOB/7-108"
+   },
+   {
+    "title": "NY Senate: General Obligations Law § 7-103",
+    "url": "https://www.nysenate.gov/legislation/laws/GOB/7-103"
+   },
+   {
+    "title": "NY Attorney General: Residential Tenants' Rights Guide",
+    "url": "https://ag.ny.gov/sites/default/files/tenants_rights.pdf"
+   }
+  ],
+  "uncertain": "Section 7-108(1-a) excludes units under the NYC rent and rehabilitation law or the emergency housing rent control law, and the AG guide limits the 14-day rule to non-rent-regulated units; how far the exclusion reaches (e.g. rent-stabilized units) was not confirmed. The statute gives no attorney fee award; fees may come from Real Property Law § 234 if the lease gives the landlord fees, which was not checked. The 2× is punitive damages on top of the deposit, at the court's discretion ('up to')."
+ },
+ {
+  "state": "North Carolina",
+  "slug": "north-carolina",
+  "cite": "N.C. Gen. Stat. §§ 42-50 to 42-56",
+  "cap": {
+   "text": "2 weeks' rent (week-to-week), 1.5 months' rent (month-to-month), 2 months' rent (longer terms); a reasonable nonrefundable pet fee is also allowed",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends and the landlord gets possession back",
+   "itemized_days": 60,
+   "detail": "Within 30 days after the tenancy ends and possession is returned, the landlord must send the itemized list and balance; if damage cannot be priced in time, an interim accounting is due in 30 days and a final one within 60 days.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The landlord must itemize any damage in writing and mail or deliver it with the balance.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "Only a willful failure to follow the deposit rules voids the landlord's right to keep any part of the deposit.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "The balance owed plus any actual damages; the court may award attorney fees if it finds the landlord willfully broke the law.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No. The deposit must be held in a trust account at a licensed, insured bank in North Carolina, or covered by a bond, but interest is not required.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No, but if the tenant's address is unknown, the landlord may apply the deposit after 30 days and must hold the balance for the tenant for at least 6 months.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    3
+   ]
+  },
+  "notes": [
+   {
+    "text": "Within 30 days after the lease begins, the landlord must tell the tenant the name and address of the bank holding the deposit, or the bond insurer.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The landlord may not keep more than actual damages.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "The deposit rules do not apply to renting single rooms.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "NC General Assembly: G.S. Chapter 42, Article 6 (Tenant Security Deposit Act)",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_42/Article_6.html"
+   },
+   {
+    "title": "NC General Assembly: G.S. 42-55",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-55.html"
+   },
+   {
+    "title": "NC General Assembly: G.S. 42-52",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html"
+   }
+  ],
+  "uncertain": "Forfeiture and attorney fees both require willful noncompliance; the statute does not define 'willful'. No 2023-2026 amendment to Article 6 appeared on the official pages."
+ },
+ {
+  "state": "North Dakota",
+  "slug": "north-dakota",
+  "cite": "N.D. Cent. Code §§ 47-16-07.1, 47-16-07.2",
+  "cap": {
+   "text": "1 month's rent; up to 2 months' rent for some tenants (felony conviction, prior judgment for breaking a lease); separate pet deposit up to the greater of $2,500 or 2 months' rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the lease ends and the tenant gives up possession",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the lease ends and the tenant returns possession, the landlord must deliver or mail the itemized list and any refund with interest to the last address the tenant gave.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Any amount withheld must be itemized in writing.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses all deductions for missing the deadline; instead it allows triple damages for unjustified withholding.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": false,
+   "detail": "Three times the amount withheld without reasonable justification.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Yes. The deposit must be in a federally insured interest-bearing account, and interest is owed unless the tenant lived there less than 9 months.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The statute does not require it, but the landlord mails to the last address the tenant gave.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "At the start of the rental, landlord and tenant must sign a statement of the unit's condition, which serves as evidence of its condition.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "No pet deposit may be charged for a service or assistance animal needed as a disability accommodation.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A 2025 bill (HB 1272) to add move-in and move-out inspections failed in the House, so the deposit law was not changed.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "ND Legislative Branch: N.D.C.C. Chapter 47-16 (PDF)",
+    "url": "https://ndlegis.gov/api/cencode/t47c16.pdf"
+   },
+   {
+    "title": "ND Legislative Branch: HB 1272 (2025) overview",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1272.html"
+   }
+  ],
+  "uncertain": "The treble-damage standard is withholding 'without reasonable justification', which is not the same as bad faith; bad_faith_required is set false but courts may read this standard strictly. Section 47-16-07.1 has no attorney fee provision. The interest rule's cross-reference in subsection 1 appears to be an error in the code text."
+ },
+ {
+  "state": "Ohio",
+  "slug": "ohio",
+  "cite": "Ohio Rev. Code § 5321.16",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the lease ends and the tenant gives up possession",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the rental agreement ends and the tenant returns possession, the landlord must deliver the itemized notice and any amount due.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Every deduction must be itemized in a written notice sent with the amount due.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses all deductions; the tenant can sue for the amount wrongfully withheld plus equal damages.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "The amount wrongfully withheld, plus damages equal to that amount (2× in total), plus reasonable attorney fees.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Only on the part of the deposit above the greater of $50 or 1 month's rent, at 5% a year, if the tenant stays 6 months or more.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "Yes. The tenant must give a forwarding address in writing; without it the tenant cannot get the extra damages or attorney fees.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Interest on the excess deposit is computed and paid every year, not only at move-out.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Deductions are allowed for past-due rent and for damage caused by the tenant breaking the lease or the tenant duties in § 5321.05.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ohio Laws: Ohio Revised Code § 5321.16",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-5321.16"
+   }
+  ],
+  "uncertain": "Section 5321.16 does not mention normal wear and tear. The 2× multiplier reflects 'the amount wrongfully withheld' plus 'damages in an amount equal to' it. No second source (AG guide) was read."
+ },
+ {
+  "state": "Oklahoma",
+  "slug": "oklahoma",
+  "cite": "Okla. Stat. tit. 41, § 115",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 45,
+   "from": "after the tenancy ends, possession is returned and the tenant makes a written demand",
+   "itemized_days": 45,
+   "detail": "Within 45 days after the tenancy ends, the tenant returns possession and the tenant asks in writing, the landlord must return the balance with a written itemized statement of deductions.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Deductions for unpaid rent and damages must be itemized in a written statement.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not take away the landlord's deductions for missing the deadline. Instead, the tenant loses the deposit if they make no written demand within 6 months after the tenancy ends.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": null,
+   "detail": "The deposit and any prepaid rent owed; the statute sets no multiple.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No. The deposit is returned without interest, but it must be held in an escrow account at a federally insured bank in Oklahoma.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "Yes, in effect. The deadline only starts after the tenant's written demand, and with no demand within 6 months the deposit goes to the landlord.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "If the tenant does not demand the deposit in writing within 6 months after the tenancy ends, the deposit reverts to the landlord.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "A landlord who misuses deposit money held in escrow can face up to 6 months in county jail and a fine of up to twice the amount misused.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Unless the lease says otherwise, the tenant cannot use the deposit as last month's rent.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A 2026 bill (HB 2015) on tenant remedies passed the House; it does not appear to change § 115 and its final status was not confirmed.",
+    "src": [
+     3,
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Justia: Okla. Stat. tit. 41, § 115",
+    "url": "https://law.justia.com/codes/oklahoma/title-41/section-41-115"
+   },
+   {
+    "title": "CounselStack: 41 O.S. § 115",
+    "url": "https://law.counselstack.com/statute/ok/41/41-115"
+   },
+   {
+    "title": "Oklahoma House: House Passes Legislation Modifying Landlord and Tenant Act (HB 2015)",
+    "url": "https://www.okhouse.gov/posts/news-20260327_02"
+   },
+   {
+    "title": "LegiScan: OK HB2015 (2026)",
+    "url": "https://legiscan.com/OK/drafts/HB2015"
+   }
+  ],
+  "uncertain": "Statute text was read from Justia and CounselStack, not the official OSCN site; Justia warns its text may not be the latest. Section 115 has no attorney fee rule; whether a general fee statute applies was not checked, so fees is null. The statute does not mention wear and tear. HB 2015 (2026) final status and contents were not confirmed."
+ },
+ {
+  "state": "Oregon",
+  "slug": "oregon",
+  "cite": "Or. Rev. Stat. § 90.300 (fees: § 90.255)",
+  "cap": {
+   "text": "No limit; the landlord cannot add or raise a deposit in the first year (except pet or modification deposits)",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 31,
+   "from": "after the tenancy ends and the tenant returns possession",
+   "itemized_days": 31,
+   "detail": "Within 31 days after the tenancy ends and the tenant returns possession, the landlord must give a written accounting and refund any balance.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The written accounting must state specifically the basis for each claim; labor must be charged at a reasonable hourly rate.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "The statute does not say all deductions are lost, but any amount kept without a written accounting can be recovered at twice its value.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "Twice the amount withheld without a written accounting or withheld in bad faith; the winning party can get reasonable attorney fees.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "Not in state law.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "No. The accounting or refund can be delivered in person, by first class mail, or by email if the lease allows it.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Carpet cleaning can be deducted only if the carpet was cleaned or replaced before move-in and the lease allows the charge.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A last month's rent deposit counts as a security deposit, and no pet deposit can be charged for a service or assistance animal.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "From January 1, 2026 (HB 3251), a landlord must return the deposit if a would-be tenant does not sign because the unit is not habitable.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "A deposit cannot be forfeited for staying less than a minimum number of months in a month-to-month tenancy.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Oregon Legislature: ORS Chapter 90 (2025 edition)",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ORS/ors090.html"
+   },
+   {
+    "title": "City of Portland: Landlord-tenant policy changes",
+    "url": "https://www.portland.gov/phb/rental-services/helpdesk/landlord-tenant-policy-changes"
+   },
+   {
+    "title": "Oregon Real Estate Agency: 2026 Legislative Update",
+    "url": "https://www.oregon.gov/rea/newsroom/Pages/2026_OREN-J/2026-Legislative-Update.aspx"
+   }
+  ],
+  "uncertain": "Portland's city page says HB 3251 changed ORS 90.300 from 1/1/2026, but the official ORS 90.300 history ends at 2023 and the habitability-refund rule appears in ORS 90.297(4)-(5) (5 business days). Local deposit rules in Portland (city code) were not checked; interest is shown as not required under state law only. The 2026 session amended Chapter 90 (e.g. SB 1523), and the REA summary does not mention deposits, but bill text was not read."
+ },
+ {
+  "state": "Pennsylvania",
+  "slug": "pennsylvania",
+  "cite": "68 P.S. §§ 250.511a–250.512 (Landlord and Tenant Act of 1951, §§ 511.1–512)",
+  "cap": {
+   "text": "2 months' rent in the first year; 1 month's rent from the second year on",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the lease ends or the tenant surrenders and the landlord accepts the unit, whichever comes first",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the lease ends or the unit is surrendered and accepted, whichever is first, the landlord must send a written list of damages with any balance.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The landlord must give a written list of damages to the unit, with payment of the difference.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who does not send the list within 30 days loses the right to keep any of the deposit and the right to sue for damages.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": false,
+   "detail": "Double the amount by which the deposit exceeds actual damages, if not paid within 30 days; the landlord must prove actual damages.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": true,
+   "detail": "Only after the deposit has been held 2 years and for deposits over $100; the landlord may keep 1% a year as a fee and pays the rest yearly.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "Yes. If the tenant does not give a new address in writing when leaving, the landlord is relieved of liability under § 512.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Once a tenant has lived in the unit 5 years or more, a rent increase cannot be used to raise the deposit.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Deposits over $100 must be kept in an escrow account at a regulated bank, and the tenant must be told the bank and amount in writing; a bond can be used instead.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Any lease clause where the tenant waives these deposit rights is void.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "PA General Assembly: Landlord and Tenant Act of 1951 (unofficial purdon text, PDF)",
+    "url": "https://www.legis.state.pa.us/wu01/li/li/us/pdf/1951/0/0020..pdf"
+   }
+  ],
+  "uncertain": "Section 512 does not mention wear and tear and has no attorney fee provision. Courts have differed on whether failing to give a forwarding address bars the whole claim or only double damages; the statute says the landlord is relieved of liability under § 512. No 2023-2026 amendment to §§ 511.1-512 was found; the 2024 amendment (Act 88) affected other sections."
+ },
+ {
+  "state": "Rhode Island",
+  "slug": "rhode-island",
+  "cite": "R.I. Gen. Laws § 34-18-19",
+  "cap": {
+   "text": "1 month's rent; plus a separate furniture deposit of up to 1 month's rent if the furniture is worth $5,000 or more",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 20,
+   "from": "after the latest of: tenancy ends, tenant returns possession, or landlord receives the tenant's forwarding address",
+   "itemized_days": 20,
+   "detail": "Within 20 days after the latest of the tenancy ending, the tenant returning possession, or the landlord getting the tenant's forwarding address, the landlord must return the deposit with an itemized written notice of deductions.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Deductions for unpaid rent, reasonable cleaning and trash removal, and damage beyond normal wear and tear must be itemized in a written notice.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses all deductions; it gives the tenant double damages on the amount wrongfully withheld.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "The amount owed plus damages of twice the amount wrongfully withheld, plus reasonable attorney fees.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No. Bills to require interest for landlords with 6 or more units were introduced in 2024 and 2026 but were not shown as enacted.",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "Yes, in effect. The 20-day clock does not start until the landlord receives the tenant's forwarding address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Cleaning and trash removal costs can be deducted only if reasonable.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A lease cannot waive any part of the deposit law.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "If the property is sold, whoever holds the landlord's interest when the tenancy ends is bound by the deposit rules.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "RI General Assembly: R.I. Gen. Laws § 34-18-19",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-18/34-18-19.htm"
+   },
+   {
+    "title": "RI General Assembly: 2026 S 2973 (introduced)",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2973.htm"
+   },
+   {
+    "title": "RI General Assembly: 2026 H 8113 (introduced)",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8113.htm"
+   }
+  ],
+  "uncertain": "The official statute page shows amendments only through 2018. 2026 bills S 2973 and H 8113 (interest for 6+ unit landlords) were seen only as introduced; their final status was not confirmed. The 2× damages are in addition to the amount owed, so the total can reach 3× the amount wrongfully withheld."
+ },
+ {
+  "state": "South Carolina",
+  "slug": "south-carolina",
+  "cite": "S.C. Code Ann. § 27-40-410",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenancy ends and the tenant gives up possession (or demands the deposit, if later)",
+   "itemized_days": null,
+   "detail": "The landlord must return the deposit, with a written itemized notice of any deductions, within 30 days after the later of the tenancy ending, the tenant delivering possession, or the tenant's demand.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Deductions for unpaid rent and damage caused by the tenant must be listed in a written itemized notice sent with any balance.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the whole deposit for missing the deadline; instead the tenant can sue for triple the amount wrongfully withheld.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "3× the amount wrongfully withheld plus reasonable attorney fees if the landlord fails to return the deposit with the required notice.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest requirement in the state landlord-tenant act.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The tenant must give a forwarding address in writing. If not, the tenant cannot get damages if the landlord did not know where the tenant was and mailed the notice to the last known address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "A landlord renting more than four adjoining units who uses different deposit standards for different tenants must disclose those standards before the lease is signed, or cannot deduct the difference above the lowest comparable deposit.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Whoever holds the landlord's interest when the tenancy ends (for example, a new owner) is bound by the deposit rules.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "S.C. Code Title 27, Chapter 40 (Residential Landlord and Tenant Act), SC Legislature",
+    "url": "https://www.scstatehouse.gov/code/t27c040.php"
+   },
+   {
+    "title": "S.C. Code § 27-40-410 (2021), Justia",
+    "url": "https://law.justia.com/codes/south-carolina/2021/title-27/chapter-40/section-27-40-410/"
+   }
+  ],
+  "uncertain": "wear_tear set to false because § 27-40-410 does not use the words 'normal wear and tear'; deductions are limited to unpaid rent and damage caused by the tenant's failure to meet the duties in § 27-40-510, which has a similar practical effect. The triple-damages provision has no stated bad-faith requirement in the statute text; court interpretation was not checked."
+ },
+ {
+  "state": "South Dakota",
+  "slug": "south-dakota",
+  "cite": "S.D. Codified Laws §§ 43-32-6.1, 43-32-24",
+  "cap": {
+   "text": "1 month's rent (more only by mutual agreement when special conditions pose a risk to the property)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "days": 21,
+   "from": "after the tenancy ends and the landlord receives the tenant's mailing address or delivery instructions",
+   "itemized_days": 45,
+   "detail": "Within 21 days the landlord must return the deposit or give a written statement of the specific reasons for keeping any part; on the tenant's request, an itemized accounting is due within 45 days after the tenancy ends.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "A written statement of specific reasons is required within 21 days; a full itemized accounting is required only if the tenant asks, within 45 days.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who does not follow § 43-32-24 forfeits all right to withhold any part of the deposit.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": "up to $200 punitive damages",
+   "bad_faith_required": true,
+   "fees": null,
+   "detail": "The deposit, plus punitive damages of up to $200 if the landlord acted in bad faith in keeping it or in failing to give the statement or accounting.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest requirement appears in the deposit statutes.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The 21-day clock starts only after the landlord receives the tenant's mailing address or delivery instructions.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Senate Bill 4 (2026 Session Laws ch. 179, signed Feb. 11, 2026) changed the return deadline from two weeks to 21 days and started the clock only once the landlord has the tenant's mailing address.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "Deductions for repairs are limited to restoring the unit to its move-in condition, ordinary wear and tear excepted.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "SDCL § 43-32-24, South Dakota Legislature",
+    "url": "https://sdlegislature.gov/api/Statutes/43-32-24.html"
+   },
+   {
+    "title": "SDCL § 43-32-6.1, South Dakota Legislature",
+    "url": "https://sdlegislature.gov/api/Statutes/43-32-6.1.html"
+   },
+   {
+    "title": "2026 S.D. Session Laws ch. 179 (SB 4)",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/SessionLaw/300761.pdf?Year=2026"
+   },
+   {
+    "title": "SDCL Chapter 43-32 section list, South Dakota Legislature",
+    "url": "https://sdlegislature.gov/api/Statutes/43-32.html"
+   }
+  ],
+  "uncertain": "Effective date of SB 4 (2026) is not stated in the session law I read; South Dakota laws normally take effect July 1, so July 1, 2026 is likely but unconfirmed. Attorney fees: § 43-32-24 does not mention them; not confirmed whether any other provision awards them (fees set to null)."
+ },
+ {
+  "state": "Tennessee",
+  "slug": "tennessee",
+  "cite": "Tenn. Code Ann. § 66-28-301 (Uniform Residential Landlord and Tenant Act)",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": null,
+   "from": null,
+   "itemized_days": null,
+   "detail": "The statute sets no fixed number of days to return the deposit; if the tenant owes nothing, the landlord must send written notice of the refund amount to the tenant's last known address, and the tenant has 60 days to respond.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "The landlord must prepare a written list of damage and estimated repair costs after a move-out inspection; the tenant may sign it or state in writing which items they dispute.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "The landlord cannot keep any of the deposit if it was not held in a separate deposit-only account AND no damage list was provided.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": null,
+   "extra": null,
+   "bad_faith_required": null,
+   "fees": null,
+   "detail": "The deposit statute sets no penalty multiplier; a tenant may sue over disputed items on the damage list.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "Not required by the deposit statute.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The landlord sends the refund notice to the tenant's last known or reasonably determinable address; if the tenant does not respond within 60 days, the landlord may keep the deposit.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": false,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "The Act (and this deposit rule) only applies in counties with more than 75,000 people under the 2010 census, such as Davidson, Shelby, Knox, Hamilton and Rutherford; tenants in smaller counties are not covered.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Deposits must be kept in a separate account at a regulated bank, and the landlord must tell the tenant where that account is when the deposit is paid.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The move-out inspection happens the day the tenant leaves or within 4 days after; a tenant who does not attend a scheduled inspection may waive the right to dispute the damage list if the lease says so.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Damage found after the inspection is recoverable only if found within 30 days after move-out or 7 days after a new tenant moves in, whichever is first.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Tennessee URLTA 2025 text compilation (Tenn. Code §§ 66-28-102, 66-28-301), Clarksville Area Apartment Association",
+    "url": "https://assets-002.noviams.com/novi-file-uploads/caatn/URLTA_2025.pdf"
+   },
+   {
+    "title": "Tennessee 2023 HB2025 draft (proposed 1-month cap)",
+    "url": "https://www.legiscan.com/TN/text/HB2025/id/2899456/Tennessee-2023-HB2025-Draft.pdf"
+   }
+  ],
+  "uncertain": "Only source read is a 2025 statute compilation published by an apartment association, not the official code (Tennessee has no free official code site); verify against an official copy. No return deadline, no penalty multiplier, and no attorney-fee rule appear in § 66-28-301; whether other sections of the Act (e.g., § 66-28-505) award fees or damages for deposit withholding was not confirmed. A 2023-24 bill (HB2025) proposed a 1-month cap; I could not confirm it passed, so cap shown as 'No limit'. wear_tear false because § 66-28-301 does not mention it."
+ },
+ {
+  "state": "Texas",
+  "slug": "texas",
+  "cite": "Tex. Prop. Code §§ 92.101–92.113",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    3
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenant surrenders the premises",
+   "itemized_days": 30,
+   "detail": "The landlord must refund the deposit, with an itemized list of any deductions, on or before the 30th day after the tenant surrenders the premises, but has no duty to do so until the tenant gives a written forwarding address.",
+   "src": [
+    1,
+    4
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "A written itemized list of all deductions is required, except when the tenant owes rent and there is no dispute about the rent owed.",
+   "src": [
+    4
+   ]
+  },
+  "forfeit": {
+   "answer": "partly",
+   "detail": "A landlord who in bad faith fails to give the itemized list loses the right to keep any part of the deposit and to sue the tenant for damage to the premises.",
+   "src": [
+    2
+   ]
+  },
+  "penalty": {
+   "multiplier": 3,
+   "extra": "$100",
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "$100 + 3× the amount wrongfully withheld + reasonable attorney fees if the landlord acted in bad faith; a landlord who misses the 30-day deadline is presumed to have acted in bad faith.",
+   "src": [
+    2
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest requirement in the deposit subchapter.",
+   "src": [
+    4
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The landlord does not have to refund or itemize until the tenant gives a written forwarding address, but the tenant does not lose the right to the deposit by not giving one.",
+   "src": [
+    4
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    4
+   ]
+  },
+  "notes": [
+   {
+    "text": "In a tenant's lawsuit, the landlord has the burden of proving that keeping any part of the deposit was reasonable.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "A lease can require advance notice of move-out as a condition of getting the deposit back only if that clause is underlined or in conspicuous bold print.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Landlords may offer a monthly fee instead of a deposit, but must tell the tenant in writing of the right to pay a regular deposit instead (§ 92.111).",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "Deposit claims under $20,000 can be filed in justice court.",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Tex. Prop. Code § 92.103, Justia",
+    "url": "https://law.justia.com/codes/texas/property-code/title-8/chapter-92/subchapter-c/section-92-103"
+   },
+   {
+    "title": "Tex. Prop. Code § 92.109, Justia",
+    "url": "https://law.justia.com/codes/texas/property-code/title-8/chapter-92/subchapter-c/section-92-109/"
+   },
+   {
+    "title": "Tex. Prop. Code Ch. 92, Subchapter C (2025), Justia",
+    "url": "https://law.justia.com/codes/texas/property-code/title-8/chapter-92/subchapter-c/"
+   },
+   {
+    "title": "Security Deposit Refunds, Texas State Law Library",
+    "url": "https://guides.sll.texas.gov/landlord-tenant-law/security-deposit-refunds"
+   },
+   {
+    "title": "Security Deposits, Texas State Law Library",
+    "url": "https://guides.sll.texas.gov/landlord-tenant-law/security-deposits"
+   }
+  ],
+  "uncertain": "The official statutes.capitol.texas.gov page did not load; section text was read on Justia (2023-2025 versions) and the Texas State Law Library guide. 'No limit' for the cap is based on the absence of any cap section in Subchapter C; not stated in a source in so many words."
+ },
+ {
+  "state": "Utah",
+  "slug": "utah",
+  "cite": "Utah Code §§ 57-17-1 to 57-17-5",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the tenant vacates and returns possession",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the renter moves out and returns possession, the landlord must send the deposit balance, any prepaid rent balance, and a written itemized notice of deductions.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Each deduction must be itemized in writing with the reason for it.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "If the landlord still does not comply within 5 business days after the renter serves a formal notice, the renter can recover the full deposit and prepaid rent plus a $100 penalty.",
+   "src": [
+    2
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": "$100",
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "Full deposit and prepaid rent + a $100 civil penalty; court costs and attorney fees go to the winning side only if the court finds the other side acted in bad faith.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest requirement in the deposit chapter.",
+   "src": [
+    2
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The landlord may mail to the last known address or send electronically by a method the renter provided; the renter's formal notice must give an address for the refund.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Before suing, the renter must serve a written notice (the statute includes a model form) by personal delivery, posting, or certified mail; the landlord then has 5 business days to comply. Without this notice, the renter gets no relief under § 57-17-5.",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "text": "Any non-refundable part of a deposit must be disclosed in writing when the deposit is taken.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "§ 57-17-3 was amended in 2025 (ch. 275), effective May 7, 2025.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Utah Code § 57-17-3 (eff. 5/7/2025), Utah Legislature",
+    "url": "https://le.utah.gov/xcode/Title57/Chapter17/C57-17-S3_2025050720250507.html"
+   },
+   {
+    "title": "Utah Code Title 57, Chapter 17, Utah Legislature",
+    "url": "https://le.utah.gov/xcode/Title57/Chapter17/C57-17_1800010118000101.pdf"
+   },
+   {
+    "title": "Refunding Deposits, Utah Courts",
+    "url": "https://www.utcourts.gov/en/self-help/case-categories/housing/landlord/refunding-deposits.html"
+   }
+  ],
+  "uncertain": "The chapter PDF read for §§ 57-17-1, -2, -4, -5 may be an older compilation; I did not confirm whether § 57-17-5 was also changed in 2025. What the 2025 amendment changed in § 57-17-3 was not described. 'fees' is true only in bad-faith cases."
+ },
+ {
+  "state": "Vermont",
+  "slug": "vermont",
+  "cite": "9 V.S.A. § 4461",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 14,
+   "from": "after the tenant vacates or abandons the unit (or the landlord learns of it)",
+   "itemized_days": 14,
+   "detail": "The landlord must return the deposit with a written itemized statement of deductions within 14 days of the tenant moving out (if the tenant gave notice of the move-out date) or of the landlord discovering the tenant left; 60 days for seasonal rentals not used as a primary residence.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "A written itemized statement of deductions must be sent with any balance to the tenant's last known address.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "A landlord who misses the 14-day deadline forfeits the right to keep any part of the deposit.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "If the failure to return is willful, 2× the amount withheld plus reasonable attorney fees and costs.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "Not required statewide; towns may adopt ordinances that allow interest.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The landlord hand-delivers or mails to the tenant's last known address; the tenant should tell the landlord the move-out date so the clock starts then.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Seasonal or vacation rentals that are not the tenant's primary residence get 60 days instead of 14.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Towns may adopt local deposit ordinances that add to state rules, including interest and hearings before a local housing board.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "When a property is sold, the deposit passes to the new landlord, who must notify the tenant of the transfer.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "9 V.S.A. § 4461, Vermont Legislature",
+    "url": "https://legislature.vermont.gov/statutes/section/09/137/04461"
+   }
+  ],
+  "uncertain": ""
+ },
+ {
+  "state": "Virginia",
+  "slug": "virginia",
+  "cite": "Va. Code § 55.1-1226",
+  "cap": {
+   "text": "2 months' rent",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 45,
+   "from": "after the tenancy ends or the tenant moves out, whichever is later",
+   "itemized_days": 45,
+   "detail": "The landlord must send a written itemized list of deductions and any refund within 45 days after the later of the termination date or the date the tenant vacates.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Written itemized list required; if damage exceeds the deposit and needs a contractor, the landlord must give notice within 45 days and then has 15 more days to itemize.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the whole deposit for missing the deadline; remedies apply to willful violations.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "For a willful violation, the court must order return of the deposit plus actual damages and reasonable attorney fees.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest requirement appears in the current statute.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required for the deadline; with several tenants, one check goes to any forwarding address given, and if none is given the landlord may hold the money and after a year send it to the State Treasurer as unclaimed property.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Tenants can ask in writing to attend the move-out inspection, which must be within 72 hours of move-out; the landlord must give notice of this right.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Landlords must keep itemized deduction records for 2 years, and tenants may inspect them.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Landlords may accept damage insurance instead of a deposit, and a tenant can switch to a cash deposit at any time.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "A 2026 bill to change the deposit cap (SB 349) was continued to 2027, so the 2-month cap still applies.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Va. Code § 55.1-1226, Virginia Law (LIS)",
+    "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/"
+   },
+   {
+    "title": "AOBA Virginia Legislative Report, 2026 Reconvened Session",
+    "url": "https://assets.noviams.com/novi-file-uploads/aoba/AOBA_Virginia_Legislative_Report_-_2026_Reconvened_Session.pdf"
+   }
+  ],
+  "uncertain": "Only the first half of the 2026 legislative report was read; no passed 2026 bill changing § 55.1-1226 was found there. 'bad_faith_required' is true because the penalty applies to willful violations."
+ },
+ {
+  "state": "Washington",
+  "slug": "washington",
+  "cite": "RCW 59.18.260, 59.18.270, 59.18.280",
+  "cap": {
+   "text": "No state limit",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the lease ends and the tenant moves out",
+   "itemized_days": 30,
+   "detail": "Within 30 days after the rental agreement ends and the tenant vacates, the landlord must give a full and specific written statement of reasons for keeping any deposit, with supporting documents, plus any refund.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Must include copies of estimates, invoices or receipts for damage charges, and the time spent and hourly rate for repairs the landlord did.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "yes",
+   "detail": "If the landlord misses the deadline or does not give the statement and documents, the landlord owes the full deposit and cannot claim any of it in court, unless prevented by circumstances beyond their control.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": true,
+   "detail": "Up to 2× the deposit, at the court's discretion, for intentional refusal to give the statement or refund; the winning party gets court costs and attorney fees.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "Deposits must be held in a trust account; interest goes to the landlord unless agreed otherwise in writing.",
+   "src": [
+    3
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Delivery to the tenant's last known address counts; the statute does not require a forwarding address.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1,
+    2
+   ]
+  },
+  "notes": [
+   {
+    "text": "No deposit may be collected unless there is a written lease and a signed move-in checklist describing the unit's condition; if not, the landlord owes the tenant the full deposit plus costs and attorney fees.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Landlords cannot charge for carpet cleaning unless wear beyond ordinary use is documented, or for items whose condition was not on the move-in checklist.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Undocumented damage charges or wear-and-tear charges cannot be reported to credit or tenant-screening agencies or sent to collections.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The deadline was extended to 30 days and the documentation rules were added by 2023 amendments.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "RCW 59.18.280, Washington Legislature",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280"
+   },
+   {
+    "title": "RCW 59.18.260, Washington Legislature",
+    "url": "https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2059%20%20TITLE/RCW%20%2059%20.%2018%20%20CHAPTER/RCW%20%2059%20.%2018%20.260.htm"
+   },
+   {
+    "title": "RCW 59.18.270, Washington Legislature",
+    "url": "https://apps.leg.wa.gov/RCW/default.aspx?cite=59.18.270"
+   }
+  ],
+  "uncertain": "The note that 2023 amendments set the 30-day deadline is inferred from the amendment history (2023 is the latest) and the 2023 rental date in the text; the prior deadline was not read. Some cities (e.g., Seattle) may set deposit caps; not checked. 'bad_faith_required' is true because the 2× award needs intentional refusal; the full-deposit forfeiture does not."
+ },
+ {
+  "state": "West Virginia",
+  "slug": "west-virginia",
+  "cite": "W. Va. Code §§ 37-6A-1 to 37-6A-6",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 60,
+   "from": "after the tenancy ends, or 45 days after a new tenant moves in, whichever is sooner",
+   "itemized_days": 60,
+   "detail": "The landlord must return the deposit minus lawful deductions, with a written itemization, within 60 days after the tenancy ends or 45 days after a new tenant occupies the unit, whichever is shorter.",
+   "src": [
+    1
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "Written itemization required; if damage exceeds the deposit and needs a contractor, the landlord gives notice within the deadline and has 15 more days to itemize.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the whole deposit; the remedy is the deposit plus extra damages for willful or bad-faith violations.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1.5,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": false,
+   "detail": "If the violation is willful or not in good faith, the deposit plus damages equal to 1.5× the amount wrongfully withheld.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest requirement in the deposit article.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "The tenant is required to give an accurate address, but the deadline does not depend on it; if mail is returned, the landlord must hold the deposit for 6 months and pay within 72 hours of a written request.",
+   "src": [
+    1
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Landlords must keep itemized deduction records for one year after the tenancy and let the tenant see or copy them within 72 hours of a written request.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Lease clauses waiving deposit rights are unenforceable; a landlord who tries to enforce one owes actual damages and attorney fees.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Deposit suits are filed in magistrate or circuit court in the county where the rental is located.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "W. Va. Code Chapter 37, Article 6A, West Virginia Legislature",
+    "url": "https://code.wvlegislature.gov/pdf/37-6A/"
+   }
+  ],
+  "uncertain": "The extra damages are described as 'one and one-half times' the amount withheld; whether that is on top of the deposit (as summarized) should be checked against the exact wording. Attorney fees are not provided in § 37-6A-5 (only in § 37-6A-4 for enforcing waivers)."
+ },
+ {
+  "state": "Wisconsin",
+  "slug": "wisconsin",
+  "cite": "Wis. Stat. § 704.28; Wis. Admin. Code ATCP § 134.06; Wis. Stat. § 100.20(5)",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "deadline": {
+   "days": 21,
+   "from": "after the lease ends (or, if the tenant moves out early, the lease end date or the date a new tenant moves in, whichever is first)",
+   "itemized_days": 21,
+   "detail": "The landlord must deliver or mail the deposit, minus allowed deductions, with an itemized statement, within 21 days of the lease end; for holdover tenants, within 21 days of learning the tenant left.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "A written statement must describe each damage item or claim and the amount withheld for it.",
+   "src": [
+    2
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "No rule says the landlord loses the whole deposit; the remedy is double damages under the consumer protection law.",
+   "src": [
+    3
+   ]
+  },
+  "penalty": {
+   "multiplier": 2,
+   "extra": null,
+   "bad_faith_required": false,
+   "fees": true,
+   "detail": "2× the tenant's actual loss plus court costs and reasonable attorney fees for violating the deposit rules.",
+   "src": [
+    3
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "State law does not require interest.",
+   "src": [
+    3
+   ]
+  },
+  "forwarding": {
+   "required": false,
+   "detail": "Not required, but a landlord who otherwise complied is not in violation just because mail could not be delivered to a tenant who left no forwarding address.",
+   "src": [
+    2
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1,
+    2
+   ]
+  },
+  "notes": [
+   {
+    "text": "Before taking a deposit, the landlord must tell the tenant in writing of the right to inspect the unit and list existing damage within at least 7 days of moving in, and to request the list of damage charged to the previous tenant.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Deductions beyond the standard list (damage, rent, utilities, certain fees) are allowed only if in a separate signed document titled 'NONSTANDARD RENTAL PROVISIONS'.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Routine carpet cleaning and repainting cannot be deducted from the deposit, absent unusual tenant abuse.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "text": "Prepaid rent of more than one month is treated as a security deposit.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Wis. Stat. § 704.28 (2023), Justia",
+    "url": "https://law.justia.com/codes/wisconsin/chapter-704/section-704-28/"
+   },
+   {
+    "title": "Wis. Admin. Code ATCP 134.06, Cornell LII",
+    "url": "https://www.law.cornell.edu/regulations/wisconsin/Wis-Admin-Code-SS-ATCP-134-06"
+   },
+   {
+    "title": "Tenants' Rights and Responsibilities, Wisconsin DATCP",
+    "url": "https://datcp.wi.gov/Pages/Publications/LT-TenantsRights143.aspx"
+   }
+  ],
+  "uncertain": "Statute text read was the 2023 edition on Justia, not the legislature's site; later changes not checked. 'No limit' for the cap is based on the absence of any cap in § 704.28 and ATCP 134.06."
+ },
+ {
+  "state": "Wyoming",
+  "slug": "wyoming",
+  "cite": "Wyo. Stat. §§ 1-21-1207, 1-21-1208",
+  "cap": {
+   "text": "No limit",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "days": 30,
+   "from": "after the lease ends, or 15 days after the landlord receives the tenant's new address, whichever is later",
+   "itemized_days": 30,
+   "detail": "The deposit balance and a written itemized list of deductions are due within 30 days after the lease ends or 15 days after the landlord gets the tenant's new address, whichever is later; 30 more days are allowed if the unit was damaged.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "itemized": {
+   "required": true,
+   "detail": "A written list of deductions with reasons must be sent with any balance.",
+   "src": [
+    1
+   ]
+  },
+  "forfeit": {
+   "answer": "no",
+   "detail": "The statute does not say the landlord loses the whole deposit; the tenant can sue for the full deposit if the landlord unreasonably fails to comply.",
+   "src": [
+    1
+   ]
+  },
+  "penalty": {
+   "multiplier": 1,
+   "extra": null,
+   "bad_faith_required": true,
+   "fees": false,
+   "detail": "If the landlord unreasonably fails to comply, the tenant may recover the full deposit plus court costs; no attorney fees or multiplier.",
+   "src": [
+    1
+   ]
+  },
+  "interest": {
+   "required": false,
+   "detail": "No interest requirement.",
+   "src": [
+    1
+   ]
+  },
+  "forwarding": {
+   "required": true,
+   "detail": "The tenant must tell the landlord, within 30 days after the lease ends, where to send the deposit and notices.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "wear_tear": {
+   "excluded": true,
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "Any non-refundable part of a deposit must be disclosed in writing when the deposit is paid; any fee other than an application fee is treated as a deposit.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "A separate utilities deposit must be refunded within 10 days after the tenant shows all utility bills are paid.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Cashing a partial refund check may be treated as accepting the deductions; the courts suggest writing 'cashed under protest' if you must cash it.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Wyo. Stat. § 1-21-1208 (2020), Justia",
+    "url": "https://law.justia.com/codes/wyoming/2020/title-1/chapter-21/article-12/section-1-21-1208/"
+   },
+   {
+    "title": "Security Deposits, Wyoming Judicial Branch",
+    "url": "https://www.wyocourts.gov/legal-help-by-topic/security-deposits/"
+   }
+  ],
+  "uncertain": "Statute text read was the 2020 edition on Justia, not the current legislature site; later changes not checked. § 1-21-1207 (non-refundable disclosure) was not read directly; that note relies on the Wyoming courts page. 'bad_faith_required' is true because recovery requires the landlord to have 'unreasonably' failed to comply, which is not the same as bad faith."
+ }
+]

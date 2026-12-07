@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your deposit letter kit | Deposit Back</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src="/funnel.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>DB</i>Deposit Back</a>
+  <nav><a href="/states" class="keep">By state</a></nav>
+</header>
+<main>
+<section class="band"><div class="wrap" style="max-width:900px">
+  <div id="load"><h1 style="font-size:clamp(28px,4vw,40px)">Loading your kit…</h1><p class="msg" id="err" style="display:block"></p></div>
+  <div id="kit" hidden>
+    <p class="chip yes noprint" style="display:inline-flex">Paid · order <span id="oid"></span></p>
+    <h1 style="font-size:clamp(28px,4vw,44px);margin:12px 0 10px" class="noprint">Your <span id="stn"></span> deposit letter kit</h1>
+    <p class="noprint" style="color:var(--mut);max-width:62ch">Bookmark this page: the link keeps working. Fill in the names and addresses, read the letter, then print it or save it as a PDF.</p>
+
+    <div class="result noprint" id="sum"></div>
+
+    <h2 class="noprint" style="margin-top:34px">1. Fill in the details</h2>
+    <div class="formgrid noprint">
+      <div class="fld"><label for="tn">Your full name</label><input id="tn" autocomplete="name"></div>
+      <div class="fld"><label for="ta">Your forwarding address</label><input id="ta" autocomplete="street-address" placeholder="Street, city, state, ZIP"></div>
+      <div class="fld"><label for="ln">Landlord or property manager</label><input id="ln" placeholder="Name or company"></div>
+      <div class="fld"><label for="la">Landlord’s address</label><input id="la" placeholder="From your lease or rent receipts"></div>
+      <div class="fld" style="grid-column:1/-1"><label for="pa">Rental address</label><input id="pa" placeholder="The unit you rented"></div>
+    </div>
+    <p class="hint noprint" style="font-size:13px;color:var(--mut)">These stay in this browser. Nothing you type here is sent anywhere.</p>
+
+    <h2 class="noprint" style="margin-top:34px">2. Your demand letter</h2>
+    <div class="letter" id="letter"></div>
+    <div class="row noprint" style="margin-top:14px"><button class="cta" type="button" id="print">Print or save as PDF</button><button class="cta ghost" type="button" id="copy">Copy the text</button><span class="msg" id="cmsg"></span></div>
+
+    <div class="noprint">
+      <h2 style="margin-top:34px">3. Send it so you can prove it</h2><ol class="steps2" id="gsend"></ol>
+      <h2 style="margin-top:34px">4. Gather your evidence</h2><ul id="gev" style="line-height:1.8"></ul>
+      <h2 style="margin-top:34px">5. If they don’t pay: small claims court</h2><ol class="steps2" id="gcourt"></ol>
+      <p style="margin-top:24px"><a id="rules" href="/states">Read your state’s rules and sources</a></p>
+      <p class="hint" style="font-size:13px;color:var(--mut);margin-top:20px">Deposit Back is self-help software, not a law firm, and this kit is not legal advice. Check that every fact in the letter matches what happened before you send it. Questions: <a href="mailto:lior.lupo@gmail.com">lior.lupo@gmail.com</a>.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const q = new URLSearchParams(location.search), id = q.get('order') || q.get('token') || '';
+  const F = ['tn', 'ta', 'ln', 'la', 'pa'];
+  let K = null;
+  const key = () => 'db-kit-' + id;
+  function fill(t) {
+    const v = k => ($('#' + k).value || '').trim();
+    return t.replace(/\{tenant\}/g, v('tn') || '[your name]').replace(/\{tenantAddress\}/g, v('ta') || '[your forwarding address]')
+      .replace(/\{landlord\}/g, v('ln') || '[landlord name]').replace(/\{landlordAddress\}/g, v('la') || '[landlord address]').replace(/\{property\}/g, v('pa') || '[rental address]');
+  }
+  function letterText() {
+    const L = K.letter, today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    return [today, '', fill('{landlord}'), fill('{landlordAddress}'), '', 'Re: ' + fill(L.subject), '', 'Dear ' + fill('{landlord}') + ',', '',
+      ...L.paragraphs.flatMap(p => [fill(p), '']), 'Sincerely,', '', fill('{tenant}'), fill('{tenantAddress}')].join('\n');
+  }
+  function renderLetter() {
+    const box = $('#letter'); box.textContent = '';
+    for (const block of letterText().split('\n\n')) { const p = document.createElement('p'); p.style.whiteSpace = 'pre-line'; p.textContent = block; box.append(p); }
+    try { localStorage.setItem(key(), JSON.stringify(Object.fromEntries(F.map(k => [k, $('#' + k).value])))); } catch (e) {}
+  }
+  function list(el, items) { el.textContent = ''; for (const t of items) { const li = document.createElement('li'); li.textContent = t; el.append(li); } }
+  async function load(attempt) {
+    if (!/^[A-Z0-9]{10,30}$/.test(id)) { $('#err').textContent = 'This link is missing its order number. Use the link from your payment, or contact lior.lupo@gmail.com.'; return; }
+    try {
+      const r = await fetch('/api/kit?order_id=' + encodeURIComponent(id)); const j = await r.json().catch(() => ({}));
+      if (!r.ok) { $('#err').textContent = j.error || 'We couldn’t load your kit.'; if (j.retry && attempt < 3) setTimeout(() => load(attempt + 1), 4000); return; }
+      K = j; try { window.dvTrack && dvTrack('db-5-kit-opened', true); } catch (e) {}
+      if (!q.get('order')) history.replaceState(null, '', '/kit?order=' + id);
+      $('#oid').textContent = id; $('#stn').textContent = j.rule.name;
+      const s = $('#sum'); s.textContent = '';
+      const ul = document.createElement('ul'); for (const [kind, t] of j.summary) { const li = document.createElement('li'); li.className = kind; li.textContent = t; ul.append(li); } s.append(ul);
+      let saved = {}; try { saved = JSON.parse(localStorage.getItem(key()) || '{}'); } catch (e) {}
+      F.forEach(k => { if (saved[k]) $('#' + k).value = saved[k]; $('#' + k).addEventListener('input', renderLetter); });
+      renderLetter();
+      list($('#gsend'), j.guide.send); list($('#gev'), j.guide.evidence); list($('#gcourt'), j.guide.court);
+      $('#rules').href = '/states/' + j.rule.slug; $('#rules').textContent = 'Read the ' + j.rule.name + ' rules and sources';
+      $('#load').hidden = true; $('#kit').hidden = false;
+    } catch (e) { $('#err').textContent = 'Connection problem. Reload the page.'; }
+  }
+  $('#print').addEventListener('click', () => window.print());
+  $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(letterText()); $('#cmsg').textContent = 'Copied.'; } catch (e) { $('#cmsg').textContent = 'Select the letter and copy it.'; } });
+  load(0);
+})();
+</script>
+</body>
+</html>
