@@ -239,7 +239,7 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
     const need = checks.find(x => !x[1]);
     if (need) { window.dvTrack && dvTrack('tl-3x-missing-fields', true); window.dvTrack && dvTrack('tl-3x-missing-' + need[0].slice(2), true); if (window.dvCheckFields) dvCheckFields(checks, msg); else msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
     window.dvCheckFields && dvCheckFields(checks, msg);
-    window.dvTrack && dvTrack('tl-3-pay-click-' + method); if (body.review) window.dvTrack && dvTrack('tl-3-with-review'); if (body.sell) window.dvTrack && dvTrack('tl-3-with-sell');
+    window.dvTrack && dvTrack('tl-3-pay-click-' + method); { const x = body.state; if (window.dvTrack && x) dvTrack('st-tl-pay-' + String(x || '').toLowerCase().replace(/[^a-z]+/g, '-'), true); } if (body.review) window.dvTrack && dvTrack('tl-3-with-review'); if (body.sell) window.dvTrack && dvTrack('tl-3-with-sell');
     const btns = [...document.querySelectorAll('#tlf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
     try {

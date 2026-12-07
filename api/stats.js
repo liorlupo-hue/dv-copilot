@@ -12,7 +12,15 @@ function safeEqual(a, b) {
 }
 
 function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
-  const NOT_FUNNEL = "not startswith(requestPath, '/_f/')", FUNNEL = "startswith(requestPath, '/_f/')";
+  const NOT_FUNNEL = "not startswith(requestPath, '/_f/')";
+  // Funnel steps, minus the per-state markers (/_f/st-...), which get their own query.
+  const FUNNEL = "startswith(requestPath, '/_f/') and not startswith(requestPath, '/_f/st-')";
+  const STATES = "startswith(requestPath, '/_f/st-')";
+  // The steps where someone actually tried to buy: opened checkout or an order form, clicked pay, reached PayPal.
+  const TRIED = ['dv-2-checkout-open', 'tl-2-order-form-started', 'sk-2-order-form-started',
+    'dv-3-pay-click-card', 'dv-3-pay-click-paypal', 'tl-3-pay-click-card', 'tl-3-pay-click-paypal', 'sk-3-pay-click-card', 'sk-3-pay-click-paypal',
+    'dv-4-sent-to-paypal', 'tl-4-sent-to-paypal', 'sk-4-sent-to-paypal'];
+  const TRIED_F = TRIED.map(s => `requestPath eq '/_f/${s}'`).join(' or ');
   async function q(path, params) {
     params = Object.assign({ filter: NOT_FUNNEL }, params);
     const u = new URL(API + path);
@@ -37,7 +45,7 @@ function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
     const ago = d => new Date(t.getTime() - d * 864e5).toISOString();
     const startOfToday = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())).toISOString();
     try {
-      const [today, week, month, daily, pages, referrers, countries, devices, funnel7, funnel30] = await Promise.all([
+      const [today, week, month, daily, pages, referrers, countries, devices, funnel7, funnel30, tryCountry, tryState, allPages] = await Promise.all([
         q('count', { since: startOfToday, until }),
         q('count', { since: ago(7), until }),
         q('count', { since: ago(30), until }),
@@ -48,8 +56,11 @@ function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
         q('aggregate', { by: 'deviceType', since: ago(30), until, limit: 5 }),
         q('aggregate', { by: 'requestPath', since: ago(7), until, limit: 60, filter: FUNNEL }),
         q('aggregate', { by: 'requestPath', since: ago(30), until, limit: 60, filter: FUNNEL }),
+        q('aggregate', { by: ['requestPath', 'country'], since: ago(30), until, limit: 100, filter: TRIED_F }),
+        q('aggregate', { by: 'requestPath', since: ago(30), until, limit: 100, filter: STATES }),
+        q('aggregate', { by: 'requestPath', since: ago(30), until, limit: 100 }),
       ]);
-      return res.status(200).json({ generatedAt: t.toISOString(), today, week, month, daily, pages, referrers, countries, devices, funnel7, funnel30 });
+      return res.status(200).json({ generatedAt: t.toISOString(), today, week, month, daily, pages, referrers, countries, devices, funnel7, funnel30, tryCountry, tryState, allPages });
     } catch (err) {
       const msg = String(err && err.message || err);
       console.error('stats failed', msg);

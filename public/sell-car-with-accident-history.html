@@ -242,7 +242,7 @@ input:focus{border-color:var(--ink);outline:none}
     const need = checks.find(x => !x[1]);
     if (need) { window.dvTrack && dvTrack('sk-3x-missing-fields', true); window.dvTrack && dvTrack('sk-3x-missing-' + need[0].slice(2), true); if (window.dvCheckFields) dvCheckFields(checks, msg); else msg.textContent = need[2]; return; }
     window.dvCheckFields && dvCheckFields(checks, msg);
-    window.dvTrack && dvTrack('sk-3-pay-click-' + method);
+    window.dvTrack && dvTrack('sk-3-pay-click-' + method); { const x = body.state; if (window.dvTrack && x) dvTrack('st-sk-pay-' + String(x || '').toLowerCase().replace(/[^a-z]+/g, '-'), true); }
     const btns = [...document.querySelectorAll('#skf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
     try {

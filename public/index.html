@@ -295,6 +295,8 @@ const want = new URLSearchParams(location.search).get('state');
 const pick = STATES.includes(want) ? want : 'Texas';
 st.innerHTML = STATES.map(s => `<option${s === pick ? ' selected' : ''}>${s}</option>`).join('');
 
+// Per-state markers for the stats page (/_f/st-dv-open-texas, /_f/st-dv-pay-texas). Only the state, nothing personal.
+const stTrack = k => { const x = st.value; if (window.dvTrack && x) dvTrack('st-dv-' + k + '-' + String(x || '').toLowerCase().replace(/[^a-z]+/g, '-'), true); };
 const NOCLAIM = ['Nebraska', 'North Dakota'], HARD = ['Massachusetts', 'New York', 'Tennessee'];
 const num = v => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
@@ -346,7 +348,7 @@ function calc(){
 calc();
 
 const dlg = $('#dlg');
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { window.dvTrack && dvTrack('dv-2-checkout-open', true); $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { window.dvTrack && dvTrack('dv-2-checkout-open', true); stTrack('open'); $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
 // Links from other pages (e.g. the Spanish page) can open checkout directly with ?buy=1.
 // Someone arriving from outside (a shared or copied link) sees the free check first, not a payment form.
 if (new URLSearchParams(location.search).get('buy') === '1') {
@@ -354,7 +356,7 @@ if (new URLSearchParams(location.search).get('buy') === '1') {
   try { ours = sessionStorage.getItem('dv-buy-intent') === '1'; sessionStorage.removeItem('dv-buy-intent'); } catch (e) {}
   try { ours = ours || (!!document.referrer && new URL(document.referrer).origin === location.origin); } catch (e) {}
   try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])buy=1&?/, '$1').replace(/[?&]$/, '') + '#check'); } catch (e) {}
-  if (ours) setTimeout(() => { try { window.dvTrack && dvTrack('dv-2-checkout-open', true); window.dvTrack && dvTrack('dv-from-buy-link', true); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
+  if (ours) setTimeout(() => { try { window.dvTrack && dvTrack('dv-2-checkout-open', true); stTrack('open'); window.dvTrack && dvTrack('dv-from-buy-link', true); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
   else { window.dvTrack && dvTrack('dv-buy-link-external', true); setTimeout(() => { try { $('#check').scrollIntoView({ block: 'start' }); } catch (e) {} }, 100); }
 }
 $('#cl').addEventListener('click', () => dlg.close());
@@ -469,7 +471,7 @@ $('#wf').addEventListener('submit', async e => {
     miles: String(num($('#mi').value)), value: String(num($('#val').value)), method, review: $('#rev').checked, sell: $('#sellx').checked };
   const v = verdict(body.state, body.fault);
   if (body.fault === 'me' || NOCLAIM.includes(body.state)) { window.dvTrack && dvTrack('dv-3x-not-eligible'); msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
-  window.dvTrack && dvTrack('dv-3-pay-click-' + method); if (body.review) window.dvTrack && dvTrack('dv-3-with-review'); if (body.sell) window.dvTrack && dvTrack('dv-3-with-sell');
+  window.dvTrack && dvTrack('dv-3-pay-click-' + method); stTrack('pay'); if (body.review) window.dvTrack && dvTrack('dv-3-with-review'); if (body.sell) window.dvTrack && dvTrack('dv-3-with-sell');
   btn.disabled = btn2.disabled = true; msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
   try {
     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

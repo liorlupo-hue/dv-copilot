@@ -46,6 +46,9 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!
     <p class="hint" style="margin:0 0 12px">How many visitors reached each step on the way to paying. “People” counts each visitor once per step.</p>
     <div class="grid2"><div><h3>Diminished value report</h3><div id="fdv"></div></div><div><h3>Total loss report</h3><div id="ftl"></div></div><div><h3>Sell-ready kit</h3><div id="fsk"></div></div></div>
     <h3 style="margin-top:18px">Where people get stuck</h3><table id="fother"></table>
+    <h2 style="margin-top:34px">Who tried to buy <span class="hint" style="font-weight:400;font-size:14px">last 30 days</span></h2>
+    <p class="hint" style="margin:0 0 12px">People who opened a checkout or order form, clicked pay, or reached PayPal, for any of the three reports. The state is the one they chose in the form; it’s recorded from December 8, 2026 on.</p>
+    <div class="grid2"><div><h3>By country</h3><table id="trc"></table></div><div><h3>By US state</h3><table id="trs"></table></div></div>
     <h2>Last 30 days</h2>
     <div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div>
     <div class="grid2">
@@ -54,6 +57,9 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!
       <div><h2>Countries</h2><table id="ctry"></table></div>
       <div><h2>Devices</h2><table id="dev"></table></div>
     </div>
+    <h2 style="margin-top:34px">Pages by section <span class="hint" style="font-weight:400;font-size:14px">last 30 days</span></h2>
+    <p class="hint" style="margin:0 0 4px">Every page that had a visit, grouped by topic. The total for a section adds up page visitors, so one person who read two pages counts twice.</p>
+    <div class="grid2" id="sections"></div>
     <p class="hint" style="margin-top:20px"><a href="#" id="refresh">Refresh</a> · <a href="#" id="logout">Forget password on this device</a> · <span id="gen"></span></p>
   </section>
 </main>
@@ -96,7 +102,7 @@ function render(d) {
   table($('#ctry'), rows(d.countries), 'country', 'Country');
   table($('#dev'), rows(d.devices), 'deviceType', 'Device');
   $('#gen').textContent = 'Updated ' + new Date(d.generatedAt).toLocaleString();
-  FD = d; renderFunnel();
+  FD = d; renderFunnel(); renderTried(d); renderSections(d);
   $('#out').hidden = false; $('#login').hidden = true;
 }
 
@@ -133,6 +139,65 @@ function renderFunnel() {
   const list = Object.keys(OTHER).filter(k => m[k]).sort((a, b) => m[b].v - m[a].v);
   if (!list.length) { const r = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.textContent = 'Nothing recorded yet'; td.style.color = 'var(--mut)'; r.append(td); t.append(r); }
   for (const k of list) { const r = document.createElement('tr'); for (const [x, n] of [[OTHER[k], false], [fmt(m[k].v), true], [fmt(m[k].p), true]]) { const td = document.createElement('td'); td.textContent = x; if (n) td.className = 'n'; r.append(td); } t.append(r); }
+}
+// ---- Who tried to buy
+const REGION = (() => { try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; } })();
+const cname = c => { if (!c) return 'Unknown'; try { return REGION ? REGION.of(c) + ' (' + c + ')' : c; } catch (e) { return c; } };
+const PROD = { dv: 'Diminished value', tl: 'Total loss', sk: 'Sell kit' };
+const stepOf = s => /-2-/.test(s) ? 'open' : /-3-pay/.test(s) ? 'pay' : /-4-/.test(s) ? 'paypal' : '';
+function grid(el, head, list) {
+  el.textContent = '';
+  const tr = document.createElement('tr'); head.forEach((h, i) => { const th = document.createElement('th'); th.textContent = h; if (i && i < head.length - 1) th.className = 'n'; tr.append(th); }); el.append(tr);
+  if (!list.length) { const r = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = head.length; td.textContent = 'No one yet'; td.style.color = 'var(--mut)'; r.append(td); el.append(r); return; }
+  for (const cells of list) { const r = document.createElement('tr'); cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i && i < cells.length - 1) td.className = 'n'; r.append(td); }); el.append(r); }
+}
+function renderTried(d) {
+  const by = {};
+  for (const row of rows(d.tryCountry)) {
+    const s = String(row.requestPath || '').replace(/^\/_f\//, ''), k = stepOf(s); if (!k) continue;
+    const c = row.country || '', o = by[c] = by[c] || { open: 0, pay: 0, paypal: 0, prods: new Set() };
+    o[k] += Number.isNaN(people(row)) ? views(row) : people(row); o.prods.add(PROD[s.slice(0, 2)]);
+  }
+  grid($('#trc'), ['Country', 'Opened checkout', 'Clicked pay', 'Reached PayPal', 'Report'],
+    Object.entries(by).sort((a, b) => b[1].open + b[1].pay - a[1].open - a[1].pay).map(([c, o]) => [cname(c), fmt(o.open), fmt(o.pay), fmt(o.paypal), [...o.prods].join(', ')]));
+  const st = {};
+  for (const row of rows(d.tryState)) {
+    const m = String(row.requestPath || '').match(/^\/_f\/st-(dv|tl|sk)-(open|pay)-([a-z-]+)$/); if (!m) continue;
+    const name = m[3].split('-').filter(Boolean).map(w => w === 'of' ? w : w[0].toUpperCase() + w.slice(1)).join(' ');
+    const o = st[name] = st[name] || { open: 0, pay: 0, prods: new Set() };
+    o[m[2]] += Number.isNaN(people(row)) ? views(row) : people(row); o.prods.add(PROD[m[1]]);
+  }
+  grid($('#trs'), ['State', 'Opened checkout', 'Clicked pay', 'Report'],
+    Object.entries(st).sort((a, b) => b[1].open + b[1].pay - a[1].open - a[1].pay).map(([n, o]) => [n, fmt(o.open), fmt(o.pay), [...o.prods].join(', ')]));
+}
+
+// ---- Pages by section
+const SECTIONS = [
+  ['Home and site', p => ['/', '/report', '/reviews', '/support', '/404'].includes(p)],
+  ['Diminished value guides', p => ['/diminished-value-guide', '/diminished-value-offer-too-low', '/diminished-value-appraisal'].includes(p)],
+  ['State guides', p => p === '/diminished-value' || p.startsWith('/diminished-value/')],
+  ['Insurer guides', p => p.startsWith('/insurers')],
+  ['Total loss', p => p.startsWith('/total-loss')],
+  ['Selling a repaired car', p => p.startsWith('/sell-car')],
+  ['Spanish pages', p => p === '/es' || p.startsWith('/es/')],
+  ['Other', () => true],
+];
+function renderSections(d) {
+  const box = $('#sections'); box.textContent = '';
+  const groups = SECTIONS.map(([name]) => ({ name, list: [], v: 0, p: 0 }));
+  for (const row of rows(d.allPages)) {
+    const p = (String(row.requestPath || '/').replace(/\.html$/, '').replace(/(.)\/$/, '$1')) || '/';
+    if (p.startsWith('/_f/') || p.startsWith('/stats')) continue;
+    const g = groups[SECTIONS.findIndex(([, f]) => f(p))];
+    const pv = people(row); g.list.push({ requestPath: p, pageviews: views(row), visitors: pv }); g.v += views(row); g.p += Number.isNaN(pv) ? 0 : pv;
+  }
+  for (const g of groups.filter(g => g.list.length).sort((a, b) => b.v - a.v)) {
+    const div = document.createElement('div'); const h = document.createElement('h3');
+    h.textContent = g.name + ' · ' + fmt(g.v) + (g.v === 1 ? ' view, ' : ' views, ') + fmt(g.p) + (g.p === 1 ? ' visitor' : ' visitors'); div.append(h);
+    const t = document.createElement('table'); div.append(t); box.append(div);
+    table(t, g.list.sort((a, b) => b.pageviews - a.pageviews), 'requestPath', 'Page');
+  }
+  if (!box.children.length) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'No page visits recorded yet.'; box.append(p); }
 }
 document.querySelectorAll('[data-fp]').forEach(b => b.addEventListener('click', () => { FP = b.dataset.fp; document.querySelectorAll('[data-fp]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderFunnel(); }));
 async function load() {
