@@ -72,7 +72,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Deposit Back">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{img}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -145,7 +145,7 @@ def page(x, r):
     others = ''.join(f'<a href="/states/{y["slug"]}">{e(y["name"])}</a>' for y in near) + '<a href="/states">All states</a>'
     qs = e(st).replace(' ', '%20')
     lede = f'{e(r["deadlineText"])} {e(r["penaltyText"])}'
-    out = HEAD.format(title=e(title), desc=e(desc), url=url, ld='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n') + f'''
+    out = HEAD.format(img=f'{SITE}/og/{slug}.jpg', title=e(title), desc=e(desc), url=url, ld='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n') + f'''
 <main>
 <section class="band"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> / <a href="/states">By state</a> / {e(st)}</div>
@@ -180,7 +180,7 @@ def page(x, r):
 def index():
     cards = ''.join(f'<a class="scard" href="/states/{r["slug"]}"><h2>{e(r["name"])}</h2><p>{e((str(r["days"]) + (" business" if r["business"] else "") + " days to return") if r["days"] else "No fixed deadline")} · {e(penalty_short(x["penalty"]))}</p><span class="go">Read the {e(r["name"])} rules →</span></a>'
                     for r, x in zip(RULES, DATA))
-    out = HEAD.format(title='Security deposit laws by state (2026) | Deposit Back', desc='How long landlords have to return a security deposit in every state, the itemized list rules, and the penalty for keeping it wrongfully. With sources.',
+    out = HEAD.format(img=SITE + '/og/states.jpg', title='Security deposit laws by state (2026) | Deposit Back', desc='How long landlords have to return a security deposit in every state, the itemized list rules, and the penalty for keeping it wrongfully. With sources.',
                       url=SITE + '/states', ld='') + f'''
 <main>
 <section class="band"><div class="wrap">
