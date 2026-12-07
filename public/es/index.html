@@ -72,7 +72,7 @@ h1{font:700 clamp(36px,5vw,60px)/1.04 "Space Grotesk",sans-serif;letter-spacing:
       <div class="vs-gap" id="gap"></div>
     </div>
     <div class="verdict" id="ver"></div>
-    <p style="margin-top:18px"><a class="cta" href="/?buy=1" id="buy" onclick="window.dvTrack && dvTrack('es-cta-click')">Obtener mi informe completo: $49</a></p>
+    <p style="margin-top:18px"><a class="cta" href="/?buy=1" id="buy" onclick="window.dvTrack && dvTrack('es-cta-click'); try { sessionStorage.setItem('dv-buy-intent', '1') } catch (e) {}">Obtener mi informe completo: $49</a></p>
     <p class="note" style="color:var(--mut)">El informe busca carros como el suyo en venta cerca de usted y prepara las cartas para la aseguradora. <b>El informe y las cartas están en inglés</b>, porque se envían a aseguradoras de EE. UU. Pago seguro con tarjeta o PayPal. Garantía: si no encontramos al menos 5 carros comparables, le devolvemos los $49.</p>
   </aside>
 </div></section>

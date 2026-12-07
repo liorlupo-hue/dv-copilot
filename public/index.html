@@ -348,7 +348,15 @@ calc();
 const dlg = $('#dlg');
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { window.dvTrack && dvTrack('dv-2-checkout-open', true); $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
 // Links from other pages (e.g. the Spanish page) can open checkout directly with ?buy=1.
-if (new URLSearchParams(location.search).get('buy') === '1') setTimeout(() => { try { window.dvTrack && dvTrack('dv-2-checkout-open', true); window.dvTrack && dvTrack('dv-from-buy-link', true); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
+// Someone arriving from outside (a shared or copied link) sees the free check first, not a payment form.
+if (new URLSearchParams(location.search).get('buy') === '1') {
+  let ours = false;
+  try { ours = sessionStorage.getItem('dv-buy-intent') === '1'; sessionStorage.removeItem('dv-buy-intent'); } catch (e) {}
+  try { ours = ours || (!!document.referrer && new URL(document.referrer).origin === location.origin); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])buy=1&?/, '$1').replace(/[?&]$/, '') + '#check'); } catch (e) {}
+  if (ours) setTimeout(() => { try { window.dvTrack && dvTrack('dv-2-checkout-open', true); window.dvTrack && dvTrack('dv-from-buy-link', true); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
+  else { window.dvTrack && dvTrack('dv-buy-link-external', true); setTimeout(() => { try { $('#check').scrollIntoView({ block: 'start' }); } catch (e) {} }, 100); }
+}
 $('#cl').addEventListener('click', () => dlg.close());
 const DMG = {'1':'severe','0.75':'major','0.5':'moderate','0.25':'minor','0':'none'};
 
