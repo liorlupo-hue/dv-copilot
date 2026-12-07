@@ -43,7 +43,7 @@ a{color:inherit}button,select,input{font:inherit}
 .addon input{width:22px;height:22px;min-height:0;padding:0;border:0;background:none;box-shadow:none;margin-top:2px;flex:none;accent-color:#0b0c0c;appearance:auto}.addon:has(input:checked){border-color:var(--ink);background:var(--soft,#f4f6f5)}
 .total{margin:6px 0 0;font-size:16px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I claim diminished value in my state?","acceptedAnswer":{"@type":"Answer","text":"If the other driver was at fault, usually yes. Nebraska is the exception. Michigan limits these claims to $3,000, Massachusetts courts have ruled against them, and New York appeals courts generally don't award lost value after a full repair. Georgia also lets you claim from your own insurer."}},{"@type":"Question","name":"What is the 17c formula?","acceptedAnswer":{"@type":"Answer","text":"A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I claim diminished value in my state?","acceptedAnswer":{"@type":"Answer","text":"If the other driver was at fault, usually yes. Nebraska and North Dakota are the exceptions. Michigan limits these claims to $3,000, the standard Massachusetts policy has excluded them since a 2025 ruling, and New York and Tennessee courts generally don't award lost value after a full repair. Georgia also lets you claim from your own insurer."}},{"@type":"Question","name":"What is the 17c formula?","acceptedAnswer":{"@type":"Answer","text":"A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage."}}]}</script>
 <script src="/funnel.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -214,7 +214,7 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
 <section id="faq" class="band faq"><div class="wrap">
   <h2>Questions drivers ask</h2>
   <dl>
-    <div><dt>Can I claim diminished value in my state?</dt><dd>If the other driver was at fault, usually yes. Nebraska is the exception. Michigan limits these claims to $3,000, Massachusetts courts have ruled against them, and New York appeals courts generally don’t award lost value after a full repair. Georgia also lets you claim from your own insurer. <a href="/diminished-value">See the state guides</a>.</dd></div>
+    <div><dt>Can I claim diminished value in my state?</dt><dd>If the other driver was at fault, usually yes. Nebraska and North Dakota are the exceptions. Michigan limits these claims to $3,000, the standard Massachusetts policy has excluded them since a 2025 ruling, and New York and Tennessee courts generally don’t award lost value after a full repair. Georgia also lets you claim from your own insurer. <a href="/diminished-value">See the state guides</a>.</dd></div>
     <div><dt>What is the 17c formula?</dt><dd>A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage. Appraisers have long argued it understates real losses.</dd></div>
     <div><dt>What if you can’t find cars like mine?</dt><dd>Then you get your money back. If the value report finds fewer than 5 comparable cars for sale near you, a refund button appears at the top of your value report, and the full $49 goes back to your card. You keep the letters.</dd></div>
     <div><dt>Do you negotiate with the insurer for me?</dt><dd>No. You send the letters yourself, which keeps you in control and keeps our price flat. If you want someone to represent you, talk to an attorney.</dd></div>
@@ -295,14 +295,17 @@ const want = new URLSearchParams(location.search).get('state');
 const pick = STATES.includes(want) ? want : 'Texas';
 st.innerHTML = STATES.map(s => `<option${s === pick ? ' selected' : ''}>${s}</option>`).join('');
 
+const NOCLAIM = ['Nebraska', 'North Dakota'], HARD = ['Massachusetts', 'New York', 'Tennessee'];
 const num = v => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
 const mileMult = m => m < 20000 ? 1 : m < 40000 ? 0.8 : m < 60000 ? 0.6 : m < 80000 ? 0.4 : m < 100000 ? 0.2 : 0;
 
 function verdict(state, fault){
   if (fault === 'me') return ['A claim against the other insurer usually isn’t possible', 'Diminished value claims are made against the at-fault driver’s insurer. If you caused the accident, there is usually no one to claim from.'];
-  if (state === 'Nebraska') return ['Not available in Nebraska', 'Nebraska is the one state where courts don’t allow diminished value claims against the at-fault driver’s insurer.'];
-  if (state === 'Massachusetts') return ['Unclear in Massachusetts', 'A 2020 court ruling went against these claims in Massachusetts. Check the current law before filing.'];
+  if (state === 'Nebraska') return ['Generally not available in Nebraska', 'Nebraska’s Supreme Court measures damage to a repairable car as repair cost plus loss of use, so lost value on top of repairs is generally not allowed.'];
+  if (state === 'North Dakota') return ['Generally not available in North Dakota', 'North Dakota law measures damage to a repairable car as repair cost plus loss of use, and its Supreme Court has refused lost value on top of paid repairs.'];
+  if (state === 'Massachusetts') return ['Hard to win in Massachusetts', 'Since a 2025 court ruling, the standard Massachusetts auto policy excludes diminished value, so the at-fault driver’s insurer usually won’t pay it. A claim against the driver personally is still possible, but harder.'];
+  if (state === 'Tennessee') return ['Hard to win in Tennessee', 'Tennessee courts award either the repair cost or the drop in market value, not both, so lost value on top of a full repair is hard to get.'];
   if (state === 'New York') return ['Hard to win in New York', 'New York appeals courts generally don’t award lost resale value once a car is fully repaired, except for rare cars that were rising in value. Insurers may still negotiate, but a court is unlikely to order it.'];
   let base = state === 'Michigan' ? ['You can claim, up to $3,000', 'Michigan limits this claim to $3,000 under its mini-tort law.'] : ['You can likely claim', 'Your state allows diminished value claims against the at-fault driver’s insurer.'];
   if (state === 'Georgia') base[1] += ' Georgia also lets you claim from your own insurer.';
@@ -321,12 +324,12 @@ function calc(){
   const [lo, hi] = ({ '1': [.20, .25], '0.75': [.15, .20], '0.5': [.10, .15], '0.25': [.05, .10], '0': [.02, .05] })[String(d)] || [.02, .05];
   const cap = state === 'Michigan' ? 3000 : Infinity, rr = n => Math.min(cap, Math.round(n / 50) * 50);
   const cMid = rr(value * (lo + hi) / 2);
-  const blocked = fault === 'me' || state === 'Nebraska';
-  const hard = state === 'Massachusetts' || state === 'New York' || (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state));
+  const blocked = fault === 'me' || NOCLAIM.includes(state);
+  const hard = HARD.includes(state) || (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state));
   $('#ck').textContent = blocked ? 'What you can likely claim' : hard ? 'What you could ask for (hard to win here)' : state === 'Michigan' ? 'What you can likely claim (up to $3,000 in Michigan)' : 'What you can likely claim';
   if (blocked) {
     $('#claim').textContent = '$0';
-    $('#crange').textContent = fault === 'me' ? 'Diminished value is claimed from the at-fault driver’s insurer, so there’s usually no one to claim from.' : 'Nebraska courts don’t allow diminished value claims against the at-fault driver’s insurer.';
+    $('#crange').textContent = fault === 'me' ? 'Diminished value is claimed from the at-fault driver’s insurer, so there’s usually no one to claim from.' : verdict(state, fault)[1];
     $('#cgap').textContent = '';
   } else {
     $('#claim').textContent = value ? 'About ' + usd(cMid) : '$0';
@@ -457,7 +460,7 @@ $('#wf').addEventListener('submit', async e => {
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
     miles: String(num($('#mi').value)), value: String(num($('#val').value)), method, review: $('#rev').checked, sell: $('#sellx').checked };
   const v = verdict(body.state, body.fault);
-  if (body.fault === 'me' || body.state === 'Nebraska') { window.dvTrack && dvTrack('dv-3x-not-eligible'); msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
+  if (body.fault === 'me' || NOCLAIM.includes(body.state)) { window.dvTrack && dvTrack('dv-3x-not-eligible'); msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
   window.dvTrack && dvTrack('dv-3-pay-click-' + method); if (body.review) window.dvTrack && dvTrack('dv-3-with-review'); if (body.sell) window.dvTrack && dvTrack('dv-3-with-sell');
   btn.disabled = btn2.disabled = true; msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
   try {

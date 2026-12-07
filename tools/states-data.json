@@ -1,0 +1,3956 @@
+[
+ {
+  "state": "Alabama",
+  "slug": "alabama",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Alabama courts measure collision damage to a car as the drop in its market value from just before to just after the crash, and they have recognized diminished value in claims against a third party.",
+   "cite": "Robbins v. Voigt, 280 Ala. 207, 191 So. 2d 212 (1966), as discussed in Pritchett v. State Farm (Ala. Civ. App. 2002)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "A standard 'repair or replace' policy does not require your own insurer to pay for lost value after a proper repair.",
+   "cite": "Pritchett v. State Farm Mut. Auto. Ins. Co., 834 So. 2d 785 (Ala. Civ. App. 2002)",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "Ala. Code § 6-2-38(l)",
+   "src": [
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$6,000",
+   "court": "District Court, small claims docket",
+   "cite": "Ala. Code § 12-12-31",
+   "src": [
+    3
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "contributory",
+   "plain": "Any fault = nothing",
+   "cite": "Williams v. Delta Int'l Machinery Corp., 619 So. 2d 1330 (Ala. 1993)",
+   "src": [
+    4,
+    5
+   ]
+  },
+  "notes": [
+   {
+    "text": "Pritchett (2002) treated your own insurer and the at-fault driver differently. A claim against your own insurer is governed by the policy wording. A claim against the at-fault driver uses the tort rule: the difference in market value before and after the damage.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Alabama has two deadlines for car damage. Negligence claims have 2 years. In Lowery v. Densmore (1998), the court let a car owner bring a trespass claim for direct collision damage within 6 years, while his negligence claims were late after 2 years. Treat 2 years as the safe deadline.",
+    "src": [
+     6
+    ]
+   },
+   {
+    "text": "Alabama is one of the few places where any fault on your part can block recovery completely. The Alabama Supreme Court declined to drop this rule in 1993.",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Pritchett v. State Farm Mut. Auto. Ins. Co. (Ala. Civ. App. 2002), FindLaw",
+    "url": "https://caselaw.findlaw.com/al-court-of-civil-appeals/1029576.html"
+   },
+   {
+    "title": "Ala. Code § 6-2-38, FindLaw Codes",
+    "url": "https://codes.findlaw.com/al/title-6-civil-practice/al-code-sect-6-2-38/"
+   },
+   {
+    "title": "Ala. Code § 12-12-31, FindLaw Codes",
+    "url": "https://codes.findlaw.com/al/title-12-courts/al-code-sect-12-12-31/"
+   },
+   {
+    "title": "Williams v. Delta International Machinery Corp. (Ala. 1993), Midpage",
+    "url": "https://app.midpage.ai/document/williams-v-delta-intern-machinery-1806969"
+   },
+   {
+    "title": "Comparative & Contributory Negligence Laws: 50-State Survey, Justia",
+    "url": "https://justia.com/injury/negligence-theory/comparative-contributory-negligence-laws-50-state-survey"
+   },
+   {
+    "title": "Lowery v. Densmore (Ala. Civ. App. 1998), Justia",
+    "url": "https://law.justia.com/cases/alabama/court-of-appeals-civil/1998/2970723-0.html"
+   }
+  ],
+  "uncertain": "The deadline is given as 2 years (negligence). A 6-year trespass period may apply to direct collision damage under Lowery v. Densmore (1998), but this is a pleading question. One law-firm survey (Matthiesen, Wickert & Lehrer) says no Alabama case expressly allows residual (post-repair) diminished value in a third-party claim. The 'Yes' rests on Alabama's before/after market value rule and Pritchett's statement that Alabama recognizes diminished value in third-party actions."
+ },
+ {
+  "state": "Alaska",
+  "slug": "alaska",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Unsettled",
+   "detail": "No Alaska appellate decision was found that directly allows or rejects post-repair diminished value against an at-fault driver. One 1992 Alaska Court of Appeals criminal case noted that other states allow it.",
+   "cite": "Willett v. State, 826 P.2d 1142 (Alaska App. 1992) (discussing Restatement (Second) of Torts § 928)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "Alaska Stat. § 09.10.070(a)(3)",
+   "src": [
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "District Court, small claims",
+   "cite": "Alaska Court System form SC-95; AS 22.15.040",
+   "src": [
+    3
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "pure comparative",
+   "plain": "Reduced by your share",
+   "cite": "Alaska Stat. § 09.17.060",
+   "src": [
+    4
+   ]
+  },
+  "notes": [
+   {
+    "text": "Alaska uses pure comparative fault, and the statute says so for 'harm to property'. If you were partly at fault, your award goes down by your share, but you are not barred.",
+    "src": [
+     4
+    ]
+   },
+   {
+    "text": "Alaska insurance rule 3 AAC 26.080(e) says that if an adjuster cuts a vehicle damage claim for betterment or depreciation, each deduction must be itemized. Subsection (h) allows reductions for betterment.",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "In Alaska small claims, the court allows costs to the winner as a matter of course. Any attorney's fee award is capped at $1,000.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Diminution in Value in All 50 States, Matthiesen, Wickert & Lehrer (law firm survey)",
+    "url": "https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-OF-VALUE-IN-ALL-50-STATES-00220869x9EBBF.pdf"
+   },
+   {
+    "title": "Alaska Stat. § 09.10.070, Justia",
+    "url": "https://law.justia.com/codes/alaska/title-9/chapter-10/section-09-10-070/"
+   },
+   {
+    "title": "Alaska Court System form SC-95 (small claims)",
+    "url": "https://public.courts.alaska.gov/web/forms/docs/sc-95.pdf"
+   },
+   {
+    "title": "Alaska Stat. § 09.17.060, Justia",
+    "url": "https://law.justia.com/codes/alaska/title-9/chapter-17/section-09-17-060/"
+   },
+   {
+    "title": "3 AAC 26.080, Cornell LII",
+    "url": "https://www.law.cornell.edu/regulations/alaska/3-AAC-26.080"
+   },
+   {
+    "title": "Alaska District Court Civil Rule 20, CourtRules.net",
+    "url": "https://www.courtrules.net/alaska/alaska-district-court-civil/rule-20"
+   }
+  ],
+  "uncertain": "No Alaska case directly on third-party diminished value was found, and the Willett reference was read only through a law-firm survey, not the opinion itself. The AS 22.15.040 citation for the small claims limit comes from FindLaw. The $10,000 figure is confirmed by the court's own form SC-95 (4/21)."
+ },
+ {
+  "state": "Arkansas",
+  "slug": "arkansas",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "An Arkansas statute sets the damages for any damaged motor vehicle as its value just before the damage minus its value after, plus loss of use.",
+   "cite": "Ark. Code Ann. § 27-53-401",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Ark. Code Ann. § 16-56-105",
+   "src": [
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "District Court, small claims division",
+   "cite": "Ark. Sup. Ct. Administrative Order No. 18",
+   "src": [
+    3,
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 50% bar",
+   "plain": "50% or more = nothing",
+   "cite": "Ark. Code Ann. § 16-64-122(b)",
+   "src": [
+    5
+   ]
+  },
+  "notes": [
+   {
+    "text": "Arkansas is one of the few states with a statute on this: in all cases of motor vehicle damage, the measure is the before-and-after value difference plus a reasonable amount for loss of use.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "For property damage of $1,000 or less from a vehicle collision, a liable party with no valid defense who does not pay within 60 days of written notice can owe double the loss, at least $250 in attorney's fees, and court costs.",
+    "src": [
+     6
+    ]
+   },
+   {
+    "text": "You recover nothing if your share of fault is equal to or greater than the other side's. If your share is smaller, your award is reduced by it.",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ark. Code § 27-53-401, Measure of damages to motor vehicles (LegalFix)",
+    "url": "https://legalfix.com/statutes/state-codes/arkansas/title-27/subtitle-4/chapter-53/subchapter-4/section-27-53-401"
+   },
+   {
+    "title": "Ark. Code § 16-56-105, FindLaw Codes",
+    "url": "https://codes.findlaw.com/ar/title-16-practice-procedure-and-courts/ar-code-sect-16-56-105/"
+   },
+   {
+    "title": "Arkansas Court Structure, Arkansas Judiciary",
+    "url": "https://www.arcourts.gov:443/sites/default/files/Arkansas-Court-Structure.pdf"
+   },
+   {
+    "title": "Guide to Small Claims Court, Arkansas Attorney General",
+    "url": "https://arkansasag.gov/divisions/public-protection/legal-resources/guide-to-small-claims-court/"
+   },
+   {
+    "title": "Ark. Code § 16-64-122 (2020), Justia",
+    "url": "https://law.justia.com/codes/arkansas/2020/title-16/subtitle-5/chapter-64/section-16-64-122/"
+   },
+   {
+    "title": "Ark. Code § 27-53-402, Failure to pay small damage claims (LegalFix)",
+    "url": "https://legalfix.com/statutes/state-codes/arkansas/title-27/subtitle-4/chapter-53/subchapter-4/section-27-53-402"
+   }
+  ],
+  "uncertain": "The statute texts were read on LegalFix and Justia (2020 version), not the legislature's own site. Sources disagree on whether a claim of exactly $5,000 fits in small claims ('up to $5,000' vs 'less than $5,000'). First-party: a 1977 Arkansas Supreme Court case (MFA Ins. Co. v. Citizens Nat. Bank of Hope, 545 S.W.2d 70) let a loss payee argue that repairs would not restore market value under a policy, but no general rule requiring insurers to pay diminished value was found."
+ },
+ {
+  "state": "Colorado",
+  "slug": "colorado",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Colorado courts measure damage to a vehicle as the drop in its value from just before to just after the damage, and have allowed evidence that a car lost value because it was in an accident.",
+   "cite": "Trujillo v. Wilson, 189 P.2d 147 (Colo. 1948); Larson v. Long, 219 P. 1066 (Colo. 1923)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "Policy-dependent",
+   "detail": "A Colorado appeals court held that a policy promising repair with parts 'of like kind and quality' must give the insured the means to get a vehicle similar in function and value. Many policies now exclude diminished value, so it turns on your policy wording.",
+   "cite": "Hyden v. Farmers Ins. Exch., 20 P.3d 1222 (Colo. App. 2000)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "C.R.S. § 13-80-101(1)(n)",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$7,500",
+   "court": "County Court, small claims division",
+   "cite": "Colorado Judicial Branch small claims information (2026)",
+   "src": [
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 50% bar",
+   "plain": "50% or more = nothing",
+   "cite": "C.R.S. § 13-21-111(1)",
+   "src": [
+    5
+   ]
+  },
+  "notes": [
+   {
+    "text": "The Colorado Division of Insurance says there are no Colorado insurance laws that address diminished value, so claims rely on court decisions.",
+    "src": [
+     6
+    ]
+   },
+   {
+    "text": "Colorado gives 3 years for tort claims for property damage from the use or operation of a motor vehicle, longer than the 2-year deadline for many other torts.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "The Colorado Supreme Court has said that diminution-in-value damages are measured at the time of injury, so prejudgment interest on them would run from that date.",
+    "src": [
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Diminution in Value in All 50 States, Matthiesen, Wickert & Lehrer (law firm survey)",
+    "url": "https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-OF-VALUE-IN-ALL-50-STATES-00220869x9EBBF.pdf"
+   },
+   {
+    "title": "Hyden v. Farmers Ins. Exchange (Colo. App. 2000), vLex",
+    "url": "https://case-law.vlex.com/vid/hyden-v-farmers-ins-892990267"
+   },
+   {
+    "title": "C.R.S. § 13-80-101, Colorado Public Law",
+    "url": "https://colorado.public.law/statutes/crs_13-80-101"
+   },
+   {
+    "title": "Small Claims information, Colorado Judicial Branch",
+    "url": "https://www.coloradojudicial.gov/sites/default/files/2026-10/SmallClaimsInfoFor%20Website2026.pdf"
+   },
+   {
+    "title": "C.R.S. § 13-21-111, Colorado Public Law",
+    "url": "https://colorado.public.law/statutes/crs_13-21-111"
+   },
+   {
+    "title": "Auto Insurance, Colorado Division of Insurance",
+    "url": "https://doi.colorado.gov/insurance-products/auto-insurance"
+   },
+   {
+    "title": "Goodyear Tire & Rubber Co. v. Holmes, No. 07SC263 (Colo. 2008)",
+    "url": "https://coloradojudicial.gov/sites/default/files/2024-05/07SC263.pdf"
+   }
+  ],
+  "uncertain": "Trujillo and Larson were read only as quoted in the Matthiesen, Wickert & Lehrer survey, not in the original opinions. The Hyden first-party holding was read from a vLex excerpt; whether a given policy owes diminished value depends on its wording and any exclusion."
+ },
+ {
+  "state": "Connecticut",
+  "slug": "connecticut",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "The at-fault driver is responsible for the car's lost market value, measured as its value before the accident minus its value after.",
+   "cite": "Littlejohn v. Elionsky, 130 Conn. 541, 36 A.2d 52 (1944)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "Claims under your own policy for lost value are typically not covered, and Connecticut has approved policy language that expressly excludes it.",
+   "cite": "Conn. Office of Legislative Research Report 2007-R-0011",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "Conn. Gen. Stat. § 52-584",
+   "src": [
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "Superior Court, Small Claims Session",
+   "cite": "Connecticut Judicial Branch small claims FAQ",
+   "src": [
+    3
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "Conn. Gen. Stat. § 52-572h(b)",
+   "src": [
+    4
+   ]
+  },
+  "notes": [
+   {
+    "text": "A 2007 report by the legislature's research office says a car can be repaired to good condition yet be worth much less than before, and the negligent driver is responsible for that difference, plus interest from the date of loss.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Under Littlejohn v. Elionsky (1944), repair costs are usually proper proof of the loss when repairs substantially restore the car, so evidence of a remaining value gap matters.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The 2-year clock runs from when the damage is first sustained or discovered, with an outer limit of 3 years from the act.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Insurance Claim for Car's Diminished Value, OLR Report 2007-R-0011, Connecticut General Assembly",
+    "url": "https://www.cga.ct.gov/2007/rpt/2007-R-0011.htm"
+   },
+   {
+    "title": "Conn. Gen. Stat. § 52-584, Justia",
+    "url": "https://law.justia.com/codes/connecticut/title-52/chapter-926/section-52-584"
+   },
+   {
+    "title": "Small Claims FAQ, Connecticut Judicial Branch",
+    "url": "https://jud.ct.gov/faq/smallclaims.html"
+   },
+   {
+    "title": "Conn. Gen. Stat. § 52-572h, Justia",
+    "url": "https://law.justia.com/codes/connecticut/title-52/chapter-925/section-52-572h/"
+   }
+  ],
+  "uncertain": "The OLR report is from 2007. No newer Connecticut statute or regulation on diminished value was found."
+ },
+ {
+  "state": "Delaware",
+  "slug": "delaware",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Delaware courts measure damage to a vehicle as its value just before the accident minus its value just after, which covers lost market value.",
+   "cite": "Adams v. Hazel, 102 A.2d 919 (Del. Super. Ct. 1954)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Delaware Supreme Court held that a standard 'repair or replace' policy does not cover diminished value.",
+   "cite": "O'Brien v. Progressive N. Ins. Co., 785 A.2d 281 (Del. 2001)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "10 Del. C. § 8107",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$25,000",
+   "court": "Justice of the Peace Court (civil)",
+   "cite": "Delaware JP Court jurisdiction page",
+   "src": [
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "10 Del. C. § 8132",
+   "src": [
+    3
+   ]
+  },
+  "notes": [
+   {
+    "text": "Adams v. Hazel (1954) also held that loss of use can be recovered from the at-fault driver if the use was lawful and the loss is shown with reasonable certainty.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "In Devincentis v. European Performance (Del. Super. 2012), a car owner suing a repair shop could seek the difference in the car's value before and after the harm, and the case went forward on that issue.",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "Delaware's Justice of the Peace Court hears civil claims up to $25,000, a high limit for a small-claims-style court.",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Adams v. Hazel (Del. Super. 1954), Justia",
+    "url": "https://law.justia.com/cases/delaware/superior-court/1954/102-a-2d-919-4.html"
+   },
+   {
+    "title": "O'Brien v. Progressive Northern Ins. Co. (Del. 2001), FindLaw",
+    "url": "https://caselaw.findlaw.com/court/de-supreme-court/1418089.html"
+   },
+   {
+    "title": "Delaware Code Title 10, Chapter 81, Delaware Code Online",
+    "url": "https://delcode.delaware.gov/title10/c081/index.html"
+   },
+   {
+    "title": "Justice of the Peace Court jurisdiction, Delaware Courts",
+    "url": "https://courts.delaware.gov/jpCourt/jurisdiction.aspx"
+   },
+   {
+    "title": "Devincentis v. European Performance, Inc. (Del. Super. 2012), Delaware Courts",
+    "url": "https://courts.delaware.gov/opinions/download.aspx?ID=172380"
+   }
+  ],
+  "uncertain": "No Delaware Supreme Court decision was found that squarely addresses post-repair diminished value against an at-fault driver. The 'Yes' rests on the before/after value measure in Adams v. Hazel, a trial-level decision. Devincentis applied a 3-year period because the claim sought contract-type damages; for a negligence claim for vehicle damage, 10 Del. C. § 8107 sets 2 years."
+ },
+ {
+  "state": "District of Columbia",
+  "slug": "district-of-columbia",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "D.C.'s highest court held that you can recover both the repair cost and the value the car still lost after repair, as long as the total does not exceed the car's total drop in value.",
+   "cite": "American Service Center Assocs. v. Helton, 867 A.2d 235 (D.C. 2005)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No D.C. rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "D.C. Code § 12-301(a)(3)",
+   "src": [
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "D.C. Superior Court, Small Claims Branch",
+   "cite": "D.C. Courts, Requesting $10,000 or Less",
+   "src": [
+    3
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "contributory",
+   "plain": "Any fault = nothing",
+   "cite": "Civic v. Signature Collision Ctrs., 221 A.3d 528 (D.C. 2019), cited in Asal v. Mina (D.C. 2021)",
+   "src": [
+    4
+   ]
+  },
+  "notes": [
+   {
+    "text": "Helton started in small claims court. The repair bill had already been paid, and the owner sued for the extra lost value. The Court of Appeals held that paying the repair bill did not end the claim.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "D.C. still uses contributory negligence, so any fault on your part can block recovery. A 'last clear chance' exception can sometimes apply.",
+    "src": [
+     4
+    ]
+   },
+   {
+    "text": "D.C.'s 2016 law softening contributory negligence protects pedestrians and other vulnerable road users. It does not name motor vehicle drivers as protected plaintiffs.",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "American Service Center Associates v. Helton (D.C. 2005), D.C. Courts",
+    "url": "https://dccourts.gov/sites/default/files/pdf-opinions/03CV768.PDF"
+   },
+   {
+    "title": "D.C. Code Title 12, Chapter 3, D.C. Council Code",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/titles/12/chapters/3/index.full.html"
+   },
+   {
+    "title": "Requesting $10,000 or Less, D.C. Courts",
+    "url": "https://www.dccourts.gov/node/12138"
+   },
+   {
+    "title": "Asal v. Estate of Mina (D.C. 2021), D.C. Courts",
+    "url": "https://dccourts.gov/sites/default/files/2021-03/18-CV-534%20Asal%20v.%20Estate%20of%20Mina.pdf"
+   },
+   {
+    "title": "D.C. Code § 50-2204.52, D.C. Council Code",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-2204.52"
+   }
+  ],
+  "uncertain": "The definition of 'vulnerable user' (D.C. Code § 50-2204.51) was not read. One law-firm survey lists no D.C. third-party case, but the Helton opinion itself is a tort claim against the other driver allowing post-repair diminished value."
+ },
+ {
+  "state": "Hawaii",
+  "slug": "hawaii",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Unsettled",
+   "detail": "No Hawaii appellate decision was found that directly allows or rejects post-repair diminished value against an at-fault driver. Hawaii's no-fault law does not remove tort claims for property damage.",
+   "cite": "HRS § 431:10C-306(f) (property damage tort claims preserved)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "HRS § 657-7",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "District Court, Small Claims Division",
+   "cite": "HRS § 633-27(a)(1)",
+   "src": [
+    4,
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "HRS § 663-31(a)",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Hawaii is a no-fault state for injuries, but the no-fault law says it does not abolish tort liability for property damage. Claims for car damage, including lost value, go against the at-fault driver as usual.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Hawaii gives 2 years from when the claim arises to sue for damage to property.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "The Hawaii Insurance Division's consumer FAQs reviewed do not address diminished value.",
+    "src": [
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Diminution in Value in All 50 States, Matthiesen, Wickert & Lehrer (law firm survey)",
+    "url": "https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-OF-VALUE-IN-ALL-50-STATES-00220869x9EBBF.pdf"
+   },
+   {
+    "title": "HRS § 431:10C-306, Hawaii State Legislature",
+    "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol09_Ch0431-0435H/HRS0431/HRS_0431-0010C-0306.htm"
+   },
+   {
+    "title": "HRS § 657-7, Hawaii State Legislature",
+    "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol13_Ch0601-0676/HRS0657/HRS_0657-0007.htm"
+   },
+   {
+    "title": "HRS § 633-27, Hawaii State Legislature",
+    "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol13_Ch0601-0676/HRS0633/HRS_0633-0027.htm"
+   },
+   {
+    "title": "Small Claims information, Hawaii State Judiciary",
+    "url": "https://www.courts.state.hi.us/self-help/small_claims_info"
+   },
+   {
+    "title": "HRS § 663-31, Justia",
+    "url": "https://law.justia.com/codes/hawaii/title-36/chapter-663/section-663-31/"
+   },
+   {
+    "title": "Auto Insurance FAQs, Hawaii Insurance Division",
+    "url": "https://cca.hawaii.gov/ins/files/2023/05/Auto-Insurance-FAQs.pdf"
+   }
+  ],
+  "uncertain": "No Hawaii case, statute, or Insurance Division guidance on vehicle diminished value was found; the law-firm survey also reports none. Hawaii courts may apply the general before/after value rule, but this was not confirmed from a Hawaii source."
+ },
+ {
+  "state": "Idaho",
+  "slug": "idaho",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Unsettled",
+   "detail": "Idaho courts measure car damage by the drop in value before and after the injury, which covers lost resale value, though no Idaho appellate case squarely addresses a fully repaired car.",
+   "cite": "Mitchell v. Dyer, 81 Idaho 344, 341 P.2d 891 (1959)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Idaho Department of Insurance says your own insurer does not have to pay diminished value unless your policy says otherwise.",
+   "cite": "Idaho Dept. of Insurance, Common Auto Claims Questions",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Idaho Code § 5-218",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$15,000",
+   "court": "Small claims department of the magistrate division",
+   "cite": "Idaho Code § 1-2301 (as amended 2026, ch. 196)",
+   "src": [
+    4,
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 50% bar",
+   "plain": "50% or more = nothing",
+   "cite": "Idaho Code § 6-801",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Idaho raised its small claims limit from $5,000 to $15,000 effective July 1, 2026 (Senate Bill 1330).",
+    "src": [
+     4,
+     5
+    ]
+   },
+   {
+    "text": "The Idaho Department of Insurance says it cannot decide what your car is worth; value disputes with an insurer go to the courts.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "In Mitchell v. Dyer the Idaho Supreme Court let the owner prove damage as the difference in the car's value before and after the injury, instead of itemizing each damaged part.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Mitchell v. Dyer (Idaho 1959)",
+    "url": "https://hallapproved.com/id/cases/supreme/1950/1197115"
+   },
+   {
+    "title": "Idaho Department of Insurance: Common Auto Claims Questions",
+    "url": "https://doi.idaho.gov/?p=5036"
+   },
+   {
+    "title": "Idaho Code § 5-218",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/title5/t5ch2/sect5-218/"
+   },
+   {
+    "title": "Idaho Code § 1-2301",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title1/T1CH23/SECT1-2301/"
+   },
+   {
+    "title": "Idaho Senate Bill 1330 (2026), engrossed text",
+    "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1330E1.pdf"
+   },
+   {
+    "title": "Idaho Code § 6-801",
+    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH8/SECT6-801/"
+   }
+  ],
+  "uncertain": "No Idaho appellate decision found that squarely awards post-repair diminished value; 'yes' rests on Idaho's general before-and-after value measure (Mitchell v. Dyer, where the car was not repaired). A secondary survey (mwl-law.com) reports no Idaho case allowing third-party DV. Treat as allowed in principle but untested."
+ },
+ {
+  "state": "Indiana",
+  "slug": "indiana",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Indiana's Court of Appeals held an owner can recover lost market value from the at-fault driver even when repairs fully restore the car.",
+   "cite": "Shield Global Partners-GI, LLC v. Forster (Ind. Ct. App. 2020)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Indiana Supreme Court held a standard 'repair or replace' limit in your own policy does not require the insurer to pay diminished value.",
+   "cite": "Allgood v. Meridian Security Ins. Co., 836 N.E.2d 243 (Ind. 2005)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "Ind. Code § 34-11-2-4",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "Small claims docket of circuit/superior courts; Marion County Small Claims Courts",
+   "cite": "Ind. Code § 33-34-3-2 (Marion County); Indiana Small Claims Manual (2026)",
+   "src": [
+    4,
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "Ind. Code § 34-51-2-6",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Shield v. Forster (2020) reversed a trial court that denied diminished value for a fully repaired truck, noting cars with accident histories usually sell for less.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Allgood noted that Indiana tort law's measure of damages includes diminution in value, citing Wiese-GMC v. Wells (Ind. Ct. App. 1993), even though the policy claim failed.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "The $10,000 small claims limit applies to cases filed on or after July 1, 2021, and Marion County's small claims courts use the same $10,000 cap.",
+    "src": [
+     4,
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Indiana Courts Case Clips: Shield v. Forster (2020)",
+    "url": "https://caseclips.courts.in.gov/2020/02/24/shield-v-forster/"
+   },
+   {
+    "title": "Allgood v. Meridian Security Ins. Co. (Ind. 2005)",
+    "url": "https://caselaw.findlaw.com/court/in-supreme-court/1351987.html"
+   },
+   {
+    "title": "Ind. Code § 34-11-2-4",
+    "url": "https://law.justia.com/codes/indiana/title-34/article-11/chapter-2/section-34-11-2-4"
+   },
+   {
+    "title": "Indiana Small Claims Manual (updated 12/23/2025)",
+    "url": "https://secure.in.gov/judiciary/files/small-claims-manual.pdf"
+   },
+   {
+    "title": "Ind. Code § 33-34-3-2",
+    "url": "https://law.justia.com/codes/indiana/title-33/article-34/chapter-3/section-33-34-3-2/"
+   },
+   {
+    "title": "Ind. Code § 34-51-2-6",
+    "url": "https://law.justia.com/codes/indiana/title-34/article-51/chapter-2/section-34-51-2-6/"
+   }
+  ],
+  "uncertain": "Shield v. Forster reporter citation not confirmed (appeal No. 19A-CC-1100, decided Feb. 19, 2020)."
+ },
+ {
+  "state": "Iowa",
+  "slug": "iowa",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Iowa lets the owner recover the drop in market value when repairs cannot put the car back in as good condition as before.",
+   "cite": "Papenheim v. Lovell, 530 N.W.2d 668 (Iowa 1995); Long v. McAllister, 319 N.W.2d 256 (Iowa 1982)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 5,
+   "cite": "Iowa Code § 614.1(4)",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$6,500",
+   "court": "Small claims, Iowa District Court",
+   "cite": "Iowa Code § 631.1(1)",
+   "src": [
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "Iowa Code § 668.3(1)(a)",
+   "src": [
+    5
+   ]
+  },
+  "notes": [
+   {
+    "text": "Iowa sets three damage rules: repair cost plus loss of use if repair restores the car; before-and-after market value plus loss of use if it cannot; and pre-accident value if it is totaled or repair costs more than the value lost.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Iowa allows the reasonable value of losing use of the car while it is repaired, on top of the property damage.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Iowa's five-year deadline for property damage is longer than most states.",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Papenheim v. Lovell (Iowa 1995)",
+    "url": "https://case-law.vlex.com/vid/papenheim-v-lovell-no-889519347"
+   },
+   {
+    "title": "Long v. McAllister (Iowa 1982)",
+    "url": "https://case-law.vlex.com/vid/long-v-mcallister-no-886994085"
+   },
+   {
+    "title": "Iowa Code ch. 614 (2026)",
+    "url": "https://www.legis.iowa.gov/docs/code/2026/614.html"
+   },
+   {
+    "title": "Iowa Code ch. 631",
+    "url": "https://www.legis.iowa.gov/docs/code//631.pdf"
+   },
+   {
+    "title": "Iowa Code ch. 668",
+    "url": "https://www.legis.iowa.gov/docs/code//668.pdf"
+   }
+  ],
+  "uncertain": "The case text read was an excerpt; Iowa's rule frames DV as the before/after market value measure when repair does not fully restore the car, rather than repair cost plus DV."
+ },
+ {
+  "state": "Kansas",
+  "slug": "kansas",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "The Kansas Supreme Court upheld an award for the drop in value after repairs, plus reasonable repair costs.",
+   "cite": "Venable v. Import Volkswagen, Inc., 214 Kan. 43, 519 P.2d 667 (1974)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found for personal auto policies.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "K.S.A. 60-513(a)(2)",
+   "src": [
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "District court, small claims procedure",
+   "cite": "K.S.A. 61-2703(a) (L. 2024, ch. 22)",
+   "src": [
+    3
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 50% bar",
+   "plain": "50% or more = nothing",
+   "cite": "K.S.A. 60-258a(a)",
+   "src": [
+    4
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Venable the court affirmed $820 for the difference between the vehicle's value just before the collision and just after repairs were finished.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Venable also reversed a $6,000 loss-of-use award for lack of evidence, so loss-of-use claims need proof.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Kansas raised its small claims limit to $10,000 in 2024.",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Venable v. Import Volkswagen, Inc. (Kan. 1974)",
+    "url": "https://case-law.vlex.com/vid/venable-v-import-volkswagen-895629541"
+   },
+   {
+    "title": "K.S.A. 60-513",
+    "url": "https://ksrevisor.gov/statutes/chapters/ch60/060_005_0013.html"
+   },
+   {
+    "title": "K.S.A. 61-2703",
+    "url": "https://www.ksrevisor.gov/statutes/chapters/ch61/061_027_0003.html"
+   },
+   {
+    "title": "K.S.A. 60-258a",
+    "url": "https://law.justia.com/codes/kansas/chapter-60/article-2/section-60-258a/"
+   }
+  ],
+  "uncertain": ""
+ },
+ {
+  "state": "Kentucky",
+  "slug": "kentucky",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Kentucky measures car damage by the drop in market value, and an appeals court allowed lost value on a repaired car, capped at the total before-and-after value drop.",
+   "cite": "Howard v. Adams, 246 S.W.2d 1002 (Ky. 1952); Conrad v. Shrout (Ky. App. 2018, unpublished)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "Kentucky cases hold your own insurer must restore the car's physical condition, not its value.",
+   "cite": "Tomes v. Nationwide Ins. Co., 825 S.W.2d 284 (Ky. App. 1991) (as reported)",
+   "src": [
+    3
+   ]
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "KRS 413.125",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$2,500",
+   "court": "District Court small claims division",
+   "cite": "KRS 24A.230",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "pure comparative",
+   "plain": "Reduced by your share",
+   "cite": "Hilen v. Hays, 673 S.W.2d 713 (Ky. 1984); KRS 411.182",
+   "src": [
+    6,
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Conrad v. Shrout the court held repair costs plus leftover lost value cannot exceed the car's total drop in value from before to just after the crash.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Conrad also held KRS 186A.530's 75% threshold did not cap lost-value damages, because lost value is not physical damage.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Kentucky's $2,500 small claims limit is among the lowest; a 2024 bill to raise it to $5,000 (HB 353) did not pass.",
+    "src": [
+     5,
+     8
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Howard v. Adams (Ky. 1952)",
+    "url": "https://law.justia.com/cases/kentucky/court-of-appeals/1952/246-s-w-2d-1002-1.html"
+   },
+   {
+    "title": "Conrad v. Shrout (Ky. App. 2018)",
+    "url": "https://law.justia.com/cases/kentucky/court-of-appeals/2018/2017-ca-000862-mr.html"
+   },
+   {
+    "title": "MWL: Kentucky law summary (diminution of value)",
+    "url": "https://www.mwl-law.com/state/kentucky"
+   },
+   {
+    "title": "KRS 413.125",
+    "url": "https://law.justia.com/codes/kentucky/chapter-413/section-413-125/"
+   },
+   {
+    "title": "KRS 24A.230",
+    "url": "https://codes.findlaw.com/ky/title-iv-judicial-branch/ky-rev-st-sect-24a-230/"
+   },
+   {
+    "title": "Commentary on Hilen v. Hays (Ky. 1984)",
+    "url": "https://www.casemine.com/commentary/us/kentucky-supreme-court-adopts-comparative-negligence-in-hilen-v.-hays/view"
+   },
+   {
+    "title": "KRS 411.182",
+    "url": "https://law.justia.com/codes/kentucky/chapter-411/section-411-182/"
+   },
+   {
+    "title": "Kentucky HB 353 (2024)",
+    "url": "https://apps.legislature.ky.gov/record/24RS/hb353.html"
+   }
+  ],
+  "uncertain": "Conrad v. Shrout is unpublished (not binding precedent). First-party cases (Tomes; GAFLAC v. Judd) were seen only in a law-firm survey, not read directly. Did not check whether the MVRA's limitation rule (KRS 304.39-230) changes the 2-year property deadline in any case."
+ },
+ {
+  "state": "Louisiana",
+  "slug": "louisiana",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "A Louisiana statute lets the owner recover a repaired car's lost value from a negligent third party, capped at the car's pre-damage value.",
+   "cite": "La. R.S. 9:2800.17 (Acts 2010, No. 725)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "Louisiana appeals courts have held a 'repair or replace' collision policy does not cover diminished value.",
+   "cite": "Townsend v. State Farm, 793 So.2d 473 (La. App. 2001); Campbell v. Markel American, 822 So.2d 617 (La. App. 2001) (as reported)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "La. Civ. Code art. 3493.1 (Acts 2024, No. 423)",
+   "src": [
+    3,
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "City court small claims division",
+   "cite": "La. R.S. 13:5202",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "51% or more = nothing",
+   "cite": "La. Civ. Code art. 2323 (Acts 2025, No. 15, eff. Jan. 1, 2026)",
+   "src": [
+    6,
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "Under R.S. 9:2800.17 the owner must prove, by the greater weight of the evidence, that the repaired car is worth less than before, and the lost-value payment counts toward deciding whether the car is a total loss.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The two-year deadline applies to accidents on or after July 1, 2024; older claims fell under the former one-year period.",
+    "src": [
+     3,
+     4
+    ]
+   },
+   {
+    "text": "Since Aug. 1, 2025, an uninsured owner or driver cannot recover the first $100,000 of property damage ('no pay, no play').",
+    "src": [
+     7,
+     8
+    ]
+   },
+   {
+    "text": "Louisiana switched from pure comparative fault to a 51% bar on Jan. 1, 2026.",
+    "src": [
+     6,
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "La. R.S. 9:2800.17",
+    "url": "https://legis.la.gov/legis/Law.aspx?d=408380"
+   },
+   {
+    "title": "MWL: Louisiana law summary (diminution of value)",
+    "url": "https://www.mwl-law.com/state/louisiana"
+   },
+   {
+    "title": "La. Civ. Code art. 3493.1",
+    "url": "https://www.legis.la.gov/Legis/Law.aspx?d=1386443"
+   },
+   {
+    "title": "Act 423 (HB 315) of 2024, digest",
+    "url": "https://legis.la.gov/Legis/ViewDocument.aspx?d=1385674"
+   },
+   {
+    "title": "La. R.S. 13:5202",
+    "url": "https://www.legis.la.gov/Legis/LawPrint.aspx?d=77961"
+   },
+   {
+    "title": "La. Civ. Code art. 2323",
+    "url": "https://legis.la.gov/legis/law.aspx?d=109387"
+   },
+   {
+    "title": "Mondaq: Louisiana enacts important tort reform legislation",
+    "url": "https://www.mondaq.com/unitedstates/personal-injury/1775574/louisiana-enacts-important-tort-reform-legislation"
+   },
+   {
+    "title": "La. R.S. 32:866",
+    "url": "https://www.legis.la.gov/Legis/law.aspx?d=88612"
+   }
+  ],
+  "uncertain": "Not confirmed whether the 2026 fault change applies only to accidents after Jan. 1, 2026. Justice of the peace court limits not checked (only city court small claims confirmed). First-party cases seen via a law-firm survey, not read directly."
+ },
+ {
+  "state": "Maine",
+  "slug": "maine",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Maine measures car damage as the drop in value before and after the accident, and the Bureau of Insurance says lost value may be part of a claim against the other driver's insurer.",
+   "cite": "Collins v. Kelley, 133 Me. 410 (1935); Maine Bureau of Insurance Auto Claims FAQ",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "Maine's high court held a policy that pays to 'repair or replace' does not cover diminished value.",
+   "cite": "Hall v. Acadia Ins. Co., 801 A.2d 993 (Me. 2002)",
+   "src": [
+    3
+   ]
+  },
+  "deadline": {
+   "years": 6,
+   "cite": "14 M.R.S. § 752",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "District Court small claims",
+   "cite": "14 M.R.S. § 7482 (PL 2025, c. 261)",
+   "src": [
+    5,
+    6
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 50% bar",
+   "plain": "50% or more = nothing",
+   "cite": "14 M.R.S. § 156",
+   "src": [
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "The Bureau of Insurance says Maine has no specific law on diminished value payments.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "In Collins v. Kelley the court said repair cost helps show the value drop but is not conclusive.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Maine raised its small claims limit to $10,000 in 2025 (LD 654, PL 2025 c. 261).",
+    "src": [
+     5,
+     6
+    ]
+   },
+   {
+    "text": "Maine juries reduce damages for your fault by a dollar amount they find fair, not by a strict percentage.",
+    "src": [
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Collins v. Kelley (Me. 1935)",
+    "url": "https://hallapproved.com/me/cases/supreme/1935/5121979/"
+   },
+   {
+    "title": "Maine Bureau of Insurance: Auto Claims FAQs",
+    "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/auto-claims"
+   },
+   {
+    "title": "Hall v. Acadia Ins. Co. (Me. 2002)",
+    "url": "https://caselaw.findlaw.com/court/me-supreme-judicial-court/1326573.html"
+   },
+   {
+    "title": "14 M.R.S. § 752",
+    "url": "https://www.legislature.maine.gov/statutes/14/title14sec752.html"
+   },
+   {
+    "title": "14 M.R.S. § 7482",
+    "url": "https://legislature.maine.gov/statutes/14/title14sec7482.html"
+   },
+   {
+    "title": "LD 654 (132nd Legislature) status",
+    "url": "https://legislature.maine.gov/legis/bills/display_ps.asp?ld=654&snum=132"
+   },
+   {
+    "title": "14 M.R.S. § 156",
+    "url": "https://legislature.maine.gov/statutes/14/title14sec156.html"
+   }
+  ],
+  "uncertain": "No Maine appellate case found that awards post-repair DV against an at-fault driver; 'yes' rests on Maine's before/after value measure and the Bureau of Insurance FAQ. 14 M.R.S. § 156 expressly bars a claimant found 'equally at fault'; the bar at greater fault is the standard reading, not quoted verbatim."
+ },
+ {
+  "state": "Maryland",
+  "slug": "maryland",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Maryland lets the owner recover lost market value on top of repair costs, as long as the two together do not exceed the value drop before repairs.",
+   "cite": "Fred Frederick Motors, Inc. v. Krause, 12 Md. App. 62, 277 A.2d 464 (1971)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No rule found requiring collision coverage to pay DV, but uninsured motorist property damage coverage must pay proven DV within your limits.",
+   "cite": "Md. Ins. Admin. Bulletin 24-8 (2024) (UM coverage only)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Md. Code, Cts. & Jud. Proc. § 5-101",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "District Court of Maryland, small claims",
+   "cite": "Md. Code, Cts. & Jud. Proc. § 4-405",
+   "src": [
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "contributory negligence",
+   "plain": "Any fault = nothing",
+   "cite": "Coleman v. Soccer Ass'n of Columbia (Md. 2013)",
+   "src": [
+    5,
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Maryland Insurance Administration Bulletin 24-8 (April 12, 2024) says insurers cannot exclude DV from uninsured motorist property damage coverage, which helps in hit-and-run or uninsured-driver crashes.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Under Fred Frederick Motors, repair costs plus lost value are capped at the car's value drop before repairs.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Maryland still uses contributory negligence: a 2026 bill to switch to comparative fault failed, and the legislature is studying the issue.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Fred Frederick Motors, Inc. v. Krause (Md. Ct. Spec. App. 1971)",
+    "url": "https://hallapproved.com/md/cases/appeals/1971/2289754"
+   },
+   {
+    "title": "Maryland Insurance Administration Bulletin 24-8",
+    "url": "https://insurance.maryland.gov/Insurer/Documents/bulletins/24-8-Statutorily-Required-Uninsured-Underinsured-Coverage-for-Value-Damages.pdf"
+   },
+   {
+    "title": "Md. Code, Cts. & Jud. Proc. § 5-101",
+    "url": "https://mgaleg.maryland.gov/2025RS/Statute_Web/gcj/5-101.pdf"
+   },
+   {
+    "title": "Md. Code, Cts. & Jud. Proc. § 4-405",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gcj/4-405.pdf"
+   },
+   {
+    "title": "Coleman v. Soccer Ass'n of Columbia (Md. 2013)",
+    "url": "https://www.mdcourts.gov/opinions/coa/2013/9a12.pdf"
+   },
+   {
+    "title": "The Daily Record: MD studies possible negligence standard change (Oct. 2026)",
+    "url": "https://thedailyrecord.com/2026/10/23/negligence-contributory-comparitive-maryland/"
+   }
+  ],
+  "uncertain": "The Maryland Insurance Administration's consumer DV guide could not be fetched."
+ },
+ {
+  "state": "Massachusetts",
+  "slug": "massachusetts",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Yes, but hard",
+   "detail": "Massachusetts tort law does not bar recovering lost value from the at-fault driver, but the standard auto policy used since 2016 excludes it, so the at-fault driver's insurer usually will not pay and the claim may have to be pursued against the driver personally.",
+   "cite": "McGilloway v. Safety Ins. Co., SJC-13053 (Mass. 2021); Cubberley v. Commerce Ins. Co., SJC-13563 (Mass. 2025)",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The SJC held that collision coverage (Part 7) of the standard policy does not pay inherent diminished value once repairs are paid.",
+   "cite": "Given v. Commerce Ins. Co., 440 Mass. 207 (2003)",
+   "src": [
+    4
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Mass. Gen. Laws c. 260, § 2A",
+   "src": [
+    5
+   ]
+  },
+  "small_claims": {
+   "limit": "$7,000 (no limit for property damage caused by a motor vehicle)",
+   "court": "Small claims session of the District Court, Boston Municipal Court or Housing Court",
+   "cite": "Mass. Gen. Laws c. 218, § 21",
+   "src": [
+    6
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "Mass. Gen. Laws c. 231, § 85",
+   "src": [
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "McGilloway (2021) held that inherent diminished value is recoverable from the at-fault driver's insurer under Part 4 of the 2008 standard policy, and said Massachusetts case law does not stop third-party claimants from recovering it. The general measure of property damage is loss in market value, not just repair cost.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Cubberley (2025) held that Part 4 of the 2016 standard policy excludes 'decreased value,' so it does not cover diminished value. The court noted the exclusion may leave at-fault drivers personally liable, but said liability is not automatic and needs individualized proof of the loss and its amount.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "text": "Cubberley also held that a third-party claimant cannot sue the at-fault driver's insurer for breach of contract without first getting a final judgment against the insured driver.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "The usual $7,000 small claims cap does not apply to claims for property damage caused by a motor vehicle, so a diminished value claim against a driver can be filed in small claims whatever the amount.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "McGilloway v. Safety Insurance Co., SJC-13053 (Mass. Oct. 19, 2021), slip opinion (Justia)",
+    "url": "https://cases.justia.com/massachusetts/supreme-court/2021-sjc-13053.pdf"
+   },
+   {
+    "title": "Cubberley v. Commerce Insurance Co., SJC-13563 (Mass. Jan. 30, 2025), slip opinion",
+    "url": "https://www.repairerdrivennews.com/wp-content/uploads/2025/02/IDV_Mass.pdf"
+   },
+   {
+    "title": "Insurance Journal: Diminished Value Not Covered by Standard Auto Policy, Massachusetts High Court Says (Jan. 31, 2025)",
+    "url": "https://www.insurancejournal.com/news/east/2025/01/31/810232.htm"
+   },
+   {
+    "title": "Given v. Commerce Insurance Co. (Mass. 2003) (FindLaw)",
+    "url": "https://caselaw.findlaw.com/ma-supreme-judicial-court/1491593.html"
+   },
+   {
+    "title": "Mass. Gen. Laws c. 260, § 2A",
+    "url": "https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleV/Chapter260/Section2A"
+   },
+   {
+    "title": "Mass. Gen. Laws c. 218, § 21 (mass.gov)",
+    "url": "https://www.mass.gov/info-details/mass-general-laws-c218-ss-21"
+   },
+   {
+    "title": "Mass. Gen. Laws c. 231, § 85",
+    "url": "https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleII/Chapter231/Section85"
+   }
+  ],
+  "uncertain": "No Massachusetts appellate decision since Cubberley was found that actually awards diminished value against an at-fault driver personally. Cubberley only noted that personal liability is possible. Policies written on forms other than the 2016 standard form were not checked. The official Mass. Reports citations for McGilloway and Cubberley were not confirmed, so SJC docket numbers are used."
+ },
+ {
+  "state": "Michigan",
+  "slug": "michigan",
+  "verdict": "capped",
+  "third_party": {
+   "answer": "Capped at $3,000",
+   "detail": "No-fault law abolishes most tort claims for vehicle damage. The exception is the 'mini-tort' claim against the at-fault driver for vehicle damage not covered by insurance, capped at $3,000 for accidents after July 1, 2020.",
+   "cite": "MCL 500.3135(3)(e)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "MCL 600.5805(2)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$7,000",
+   "court": "Small claims division of the district court",
+   "cite": "MCL 600.8401",
+   "src": [
+    3
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "MCL 500.3135(4)(a) (mini-tort claims)",
+   "src": [
+    1
+   ]
+  },
+  "notes": [
+   {
+    "text": "The mini-tort statute covers 'damages to a motor vehicle' up to $3,000, only to the extent they are not covered by insurance. It does not mention diminished value by name, and no Michigan appellate ruling on diminished value under the mini-tort was found.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "By statute, a mini-tort case is filed in the small claims division of the district court or in municipal court whenever legally possible. A party who moves the case to a higher court and loses may be charged costs.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "No mini-tort damages are allowed if your own vehicle was being driven without the required no-fault insurance when it was damaged.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Mini-tort liability is not part of the required residual liability insurance, so the claim is against the at-fault driver. Michigan's insurance department describes it as a limited case where a driver can be personally sued.",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "MCL 500.3135 (Michigan Legislature)",
+    "url": "https://zeus-milenia.legislature.mi.gov/documents/mcl/pdf/MCL-500-3135.pdf"
+   },
+   {
+    "title": "Michigan DIFS: Mini-tort / limited property damage liability consumer page",
+    "url": "https://www.michigan.gov/documents/autoinsurance/ip206a_679993_7.pdf"
+   },
+   {
+    "title": "MCL 600.8401 (Michigan Legislature)",
+    "url": "https://capitol.legislature.mi.gov/documents/mcl/pdf/MCL-600-8401.pdf"
+   },
+   {
+    "title": "MCL 600.5805 (Michigan Legislature)",
+    "url": "https://capitol.legislature.mi.gov/documents/mcl/pdf/MCL-600-5805.pdf"
+   }
+  ],
+  "uncertain": "It is not settled whether diminished value counts as recoverable 'damages to a motor vehicle' under the mini-tort; no court ruling was found either way. DIFS consumer material frames the mini-tort as recovering your deductible and says a driver 'less than 50%' at fault can sue, but the statute bars only a party 'more than 50% at fault.' The statute is used here. The fault rule shown is the mini-tort rule, not Michigan's general tort rule (MCL 600.2959), which was not checked."
+ },
+ {
+  "state": "Minnesota",
+  "slug": "minnesota",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Under Minnesota's general damages rule, if repairs do not fully restore property you can also recover the value it still lost. Total damages are capped at the lesser of the before-and-after value drop or the cost of restoring it.",
+   "cite": "Rinkel v. Lee's Plumbing & Heating Co., 257 Minn. 14 (1959); applied to a car in Tekse v. Mitchell, No. A03-144 (Minn. Ct. App. 2003) (unpublished)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No current state rule requiring it was found. A 1932 Minnesota Supreme Court case read an older policy to cover leftover depreciation, but modern policy wording differs.",
+   "cite": null,
+   "src": [
+    3
+   ]
+  },
+  "deadline": {
+   "years": 6,
+   "cite": "Minn. Stat. § 541.05, subd. 1(4)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$20,000",
+   "court": "Conciliation court (district court)",
+   "cite": "Minn. Stat. § 491A.01, subd. 3a",
+   "src": [
+    5,
+    6
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "Minn. Stat. § 604.01, subd. 1",
+   "src": [
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "Minnesota uses a 'lesser of' cap. Repair cost plus remaining lost value cannot exceed the lower of the before-and-after value difference or the cost of restoring the property to substantially its former value.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "In Tekse (2003), the Court of Appeals cut an award down to the repair bill because the owner offered no evidence of diminished value. It also held that 'intangible' losses, such as worry about hidden damage, are not recoverable. Proof of the market value loss matters.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The Tekse opinion says that when a plaintiff offers evidence of both measures without choosing one, the plaintiff is treated as choosing the measure that gives the lower recovery.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Minnesota's conciliation court hears claims up to $20,000, which is high enough for most diminished value claims.",
+    "src": [
+     5,
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Tekse v. Mitchell, No. A03-144 (Minn. Ct. App. Aug. 26, 2003) (unpublished)",
+    "url": "https://www.mn.gov/web/prod/static/lawlib/live/archive/ctapun/0308/op030144-0826.htm"
+   },
+   {
+    "title": "Rinkel v. Lee's Plumbing & Heating Co., 257 Minn. 14 (1959)",
+    "url": "https://hallapproved.com/mn/cases/supreme/1959/2156007"
+   },
+   {
+    "title": "Ciresi v. Globe & Rutgers Fire Insurance Co. (Minn. 1932)",
+    "url": "https://hallapproved.com/mn/cases/supreme/1932/3540058"
+   },
+   {
+    "title": "Minn. Stat. § 541.05",
+    "url": "https://www.revisor.mn.gov/statutes/?id=541.05"
+   },
+   {
+    "title": "Minn. Stat. ch. 491A (conciliation court)",
+    "url": "https://www.revisor.mn.gov/statutes/cite/491A/full"
+   },
+   {
+    "title": "Minnesota Judicial Branch: Conciliation Court",
+    "url": "https://mncourts.gov/help-topics/conciliation-court"
+   },
+   {
+    "title": "Minn. Stat. § 604.01",
+    "url": "https://www.revisor.mn.gov/statutes/cite/604.01/version/2023-11-11%2012:03:44+00:00"
+   }
+  ],
+  "uncertain": "Rinkel involved water damage to a house, not a car. The only appellate decision found applying it to a vehicle (Tekse) is unpublished and non-precedential. No published Minnesota appellate case awarding post-repair diminished value on a car was found. No Minnesota Commerce Department guidance on diminished value was found."
+ },
+ {
+  "state": "Mississippi",
+  "slug": "mississippi",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "The Mississippi Supreme Court allows recovery of repair costs plus any value the vehicle still lost after repairs.",
+   "cite": "Ishee v. Dukes Ford Co., 380 So. 2d 760 (Miss. 1980)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No law requires insurers to pay diminished value, and policy exclusions of it have been upheld under Mississippi law.",
+   "cite": "Watkins v. Allstate Prop. & Cas. Ins. Co., No. 23-60141 (5th Cir. 2024)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Miss. Code Ann. § 15-1-49(1)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$3,500",
+   "court": "Justice court",
+   "cite": "Miss. Code Ann. § 9-11-9",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "pure comparative",
+   "plain": "Reduced by your share",
+   "cite": "Miss. Code Ann. § 11-7-15",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Ishee (1980), a car dealer whose new car was damaged by a negligent driver could recover repair costs 'as well as the remaining diminution in pre-tort value' after repairs. Repair costs cannot exceed the total loss in pre-accident value.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "In Watkins (2024), the federal Fifth Circuit upheld an Allstate policy exclusion of diminished value under uninsured motorist property damage coverage. It found no Mississippi law requiring insurers to pay diminished value. This means a claim against your own policy is unlikely to succeed if the policy excludes it.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Mississippi's Insurance Department says an insurer may not require you to use a particular repair shop or make payment depend on using one.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "The justice court small claims limit is only $3,500, low compared with most states, so many diminished value claims will exceed it.",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ishee v. Dukes Ford Co., 380 So. 2d 760 (Miss. 1980) (Justia)",
+    "url": "https://law.justia.com/cases/mississippi/supreme-court/1980/51693-0.html"
+   },
+   {
+    "title": "Watkins v. Allstate Property & Casualty Insurance Co., No. 23-60141 (5th Cir. 2024) (Justia)",
+    "url": "https://law.justia.com/cases/federal/appellate-courts/ca5/23-60141/23-60141-2024-01-12.html"
+   },
+   {
+    "title": "Mississippi Insurance Department: Automobile Physical Damage Claims",
+    "url": "https://www.mid.ms.gov/mississippi-insurance-department/consumers/consumer-resources/automobile-physical-damage-claims/"
+   },
+   {
+    "title": "Miss. Code Ann. § 15-1-49 (Justia, 2020)",
+    "url": "https://law.justia.com/codes/mississippi/2020/title-15/chapter-1/section-15-1-49"
+   },
+   {
+    "title": "Mississippi Administrative Office of Courts: Justice Court",
+    "url": "https://courts.ms.gov/trialcourts/justicecourt/justicecourt.php"
+   },
+   {
+    "title": "Miss. Code Ann. § 11-7-15 (Justia, 2019)",
+    "url": "https://law.justia.com/codes/mississippi/2019/title-11/chapter-7/in-general/section-11-7-15"
+   }
+  ],
+  "uncertain": "Ishee involved a dealer's new car held for retail sale, and its wording is framed around retail market value. Its application to an ordinary owner's car is the general reading but was not confirmed by a later case I read. The statute pages were read on Justia (2019 and 2020 versions), not the legislature's site. The 3-year period is Mississippi's general catch-all, and no more specific period for property damage was found."
+ },
+ {
+  "state": "Missouri",
+  "slug": "missouri",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Missouri courts allow repair costs plus the drop between pre-accident value and value after repairs, and the state insurance department says so in its consumer guide.",
+   "cite": "Rook v. John F. Oliver Trucking Co., 556 S.W.2d 200 (Mo. Ct. App. 1977)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Missouri Department of Insurance says Missouri law does not require insurers to pay diminished value on your own policy, though some policies may offer it.",
+   "cite": "Missouri Department of Insurance auto claims guide",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "years": 5,
+   "cite": "Mo. Rev. Stat. § 516.120(4)",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "Small claims court (associate circuit judge)",
+   "cite": "Mo. Rev. Stat. § 482.305",
+   "src": [
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "pure comparative",
+   "plain": "Reduced by your share",
+   "cite": "Gustafson v. Benda, 661 S.W.2d 11 (Mo. 1983)",
+   "src": [
+    5,
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Rook (1977), a runaway truck hit a parked car. The court held that recovering repair cost plus the difference between pre-accident value and post-repair value is not a double recovery, so the repair payment could not be deducted from the diminished value award.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "The Missouri Department of Insurance says that when a car has been repaired, the loss on a claim against someone else's policy is measured from pre-accident value to post-repair value.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The same guide says liability insurers will pay reasonable rental or transportation costs to third-party claimants, and usually stop once a reasonable settlement offer is made.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Missouri gives 5 years to sue for damage to property, longer than most states.",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Missouri Department of Insurance: Auto Insurance Claims guide",
+    "url": "https://insurance.mo.gov/Contribute%20Documents/20051autoclaimweb.pdf"
+   },
+   {
+    "title": "Rook v. John F. Oliver Trucking Co., 556 S.W.2d 200 (Mo. Ct. App. 1977)",
+    "url": "https://hallapproved.com/mo/cases/appeals/1977/5223610"
+   },
+   {
+    "title": "Mo. Rev. Stat. § 516.120",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=516.120"
+   },
+   {
+    "title": "Mo. Rev. Stat. § 482.305",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=482.305"
+   },
+   {
+    "title": "Gustafson v. Benda, 661 S.W.2d 11 (Mo. 1983) (vLex)",
+    "url": "https://case-law.vlex.com/vid/gustafson-v-benda-no-899859787"
+   },
+   {
+    "title": "Lippard v. Houdaille Industries, 715 S.W.2d 491 (Mo. 1986) (Justia)",
+    "url": "https://law.justia.com/cases/missouri/supreme-court/1986/67802-0.html"
+   }
+  ],
+  "uncertain": "The vLex excerpt of Gustafson did not show the exact sentence adopting 'pure' comparative fault. 'Pure' is supported by Lippard (Mo. 1986), which says the Uniform Comparative Fault Act adopted in Gustafson 'commits us to \"pure\" comparative fault in negligence cases.' The publication date of the DOI guide was not shown."
+ },
+ {
+  "state": "Montana",
+  "slug": "montana",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Unsettled",
+   "detail": "Montana's Supreme Court said in 2011 it had not yet decided whether insurers must pay third-party claimants for diminished value after repair, and called such damages 'wholly subjective.' General tort law measures car damage by the drop in market value.",
+   "cite": "Hop v. Safeco Ins. Co. of Illinois, 2011 MT 215",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "Mont. Code Ann. § 27-2-207",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$7,000",
+   "court": "Small claims court (justice court)",
+   "cite": "Mont. Code Ann. § 25-35-502",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "Mont. Code Ann. § 27-1-702",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Hop (2011), the court held that residual diminished value is not an undisputed item an insurer must pay in advance under Montana's bad-faith rules, because it is 'not an indisputable out-of-pocket item.' It left open whether the claim is recoverable at all.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "In Hoenstine v. Rose (1957), a car-crash case, the Montana Supreme Court described the basic measure as the difference in market value just before and after the injury, plus loss of use during repair. An owner does not have to repair the car to recover.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "In Eby v. Foremost (1962), a hail claim, the court quoted an Oregon case saying restoration is not complete unless there is no loss of value after repair. It did not squarely decide that point.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "Montana's deadline to sue for property damage is only 2 years.",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hop v. Safeco Insurance Co. of Illinois, 2011 MT 215 (Justia)",
+    "url": "https://cases.justia.com/montana/supreme-court/2011-08-30-85A2C5E7-E080-4FD1-8427-FB9DA41422FB.pdf"
+   },
+   {
+    "title": "Hoenstine v. Rose (Mont. 1957) (Justia)",
+    "url": "https://law.justia.com/cases/montana/supreme-court/1957/312-p-2d-514.html"
+   },
+   {
+    "title": "Eby v. Foremost Insurance Co., 374 P.2d 857 (Mont. 1962) (Justia)",
+    "url": "https://law.justia.com/cases/montana/supreme-court/1962/10312-0.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 27-2-207",
+    "url": "https://mca.legmt.gov/bills/mca/title_0270/chapter_0020/part_0020/section_0070/0270-0020-0020-0070.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 25-35-502",
+    "url": "https://mca.legmt.gov/bills/mca/title_0250/chapter_0350/part_0050/section_0020/0250-0350-0050-0020.html"
+   },
+   {
+    "title": "Mont. Code Ann. § 27-1-702",
+    "url": "https://mca.legmt.gov/bills/mca/title_0270/chapter_0010/part_0070/section_0020/0270-0010-0070-0020.html"
+   }
+  ],
+  "uncertain": "No Montana Supreme Court decision after Hop (2011) resolving third-party diminished value was found. The search was not exhaustive. Section 27-1-702 has a temporary version and a version that takes effect on a contingency. Both use a 'not greater than' standard, but the newer version compares fault to defendants and nonparties combined."
+ },
+ {
+  "state": "Nebraska",
+  "slug": "nebraska",
+  "verdict": "no",
+  "third_party": {
+   "answer": "Generally no",
+   "detail": "No statute bars it. The Nebraska Supreme Court's rule for a car that can be repaired at reasonable cost is repair cost plus loss of use, with lost market value reserved for property that cannot be repaired, so diminished value on top of repairs is generally not recognized.",
+   "cite": "Chlopek v. Schmall, 224 Neb. 78, 396 N.W.2d 103 (1986)",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 4,
+   "cite": "Neb. Rev. Stat. § 25-207(2)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$7,500",
+   "court": "Small claims court (county court)",
+   "cite": "Neb. Rev. Stat. § 25-2802(4)",
+   "src": [
+    5,
+    6
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 50% bar",
+   "plain": "50% or more = nothing; otherwise reduced by your share",
+   "cite": "Neb. Rev. Stat. § 25-21,185.09",
+   "src": [
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "Chlopek (1986) is the basis for the 'Nebraska does not allow it' view. It says damage to personal property that can be repaired at reasonable cost is measured by repair cost plus loss of use, and property that cannot be repaired by lost market value plus loss of use. The case itself involved a truck that was totally destroyed, not a repaired car.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Older Nebraska Supreme Court cases say the before-and-after market value measure and the repair cost measure are not exclusive, and the court applies whichever the evidence supports. Repair cost is the measure when the car can be restored to substantially its original condition.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "text": "Chlopek overruled earlier cases that capped total recovery for damaged personal property at its pre-accident value, so loss-of-use damages can be added even if the total goes above that value.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Nebraska courts measure loss of use by fair rental value of a similar vehicle or the rent actually paid, whichever is less (citing Chlopek).",
+    "src": [
+     8
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Chlopek v. Schmall, 224 Neb. 78, 396 N.W.2d 103 (1986) (Justia)",
+    "url": "https://law.justia.com/cases/nebraska/supreme-court/1986/093-11.html"
+   },
+   {
+    "title": "Wylie v. Czapla (Neb. 1959) (Justia)",
+    "url": "https://law.justia.com/cases/nebraska/supreme-court/1959/34574-0.html"
+   },
+   {
+    "title": "Hatch v. Heim (Neb. 1978) (Justia)",
+    "url": "https://law.justia.com/cases/nebraska/supreme-court/1978/41410-1.html"
+   },
+   {
+    "title": "Neb. Rev. Stat. § 25-207",
+    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=25-207"
+   },
+   {
+    "title": "Nebraska Judicial Branch: Nebraska Increases Jurisdictional Limits for Small Claims and County Courts",
+    "url": "https://nebraskajudicial.gov/administration/news/nebraska-increases-jurisdictional-limits-small-claims-and-county-courts"
+   },
+   {
+    "title": "Neb. Rev. Stat. § 25-2802",
+    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=25-2802"
+   },
+   {
+    "title": "Neb. Rev. Stat. § 25-21,185.09",
+    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=25-21,185.09"
+   },
+   {
+    "title": "Hensley v. Peterson, No. A-24-089 (Neb. Ct. App. Dec. 10, 2024) (memorandum opinion, not for permanent publication)",
+    "url": "https://nebraskajudicial.gov/sites/default/files/memorandums/a24-089m.pdf"
+   }
+  ],
+  "uncertain": "Nebraska's limit is weaker than often reported. No statute, regulation or Department of Insurance bulletin bars diminished value, and no Nebraska appellate decision was found that squarely rejected a post-repair diminished value claim. The 'no' rests on Chlopek's stated measure for repairable property, and Chlopek itself was a total-loss case, so that part is arguably dicta. Older cases (Wylie 1959, Hatch 1978) tie the repair-cost measure to restoring the car to 'substantially its original condition,' which leaves room to argue for before-and-after value when repairs do not fully restore value. A 'hard' verdict is defensible. The loss-of-use note relies on an unpublished 2024 Court of Appeals memorandum (citable only as Neb. Ct. R. App. P. § 2-102(E) allows) quoting Chlopek."
+ },
+ {
+  "state": "Nevada",
+  "slug": "nevada",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Nevada's Division of Insurance says loss of value may be compensable in a claim against the at-fault driver's liability policy 'under some circumstances.' No Nevada appellate case deciding the issue was found.",
+   "cite": "Nevada Division of Insurance 2024 Auto Guide",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Division of Insurance says a repair claim under your own collision or comprehensive coverage follows your policy wording and may not include diminished value.",
+   "cite": "Nevada Division of Insurance 2024 Auto Guide",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Nev. Rev. Stat. § 11.190(3)(c)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "Justice court small claims",
+   "cite": "Nev. Rev. Stat. § 73.010",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "Nev. Rev. Stat. § 41.141",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Dugan v. Gotsopoulos (2001), the Nevada Supreme Court held that a car owner may testify to the vehicle's value without an expert, and that Kelley Blue Book is admissible as a market publication.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Dugan also held that loss-of-use damages can be measured by reasonable rental costs for a reasonable repair period, and that an owner does not have to have actually rented a car to recover them.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "The Division of Insurance guide says an insurer must approve or deny a casualty claim within 30 days of receiving it, or notify you within 20 days if it needs more time or information.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Nevada's justice court small claims limit is $10,000, which covers most diminished value claims.",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Nevada Division of Insurance: 2024 Auto Guide",
+    "url": "https://doi.nv.gov/uploadedFiles/doi.nv.gov/Content/Consumers/Automobile_Insurance/2024_Auto_Guide_FINAL.pdf"
+   },
+   {
+    "title": "Dugan v. Gotsopoulos (Nev. 2001) (FindLaw)",
+    "url": "https://caselaw.findlaw.com/court/nv-supreme-court/1366797.html"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer: Nevada law summary (diminution of value)",
+    "url": "https://www.mwl-law.com/state/nevada"
+   },
+   {
+    "title": "Nev. Rev. Stat. § 11.190 (Justia, 2024)",
+    "url": "https://law.justia.com/codes/nevada/chapter-11/statute-11-190"
+   },
+   {
+    "title": "Nev. Rev. Stat. ch. 73 (Nevada Legislature)",
+    "url": "https://www.leg.state.nv.us/nrs/nrs-073.html"
+   },
+   {
+    "title": "Nev. Rev. Stat. § 41.141 (Justia, 2024)",
+    "url": "https://law.justia.com/codes/nevada/chapter-41/statute-41-141"
+   }
+  ],
+  "uncertain": "No Nevada appellate decision on diminished value was found either way, and a law-firm survey also reports none. The 'yes' rests on the Division of Insurance guide's 'may be compensable under some circumstances' language and general tort principles, so 'hard' is arguable. NAC 686A.680 (insurer repair standard) is cited by the survey but was not read directly. Statutes were read on Justia (2024) except NRS ch. 73. Dugan's reporter citation was not shown on the page I read."
+ },
+ {
+  "state": "New Hampshire",
+  "slug": "new-hampshire",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "The state Insurance Department says you can present a diminished value claim against the other driver's insurer, but you carry the burden of documenting the loss. No New Hampshire court decision on the point was found.",
+   "cite": "N.H. Insurance Dept., Auto Insurance Consumer FAQ (2022), Q43",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Insurance Department says diminished value is not covered under your own policy because it is not physical damage to the car.",
+   "cite": "N.H. Insurance Dept., Auto Insurance Consumer FAQ (2022), Q43",
+   "src": [
+    1
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "N.H. Rev. Stat. § 508:4(I)",
+   "src": [
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "Circuit Court, District Division (small claims)",
+   "cite": "N.H. Rev. Stat. § 503:1",
+   "src": [
+    3,
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "N.H. Rev. Stat. § 507:7-d",
+   "src": [
+    5
+   ]
+  },
+  "notes": [
+   {
+    "text": "The Insurance Department's FAQ says that when you claim against another driver's policy, insurance rule Ins 1002.13 requires coverage for a rental similar to your car for the time needed to repair it.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The same FAQ puts the burden on you to document diminished value, so a written appraisal or comparable sales data matters.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The New Hampshire Supreme Court has held that reasonable repair costs can serve as evidence of the drop in a car's value (Couture v. Marquis, 1966).",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "N.H. Insurance Department, 2022 Automobile Insurance Consumer FAQ",
+    "url": "https://mm.nh.gov/files/uploads/nhid/documents/nh-auto-guide.pdf"
+   },
+   {
+    "title": "N.H. Rev. Stat. § 508:4 (personal actions)",
+    "url": "https://gc.nh.gov/rsa/html/LII/508/508-4.htm"
+   },
+   {
+    "title": "N.H. Rev. Stat. § 503:1 (small claim defined)",
+    "url": "https://gc.nh.gov/rsa/html/LI/503/503-1.htm"
+   },
+   {
+    "title": "N.H. Judicial Branch, District Division civil cases",
+    "url": "https://www.courts.nh.gov/our-courts/circuit-court/district-division/civil-cases"
+   },
+   {
+    "title": "N.H. Rev. Stat. § 507:7-d (comparative fault), Justia",
+    "url": "https://law.justia.com/codes/new-hampshire/2022/title-lii/title-507/section-507-7-d/"
+   },
+   {
+    "title": "Couture v. Marquis (N.H. 1966), case summary",
+    "url": "https://www.studicata.com/summaries/supreme-court-of-new-hampshire/couture-v-marquis-1966-43941z"
+   }
+  ],
+  "uncertain": "No New Hampshire appellate decision on third-party diminished value was found; the 'yes' rests on the Insurance Department FAQ. The Couture v. Marquis note relies on a secondary case summary, not the opinion text. The § 507:7-d text was read on Justia (2022 version) because the legislature's page did not load."
+ },
+ {
+  "state": "New Jersey",
+  "slug": "new-jersey",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "The Appellate Division held that the extra loss in value from a car's accident history (the 'scarlet letter') is recoverable from the at-fault side if supported by sufficient proof, even after full repair.",
+   "cite": "Fin. Servs. Vehicle Tr. v. Panter, 204 A.3d 303 (N.J. Super. App. Div. 2019)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "Your own policy decides. The Appellate Division upheld auto policies that expressly exclude diminution in value and said such exclusions do not violate public policy.",
+   "cite": "Kieffer v. High Point Ins. Co., 422 N.J. Super. 38 (App. Div. 2011)",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "deadline": {
+   "years": 6,
+   "cite": "N.J.S.A. 2A:14-1",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "Superior Court, Law Division, Special Civil Part (Small Claims Section)",
+   "cite": "N.J. Courts, 'What is small claims court?'",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "N.J.S.A. 2A:15-5.1",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Panter, the court rejected the argument that a diminished value claim fails just because the car was not made available for inspection; lack of inspection only goes to how much weight the expert gets.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Panter also held that stigma damages are not too speculative, but the owner must prove them with competent evidence, such as an expert who explains the basis for the number.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Claims up to $20,000 can be filed in the Special Civil Part, a step up from the $5,000 small claims limit.",
+    "src": [
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Financial Services Vehicle Trust v. Panter, App. Div. opinion (Feb. 28, 2019)",
+    "url": "https://www.njcourts.gov/system/files/court-opinions/2019/a2142-17a2691-17a2709-17a3487-17.pdf"
+   },
+   {
+    "title": "Kieffer v. High Point Ins. Co. (App. Div. 2011), Leagle",
+    "url": "https://www.leagle.com/decision/innjco20110830301"
+   },
+   {
+    "title": "Marshall Dennehey case alert on Kieffer v. High Point",
+    "url": "https://marshalldennehey.com/articles/where-it-explicitly-excluded-diminution-value-coverage-insurance-policys-exclusionary"
+   },
+   {
+    "title": "N.J.S.A. 2A:14-1, Justia",
+    "url": "https://law.justia.com/codes/new-jersey/title-2a/section-2a-14-1/"
+   },
+   {
+    "title": "N.J. Courts FAQ: What is small claims court?",
+    "url": "https://www.njcourts.gov/faq/what-small-claims-court"
+   },
+   {
+    "title": "N.J.S.A. 2A:15-5.1, Justia",
+    "url": "https://law.justia.com/codes/new-jersey/title-2a/section-2a-15-5-1/"
+   },
+   {
+    "title": "N.J. Courts FAQ: What is the Special Civil Part?",
+    "url": "https://www.njcourts.gov/faq/what-special-civil-part"
+   }
+  ],
+  "uncertain": "Panter's reporter cite (204 A.3d 303) comes from secondary sources; the court's PDF confirms it was approved for publication on Feb. 28, 2019. The Kieffer holding was confirmed from a law-firm summary because the full opinion was paywalled."
+ },
+ {
+  "state": "New Mexico",
+  "slug": "new-mexico",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "New Mexico allows the lesser of (1) repair costs plus depreciation after repair or (2) the drop in market value, so leftover diminished value after repair can be recovered within that cap.",
+   "cite": "Hubbard v. Albuquerque Truck Ctr., 1998-NMCA-058, 958 P.2d 111",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Court of Appeals held a standard Farmers policy did not cover lost market value after an adequate repair; 'repair' means restoring condition, not value.",
+   "cite": "Davis v. Farmers Ins. Co. of Ariz., 2006-NMCA-099",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 4,
+   "cite": "N.M. Stat. § 37-1-4",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "Magistrate Court; Bernalillo County Metropolitan Court in Albuquerque",
+   "cite": "N.M. Stat. § 35-3-3; N.M. Stat. § 34-8A-3",
+   "src": [
+    4,
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "pure comparative",
+   "plain": "Reduced by your share",
+   "cite": "Scott v. Rizzo, 96 N.M. 682 (1981)",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Hubbard describes the uniform jury instruction (UJI 13-1815) as allowing the lesser of repair costs plus depreciation after repairs, or the reduction in market value.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The 'lesser of' rule means total recovery for the car is capped at its before-and-after market value difference.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Because New Mexico uses pure comparative fault, a driver who was partly at fault can still recover, reduced by their share.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hubbard v. Albuquerque Truck Center (N.M. Ct. App. 1998), FindLaw",
+    "url": "https://caselaw.findlaw.com/nm-court-of-appeals/1007092.html"
+   },
+   {
+    "title": "Davis v. Farmers Ins. Co. of Arizona, 2006-NMCA-099, NMOneSource",
+    "url": "https://nmonesource.com/nmos/nmca/en/371524/1/document.do"
+   },
+   {
+    "title": "N.M. Stat. § 37-1-4, Justia",
+    "url": "https://law.justia.com/codes/new-mexico/2021/chapter-37/article-1/section-37-1-4"
+   },
+   {
+    "title": "N.M. Stat. § 35-3-3 (magistrate court jurisdiction), Justia",
+    "url": "https://law.justia.com/codes/new-mexico/2019/chapter-35/article-3/section-35-3-3/"
+   },
+   {
+    "title": "N.M. Stat. § 34-8A-3 (metropolitan court jurisdiction), Justia",
+    "url": "https://law.justia.com/codes/new-mexico/2020/chapter-34/article-8a/section-34-8a-3/"
+   },
+   {
+    "title": "Scott v. Rizzo (N.M. 1981), Justia",
+    "url": "https://law.justia.com/cases/new-mexico/supreme-court/1981/96-n-m-682.html"
+   }
+  ],
+  "uncertain": "Hubbard is a Court of Appeals case (not Supreme Court) and involved a totaled truck, so its statement of the repaired-car rule is general. The $10,000 limits were read on Justia's 2019/2020 statute versions, not a court web page."
+ },
+ {
+  "state": "North Dakota",
+  "slug": "north-dakota",
+  "verdict": "no",
+  "third_party": {
+   "answer": "No",
+   "detail": "By statute, damages are presumed to be repair costs plus loss of use; the North Dakota Supreme Court held that an owner whose repairs were paid cannot also recover lost trade-in value.",
+   "cite": "N.D. Cent. Code § 32-03-09.1; Sullivan v. Pulkrabek, 611 N.W.2d 162 (N.D. 2000)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 6,
+   "cite": "N.D. Cent. Code § 28-01-16(4)",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$15,000",
+   "court": "Small Claims Court (district court judge or referee)",
+   "cite": "N.D. Cent. Code § 27-08.1-01",
+   "src": [
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 50% bar",
+   "plain": "50% or more = nothing",
+   "cite": "N.D. Cent. Code § 32-03.2-02",
+   "src": [
+    5
+   ]
+  },
+  "notes": [
+   {
+    "text": "Under § 32-03-09.1, the drop in market value is the measure only when repair within a reasonable time is impossible or impractical, for example when repair plus loss of use costs more than the value drop.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "In Sullivan v. Pulkrabek (2000), the court said the measure is the lower of repair cost or diminution in value, and an owner who takes repair costs has received the full measure of damages.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Loss of use is part of the statutory measure, so reasonable rental or loss-of-use value while the car is being repaired can be claimed.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Small claims decisions cannot be appealed, and the defendant can move the case to district court.",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "N.D. Cent. Code ch. 32-03 (incl. § 32-03-09.1)",
+    "url": "https://ndlegis.gov/api/cencode/t32c03.pdf"
+   },
+   {
+    "title": "Sullivan v. Pulkrabek (N.D. 2000), FindLaw",
+    "url": "https://caselaw.findlaw.com/nd-supreme-court/1054054.html"
+   },
+   {
+    "title": "N.D. Cent. Code ch. 28-01 (incl. § 28-01-16)",
+    "url": "https://ndlegis.gov/cencode/t28c01.pdf"
+   },
+   {
+    "title": "N.D. Courts, Small Claims Court Actions",
+    "url": "https://www.ndcourts.gov/legal-self-help/small-claims"
+   },
+   {
+    "title": "N.D. Cent. Code ch. 32-03.2 (incl. § 32-03.2-02)",
+    "url": "https://ndlegis.gov/cencode/t32c03-2.pdf"
+   }
+  ],
+  "uncertain": "Sullivan did not expressly rule on a combined 'repair plus diminished value' demand, but its reasoning rejects recovering lost value on top of paid repairs; an owner may still elect the market-value measure instead of repairs if it is the appropriate (lower) measure."
+ },
+ {
+  "state": "Ohio",
+  "slug": "ohio",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Ohio appeals courts allow 'residual' diminished value on top of repair costs if the repaired car is still worth less, capped at the before-and-after market value difference.",
+   "cite": "Rakich v. Anthem Blue Cross & Blue Shield, 172 Ohio App.3d 523, 2007-Ohio-3739 (10th Dist.)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "Ohio Rev. Code § 2305.10(A)",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$6,000",
+   "court": "Small claims division of municipal or county court",
+   "cite": "Ohio Rev. Code § 1925.02",
+   "src": [
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "Ohio Rev. Code § 2315.33",
+   "src": [
+    5
+   ]
+  },
+  "notes": [
+   {
+    "text": "Rakich held you cannot collect both full repair costs and the full before-and-after value drop; you can collect repairs plus the leftover value loss, up to that value drop.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "The Second District followed Rakich in Braum v. Kinderdine (2015-Ohio-696) and said the older Ohio Supreme Court case Falter v. Toledo does not bar residual diminished value claims.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Ohio's two-year deadline for property damage is short compared with many states.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "Under § 2315.33, your share of fault is compared with the combined fault of all others, including people you are not suing.",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Rakich v. Anthem Blue Cross & Blue Shield, 2007-Ohio-3739, Justia",
+    "url": "https://law.justia.com/cases/ohio/tenth-district-court-of-appeals/2007/2007-ohio-3739.html"
+   },
+   {
+    "title": "Braum v. Kinderdine, 2015-Ohio-696, Justia",
+    "url": "https://law.justia.com/cases/ohio/second-district-court-of-appeals/2015/26298.html"
+   },
+   {
+    "title": "Ohio Rev. Code § 2305.10",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-2305.10"
+   },
+   {
+    "title": "Ohio Rev. Code § 1925.02",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-1925.02"
+   },
+   {
+    "title": "Ohio Rev. Code § 2315.33",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-2315.33"
+   }
+  ],
+  "uncertain": "The Ohio Supreme Court has not squarely ruled on residual diminished value; the rule comes from appellate districts (10th and 2nd). Other districts could differ."
+ },
+ {
+  "state": "Oklahoma",
+  "slug": "oklahoma",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "The Oklahoma Supreme Court held that the usual measure for a damaged vehicle is the cost of repairs plus any post-repair loss in value.",
+   "cite": "Brennen v. Aston, 2003 OK 91, 84 P.3d 99",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "Okla. Stat. tit. 12, § 95(A)(3)",
+   "src": [
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "District court, small claims procedure",
+   "cite": "Okla. Stat. tit. 12, § 1751",
+   "src": [
+    3
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "Okla. Stat. tit. 23, § 13",
+   "src": [
+    4
+   ]
+  },
+  "notes": [
+   {
+    "text": "Brennen also approved Oklahoma Uniform Jury Instruction 4.14 as a correct statement of the repair-plus-diminished-value rule.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "In Hall v. Dearmon (2015 OK CIV APP 40), a driver who won post-repair diminished value from the at-fault driver was awarded attorney's fees under 12 O.S. § 940(A).",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "Section 940(A) awards fees to the 'prevailing party', so a claimant who loses could face the other side's fees.",
+    "src": [
+     6
+    ]
+   },
+   {
+    "text": "Insurers may not require a claimant to use a specific repair shop and must give the claimant a copy of the estimate.",
+    "src": [
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Brennen v. Aston, 2003 OK 91",
+    "url": "https://syfert.com/c/OK/2003/91/"
+   },
+   {
+    "title": "Okla. Stat. tit. 12, § 95, Justia",
+    "url": "https://law.justia.com/codes/oklahoma/title-12/section-12-95"
+   },
+   {
+    "title": "Okla. Stat. tit. 12, § 1751, CounselStack",
+    "url": "https://law.counselstack.com/statute/ok/12/12-1751"
+   },
+   {
+    "title": "Okla. Stat. tit. 23, § 13, Justia",
+    "url": "https://law.justia.com/codes/oklahoma/title-23/section-23-13/"
+   },
+   {
+    "title": "Hall v. Dearmon, 2015 OK CIV APP 40, Justia",
+    "url": "https://law.justia.com/cases/oklahoma/court-of-appeals-civil/2015/112759.html"
+   },
+   {
+    "title": "Okla. Stat. tit. 12, § 940 (2015), Justia",
+    "url": "https://law.justia.com/codes/oklahoma/2015/title-12/section-12-940/"
+   },
+   {
+    "title": "Okla. Stat. tit. 36, § 1250.8 (2018), Justia",
+    "url": "https://law.justia.com/codes/oklahoma/2018/title-36/section-36-1250.8/"
+   }
+  ],
+  "uncertain": "The small claims limit was confirmed from a secondary statute site (CounselStack, showing a 2024 amendment) because Justia and the legislature PDF did not load. The § 940 and § 1250.8 texts read were 2015 and 2018 versions."
+ },
+ {
+  "state": "Oregon",
+  "slug": "oregon",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Oregon measures damage to a car by the difference in its value before and after the injury, with repair costs as one way to prove it; proving post-repair diminished value takes solid evidence.",
+   "cite": "Costley v. Holman, 45 Or. App. 511 (1980); EAM Advertising Agency v. Helies, 954 P.2d 812 (Or. App. 1998)",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "first_party": {
+   "answer": "Sometimes",
+   "detail": "The Oregon Supreme Court held that a policy promise to 'repair' means restoring the car to its pre-loss physical condition, and if that cannot be done the insurer must pay the diminished value; pure 'stigma' loss was left undecided.",
+   "cite": "Gonzales v. Farmers Ins. Co. of Or. (Or. 2008)",
+   "src": [
+    4
+   ]
+  },
+  "deadline": {
+   "years": 6,
+   "cite": "Or. Rev. Stat. § 12.080(4)",
+   "src": [
+    5
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "Circuit court small claims department",
+   "cite": "Or. Rev. Stat. § 46.405",
+   "src": [
+    6
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified 51% bar",
+   "plain": "Over 50% = nothing",
+   "cite": "Or. Rev. Stat. § 31.600",
+   "src": [
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "Under ORS 20.080, if your claim is $10,000 or less, you prevail, and you sent a written demand (to the insurer too, if known) at least 30 days before suing, the court awards reasonable attorney fees, unless the defendant tendered at least what you won.",
+    "src": [
+     8
+    ]
+   },
+   {
+    "text": "In EAM Advertising Agency v. Helies, the court accepted that diminished value can be recovered but found no evidence of it had been offered, so proof is the key hurdle.",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "text": "Claims of $750 or less must be filed in small claims; claims up to $10,000 may be.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Costley v. Holman (Or. App. 1980), Justia",
+    "url": "https://law.justia.com/cases/oregon/court-of-appeals/1980/608-p-2d-614-0.html"
+   },
+   {
+    "title": "Claims Journal, Automobile Third-Party Diminution in Value Claims (2023)",
+    "url": "https://amp.claimsjournal.com/columns/road-to-recovery/2023/09/07/319232.htm"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer state law summary: Oregon",
+    "url": "https://www.mwl-law.com/state/oregon"
+   },
+   {
+    "title": "Gonzales v. Farmers Ins. Co. of Oregon (Or. 2008), FindLaw",
+    "url": "https://caselaw.findlaw.com/or-supreme-court/1348284.html"
+   },
+   {
+    "title": "ORS 12.080",
+    "url": "https://oregon.public.law/statutes/ors_12.080"
+   },
+   {
+    "title": "ORS 46.405",
+    "url": "https://oregon.public.law/statutes/ors_46.405"
+   },
+   {
+    "title": "ORS 31.600",
+    "url": "https://oregon.public.law/statutes/ors_31.600"
+   },
+   {
+    "title": "ORS 20.080",
+    "url": "https://oregon.public.law/statutes/ors_20.080"
+   }
+  ],
+  "uncertain": "I could not load the EAM Advertising v. Helies opinion itself; its description comes from two secondary sources (Claims Journal and Matthiesen, Wickert & Lehrer)."
+ },
+ {
+  "state": "Rhode Island",
+  "slug": "rhode-island",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "A Rhode Island Superior Court held that a third-party diminished value claim is property damage 'imposed by law' and said the more persuasive authority supports recovering it; no Supreme Court ruling was found.",
+   "cite": "Sikorskyj v. Amica Mut. Ins. Co., C.A. No. PC-13-5619 (R.I. Super. 2015)",
+   "src": [
+    1
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found. A 2000 Superior Court case let a jury decide whether one policy's 'repair or replace' wording covered diminished value.",
+   "cite": "Cazabat v. Metropolitan Prop. & Cas. Ins. Co., 2000 WL 1910089 (R.I. Super. 2000)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 10,
+   "cite": "R.I. Gen. Laws § 9-1-13(a)",
+   "src": [
+    3,
+    2
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "District Court small claims",
+   "cite": "R.I. Gen. Laws § 10-16-1",
+   "src": [
+    4,
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "pure comparative",
+   "plain": "Reduced by your share",
+   "cite": "R.I. Gen. Laws § 9-20-4",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "For claims of $50,000 or less against an insured driver, the claimant can elect arbitration under R.I. Gen. Laws § 27-10.3-1; the award binds unless a party reserves a jury trial within 60 days. Sikorskyj held diminished value claims qualify.",
+    "src": [
+     7,
+     1
+    ]
+   },
+   {
+    "text": "State claims rules require insurers to give third-party claimants written notice at least 60 days before a statute of limitations runs out.",
+    "src": [
+     8
+    ]
+   },
+   {
+    "text": "The same rules bar insurers from steering third-party claimants to their own policies just to avoid paying when liability and damages are reasonably clear.",
+    "src": [
+     8
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Sikorskyj v. Amica Mutual Insurance Co. (R.I. Super. 2015), Justia",
+    "url": "https://law.justia.com/cases/rhode-island/superior-court/2015/13-5619.html"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer state law summary: Rhode Island",
+    "url": "https://www.mwl-law.com/state/rhode-island"
+   },
+   {
+    "title": "R.I. Gen. Laws § 9-1-13",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE9/9-1/9-1-13.htm"
+   },
+   {
+    "title": "R.I. Gen. Laws § 10-16-1",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE10/10-16/10-16-1.htm"
+   },
+   {
+    "title": "R.I. District Court, Small Claims",
+    "url": "https://www.courts.ri.gov/Courts/districtcourt/Pages/Small%20Claims.aspx"
+   },
+   {
+    "title": "R.I. Gen. Laws § 9-20-4",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE9/9-20/9-20-4.htm"
+   },
+   {
+    "title": "R.I. Gen. Laws § 27-10.3-1",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE27/27-10.3/27-10.3-1.htm"
+   },
+   {
+    "title": "230-RICR-20-40-2, Unfair Claims Settlement Practices",
+    "url": "https://rules.sos.ri.gov/Regulations/part/230-20-40-2"
+   }
+  ],
+  "uncertain": "Third-party support is a trial-level (Superior Court) decision only; the R.I. Supreme Court has not ruled. The 10-year deadline comes from the general catch-all statute (§ 9-1-13(a)); its application to vehicle property damage is confirmed by a secondary source (Matthiesen, Wickert & Lehrer), not a court opinion. Cazabat is described only from that firm's summary."
+ },
+ {
+  "state": "South Carolina",
+  "slug": "south-carolina",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "South Carolina's Supreme Court has said the cost of repairs plus any remaining loss in value is ordinarily the right measure of damages for a damaged car.",
+   "cite": "Newman v. Brown, 228 S.C. 472, 90 S.E.2d 649 (1955)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The state Supreme Court held that a standard policy paying the lesser of actual cash value or repair cost does not also owe diminished value once the car is fully repaired.",
+   "cite": "Schulmeyer v. State Farm Fire & Cas. Co., 353 S.C. 491, 579 S.E.2d 132 (2003)",
+   "src": [
+    3,
+    4
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "S.C. Code Ann. § 15-3-530(4)",
+   "src": [
+    5
+   ]
+  },
+  "small_claims": {
+   "limit": "$7,500",
+   "court": "Magistrate court",
+   "cite": "S.C. Code Ann. § 22-3-10",
+   "src": [
+    6
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified-51",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "Nelson v. Concrete Supply Co., 303 S.C. 243, 399 S.E.2d 783 (1991)",
+   "src": [
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Newman v. Brown, the car sat unrepaired until trial. The court said the owner had no duty to repair it before recovering damages, and it upheld an award well above the repair estimates.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Schulmeyer only covers claims against your own insurer under its policy wording. It did not address claims against the at-fault driver, which fall under the Newman tort rule.",
+    "src": [
+     2,
+     4
+    ]
+   },
+   {
+    "text": "If a counterclaim would push a magistrate court case over $7,500, the whole case is moved to circuit court.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Newman v. Brown (S.C. 1955) - Justia",
+    "url": "https://law.justia.com/cases/south-carolina/supreme-court/1955/17096-1.html"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - South Carolina diminution of value summary",
+    "url": "https://www.mwl-law.com/state/south-carolina"
+   },
+   {
+    "title": "Schulmeyer v. State Farm Fire & Casualty (S.C. 2003) - Leagle",
+    "url": "https://www.leagle.com/decision/2003844353sc4911793"
+   },
+   {
+    "title": "Commentary on State Farm v. Schulmeyer - CaseMine",
+    "url": "https://www.casemine.com/commentary/us/diminished-value-claims-denied:-state-farm-v.-schulmeyer-sets-precedent-in-south-carolina-insurance-law/view"
+   },
+   {
+    "title": "S.C. Code Title 15, Chapter 3 (limitations) - SC Legislature",
+    "url": "https://www.scstatehouse.gov/code/t15c003.php"
+   },
+   {
+    "title": "S.C. Code Title 22, Chapter 3 (magistrates' civil jurisdiction) - SC Legislature",
+    "url": "https://www.scstatehouse.gov/code/t22c003.php"
+   },
+   {
+    "title": "Nelson v. Concrete Supply Co. (S.C. 1991) - Justia",
+    "url": "https://law.justia.com/cases/south-carolina/supreme-court/1991/23303-2.html"
+   }
+  ],
+  "uncertain": ""
+ },
+ {
+  "state": "South Dakota",
+  "slug": "south-dakota",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Unsettled",
+   "detail": "No South Dakota appellate decision squarely allows or bars post-repair diminished value against an at-fault driver; the general rule is repair cost, unless that exceeds the drop in market value.",
+   "cite": "Wright v. Temple, 2023 S.D. 34 (no auto-DV case found)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The state Supreme Court held that a standard auto policy does not cover lost market value after a full repair.",
+   "cite": "Culhane v. Western Nat'l Mut. Ins. Co., 2005 S.D. 97, 704 N.W.2d 287",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "deadline": {
+   "years": 6,
+   "cite": "SDCL 15-2-13(4)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$12,000",
+   "court": "Small claims (magistrate court)",
+   "cite": "SDCL 15-39-45.1",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "other",
+   "plain": "Recover only if your fault is 'slight' next to the other driver's; then reduced by your share",
+   "cite": "SDCL 20-9-2",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "South Dakota uses two alternative measures for damaged property: reasonable repair cost, unless that is greater than the loss in market value, in which case the before-and-after value difference applies.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "South Dakota's 'slight negligence' rule is stricter than most states: a driver who was more than slightly at fault compared with the other driver can recover nothing.",
+    "src": [
+     6
+    ]
+   },
+   {
+    "text": "The $12,000 small claims cap does not count allowable costs or attorney fees.",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Wright v. Temple, 2023 S.D. 34 - SD Unified Judicial System",
+    "url": "https://ujs.sd.gov/media/ml5p1fks/30173c2ec55e.pdf"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - South Dakota diminution of value summary",
+    "url": "https://www.mwl-law.com/state/south-dakota/"
+   },
+   {
+    "title": "S.D. Court Rules Insurance Covers Repair, Not Value - Insurance Journal (2005)",
+    "url": "https://www.insurancejournal.com/news/midwest/2005/09/09/59326.htm"
+   },
+   {
+    "title": "SDCL 15-2-13 - SD Legislature",
+    "url": "https://www.sdlegislature.gov/api/Statutes/15-2-13.html"
+   },
+   {
+    "title": "SDCL 15-39-45.1 - SD Legislature",
+    "url": "https://sdlegislature.gov/api/Statutes/Statute/15-39-45.1"
+   },
+   {
+    "title": "SDCL 20-9-2 - SD Legislature",
+    "url": "https://sdlegislature.gov/api/Statutes/Statute/20-9-2"
+   }
+  ],
+  "uncertain": "No South Dakota appellate case on post-repair DV in a third-party auto claim was found (MWL also reports none). Culhane's official citation (2005 S.D. 97, 704 N.W.2d 287) comes from the MWL summary; the opinion itself was not read, only a news report of the holding."
+ },
+ {
+  "state": "Tennessee",
+  "slug": "tennessee",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Limited",
+   "detail": "Tennessee awards either repair cost or the before-and-after drop in market value, not both, and courts have said a loss in value measured after repair is not a recognized item of damages.",
+   "cite": "Grimes v. Hancock, No. M2011-01940-COA-R3-CV (Tenn. Ct. App. 2012), quoting GEICO v. Bloodworth (2007)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Court of Appeals enforced a policy limit of the lower of actual cash value or repair cost, which bars diminished value on top of repairs.",
+   "cite": "Black v. State Farm Mut. Auto. Ins. Co., 101 S.W.3d 427 (Tenn. Ct. App. 2002)",
+   "src": [
+    3,
+    2
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Tenn. Code Ann. § 28-3-105",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$25,000",
+   "court": "General sessions court",
+   "cite": "Tenn. Code Ann. § 16-15-501",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified-50",
+   "plain": "50% or more = nothing; otherwise reduced by your share",
+   "cite": "McIntyre v. Balentine, 833 S.W.2d 52 (Tenn. 1992)",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Repair cost is the measure only if the repair substantially restores the car's function, appearance and value. If it does not, the measure is the drop in market value from just before to just after the accident.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "In Grimes, the award was cut to the repair estimate because the owner offered no proof of the car's value after the accident. Evidence of before-and-after value is key.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Under Bloodworth, an owner seeking leftover loss in value must prove the pre-accident condition and value, the post-accident value, and that the repair did not restore substantially the same value.",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Grimes v. Hancock (Tenn. Ct. App. 2012) - Justia",
+    "url": "https://law.justia.com/cases/tennessee/court-of-appeals/2012/m2011-01940-coa-r3-cv.html"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - Tennessee diminution of value summary",
+    "url": "https://mwl-law.com/state/tennessee"
+   },
+   {
+    "title": "Black v. State Farm (Tenn. Ct. App. 2002)",
+    "url": "https://hallapproved.com/tn/cases/appeals/2002/1634963"
+   },
+   {
+    "title": "Tenn. Code § 28-3-105 - FindLaw",
+    "url": "https://codes.findlaw.com/tn/title-28-limitation-of-actions/tn-code-sect-28-3-105/"
+   },
+   {
+    "title": "Jurisdiction of General Sessions Court - UT County Technical Assistance Service",
+    "url": "https://ctas.tennessee.edu/eli/jurisdiction-general-sessions-court"
+   },
+   {
+    "title": "McIntyre v. Balentine (Tenn. 1992) - Justia",
+    "url": "https://law.justia.com/cases/tennessee/supreme-court/1992/833-s-w-2d-52-2.html"
+   }
+  ],
+  "uncertain": "The Bloodworth opinion (2007 WL 1966022) was not read directly; it is known here through Grimes and the MWL summary. Black v. State Farm affirmed that the policy limit was unambiguous; the 'no DV' reading is the trial court's ruling that the appeals court affirmed. General sessions has no separate small claims division; $25,000 is its civil limit."
+ },
+ {
+  "state": "Utah",
+  "slug": "utah",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Utah's Supreme Court approved damages for both reasonable repair cost and any drop in market value that remains after repair.",
+   "cite": "Metcalf v. Mellen, 57 Utah 44, 192 P. 676 (1920)",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Utah Code § 78B-2-305(1)(a)(ii)",
+   "src": [
+    6
+   ]
+  },
+  "small_claims": {
+   "limit": "$20,000",
+   "court": "Small claims court (justice or district court)",
+   "cite": "Utah Code § 78A-8-102",
+   "src": [
+    7,
+    8
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified-50",
+   "plain": "50% or more = nothing; otherwise reduced by your share",
+   "cite": "Utah Code § 78B-5-818(2)",
+   "src": [
+    9
+   ]
+  },
+  "notes": [
+   {
+    "text": "Utah's insurance commissioner has said the department cannot force insurers to pay diminished value; if a claim is denied, the remaining option is to sue.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "Under the state claims rule, loss-of-use pay is in addition to the payment for the car's value, and an insurer may not refuse loss of use while it is still examining the claim.",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "The at-fault driver's insurer owes reasonable rental costs while your car is repaired, but only once it accepts liability.",
+    "src": [
+     4,
+     5
+    ]
+   },
+   {
+    "text": "The small claims limit is $20,000 through 2029 and is set to rise to $25,000 on January 1, 2030. It includes attorney fees but not court costs or interest.",
+    "src": [
+     7,
+     8
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Metcalf v. Mellen (Utah 1920) - CounselStack",
+    "url": "https://law.counselstack.com/opinion/metcalf-v-mellen-utah-1920"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - Utah diminution of value summary",
+    "url": "https://www.mwl-law.com/state/utah/"
+   },
+   {
+    "title": "Can drivers in Utah get money if their car drops in value after a crash? - KSL",
+    "url": "https://www.ksl.com/article/51120352"
+   },
+   {
+    "title": "Filing an Auto Claim (third-party) - Utah Insurance Department",
+    "url": "https://insurance.utah.gov/consumers/auto/third-party-auto-claim"
+   },
+   {
+    "title": "Utah Admin. Code R590-190-11 - Cornell LII",
+    "url": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R590-190-11"
+   },
+   {
+    "title": "Utah Code § 78B-2-305 - Utah Legislature",
+    "url": "https://le.utah.gov/xcode/Title78B/Chapter2/C78B-2-S305_2026032320260323.html"
+   },
+   {
+    "title": "Small Claims - Utah State Courts",
+    "url": "https://utcourts.gov/howto/smallclaims/"
+   },
+   {
+    "title": "Utah Code § 78A-8-102 - Utah Legislature",
+    "url": "https://le.utah.gov/xcode/Title78A/Chapter8/C78A-8-S102_2022050420220504.html"
+   },
+   {
+    "title": "Utah Code § 78B-5-818 - Utah Legislature",
+    "url": "https://le.utah.gov/xcode/Title78B/Chapter5/C78B-5-S818_1800010118000101.html"
+   }
+  ],
+  "uncertain": "Metcalf v. Mellen is a 1920 case; no newer Utah appellate case on auto DV was found. The statute text for § 78A-8-102 read was the version effective 5/4/2022; the courts' own page confirms $20,000 is current."
+ },
+ {
+  "state": "Vermont",
+  "slug": "vermont",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Vermont measures car damage as the drop in market value from just before to just after the accident, and courts admit evidence of repair cost and of the car's value once repaired.",
+   "cite": "Kinney v. Cloutier, 211 A.2d 246 (Vt. 1965); Vt. Ins. Bulletin 164 (2011)",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "first_party": {
+   "answer": "Must be reviewed",
+   "detail": "A 2011 state bulletin says insurers must review and adjust diminished value claims from their own customers unless the policy language says otherwise; it does not guarantee payment.",
+   "cite": "Vt. Dept. of Financial Regulation Insurance Bulletin 164 (Aug. 10, 2011)",
+   "src": [
+    2
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "12 V.S.A. § 512(5)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$10,000",
+   "court": "Superior court, small claims",
+   "cite": "12 V.S.A. § 5531",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified-51",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "12 V.S.A. § 1036",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Vermont's insurance regulator (Bulletin 164) requires insurers to consider all relevant information a third-party claimant provides on a diminished value claim, and to be able to explain a fair process for adjusting it.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "In Kinney v. Cloutier, a repair estimate alone was not enough to reach a jury. The owner also needed proof the repairs were caused by the accident and that the cost was reasonable.",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Kinney v. Cloutier (Vt. 1965) - Justia",
+    "url": "https://law.justia.com/cases/vermont/supreme-court/1965/73-0.html"
+   },
+   {
+    "title": "Insurance Bulletin 164: Claims Made for Diminution of Value - Vt. Dept. of Financial Regulation",
+    "url": "https://dfr.vermont.gov/doc/sites/finreg/files/regbul/dfr-bulletin-insurance-164.pdf"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - Vermont diminution of value summary",
+    "url": "https://www.mwl-law.com/state/vermont/"
+   },
+   {
+    "title": "12 V.S.A. § 512 - Vermont Legislature",
+    "url": "https://legislature.vermont.gov/statutes/section/12/023/00512"
+   },
+   {
+    "title": "12 V.S.A. § 5531 - Vermont Legislature",
+    "url": "https://legislature.vermont.gov/statutes/section/12/187/05531"
+   },
+   {
+    "title": "12 V.S.A. § 1036 - Vermont Legislature",
+    "url": "https://legislature.vermont.gov/statutes/section/12/027/01036"
+   }
+  ],
+  "uncertain": "No Vermont appellate case expressly ruling on post-repair DV in an auto claim was found; the 'yes' rests on the before/after market value rule and Bulletin 164. Whether a given policy's wording 'says otherwise' under Bulletin 164 is case by case."
+ },
+ {
+  "state": "Virginia",
+  "slug": "virginia",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Virginia's Supreme Court set the measure as the drop in market value from just before to just after the damage, with repair cost used when it is lower.",
+   "cite": "Averett v. Shircliff, 218 Va. 202 (1977)",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found; an older Virginia Supreme Court case refused to read lost value into a policy that did not provide for it.",
+   "cite": "Bickel v. Nationwide Mut. Ins. Co., 143 S.E.2d 903 (Va. 1965)",
+   "src": [
+    3
+   ]
+  },
+  "deadline": {
+   "years": 5,
+   "cite": "Va. Code § 8.01-243(B)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "General district court, small claims division",
+   "cite": "Va. Code § 16.1-122.2",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "contributory",
+   "plain": "Any fault that helped cause the crash = nothing",
+   "cite": "Estate of Moses v. Southwestern Va. Transit Mgmt. Co., Record No. 060369 (Va. 2007)",
+   "src": [
+    7
+   ]
+  },
+  "notes": [
+   {
+    "text": "Va. Code § 8.01-416 lets a sworn written estimate from a qualified repairer, estimator or appraiser of the damage or 'diminution in value' be used as evidence. For claims over $2,500, a copy must reach the other side at least seven days before trial.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Claims too big for small claims can go to the regular general district court, which hears civil claims up to $50,000.",
+    "src": [
+     6
+    ]
+   },
+   {
+    "text": "Virginia is one of the few contributory negligence states: if your own negligence was a proximate cause of the crash, you can be barred from recovering anything.",
+    "src": [
+     7
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Averett v. Shircliff (Va. 1977) - Justia",
+    "url": "https://law.justia.com/cases/virginia/supreme-court/1977/760750-1.html"
+   },
+   {
+    "title": "Va. Code § 8.01-416 - Virginia LIS",
+    "url": "https://law.lis.virginia.gov/vacode/8.01-416/"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - Virginia diminution of value summary",
+    "url": "https://mwl-law.com/state/virginia"
+   },
+   {
+    "title": "Va. Code § 8.01-243 - Virginia LIS",
+    "url": "https://law.lis.virginia.gov/vacode/8.01-243/"
+   },
+   {
+    "title": "Va. Code § 16.1-122.2 - Virginia LIS",
+    "url": "https://law.lis.virginia.gov/vacode/16.1-122.2/"
+   },
+   {
+    "title": "Va. Code § 16.1-77 - Virginia LIS",
+    "url": "https://law.lis.virginia.gov/vacode/16.1-77/"
+   },
+   {
+    "title": "Estate of Moses v. Southwestern Virginia Transit Mgmt. Co. (Va. 2007) - Virginia Courts",
+    "url": "https://www.vacourts.gov/opinions/opnscvwp/1060369.pdf"
+   }
+  ],
+  "uncertain": "Bickel v. Nationwide was not read directly; its holding comes from the MWL summary. Averett's headnote phrases the repair-cost alternative as 'with reasonable allowance for depreciation'; it does not explicitly say 'repair cost plus post-repair diminished value', though the opinion cites that majority rule approvingly."
+ },
+ {
+  "state": "West Virginia",
+  "slug": "west-virginia",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Yes, limited",
+   "detail": "West Virginia allows lost value on top of repair cost only with proof of structural damage and of an actual drop in value after repair; cosmetic damage does not qualify.",
+   "cite": "Ellis v. King, 184 W. Va. 227, 400 S.E.2d 235 (1990)",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 2,
+   "cite": "W. Va. Code § 55-2-12(a)",
+   "src": [
+    3
+   ]
+  },
+  "small_claims": {
+   "limit": "$20,000",
+   "court": "Magistrate court",
+   "cite": "W. Va. Code § 50-2-1",
+   "src": [
+    4
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified-51",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "W. Va. Code § 55-7-13c(c)",
+   "src": [
+    5,
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Ellis v. King requires damage that is structural, meaning integral to the car's structure, such as frame damage. Replacing a sideswiped panel was given as an example that would not qualify.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Under Ellis, repair cost plus lost value together cannot exceed the car's market value before the crash, and the court told trial courts to read the holding narrowly.",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "West Virginia has one of the shortest deadlines for property damage: two years.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "Magistrate court now hears civil claims up to $20,000 (the statute was amended in 2025).",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ellis v. King (W. Va. 1990)",
+    "url": "https://hallapproved.com/wv/cases/supreme/1990/1202342"
+   },
+   {
+    "title": "Ellis v. King (W. Va. 1990) - CounselStack",
+    "url": "https://law.counselstack.com/opinion/ellis-v-king-wva-1990"
+   },
+   {
+    "title": "W. Va. Code § 55-2-12 - WV Legislature",
+    "url": "https://code.wvlegislature.gov/55-2-12/"
+   },
+   {
+    "title": "W. Va. Code § 50-2-1 - WV Legislature",
+    "url": "https://code.wvlegislature.gov/50-2-1/"
+   },
+   {
+    "title": "W. Va. Code § 55-7-13c - WV Legislature",
+    "url": "https://code.wvlegislature.gov/55-7-13c/"
+   },
+   {
+    "title": "W. Va. Code § 55-7-13a - WV Legislature",
+    "url": "https://code.wvlegislature.gov/55-7-13a/"
+   }
+  ],
+  "uncertain": "Ellis's official syllabus points were not available on the pages read; quotes come from the opinion text. The $20,000 magistrate limit is in the current code; the history lists 2025 HB2761 as the latest amendment, but which bill set $20,000 was not confirmed. § 55-7-13c bars recovery when the plaintiff's fault is greater than everyone else's combined; it does not state the exact-50% case expressly."
+ },
+ {
+  "state": "Wisconsin",
+  "slug": "wisconsin",
+  "verdict": "yes",
+  "third_party": {
+   "answer": "Yes",
+   "detail": "Wisconsin courts allow repair cost plus proven lost value after repair, if the owner shows the repairs did not restore the car's pre-crash value.",
+   "cite": "Hellenbrand v. Hilliard, 2004 WI App 151, 687 N.W.2d 37",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "The Court of Appeals held that a policy letting the insurer choose to repair does not require restoring pre-collision market value.",
+   "cite": "Wildin v. American Family Mut. Ins. Co., 2001 WI App 293, 638 N.W.2d 87",
+   "src": [
+    3,
+    2
+   ]
+  },
+  "deadline": {
+   "years": 3,
+   "cite": "Wis. Stat. § 893.52(2)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$5,000",
+   "court": "Circuit court, small claims",
+   "cite": "Wis. Stat. § 799.01(1)(cr)",
+   "src": [
+    5
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified-51",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "Wis. Stat. § 895.045(1)",
+   "src": [
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "Wisconsin's general six-year property damage deadline does not apply to car crashes: property damage from a motor vehicle accident has a three-year deadline (changed in 2015).",
+    "src": [
+     4
+    ]
+   },
+   {
+    "text": "Small claims is capped at $5,000 for tort claims like a crash claim; the higher $10,000 cap applies to other civil money claims, not to negligence suits.",
+    "src": [
+     5
+    ]
+   },
+   {
+    "text": "Hellenbrand left open whether repair cost plus lost value can exceed the car's pre-crash market value.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Your fault is compared with the fault of the person you are suing; you can recover only if yours is not greater than theirs.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hellenbrand v. Hilliard (Wis. Ct. App. 2004) - Justia",
+    "url": "https://law.justia.com/cases/wisconsin/court-of-appeals/2004/6013.html"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - Wisconsin diminution of value summary",
+    "url": "https://www.mwl-law.com/state/wisconsin/"
+   },
+   {
+    "title": "Wildin v. American Family Mutual Insurance Co. - Wisconsin Law Journal",
+    "url": "https://wislawjournal.com/2001/12/03/010833-wildin-v-american-family-mutual-insurance-co/"
+   },
+   {
+    "title": "Wis. Stat. § 893.52 - Wisconsin Legislature",
+    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/893/v/52"
+   },
+   {
+    "title": "Wis. Stat. § 799.01 - Wisconsin Legislature",
+    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/799/01"
+   },
+   {
+    "title": "Wis. Stat. § 895.045 - Justia",
+    "url": "https://law.justia.com/codes/wisconsin/chapter-895/section-895-045/"
+   }
+  ],
+  "uncertain": "§ 895.045 was read on Justia (the legislature site blocked fetching for that section). The 3-year motor vehicle deadline and the $5,000 tort small-claims cap differ from figures often reported (6 years and $10,000)."
+ },
+ {
+  "state": "Wyoming",
+  "slug": "wyoming",
+  "verdict": "hard",
+  "third_party": {
+   "answer": "Unsettled",
+   "detail": "No Wyoming appellate decision on post-repair diminished value for a car was found; the Supreme Court has said either repair cost or drop in market value may be used, depending on the case.",
+   "cite": "Aetna Cas. & Sur. Co. v. Langdon, 624 P.2d 240 (Wyo. 1981) (citing Meredith GMC v. Garner, 1958)",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  "first_party": {
+   "answer": "No",
+   "detail": "No state rule requiring it found.",
+   "cite": null,
+   "src": []
+  },
+  "deadline": {
+   "years": 4,
+   "cite": "Wyo. Stat. § 1-3-105(a)(iv)",
+   "src": [
+    4
+   ]
+  },
+  "small_claims": {
+   "limit": "$6,000",
+   "court": "Circuit court, small claims",
+   "cite": "Wyo. Stat. § 1-21-201",
+   "src": [
+    5,
+    7
+   ],
+   "varies": false
+  },
+  "fault_rule": {
+   "type": "modified-51",
+   "plain": "Over 50% = nothing; otherwise reduced by your share",
+   "cite": "Wyo. Stat. § 1-1-109(b)",
+   "src": [
+    4,
+    6
+   ]
+  },
+  "notes": [
+   {
+    "text": "In Langdon, the Wyoming Supreme Court said either the drop-in-market-value method or the repair-cost method may be used 'as the occasion may require', but declined to set a firm rule.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "As far back as 1924, the court noted that most courts use the before-and-after value difference, limited to repair cost when repair is cheaper, but it did not adopt a rule.",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "Wyoming's comparative fault cutoff counts your share against the total fault of everyone involved: up to 50% you can still recover a reduced amount.",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Aetna Cas. & Sur. Co. v. Langdon (Wyo. 1981)",
+    "url": "https://hallapproved.com/wy/cases/supreme/1981/1165056/"
+   },
+   {
+    "title": "Garner v. Brown (Wyo. 1924) - CounselStack",
+    "url": "https://law.counselstack.com/opinion/garner-v-brown-wyo-1924"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - Wyoming diminution of value summary",
+    "url": "https://www.mwl-law.com/state/wyoming/"
+   },
+   {
+    "title": "Wyoming Statutes Title 1 - Wyoming Legislature",
+    "url": "https://wyoleg.gov/Statutes/compress/title01.pdf"
+   },
+   {
+    "title": "Small Claims - Wyoming Judicial Branch",
+    "url": "https://www.wyocourts.gov/legal-help-by-topic/small-claims/"
+   },
+   {
+    "title": "Wyo. Stat. § 1-1-109 - Justia",
+    "url": "https://law.justia.com/codes/wyoming/title-1/chapter-1/section-1-1-109"
+   },
+   {
+    "title": "Wyo. Stat. § 1-21-201 (2020) - Justia",
+    "url": "https://law.justia.com/codes/wyoming/2020/title-1/chapter-21/article-2/section-1-21-201/"
+   }
+  ],
+  "uncertain": "No Wyoming case on post-repair DV for vehicles was found (MWL reports none). Meredith GMC v. Garner (1958) was not read in full. The current text of § 1-21-201 was read only in its 2020 version; the courts' own page confirms $6,000 today."
+ }
+]

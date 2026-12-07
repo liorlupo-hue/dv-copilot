@@ -20,7 +20,11 @@ test('17c formula and mileage bands', () => {
 test('eligibility by state and fault', () => {
   assert.equal(dv.eligibility('Nebraska', 'no').status, 'no');
   assert.equal(dv.eligibility('Texas', 'me').status, 'no');
+  assert.equal(dv.eligibility('North Dakota', 'no').status, 'no');
   assert.equal(dv.eligibility('Massachusetts', 'no').status, 'unclear');
+  assert.match(dv.eligibility('Massachusetts', 'no').detail, /2025/);
+  assert.equal(dv.eligibility('Tennessee', 'no').status, 'unclear');
+  assert.equal(dv.eligibility('Ohio', 'no').status, 'yes');
   assert.equal(dv.eligibility('New York', 'no').status, 'unclear');
   assert.equal(dv.eligibility('Michigan', 'no').status, 'limited');
   assert.match(dv.eligibility('Georgia', 'part').detail, /own insurer.*Shared fault/);

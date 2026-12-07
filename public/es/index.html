@@ -114,19 +114,19 @@ function calc() {
   $('#off').textContent = usd(offer);
   $('#math').textContent = v ? `${usd(v)} × 10% × ${Number(d).toFixed(2)} daño × ${mm(m).toFixed(2)} millaje` : '';
   const [lo, hi] = RANGE[d], mid = r(v * (lo + hi) / 2);
-  const blocked = fa === 'me' || st === 'Nebraska';
-  const hard = st === 'Massachusetts' || st === 'New York' || (fa === 'part' && CONTRIB.includes(st));
+  const blocked = fa === 'me' || st === 'Nebraska' || st === 'North Dakota';
+  const hard = ['Massachusetts', 'New York', 'Tennessee'].includes(st) || (fa === 'part' && CONTRIB.includes(st));
   $('#ck').textContent = blocked ? 'Lo que probablemente puede reclamar' : hard ? 'Lo que podría pedir (difícil de ganar aquí)' : 'Lo que probablemente puede reclamar';
   if (blocked) {
     $('#cl').textContent = '$0';
-    $('#cr').textContent = fa === 'me' ? 'El valor disminuido se reclama a la aseguradora del conductor culpable; si usted tuvo la culpa, normalmente no hay a quién reclamar.' : 'Los tribunales de Nebraska no permiten reclamar valor disminuido a la aseguradora del otro conductor.';
+    $('#cr').textContent = fa === 'me' ? 'El valor disminuido se reclama a la aseguradora del conductor culpable; si usted tuvo la culpa, normalmente no hay a quién reclamar.' : `En ${st === 'Nebraska' ? 'Nebraska' : 'Dakota del Norte'}, si el carro se puede reparar, se paga la reparación y la pérdida de uso, pero normalmente no el valor perdido además de la reparación.`;
     $('#gap').textContent = '';
   } else {
     $('#cl').textContent = v ? 'Unos ' + usd(mid) : '$0';
     $('#cr').textContent = v ? `Rango probable: ${usd(r(v * lo))} a ${usd(r(v * hi))}, el ${Math.round(lo * 100)}–${Math.round(hi * 100)}% que un accidente con este daño suele restar al precio de reventa.` + (hard ? ' En este caso los tribunales a menudo rechazan estos reclamos.' : '') : 'Escriba el valor de su carro.';
     $('#gap').textContent = v && mid > offer ? `Unos ${usd(mid - offer)} más que la oferta 17c.` : '';
   }
-  $('#ver').textContent = blocked ? (fa === 'me' ? 'Si usted tuvo la culpa, normalmente no puede reclamar valor disminuido.' : 'En Nebraska normalmente no se puede reclamar.')
+  $('#ver').textContent = blocked ? (fa === 'me' ? 'Si usted tuvo la culpa, normalmente no puede reclamar valor disminuido.' : `En ${st === 'Nebraska' ? 'Nebraska' : 'Dakota del Norte'} normalmente no se puede reclamar.`)
     : hard ? 'Puede intentarlo, pero en su situación es difícil ganar.' : 'Puede reclamar: su estado permite reclamar valor disminuido a la aseguradora del conductor culpable.';
   $('#buy').href = '/?buy=1&state=' + encodeURIComponent(st);
 }
