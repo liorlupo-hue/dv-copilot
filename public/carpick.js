@@ -22,7 +22,7 @@ function combo(wrap, onPick){
     ul.hidden = false; wrap.classList.add('open'); input.setAttribute('aria-expanded', 'true');
     const exact = shown.findIndex(x => x.toLowerCase() === q); mark(exact);
   };
-  const pick = x => { input.value = x; close(); input.setCustomValidity(''); onPick && onPick(x); };
+  const pick = x => { input.value = x; close(); input.setCustomValidity(''); input.dispatchEvent(new Event('change')); onPick && onPick(x); };
   input.addEventListener('focus', () => { if (!input.disabled) render(true); });
   input.addEventListener('click', () => { if (ul.hidden && !input.disabled) render(true); });
   input.addEventListener('input', () => { input.setCustomValidity(''); render(false); });
@@ -44,6 +44,7 @@ function attach({ yr, mk, md, hint }){
   const $ = s => document.querySelector(s), cache = {};
   let req = 0, loadedKey = '';
   const wrap = el => el.closest('.combo');
+  $(yr).addEventListener('blur', e => { const y = window.dvYear ? window.dvYear(e.target.value) : ''; if (YEARS.includes(y)) e.target.value = y; });
   const yrC = combo(wrap($(yr)), () => load()), mkC = combo(wrap($(mk)), () => load()), mdC = combo(wrap($(md)));
   yrC.set(YEARS); mkC.set(MAKES);
   async function load(){

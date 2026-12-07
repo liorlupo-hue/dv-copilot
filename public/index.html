@@ -371,7 +371,7 @@ function combo(wrap, onPick){
     ul.hidden = false; wrap.classList.add('open'); input.setAttribute('aria-expanded', 'true');
     const exact = shown.findIndex(x => x.toLowerCase() === q); mark(exact);
   };
-  const pick = x => { input.value = x; close(); input.setCustomValidity(''); onPick && onPick(x); };
+  const pick = x => { input.value = x; close(); input.setCustomValidity(''); input.dispatchEvent(new Event('change')); onPick && onPick(x); };
   input.addEventListener('focus', () => { if (!input.disabled) render(true); });
   input.addEventListener('click', () => { if (ul.hidden && !input.disabled) render(true); });
   input.addEventListener('input', () => { input.setCustomValidity(''); render(false); });
@@ -390,6 +390,7 @@ const YEARS = Array.from({ length: new Date().getFullYear() + 2 - 1990 }, (_, i)
 const MAKES = ['Acura', 'Alfa Romeo', 'Aston Martin', 'Audi', 'Bentley', 'BMW', 'Buick', 'Cadillac', 'Chevrolet', 'Chrysler', 'Daewoo', 'Dodge', 'Eagle', 'Ferrari', 'Fiat', 'Fisker', 'Ford', 'Genesis', 'Geo', 'GMC', 'Honda', 'Hummer', 'Hyundai', 'Infiniti', 'Isuzu', 'Jaguar', 'Jeep', 'Karma', 'Kia', 'Lamborghini', 'Land Rover', 'Lexus', 'Lincoln', 'Lotus', 'Lucid', 'Maserati', 'Maybach', 'Mazda', 'McLaren', 'Mercedes-Benz', 'Mercury', 'Mini', 'Mitsubishi', 'Nissan', 'Oldsmobile', 'Plymouth', 'Polestar', 'Pontiac', 'Porsche', 'Ram', 'Rivian', 'Rolls-Royce', 'Saab', 'Saturn', 'Scion', 'Smart', 'Subaru', 'Suzuki', 'Tesla', 'Toyota', 'VinFast', 'Volkswagen', 'Volvo'];
 const cache = {};
 let modelReq = 0, loadedKey = '';
+$('#yr').addEventListener('blur', e => { const y = window.dvYear ? dvYear(e.target.value) : ''; if (YEARS.includes(y)) e.target.value = y; });
 const yrC = combo($('[data-combo="yr"]'), () => loadModels());
 const mkC = combo($('[data-combo="mk"]'), () => loadModels());
 const mdC = combo($('[data-combo="md"]'));
@@ -444,11 +445,14 @@ $('#wf').addEventListener('submit', async e => {
   const msg = $('#msg'), btn = $('#pay'), btn2 = $('#payPP');
   const method = (e.submitter && e.submitter.dataset.method) || 'card';
   // Check fields ourselves: phone browsers often block a submit silently when a field is invalid.
-  const need = [['#yr', YEARS.includes($('#yr').value.trim()), 'Choose the model year from the list.'],
+  if (window.dvYear && YEARS.includes(dvYear($('#yr').value))) $('#yr').value = dvYear($('#yr').value);
+  const checks = [['#yr', YEARS.includes($('#yr').value.trim()), 'Choose the model year (for example 2021).'],
     ['#mk', !!$('#mk').value.trim(), 'Enter the make (for example Toyota).'],
-    ['#md', !!$('#md').value.trim(), 'Enter the model (for example Camry).'],
-    ['#zip', /^\d{5}$/.test($('#zip').value.trim()), 'Enter your 5-digit ZIP code.']].find(x => !x[1]);
-  if (need) { window.dvTrack && dvTrack('dv-3x-missing-' + need[0].slice(1), true); msg.textContent = need[2]; const f = $(need[0]); if (f) { f.scrollIntoView({ block: 'center' }); f.classList.add('bad'); f.addEventListener('input', () => f.classList.remove('bad'), { once: true }); if (!f.closest('.combo') && !f.disabled) f.focus({ preventScroll: true }); } return; }
+    ['#md', !!$('#md').value.trim(), $('#md').disabled ? 'Pick the year and make first, then the model.' : 'Enter the model (for example Camry).'],
+    ['#zip', /^\d{5}$/.test($('#zip').value.trim()), 'Enter your 5-digit ZIP code.']];
+  const need = checks.find(x => !x[1]);
+  if (need) { window.dvTrack && dvTrack('dv-3x-missing-' + need[0].slice(1), true); if (window.dvCheckFields) dvCheckFields(checks, msg); else msg.textContent = need[2]; return; }
+  window.dvCheckFields && dvCheckFields(checks, msg);
   const body = { vin: $('#vinI').value.trim(), year: $('#yr').value.trim(), make: $('#mk').value.trim(), model: $('#md').value.trim(), trim: $('#tr').value.trim(),
     zip: $('#zip').value.trim(), state: st.value, fault: $('#fault').value, damage: DMG[$('#dmg').value],
     miles: String(num($('#mi').value)), value: String(num($('#val').value)), method, review: $('#rev').checked, sell: $('#sellx').checked };

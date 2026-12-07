@@ -237,9 +237,11 @@ input:focus{border-color:var(--ink);outline:none}
     const method = (e.submitter && e.submitter.dataset.method) || 'card', msg = $('#smsg');
     const body = { product: 'sk', year: $('#syr').value.trim(), make: $('#smk').value.trim(), model: $('#smd').value.trim(), trim: $('#str').value.trim(),
       zip: $('#szip').value.trim(), state: $('#sst').value, miles: String(num($('#smi').value)), damage: $('#sdm').value, value: String(num($('#val').value) || ''), method };
-    const need = [['#syr', window.DVCar ? DVCar.YEARS.includes(body.year) : !!body.year, 'Choose the model year from the list.'], ['#smi', num(body.miles) > 0, 'Enter the mileage.'],
-      ['#smk', !!body.make, 'Enter the make.'], ['#smd', !!body.model, 'Enter the model.'], ['#szip', /^\d{5}$/.test(body.zip), 'Enter your 5-digit ZIP code.'], ['#sst', !!body.state, 'Choose your state.']].find(x => !x[1]);
-    if (need) { window.dvTrack && dvTrack('sk-3x-missing-fields', true); msg.textContent = need[2]; const f = $(need[0]); f.classList.add('bad'); f.addEventListener('input', () => f.classList.remove('bad'), { once: true }); f.scrollIntoView({ block: 'center' }); return; }
+    const checks = [['#syr', window.DVCar ? DVCar.YEARS.includes(body.year) : !!body.year, 'Choose the model year from the list.'], ['#smi', num(body.miles) > 0, 'Enter the mileage.'],
+      ['#smk', !!body.make, 'Enter the make.'], ['#smd', !!body.model, 'Enter the model.'], ['#szip', /^\d{5}$/.test(body.zip), 'Enter your 5-digit ZIP code.'], ['#sst', !!body.state, 'Choose your state.']];
+    const need = checks.find(x => !x[1]);
+    if (need) { window.dvTrack && dvTrack('sk-3x-missing-fields', true); window.dvTrack && dvTrack('sk-3x-missing-' + need[0].slice(2), true); if (window.dvCheckFields) dvCheckFields(checks, msg); else msg.textContent = need[2]; return; }
+    window.dvCheckFields && dvCheckFields(checks, msg);
     window.dvTrack && dvTrack('sk-3-pay-click-' + method);
     const btns = [...document.querySelectorAll('#skf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';

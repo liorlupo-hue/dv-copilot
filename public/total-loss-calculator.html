@@ -233,7 +233,12 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
     const method = (e.submitter && e.submitter.dataset.method) || 'card', msg = $('#tmsg');
     const body = { product: 'tl', year: $('#tyr').value.trim(), make: $('#tmk').value.trim(), model: $('#tmd').value.trim(), trim: $('#ttr').value.trim(),
       zip: $('#tzip').value.trim(), state: $('#tst').value, miles: String(num($('#tmi').value)), offer: String(num($('#tof').value)), review: $('#trev').checked, sell: $('#tsell').checked, method };
-    if (!(window.DVCar ? DVCar.YEARS.includes(body.year) : body.year) || !body.make || !body.model || !/^\d{5}$/.test(body.zip) || !body.state || !num(body.offer) || !num(body.miles)) { window.dvTrack && dvTrack('tl-3x-missing-fields', true); msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
+    const checks = [['#tyr', window.DVCar ? DVCar.YEARS.includes(body.year) : !!body.year, 'Choose the model year (for example 2021).'], ['#tmk', !!body.make, 'Enter the make.'],
+      ['#tmd', !!body.model, $('#tmd').disabled ? 'Pick the year and make first, then the model.' : 'Enter the model.'], ['#tmi', num(body.miles) > 0, 'Enter the mileage.'],
+      ['#tzip', /^\d{5}$/.test(body.zip), 'Enter your 5-digit ZIP code.'], ['#tst', !!body.state, 'Choose your state.'], ['#tof', num(body.offer) > 0, 'Enter the insurer’s offer.']];
+    const need = checks.find(x => !x[1]);
+    if (need) { window.dvTrack && dvTrack('tl-3x-missing-fields', true); window.dvTrack && dvTrack('tl-3x-missing-' + need[0].slice(2), true); if (window.dvCheckFields) dvCheckFields(checks, msg); else msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
+    window.dvCheckFields && dvCheckFields(checks, msg);
     window.dvTrack && dvTrack('tl-3-pay-click-' + method); if (body.review) window.dvTrack && dvTrack('tl-3-with-review'); if (body.sell) window.dvTrack && dvTrack('tl-3-with-sell');
     const btns = [...document.querySelectorAll('#tlf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
