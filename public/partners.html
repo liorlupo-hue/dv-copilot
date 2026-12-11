@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free diminished value calculator for your website | DV Copilot</title>
+<meta name="description" content="Add a free diminished value calculator to your body shop, blog or law firm website. Copy one line of code. No sign-up, no fees.">
+<link rel="canonical" href="https://dv-copilot.vercel.app/partners">
+<meta property="og:type" content="website"><meta property="og:title" content="Free diminished value calculator for your website | DV Copilot"><meta property="og:description" content="Add a free diminished value calculator to your body shop, blog or law firm website. Copy one line of code. No sign-up, no fees."><meta property="og:url" content="https://dv-copilot.vercel.app/partners"><meta property="og:site_name" content="DV Copilot">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>.prose h2{margin-top:36px}.prose h2:first-child{margin-top:0}.callout{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0;background:var(--bg)}</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>DV</i>DV Copilot</a>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/total-loss-guide">Total loss</a><a href="/insurers" class="keep">Insurers</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a></nav>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / For your website</div>
+  <div class="two" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start">
+    <div class="prose">
+      <h1>A free diminished value calculator for your website</h1>
+      <p class="lede">Body shops, car blogs, insurance agents and law firms: give your visitors a quick answer to “how much value did my car lose?” Paste one line of code. It’s free, there’s no sign-up, and it works on phones.</p>
+      <h2>What your visitors get</h2>
+      <ul><li>The insurer’s likely offer under the 17c formula, next to what they can likely claim</li><li>Whether their state allows the claim, including shared-fault rules</li><li>A link to get the full evidence and letters at DV Copilot, if they want them</li></ul>
+      <h2>Add it to your site</h2>
+      <p>Copy this code into any page. Replace <code>YOUR-SITE</code> with your site’s name, so we can tell you how many people used it.</p>
+      <pre id="code" style="white-space:pre-wrap;word-break:break-all;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px">&lt;iframe src=&quot;https://dv-copilot.vercel.app/embed?ref=YOUR-SITE&quot; width=&quot;100%&quot; height=&quot;560&quot; style=&quot;border:0;max-width:520px&quot; title=&quot;Diminished value calculator&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;Free &lt;a href=&quot;https://dv-copilot.vercel.app/&quot;&gt;diminished value calculator&lt;/a&gt; by DV Copilot&lt;/p&gt;</pre>
+      <div class="acts"><button class="cta" type="button" id="copy">Copy the code</button></div>
+      <p class="hint" id="cmsg" role="status"></p>
+      <h2>Options</h2>
+      <ul><li><code>&amp;state=Texas</code> preselects a state.</li><li><code>&amp;theme=light</code> or <code>&amp;theme=dark</code> fixes the colors; by default it follows the visitor’s setting.</li></ul>
+      <h2>The fine print</h2>
+      <p>The calculator is an estimate, not legal advice, and says so. Please keep the credit line under it. Want a version with your logo, or to send customers to us with a code? <a href="/support">Contact us</a>.</p>
+    </div>
+    <div><p style="font-weight:600;margin:0 0 8px">Live preview</p><iframe src="/embed?ref=preview" width="100%" height="560" style="border:0;max-width:520px" title="Diminished value calculator preview" loading="lazy"></iframe></div>
+  </div>
+  <style>@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)!important}}</style>
+</div></section>
+<script>document.getElementById('copy').addEventListener('click', async () => { const m = document.getElementById('cmsg'); try { await navigator.clipboard.writeText(document.getElementById('code').textContent); m.textContent = 'Copied.'; window.dvTrack && dvTrack('partners-copy-code', true); } catch (e) { m.textContent = 'Copy was blocked. Select the code and copy it.'; } });</script>
+</main>
+<footer class="band foot"><div class="wrap">
+  <div class="cols">
+    <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li><li><a href="/17c-formula">The 17c formula</a></li><li><a href="/diminished-value-demand-letter">Sample demand letter</a></li><li><a href="/diminished-value-deadlines">Deadlines by state</a></li><li><a href="/total-loss-valuation-dispute">Dispute a valuation report</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report?demo=1">Sample value report</a></li><li><a href="/report?demo=tl">Sample total loss report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/guarantee">Our guarantee</a></li><li><a href="/partners">Free calculator for your site</a></li><li><a href="/support">Help and support</a></li></ul></div>
+  </div>
+  <p class="legal">DV Copilot is independent and not affiliated with any insurer named on this site. It provides information and self-help tools, is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Last reviewed December 2026.</p>
+</div></footer>
+<script src="/chat.js" defer></script>
+</body>
+</html>

@@ -22,8 +22,8 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
 </div></footer>''' if es else '''<footer class="band foot"><div class="wrap">
   <div class="cols">
     <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
-    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li></ul></div>
-    <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report?demo=1">Sample value report</a></li><li><a href="/report?demo=tl">Sample total loss report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/guarantee">Our guarantee</a></li><li><a href="/support">Help and support</a></li></ul></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li><li><a href="/17c-formula">The 17c formula</a></li><li><a href="/diminished-value-demand-letter">Sample demand letter</a></li><li><a href="/diminished-value-deadlines">Deadlines by state</a></li><li><a href="/total-loss-valuation-dispute">Dispute a valuation report</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report?demo=1">Sample value report</a></li><li><a href="/report?demo=tl">Sample total loss report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/guarantee">Our guarantee</a></li><li><a href="/partners">Free calculator for your site</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
   <p class="legal">DV Copilot is independent and not affiliated with any insurer named on this site. It provides information and self-help tools, is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Last reviewed December 2026.</p>
 </div></footer>''')
@@ -261,7 +261,7 @@ page('/diminished-value-appraisal',
 
 # ---------------------------------------------------------------- GEICO
 INS_ASIDE = lambda name: (f'Build your claim against {name}',
-  '<p>Free check first. Then, for a flat $49: local comparable listings, an estimate checker, three letters and a small claims kit. Full refund if we can’t find at least 5 comparable cars.</p><a class="cta" href="/#check">Start the free check</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=1">See a sample value report</a></p>',
+  '<p>Free check first. Then, for a flat $49: local comparable listings, an estimate checker, three letters and a small claims kit. Money back if the insurer doesn’t pay at least $49 more than its first offer (<a href="/guarantee">terms</a>).</p><a class="cta" href="/#check">Start the free check</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=1">See a sample value report</a></p>',
   '<a class="cta" href="/#check">Check my claim, free</a>')
 STEPS = lambda name: f'''<h2>How to claim diminished value from {name}</h2><ol class="steps2"><li><b>Use the claim already opened</b>Diminished value is part of the property damage claim against the at-fault driver’s policy. Have the claim number and adjuster’s name ready.</li><li><b>Wait for repairs to finish</b>Then collect the final invoice, the estimate with every line, and photos.</li><li><b>Price your car before the crash</b>Comparable listings near you are the evidence adjusters find hardest to dismiss.</li><li><b>Send a written demand</b>Ask for a specific amount and, if they disagree, for their full calculation in writing.</li><li><b>Answer the reply</b>Rebut a 17c offer point by point (see <a href="/diminished-value-offer-too-low">how to answer a low offer</a>). If they go quiet, send a final notice, then consider small claims court against their insured.</li></ol>'''
 page('/insurers/geico',
@@ -355,6 +355,230 @@ page('/es/perdida-total',
   [('Guía de valor disminuido', '/es/guia-valor-disminuido'), ('Revisión gratis', '/es#calculadora'), ('Vender un carro con accidente', '/es/vender-carro-con-accidente'), ('Total loss guide (English)', '/total-loss-guide')],
   [('Inicio', '/es'), ('Pérdida total', None)], lang='es',
   alt=[('en', '/total-loss-guide'), ('es', '/es/perdida-total'), ('x-default', '/total-loss-guide')])
+LETTER_TXT = "[date]\n\n[At-fault driver\u2019s insurer]\nAttn: Claims Department\n\nRe: Claim [claim number] \u2014 Your insured: [at-fault driver] \u2014 Date of loss: [date]\nVehicle: 2022 Toyota Camry SE\n\nDear Claims Adjuster,\n\nI am making a claim for the diminished value of my vehicle, which was damaged in the accident on [date] caused by your insured, [at-fault driver].\n\nRepairs costing $6,200 have been completed. Even after repair, the accident appears on the vehicle\u2019s history, and the car is worth less on the resale market than it was before the accident. This loss in market value is part of the damage your insured caused.\n\nThe repair estimate includes work that buyers and dealers treat as structural damage:\n\n\u2022 Rear body panel replacement\n\u2022 Frame straightening\n\nPre-accident value. Comparable 2022 Toyota Camry vehicles with clean titles, listed for sale within 100 miles of ZIP 75201 with similar mileage, have a median asking price of $24,990 (37 listings; examples enclosed).\n\nDemand. I request payment of $3,460, made up of:\n\n\u2022 Diminished value: $3,100\n\u2022 Loss of use (8 days at $45 a day): $360\n\nIf your evaluation results in a lower amount, please send me in writing the method and every figure used, including the pre-accident value, any damage or mileage modifiers, and the source of each.\n\nPlease respond within 30 days of the date of this letter. If the claim cannot be resolved, I reserve the right to pursue it by other means, including small claims court.\n\nSincerely,\n\n[Your name]\n\nEnclosures: repair estimate and final invoice; photos of the damage; comparable vehicle listings."
+
+# ================================================================ SEO pages (Dec 2026)
+CHECK_ASIDE = ('Check your own claim',
+  '<p>Free check first: the insurer’s likely 17c offer, what you can likely claim, and your state’s rules. Then, for a flat $49: local comparable listings, letters for every step, and a reply for every excuse the adjuster gives. Money back if the insurer doesn’t pay at least $49 more than its first offer (<a href="/guarantee">terms</a>).</p><a class="cta" href="/#check">Start the free check</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=1">See a sample value report</a></p>',
+  '<a class="cta" href="/#check">Check my claim, free</a>')
+TL_ASIDE = ('Check your total loss offer',
+  '<p>Free calculator first. Then, for a flat $49: cars like yours for sale near you, each linked, a counter-offer letter, an appraisal clause letter and a reply for whatever the insurer says next. Money back if the insurer doesn’t pay at least $49 more (<a href="/guarantee">terms</a>).</p><a class="cta" href="/total-loss-calculator">Open the calculator</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=tl">See a sample total loss report</a></p>',
+  '<a class="cta" href="/total-loss-calculator">Check my offer, free</a>')
+
+# ---------------------------------------------------------------- 17c formula explainer + calculator
+CALC17 = """<div class="callout" id="c17"><b>Try the 17c math</b>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0">
+<label style="font-size:14px;font-weight:600">Car value (USD)<input id="c17v" inputmode="numeric" value="30,000" style="width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)"></label>
+<label style="font-size:14px;font-weight:600">Damage<select id="c17d" style="width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink)"><option value="1">Severe structural (1.00)</option><option value="0.75" selected>Major structural and panel (0.75)</option><option value="0.5">Moderate structural and panel (0.50)</option><option value="0.25">Minor structural or panel (0.25)</option><option value="0">No structural damage (0.00)</option></select></label>
+<label style="font-size:14px;font-weight:600">Miles<input id="c17m" inputmode="numeric" value="30,000" style="width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)"></label></div>
+<p id="c17o" style="margin:0;font-size:17px"></p></div>
+<script>(function(){var n=function(x){return Number(String(x).replace(/[^0-9]/g,''))||0},u=function(x){return '$'+Math.round(x).toLocaleString('en-US')};
+var B=[[20000,1],[40000,.8],[60000,.6],[80000,.4],[100000,.2]];function mm(m){for(var i=0;i<B.length;i++)if(m<B[i][0])return B[i][1];return 0}
+function c(){var v=n(document.getElementById('c17v').value),d=Number(document.getElementById('c17d').value),m=n(document.getElementById('c17m').value),k=mm(m),o=v*.1*d*k;
+document.getElementById('c17o').textContent=v?('10% cap '+u(v*.1)+' × damage '+d.toFixed(2)+' × mileage '+k.toFixed(2)+' = '+u(o)+'. A reported accident at this damage level often costs '+(d>=1?'20–25':d>=.75?'15–20':d>=.5?'10–15':d>=.25?'5–10':'2–5')+'% of the car’s value on the market, about '+u(v*(d>=1?.2:d>=.75?.15:d>=.5?.1:d>=.25?.05:.02))+' to '+u(v*(d>=1?.25:d>=.75?.2:d>=.5?.15:d>=.25?.1:.05))+'.'):'Enter the car’s value.'}
+['c17v','c17d','c17m'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',c);e.addEventListener('change',c)});c()})();</script>"""
+page('/17c-formula',
+  'The 17c formula: how insurers calculate diminished value (with calculator) | DV Copilot',
+  'What the 17c diminished value formula is, where it came from (Mabry v. State Farm), how each multiplier works, and why it usually comes in low. Free 17c calculator.',
+  'The 17c formula, explained',
+  'If an insurer offered you a small amount for your car’s lost value, there’s a good chance it used the “17c” formula. Here’s where it comes from, how the math works, and why it usually comes in far below what buyers actually knock off a car with an accident on record.',
+  'In one line',
+  '17c caps your loss at 10% of the car’s value, then cuts it down twice: once for damage and once for mileage. Past 100,000 miles it pays nothing.',
+  f"""<h2>Where 17c comes from</h2>
+<p>In 2001 the Georgia Supreme Court ruled in <i>State Farm v. Mabry</i> that State Farm’s Georgia policies covered post-repair diminished value, and that State Farm had to assess that loss along with the repair. {S(1)} The trial court then ordered State Farm to use a formula to assess it, and State Farm still uses that court-ordered formula on Georgia claims. {S(2)} It takes its name from paragraph 17(c) of that order. Other insurers in other states picked up the same method.</p>
+<p>It was never meant as a measure of market value. In a 2022 decision, a federal appeals court refused class status in a Georgia suit against State Farm over 17c, saying the plaintiffs hadn’t shown the formula <i>always</i> undervalued claims. {S(3)} That leaves room to argue it undervalued <i>yours</i>, with evidence.</p>
+<h2>How the math works</h2>
+<ol class="steps2"><li><b>Base loss: 10% of the car’s value</b>State Farm’s process starts with a “base loss of value” of ten percent of the pre-loss value. {S(4)} This is a cap: nothing that follows can raise it.</li>
+<li><b>Damage multiplier, from 1.00 to 0.00</b>Severe structural damage keeps the full base; minor damage keeps a quarter; no structural damage, nothing.</li>
+<li><b>Mileage multiplier, from 1.00 to 0.00</b>Under 20,000 miles keeps the full amount, then it drops by 0.20 for every 20,000 miles. At 100,000 miles and above, the result is $0.</li></ol>
+{CALC17}
+<p>Real example: a published State Farm 17c letter on a car with a $19,925 value applied a 10% damage modifier and a 21% mileage modifier, for an assessment of $41.84. {S(5)}</p>
+<h2>Why 17c usually comes in low</h2>
+<ul><li><b>The 10% cap.</b> Market losses on cars with structural repairs often exceed 10% of value, but 17c can never pay more than that.</li>
+<li><b>Two cuts in a row.</b> Damage and mileage multipliers are applied on top of each other, so a moderate hit on a 50,000-mile car keeps only 30% of the capped amount.</li>
+<li><b>No look at the market.</b> Nothing in the formula asks what buyers pay for cars like yours with an accident on the record.</li></ul>
+<h2>How to answer a 17c offer</h2>
+<p>Don’t argue the multipliers. Replace the formula with market evidence: cars like yours for sale near you, the repair invoice showing structural work, and a written demand asking for the insurer’s full calculation. See <a href="/diminished-value-offer-too-low">how to answer a low offer</a>.</p>""",
+  CHECK_ASIDE,
+  [('Justia: Baker v. State Farm (M.D. Ga. 2021), discussing Mabry', 'https://law.justia.com/cases/federal/district-courts/georgia/gamdce/4:2019cv00014/109259/34/'),
+   ('Repairer Driven News: court order in Baker v. State Farm (PDF)', 'https://www.repairerdrivennews.com/wp-content/uploads/2021/09/05314174443.pdf'),
+   ('Insurance Journal: appeals court on State Farm’s use of 17(c) (2022)', 'https://www.insurancejournal.com/news/southeast/2022/09/28/687040.htm'),
+   ('Justia: Baker v. State Farm, State Farm’s 17(c) process', 'https://law.justia.com/cases/federal/district-courts/georgia/gamdce/4:2019cv00014/109259/34/'),
+   ('Diminished Value of Georgia: published State Farm 17c letter (PDF)', 'https://diminishedvalueofgeorgia.com/wp-content/uploads/State-Farm-17c-Letter.pdf')],
+  [('Offer too low? Answer 17c', '/diminished-value-offer-too-low'), ('Deadlines by state', '/diminished-value-deadlines'), ('Sample demand letter', '/diminished-value-demand-letter'), ('Diminished value guide', '/diminished-value-guide')],
+  [('Home', '/'), ('Guide', '/diminished-value-guide'), ('17c formula', None)])
+
+# ---------------------------------------------------------------- Total loss valuation report dispute
+page('/total-loss-valuation-dispute',
+  'How to dispute a CCC, Mitchell or Audatex total loss valuation | DV Copilot',
+  'Your insurer’s total loss offer comes from a valuation report by CCC One, Mitchell or Audatex. What to check line by line, the condition adjustment fight, and how to push back.',
+  'How to dispute a total loss valuation report',
+  'When your car is totaled, the offer usually comes from a valuation report made by a vendor such as CCC One, Mitchell or Audatex. You can ask for that report and check it line by line, and many drivers find adjustments they can challenge.',
+  'Our tip',
+  'Ask for the complete valuation report in writing, then check three things: the comparable cars, the condition adjustment, and whether sales tax and fees are included.',
+  f"""<h2>How these reports work</h2>
+<p>CCC’s system, for example, uses recent dealer-advertised prices for comparable vehicles to set a base value, then applies a uniform “condition adjustment” for the difference between dealer-ready cars and privately owned ones. {S(1)} Similar reports come from Mitchell (used by State Farm and others) and Audatex. {S(2, 3)}</p>
+<h2>What to check, line by line</h2>
+<ol class="steps2"><li><b>The comparable cars</b>Same year, make, model and trim? Similar miles and options? Close to you? A comparable from far away or with fewer options drags your value down.</li>
+<li><b>The condition adjustment</b>Look for deductions applied to the comparable cars’ prices. These are the subject of many lawsuits (below).</li>
+<li><b>Options and packages</b>Make sure every option your car had is listed. Missing packages lower the value.</li>
+<li><b>Mileage adjustments</b>Check the direction and size of each one.</li>
+<li><b>Sales tax, title and registration</b>Ask whether the settlement includes them; many disputes are about fees left out.</li></ol>
+<h2>The condition adjustment fight</h2>
+<p>Several class actions say these adjustments lower payouts. A 2025 North Carolina suit alleges State Farm cut a CCC valuation by $3,328 through a condition adjustment, and says North Carolina rules allow adjusting only for the totaled car’s actual condition, not the prices of the comparable cars. {S(4)} State Farm denies the allegations. {S(5)} A similar suit in Ohio targets GEICO. {S(6)}</p>
+<p>Courts have been split. A Florida appeals panel upheld total loss valuations made with CCC software. {S(1)} Federal appeals courts in several circuits have refused to let these disputes proceed as class actions, which means most drivers still have to push back on their own claim. {S(7)}</p>
+<h2>How to push back</h2>
+<p>Write to the adjuster, reject the offer, and ask for the full report with every comparable car and adjustment. Send your own list of cars like yours for sale near you. If you still can’t agree, most policies have an appraisal clause. See the <a href="/total-loss-guide">total loss guide</a> and try the <a href="/total-loss-calculator">free calculator</a>.</p>""",
+  TL_ASIDE,
+  [('Claims Journal: divided appellate panel upholds total loss valuations using CCC software (2023)', 'https://www.claimsjournal.com/news/southeast/2023/07/06/317896.htm'),
+   ('Top Class Actions: State Farm class action over Mitchell valuation reports (2018)', 'https://topclassactions.com/lawsuit-settlements/insurance/state-farm-class-action-argues-underpaid-total-loss-claims/'),
+   ('Repairer Driven News: class action complaint citing Audatex valuations (PDF)', 'https://www.repairerdrivennews.com/wp-content/uploads/2022/03/1-22-cv-01422-2.pdf'),
+   ('Lawyer Monthly: State Farm sued in North Carolina over CCC valuations (2025)', 'https://www.lawyer-monthly.com/2025/10/state-farm-north-carolina-class-action-2025/'),
+   ('Repairer Driven News: State Farm denies North Carolina ACV suit allegations (2026)', 'https://www.repairerdrivennews.com/2026/03/13/state-farm-denies-north-carolina-actual-cash-value-suit-allegations-says-relief-sought-not-justified/'),
+   ('Insurance Business: GEICO faces claims over Ohio total loss settlements', 'https://www.insurancebusinessmag.com/us/news/claims/geico-faces-claims-it-underpaid-ohio-total-loss-settlements-with-hidden-deductions-554995.aspx'),
+   ('Kilpatrick Townsend: courts rejecting class certification in total loss disputes (2026)', 'https://ktslaw.com/blog/classaction/2026/9/southern-district-of-ohio-joins-numerous-courts-in-rejecting-class-certification')],
+  [('Total loss guide', '/total-loss-guide'), ('Total loss calculator', '/total-loss-calculator'), ('GEICO', '/insurers/geico'), ('Liberty Mutual', '/insurers/liberty-mutual')],
+  [('Home', '/'), ('Total loss', '/total-loss-guide'), ('Valuation report', None)])
+
+# ---------------------------------------------------------------- Deadlines by state
+DEAD_ROWS = "<tr><td><a href=\"/diminished-value/alabama\">Alabama</a></td><td>2 years</td><td>$6,000</td><td>District Court, small claims docket. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/alaska\">Alaska</a></td><td>2 years</td><td>$10,000</td><td>District Court, small claims.</td></tr><tr><td><a href=\"/diminished-value/arizona\">Arizona</a></td><td>2 years</td><td>$3,500</td><td>Justice court small claims division; some guides cite $5,000. Larger claims can use the regular justice court docket.</td></tr><tr><td><a href=\"/diminished-value/arkansas\">Arkansas</a></td><td>3 years</td><td>$5,000</td><td>District Court, small claims division.</td></tr><tr><td><a href=\"/diminished-value/california\">California</a></td><td>3 years</td><td>$12,500</td><td>$6,250 if you\u2019re suing as a business. No lawyers allowed.</td></tr><tr><td><a href=\"/diminished-value/colorado\">Colorado</a></td><td>3 years</td><td>$7,500</td><td>County Court, small claims division.</td></tr><tr><td><a href=\"/diminished-value/connecticut\">Connecticut</a></td><td>2 years</td><td>$5,000</td><td>Superior Court, Small Claims Session.</td></tr><tr><td><a href=\"/diminished-value/delaware\">Delaware</a></td><td>2 years</td><td>$25,000</td><td>Justice of the Peace Court (civil).</td></tr><tr><td><a href=\"/diminished-value/district-of-columbia\">District of Columbia</a></td><td>3 years</td><td>$10,000</td><td>D.C. Superior Court, Small Claims Branch. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/florida\">Florida</a></td><td>2 years</td><td>$8,000</td><td>County court. Plan on 2 years since the 2023 reform.</td></tr><tr><td><a href=\"/diminished-value/georgia\">Georgia</a></td><td>4 years</td><td>$15,000</td><td>Magistrate court.</td></tr><tr><td><a href=\"/diminished-value/hawaii\">Hawaii</a></td><td>2 years</td><td>$5,000</td><td>District Court, Small Claims Division.</td></tr><tr><td><a href=\"/diminished-value/idaho\">Idaho</a></td><td>3 years</td><td>$15,000</td><td>Small claims department of the magistrate division.</td></tr><tr><td><a href=\"/diminished-value/illinois\">Illinois</a></td><td>5 years</td><td>$10,000</td><td>Small claims in circuit court.</td></tr><tr><td><a href=\"/diminished-value/indiana\">Indiana</a></td><td>2 years</td><td>$10,000</td><td>Small claims docket of circuit/superior courts; Marion County Small Claims Courts.</td></tr><tr><td><a href=\"/diminished-value/iowa\">Iowa</a></td><td>5 years</td><td>$6,500</td><td>Small claims, Iowa District Court.</td></tr><tr><td><a href=\"/diminished-value/kansas\">Kansas</a></td><td>2 years</td><td>$10,000</td><td>District court, small claims procedure.</td></tr><tr><td><a href=\"/diminished-value/kentucky\">Kentucky</a></td><td>2 years</td><td>$2,500</td><td>District Court small claims division.</td></tr><tr><td><a href=\"/diminished-value/louisiana\">Louisiana</a></td><td>2 years</td><td>$5,000</td><td>City court small claims division.</td></tr><tr><td><a href=\"/diminished-value/maine\">Maine</a></td><td>6 years</td><td>$10,000</td><td>District Court small claims.</td></tr><tr><td><a href=\"/diminished-value/maryland\">Maryland</a></td><td>3 years</td><td>$5,000</td><td>District Court of Maryland, small claims. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/massachusetts\">Massachusetts</a></td><td>3 years</td><td>$7,000</td><td>Small claims session of the District Court, Boston Municipal Court or Housing Court. The cap does not apply to property damage caused by a motor vehicle.</td></tr><tr><td><a href=\"/diminished-value/michigan\">Michigan</a></td><td>3 years</td><td>$7,000</td><td>Small claims division of the district court.</td></tr><tr><td><a href=\"/diminished-value/minnesota\">Minnesota</a></td><td>6 years</td><td>$20,000</td><td>Conciliation court (district court).</td></tr><tr><td><a href=\"/diminished-value/mississippi\">Mississippi</a></td><td>3 years</td><td>$3,500</td><td>Justice court.</td></tr><tr><td><a href=\"/diminished-value/missouri\">Missouri</a></td><td>5 years</td><td>$5,000</td><td>Small claims court (associate circuit judge).</td></tr><tr><td><a href=\"/diminished-value/montana\">Montana</a></td><td>2 years</td><td>$7,000</td><td>Small claims court (justice court).</td></tr><tr><td><a href=\"/diminished-value/nebraska\">Nebraska</a></td><td>4 years</td><td>$7,500</td><td>Small claims court (county court).</td></tr><tr><td><a href=\"/diminished-value/nevada\">Nevada</a></td><td>3 years</td><td>$10,000</td><td>Justice court small claims.</td></tr><tr><td><a href=\"/diminished-value/new-hampshire\">New Hampshire</a></td><td>3 years</td><td>$10,000</td><td>Circuit Court, District Division (small claims).</td></tr><tr><td><a href=\"/diminished-value/new-jersey\">New Jersey</a></td><td>6 years</td><td>$5,000</td><td>Superior Court, Law Division, Special Civil Part (Small Claims Section).</td></tr><tr><td><a href=\"/diminished-value/new-mexico\">New Mexico</a></td><td>4 years</td><td>$10,000</td><td>Magistrate Court; Bernalillo County Metropolitan Court in Albuquerque.</td></tr><tr><td><a href=\"/diminished-value/new-york\">New York</a></td><td>3 years</td><td>$10,000</td><td>In NYC. $5,000 in city courts outside NYC; $3,000 in town and village courts.</td></tr><tr><td><a href=\"/diminished-value/north-carolina\">North Carolina</a></td><td>3 years</td><td>$10,000</td><td>Magistrate court; some counties set a lower limit. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/north-dakota\">North Dakota</a></td><td>6 years</td><td>$15,000</td><td>Small Claims Court (district court judge or referee).</td></tr><tr><td><a href=\"/diminished-value/ohio\">Ohio</a></td><td>2 years</td><td>$6,000</td><td>Small claims division of municipal or county court.</td></tr><tr><td><a href=\"/diminished-value/oklahoma\">Oklahoma</a></td><td>2 years</td><td>$10,000</td><td>District court, small claims procedure.</td></tr><tr><td><a href=\"/diminished-value/oregon\">Oregon</a></td><td>6 years</td><td>$10,000</td><td>Circuit court small claims department.</td></tr><tr><td><a href=\"/diminished-value/pennsylvania\">Pennsylvania</a></td><td>2 years</td><td>$12,000</td><td>Magisterial district court.</td></tr><tr><td><a href=\"/diminished-value/rhode-island\">Rhode Island</a></td><td>10 years</td><td>$5,000</td><td>District Court small claims.</td></tr><tr><td><a href=\"/diminished-value/south-carolina\">South Carolina</a></td><td>3 years</td><td>$7,500</td><td>Magistrate court.</td></tr><tr><td><a href=\"/diminished-value/south-dakota\">South Dakota</a></td><td>6 years</td><td>$12,000</td><td>Small claims (magistrate court).</td></tr><tr><td><a href=\"/diminished-value/tennessee\">Tennessee</a></td><td>3 years</td><td>$25,000</td><td>General sessions court.</td></tr><tr><td><a href=\"/diminished-value/texas\">Texas</a></td><td>2 years</td><td>$20,000</td><td>Justice court.</td></tr><tr><td><a href=\"/diminished-value/utah\">Utah</a></td><td>3 years</td><td>$20,000</td><td>Small claims court (justice or district court).</td></tr><tr><td><a href=\"/diminished-value/vermont\">Vermont</a></td><td>3 years</td><td>$10,000</td><td>Superior court, small claims.</td></tr><tr><td><a href=\"/diminished-value/virginia\">Virginia</a></td><td>5 years</td><td>$5,000</td><td>General district court, small claims division. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/washington\">Washington</a></td><td>3 years</td><td>$10,000</td><td>Small claims department of district court.</td></tr><tr><td><a href=\"/diminished-value/west-virginia\">West Virginia</a></td><td>2 years</td><td>$20,000</td><td>Magistrate court.</td></tr><tr><td><a href=\"/diminished-value/wisconsin\">Wisconsin</a></td><td>3 years</td><td>$5,000</td><td>Circuit court, small claims.</td></tr><tr><td><a href=\"/diminished-value/wyoming\">Wyoming</a></td><td>4 years</td><td>$6,000</td><td>Circuit court, small claims.</td></tr>"
+page('/diminished-value-deadlines',
+  'Diminished value claim deadlines and small claims limits by state | DV Copilot',
+  'How long you have to file a diminished value claim in every US state, and the most you can ask for in small claims court. With links to each state guide.',
+  'Diminished value deadlines by state',
+  'A diminished value claim against the at-fault driver is a property damage claim, so it has a filing deadline (the statute of limitations). Miss it and you lose the right to sue. Here are the deadlines and small claims limits for every state.',
+  'Before you wait on the insurer',
+  'The deadline runs while the insurer “reviews” your claim. If it’s getting close, small claims court is the backstop. Each state guide has the statute citation.',
+  f"""<h2>Deadlines and small claims limits</h2>
+<p>The deadline is how long you have to file in court for property damage, counted from the accident in most states. The small claims limit is the most you can ask for there without a lawyer. Rules change and some have exceptions, so open your state’s guide for the citation and details. {S(1)}</p>
+<div style="overflow-x:auto"><table class="vt" style="table-layout:auto;min-width:520px"><thead><tr><th>State</th><th>Deadline</th><th>Small claims limit</th><th>Note</th></tr></thead><tbody>{DEAD_ROWS}</tbody></table></div>
+<h2>What this means for your claim</h2>
+<p>Insurers often take weeks to answer. Send your demand early, keep copies, and put a date on everything. If the deadline is within a few months and the claim isn’t settled, consider filing in small claims court; the insurer usually steps in to defend its driver.</p>""",
+  CHECK_ASIDE,
+  [('DV Copilot state guides, with statute citations for each state', 'https://dv-copilot.vercel.app/diminished-value')],
+  [('Guides by state', '/diminished-value'), ('17c formula', '/17c-formula'), ('Sample demand letter', '/diminished-value-demand-letter'), ('Diminished value guide', '/diminished-value-guide')],
+  [('Home', '/'), ('States', '/diminished-value'), ('Deadlines', None)])
+
+# ---------------------------------------------------------------- Do you have to sell?
+page('/diminished-value-without-selling',
+  'Do you have to sell your car to claim diminished value? | DV Copilot',
+  'Adjusters sometimes say you have no loss until you sell. Why diminished value is measured at the time of the accident, and how to answer “you haven’t sold the car.”',
+  'Do you have to sell your car to claim diminished value?',
+  'A common reply from adjusters is that you have no loss because you haven’t sold the car. In a claim against the at-fault driver, that isn’t how property damage is usually measured.',
+  'Short answer',
+  'In most states, the loss is measured as the drop in your car’s market value caused by the accident, whether or not you sell. Keeping the car means you carry that loss.',
+  f"""<h2>How courts measure the loss</h2>
+<p>A claim against the at-fault driver’s insurer is a claim for damages caused by their driver (a tort claim), which is different from a claim under your own policy. {S(1)} In that setting, courts in many states measure damage to a car as the drop in its market value from just before to just after the accident, or the repair cost plus any value still lost after the repair. Each of our <a href="/diminished-value">state guides</a> gives the rule and the case for that state. {S(2)}</p>
+<p>Nothing in that measure depends on a sale. The car is worth less the moment the accident is on its history report; selling only turns the loss into cash you didn’t get.</p>
+<h2>How to answer “you haven’t sold it”</h2>
+<p>Reply in writing:</p>
+<div class="callout" style="font-family:Georgia,serif">You stated that I have no loss unless I sell the vehicle. The loss is in the vehicle’s market value now: any buyer, dealer or lender looking at its history report today would value it lower than the same car without the accident. Keeping the car does not restore that value. If you rely on a specific policy provision or law that requires a sale before this loss is paid, please identify it in writing.</div>
+<p>Attach evidence of the market value before the accident, like comparable cars for sale near you. Every DV Copilot report includes a reply letter that answers this and other common excuses.</p>
+<h2>Exceptions to know</h2>
+<ul><li><b>Your own insurer.</b> Most states don’t require your own insurer to pay diminished value under a standard policy; Georgia is the main exception. {S(3)}</li>
+<li><b>Nebraska</b> doesn’t allow diminished value claims against the other driver’s insurer.</li>
+<li><b>Salvage or rebuilt title.</b> If the car was totaled and rebuilt, the claim works differently. {S(3)}</li></ul>""",
+  CHECK_ASIDE,
+  [('McCormick, Wolf & Leonhardt: Diminution in value in all 50 states (PDF)', 'https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-IN-VALUE-IN-ALL-50-STATES.pdf'),
+   ('DV Copilot state guides, with the measure of damages and case citations', 'https://dv-copilot.vercel.app/diminished-value'),
+   ('IRMI: Inherent diminished value claims for personal autos', 'https://www.irmi.com/articles/expert-commentary/inherent-diminished-value-claims-for-personal-autos')],
+  [('Offer too low? Answer 17c', '/diminished-value-offer-too-low'), ('17c formula', '/17c-formula'), ('Sample demand letter', '/diminished-value-demand-letter'), ('Guides by state', '/diminished-value')],
+  [('Home', '/'), ('Guide', '/diminished-value-guide'), ('Without selling', None)])
+
+# ---------------------------------------------------------------- Sample demand letter
+page('/diminished-value-demand-letter',
+  'Diminished value demand letter: free sample and template | DV Copilot',
+  'A free sample diminished value demand letter to the at-fault driver’s insurer, what to include, and what to send with it. Copy it, or get one filled in with your car and local listings.',
+  'Diminished value demand letter: free sample',
+  'A short, factual letter works best: what happened, the repair, what your car was worth, how much you’re asking for and why, and a request for the insurer’s calculation if they disagree. Here’s a sample you can adapt.',
+  'What makes it work',
+  'A specific dollar amount, evidence of the car’s pre-accident value, and a request for their full calculation in writing. Adjusters answer evidence, not anger.',
+  f"""<h2>Sample letter</h2>
+<p>This is a real letter from our letter builder, with placeholders in [brackets]. The figures are from our sample report for a 2022 Toyota Camry SE near Dallas.</p>
+<pre style="white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px">__LETTER__</pre>
+<h2>What to send with it</h2>
+<ul><li>The repair estimate and final invoice, so the structural work is visible</li><li>Photos of the damage</li><li>Comparable cars for sale near you, showing the pre-accident value</li><li>Receipts for any other costs you’re claiming, like towing or a rental</li></ul>
+<h2>How much to ask for</h2>
+<p>Ask for a specific amount backed by the market: a reported accident with structural repairs often costs 10–25% of a car’s value, depending on damage. The <a href="/#check">free check</a> gives you a range for your car, and the <a href="/17c-formula">17c page</a> shows what the insurer is likely to offer.</p>
+<h2>After you send it</h2>
+<p>Expect a counter-offer, often built on the 17c formula. Answer it in writing; see <a href="/diminished-value-offer-too-low">how to answer a low offer</a>. If you get nowhere, a final notice and then <a href="/diminished-value-deadlines">small claims court</a> are the next steps.</p>""".replace('__LETTER__', LETTER_TXT),
+  CHECK_ASIDE,
+  [('McCormick, Wolf & Leonhardt: Diminution in value in all 50 states (PDF)', 'https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-IN-VALUE-IN-ALL-50-STATES.pdf')],
+  [('Offer too low? Answer 17c', '/diminished-value-offer-too-low'), ('17c formula', '/17c-formula'), ('Deadlines by state', '/diminished-value-deadlines'), ('Do I have to sell first?', '/diminished-value-without-selling')],
+  [('Home', '/'), ('Guide', '/diminished-value-guide'), ('Demand letter', None)])
+
+# ---------------------------------------------------------------- More insurers
+INS_OTHERS = [('State Farm', '/insurers/state-farm'), ('GEICO', '/insurers/geico'), ('Progressive', '/insurers/progressive'), ('Allstate', '/insurers/allstate'), ('All insurers', '/insurers')]
+page('/insurers/farmers',
+  'Farmers Insurance diminished value claim | DV Copilot',
+  'How to claim diminished value from Farmers Insurance when its driver hit you, and what court records show about Farmers and diminished value.',
+  'Farmers Insurance diminished value claims',
+  'If a Farmers policyholder caused your accident, you can claim your car’s lost value as part of the property damage claim against their policy. Farmers has a long court history on diminished value, mostly about its own customers.',
+  'Our tip for Farmers claims',
+  'Keep it about the market: comparable cars for sale near you and the structural repairs on the invoice. Ask for any counter-offer’s calculation in writing.',
+  f"""<h2>What’s on the record</h2>
+<p><b>Washington Supreme Court, 2011.</b> In <i>Moeller v. Farmers</i>, a policyholder sued after Farmers repaired his car and refused to pay the value it lost. {S(1)} The court rejected Farmers’ argument that its policy’s limit of liability ruled out diminished value. {S(2)}</p>
+<p><b>A Washington settlement.</b> In 2016, Farmers Insurance Co. of Washington and Mid-Century settled a class action alleging they didn’t pay diminished value under comprehensive and collision coverage, while denying wrongdoing. {S(3)}</p>
+<p><b>California is different for policyholders.</b> A 1988 California case against Farmers is still cited for the view that standard policies don’t cover diminished value for the insurer’s own customer. {S(4)} That concerns first-party claims; if Farmers’ driver hit you, you’re making a third-party claim.</p>
+{STEPS('Farmers')}""",
+  INS_ASIDE('Farmers'),
+  [('Justia: Moeller v. Farmers Ins. Co. of Wash. (2011)', 'https://law.justia.com/cases/washington/supreme-court/2011/84500-0-1.html'),
+   ('Claims Journal: coverage for diminished value after post-crash repairs (2012)', 'https://www.claimsjournal.com/news/west/2012/08/28/212739.htm'),
+   ('Top Class Actions: Washington Farmers / Mid-Century diminished value settlement (2016)', 'https://topclassactions.com/lawsuit-settlements/closed-settlements/washington-farmers-mid-century-insurance-diminished-value-settlement'),
+   ('Sheppard Mullin via vLex: third-party diminished value claims in California (2023)', 'https://vlex.com/vid/are-third-party-diminished-1025794757')],
+  INS_OTHERS, [('Home', '/'), ('Insurers', '/insurers'), ('Farmers', None)])
+
+page('/insurers/liberty-mutual',
+  'Liberty Mutual diminished value and total loss claims | DV Copilot',
+  'How to claim diminished value from Liberty Mutual, and what lawsuits say about Liberty Mutual total loss payments, taxes, fees and condition adjustments.',
+  'Liberty Mutual diminished value and total loss claims',
+  'If a Liberty Mutual driver hit you, diminished value is part of your property damage claim against their policy. If Liberty Mutual totaled your own car, check its valuation report and whether taxes and fees are included.',
+  'Our tip for Liberty Mutual claims',
+  'Put everything in writing. On a total loss, ask for the full valuation report and check the condition adjustments and fees line by line.',
+  f"""<h2>What’s on the record</h2>
+<p><b>Taxes and fees on totaled cars.</b> Several proposed class actions say Liberty Mutual left sales tax, title or registration fees out of total loss payments, including cases in Ohio (2020), Florida (2019) and Georgia (2021). {S(1, 2, 3)} These are allegations, not findings.</p>
+<p><b>Condition adjustments.</b> In 2022 a federal appeals court refused class status in a case against Liberty Mutual and CCC over condition adjustments on totaled cars, because each driver would have to prove their own harm. {S(4)} So disputes over an adjustment are usually settled claim by claim, which is why checking your own report matters.</p>
+{STEPS('Liberty Mutual')}
+<p>Car totaled? See <a href="/total-loss-valuation-dispute">how to dispute a valuation report</a>.</p>""",
+  INS_ASIDE('Liberty Mutual'),
+  [('ClassAction.org: Liberty Mutual excludes taxes, title, registration fees, Middleton (2020)', 'https://www.classaction.org/news/lawsuit-claims-liberty-mutual-excludes-taxes-title-registration-fees-from-total-loss-payments'),
+   ('ClassAction.org: Glover v. Liberty Mutual, total loss fees (2019)', 'https://www.classaction.org/news/liberty-mutual-insurance-co.-sued-over-alleged-underpayment-of-total-loss-claims'),
+   ('ClassAction.org: Liberty Mutual underpaid Georgia total loss claims (2021)', 'https://www.classaction.org/news/class-action-alleges-liberty-mutual-underpaid-georgia-drivers-total-loss-claims'),
+   ('Top Class Actions: Liberty Mutual escapes class action over totaled cars (2022)', 'https://topclassactions.com/lawsuit-settlements/insurance/liberty-mutual-escapes-class-action-over-totaled-cars-decision-could-impact-other-cases')],
+  INS_OTHERS, [('Home', '/'), ('Insurers', '/insurers'), ('Liberty Mutual', None)])
+
+page('/insurers/nationwide',
+  'Nationwide diminished value and total loss claims | DV Copilot',
+  'How to claim diminished value from Nationwide when its driver hit you, and what a lawsuit says about title and registration fees on Nationwide total losses.',
+  'Nationwide diminished value claims',
+  'If a Nationwide policyholder caused your accident, your car’s lost value is part of the property damage claim against their policy. Here’s how to make it, and one issue to watch if Nationwide totals your own car.',
+  'Our tip for Nationwide claims',
+  'Lead with market evidence and a specific amount. On a total loss, check that title and registration fees are part of the payment.',
+  f"""<h2>What’s on the record</h2>
+<p><b>Title and registration fees.</b> A 2017 proposed class action against Nationwide Agribusiness Insurance alleged it failed to pay title and registration fees after a policyholder’s car was totaled. {S(1)} The complaint says these fees are owed when Nationwide declares a total loss. {S(2)} These are allegations, not findings.</p>
+<p><b>No published diminished value method.</b> We couldn’t find a public Nationwide statement on how it calculates diminished value. Expect a formula-based first offer and ask for the calculation in writing.</p>
+{STEPS('Nationwide')}
+<p>Car totaled? See <a href="/total-loss-valuation-dispute">how to dispute a valuation report</a>.</p>""",
+  INS_ASIDE('Nationwide'),
+  [('ClassAction.org: Nationwide failed to pay fees for totaled vehicle (2017)', 'https://classaction.org/news/lawsuit-nationwide-failed-to-pay-fees-for-totaled-vehicle'),
+   ('Bushman v. Nationwide Agribusiness Insurance Co., complaint (PDF)', 'https://www.classaction.org/media/bushman-v-nationwide-agribusiness-insurance-company.pdf')],
+  INS_OTHERS, [('Home', '/'), ('Insurers', '/insurers'), ('Nationwide', None)])
+
+page('/insurers/american-family',
+  'American Family (AmFam) diminished value and total loss claims | DV Copilot',
+  'How to claim diminished value from American Family Insurance, and what its $5.7 million Washington settlement over total loss “negotiation discounts” means for you.',
+  'American Family diminished value and total loss claims',
+  'If an American Family driver hit you, your car’s lost value is part of the property damage claim against their policy. If AmFam totaled your own car, check its valuation for discounts on the comparable cars.',
+  'Our tip for American Family claims',
+  'On a total loss, look for any “negotiation” or condition discount applied to the comparable cars, and ask for it in writing.',
+  f"""<h2>What’s on the record</h2>
+<p><b>Total loss settlement.</b> In 2021 American Family Mutual agreed to pay $5.7 million to settle a lawsuit alleging it underpaid total loss claims in Washington by applying a “typical negotiation discount” when setting actual cash values. {S(1)}</p>
+<p><b>No published diminished value method.</b> We couldn’t find a public American Family statement on how it calculates diminished value. Ask for any counter-offer’s calculation in writing.</p>
+{STEPS('American Family')}
+<p>Car totaled? See <a href="/total-loss-valuation-dispute">how to dispute a valuation report</a>.</p>""",
+  INS_ASIDE('American Family'),
+  [('Insurance Journal: appeals panel on CCC software, noting the American Family settlement (2023)', 'https://www.insurancejournal.com/news/southeast/2023/07/07/728866.htm')],
+  INS_OTHERS, [('Home', '/'), ('Insurers', '/insurers'), ('American Family', None)])
 
 # Re-add the "why pay" sections (one of them lives on a generated page).
 import os as _os, runpy as _runpy, sys as _sys

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 17c formula: how insurers calculate diminished value (with calculator) | DV Copilot</title>
+<meta name="description" content="What the 17c diminished value formula is, where it came from (Mabry v. State Farm), how each multiplier works, and why it usually comes in low. Free 17c calculator.">
+<link rel="canonical" href="https://dv-copilot.vercel.app/17c-formula">
+<meta property="og:type" content="article"><meta property="og:title" content="The 17c formula: how insurers calculate diminished value (with calculator) | DV Copilot"><meta property="og:description" content="What the 17c diminished value formula is, where it came from (Mabry v. State Farm), how each multiplier works, and why it usually comes in low. Free 17c calculator."><meta property="og:url" content="https://dv-copilot.vercel.app/17c-formula"><meta property="og:site_name" content="DV Copilot">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>.prose h2{margin-top:36px}.prose h2:first-child{margin-top:0}.callout{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0;background:var(--bg)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The 17c formula, explained", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "DV Copilot"}, "mainEntityOfPage": "https://dv-copilot.vercel.app/17c-formula"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>DV</i>DV Copilot</a>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/total-loss-guide">Total loss</a><a href="/insurers" class="keep">Insurers</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a></nav>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/diminished-value-guide">Guide</a> / 17c formula</div>
+  <div class="shero">
+    <div><h1>The 17c formula, explained</h1><p class="lede">If an insurer offered you a small amount for your car’s lost value, there’s a good chance it used the “17c” formula. Here’s where it comes from, how the math works, and why it usually comes in far below what buyers actually knock off a car with an accident on record.</p><a class="cta" href="/#check">Check my claim, free</a></div>
+    <div class="bottom"><div class="k">In one line</div><p style="margin-top:8px;font-size:16px">17c caps your loss at 10% of the car’s value, then cuts it down twice: once for damage and once for mileage. Past 100,000 miles it pays nothing.</p></div>
+  </div>
+</div></section>
+<section class="band soft"><div class="wrap two">
+  <div class="prose">
+<h2>Where 17c comes from</h2>
+<p>In 2001 the Georgia Supreme Court ruled in <i>State Farm v. Mabry</i> that State Farm’s Georgia policies covered post-repair diminished value, and that State Farm had to assess that loss along with the repair. <sup><a href="#s1">1</a></sup> The trial court then ordered State Farm to use a formula to assess it, and State Farm still uses that court-ordered formula on Georgia claims. <sup><a href="#s2">2</a></sup> It takes its name from paragraph 17(c) of that order. Other insurers in other states picked up the same method.</p>
+<p>It was never meant as a measure of market value. In a 2022 decision, a federal appeals court refused class status in a Georgia suit against State Farm over 17c, saying the plaintiffs hadn’t shown the formula <i>always</i> undervalued claims. <sup><a href="#s3">3</a></sup> That leaves room to argue it undervalued <i>yours</i>, with evidence.</p>
+<h2>How the math works</h2>
+<ol class="steps2"><li><b>Base loss: 10% of the car’s value</b>State Farm’s process starts with a “base loss of value” of ten percent of the pre-loss value. <sup><a href="#s4">4</a></sup> This is a cap: nothing that follows can raise it.</li>
+<li><b>Damage multiplier, from 1.00 to 0.00</b>Severe structural damage keeps the full base; minor damage keeps a quarter; no structural damage, nothing.</li>
+<li><b>Mileage multiplier, from 1.00 to 0.00</b>Under 20,000 miles keeps the full amount, then it drops by 0.20 for every 20,000 miles. At 100,000 miles and above, the result is $0.</li></ol>
+<div class="callout" id="c17"><b>Try the 17c math</b>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0">
+<label style="font-size:14px;font-weight:600">Car value (USD)<input id="c17v" inputmode="numeric" value="30,000" style="width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)"></label>
+<label style="font-size:14px;font-weight:600">Damage<select id="c17d" style="width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink)"><option value="1">Severe structural (1.00)</option><option value="0.75" selected>Major structural and panel (0.75)</option><option value="0.5">Moderate structural and panel (0.50)</option><option value="0.25">Minor structural or panel (0.25)</option><option value="0">No structural damage (0.00)</option></select></label>
+<label style="font-size:14px;font-weight:600">Miles<input id="c17m" inputmode="numeric" value="30,000" style="width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)"></label></div>
+<p id="c17o" style="margin:0;font-size:17px"></p></div>
+<script>(function(){var n=function(x){return Number(String(x).replace(/[^0-9]/g,''))||0},u=function(x){return '$'+Math.round(x).toLocaleString('en-US')};
+var B=[[20000,1],[40000,.8],[60000,.6],[80000,.4],[100000,.2]];function mm(m){for(var i=0;i<B.length;i++)if(m<B[i][0])return B[i][1];return 0}
+function c(){var v=n(document.getElementById('c17v').value),d=Number(document.getElementById('c17d').value),m=n(document.getElementById('c17m').value),k=mm(m),o=v*.1*d*k;
+document.getElementById('c17o').textContent=v?('10% cap '+u(v*.1)+' × damage '+d.toFixed(2)+' × mileage '+k.toFixed(2)+' = '+u(o)+'. A reported accident at this damage level often costs '+(d>=1?'20–25':d>=.75?'15–20':d>=.5?'10–15':d>=.25?'5–10':'2–5')+'% of the car’s value on the market, about '+u(v*(d>=1?.2:d>=.75?.15:d>=.5?.1:d>=.25?.05:.02))+' to '+u(v*(d>=1?.25:d>=.75?.2:d>=.5?.15:d>=.25?.1:.05))+'.'):'Enter the car’s value.'}
+['c17v','c17d','c17m'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',c);e.addEventListener('change',c)});c()})();</script>
+<p>Real example: a published State Farm 17c letter on a car with a $19,925 value applied a 10% damage modifier and a 21% mileage modifier, for an assessment of $41.84. <sup><a href="#s5">5</a></sup></p>
+<h2>Why 17c usually comes in low</h2>
+<ul><li><b>The 10% cap.</b> Market losses on cars with structural repairs often exceed 10% of value, but 17c can never pay more than that.</li>
+<li><b>Two cuts in a row.</b> Damage and mileage multipliers are applied on top of each other, so a moderate hit on a 50,000-mile car keeps only 30% of the capped amount.</li>
+<li><b>No look at the market.</b> Nothing in the formula asks what buyers pay for cars like yours with an accident on the record.</li></ul>
+<h2>How to answer a 17c offer</h2>
+<p>Don’t argue the multipliers. Replace the formula with market evidence: cars like yours for sale near you, the repair invoice showing structural work, and a written demand asking for the insurer’s full calculation. See <a href="/diminished-value-offer-too-low">how to answer a low offer</a>.</p>
+  </div>
+  <aside class="aside"><h3>Check your own claim</h3><p>Free check first: the insurer’s likely 17c offer, what you can likely claim, and your state’s rules. Then, for a flat $49: local comparable listings, letters for every step, and a reply for every excuse the adjuster gives. Money back if the insurer doesn’t pay at least $49 more than its first offer (<a href="/guarantee">terms</a>).</p><a class="cta" href="/#check">Start the free check</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=1">See a sample value report</a></p></aside>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div class="prose"><h2>Sources</h2><ol class="src"><li id="s1"><a href="https://law.justia.com/cases/federal/district-courts/georgia/gamdce/4:2019cv00014/109259/34/" rel="noopener">Justia: Baker v. State Farm (M.D. Ga. 2021), discussing Mabry</a></li><li id="s2"><a href="https://www.repairerdrivennews.com/wp-content/uploads/2021/09/05314174443.pdf" rel="noopener">Repairer Driven News: court order in Baker v. State Farm (PDF)</a></li><li id="s3"><a href="https://www.insurancejournal.com/news/southeast/2022/09/28/687040.htm" rel="noopener">Insurance Journal: appeals court on State Farm’s use of 17(c) (2022)</a></li><li id="s4"><a href="https://law.justia.com/cases/federal/district-courts/georgia/gamdce/4:2019cv00014/109259/34/" rel="noopener">Justia: Baker v. State Farm, State Farm’s 17(c) process</a></li><li id="s5"><a href="https://diminishedvalueofgeorgia.com/wp-content/uploads/State-Farm-17c-Letter.pdf" rel="noopener">Diminished Value of Georgia: published State Farm 17c letter (PDF)</a></li></ol><p class="src">Every claim is different; these are public sources, not a prediction of your outcome. Last reviewed December 2026.</p></div>
+  <div><h2 style="font-size:22px;margin-bottom:14px">Related guides</h2><div class="others"><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a><a href="/diminished-value-deadlines">Deadlines by state</a><a href="/diminished-value-demand-letter">Sample demand letter</a><a href="/diminished-value-guide">Diminished value guide</a></div></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+  <div class="cols">
+    <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li><li><a href="/17c-formula">The 17c formula</a></li><li><a href="/diminished-value-demand-letter">Sample demand letter</a></li><li><a href="/diminished-value-deadlines">Deadlines by state</a></li><li><a href="/total-loss-valuation-dispute">Dispute a valuation report</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report?demo=1">Sample value report</a></li><li><a href="/report?demo=tl">Sample total loss report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/guarantee">Our guarantee</a></li><li><a href="/partners">Free calculator for your site</a></li><li><a href="/support">Help and support</a></li></ul></div>
+  </div>
+  <p class="legal">DV Copilot is independent and not affiliated with any insurer named on this site. It provides information and self-help tools, is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Last reviewed December 2026.</p>
+</div></footer>
+<script src="/chat.js" defer></script>
+</body>
+</html>

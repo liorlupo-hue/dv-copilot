@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diminished value calculator | DV Copilot</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://dv-copilot.vercel.app/">
+<link rel="stylesheet" href="/site.css">
+<style>
+html,body{background:transparent}
+body{margin:0;font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+.w{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);max-width:520px}
+.hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
+.hd i{font-style:normal;font-size:12px;border:2px solid var(--ink);border-radius:7px;padding:1px 4px;background:var(--mint);color:var(--mintink)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:380px){.g{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select{width:100%;box-sizing:border-box;min-height:42px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);font-family:inherit}
+.out{margin-top:12px;border-radius:12px;background:var(--mint);color:var(--mintink);padding:12px 14px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.row b{font-variant-numeric:tabular-nums}
+.big{font:800 24px/1.1 "Space Grotesk",Inter,sans-serif}
+.v{margin:8px 0 0;font-size:13px}
+.cta{display:block;text-align:center;margin-top:12px;background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 14px;font-weight:700;text-decoration:none}
+.fine{font-size:11px;color:var(--mut);margin:8px 0 0}
+</style>
+<script src="/funnel.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="w">
+  <div class="hd"><i>DV</i> Diminished value check</div>
+  <div class="g">
+    <div><label for="st">State</label><select id="st"></select></div>
+    <div><label for="fault">Who caused it?</label><select id="fault"><option value="no">The other driver</option><option value="part">Both of us</option><option value="me">Me</option></select></div>
+    <div><label for="val">Car value before (USD)</label><input id="val" inputmode="numeric" value="30,000"></div>
+    <div><label for="mi">Miles</label><input id="mi" inputmode="numeric" value="30,000"></div>
+    <div style="grid-column:1/-1"><label for="dmg">Damage</label><select id="dmg"><option value="1">Severe structural (frame, airbags)</option><option value="0.75" selected>Major structural and panel</option><option value="0.5">Moderate structural and panel</option><option value="0.25">Minor structural or panel</option><option value="0">Cosmetic only</option></select></div>
+  </div>
+  <div class="out" aria-live="polite">
+    <div class="row"><span>Insurer’s likely offer (17c)</span><b id="offer"></b></div>
+    <div class="row"><span>What you can likely claim</span><b class="big" id="claim"></b></div>
+    <p class="v" id="verdict"></p>
+  </div>
+  <a class="cta" id="go" target="_blank" rel="noopener" href="https://dv-copilot.vercel.app/#check">Get the evidence and letters →</a>
+  <p class="fine">Estimate only, not legal advice. By <a href="https://dv-copilot.vercel.app/?utm_source=embed" target="_blank" rel="noopener">DV Copilot</a>.</p>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const q = new URLSearchParams(location.search), REF = (q.get('ref') || '').replace(/[^a-z0-9.\-]/gi, '').slice(0, 60);
+if (q.get('theme') === 'light' || q.get('theme') === 'dark') document.documentElement.style.colorScheme = q.get('theme');
+const STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+const st = $('#st'), want = q.get('state');
+st.innerHTML = STATES.map(s => '<option' + (s === (STATES.includes(want) ? want : 'Texas') ? ' selected' : '') + '>' + s + '</option>').join('');
+const num = v => Number(String(v).replace(/[^0-9.]/g, '')) || 0, usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const mileMult = m => m < 20000 ? 1 : m < 40000 ? 0.8 : m < 60000 ? 0.6 : m < 80000 ? 0.4 : m < 100000 ? 0.2 : 0;
+const LOSS = { 1: [0.20, 0.25], 0.75: [0.15, 0.20], 0.5: [0.10, 0.15], 0.25: [0.05, 0.10], 0: [0.02, 0.05] };
+function verdict(state, fault){
+  if (fault === 'me') return ['A claim against the other insurer usually isn’t possible', 'Diminished value claims are made against the at-fault driver’s insurer. If you caused the accident, there is usually no one to claim from.'];
+  if (state === 'Nebraska') return ['Generally not available in Nebraska', 'Nebraska’s Supreme Court measures damage to a repairable car as repair cost plus loss of use, so lost value on top of repairs is generally not allowed.'];
+  if (state === 'North Dakota') return ['Generally not available in North Dakota', 'North Dakota law measures damage to a repairable car as repair cost plus loss of use, and its Supreme Court has refused lost value on top of paid repairs.'];
+  if (state === 'Massachusetts') return ['Hard to win in Massachusetts', 'Since a 2025 court ruling, the standard Massachusetts auto policy excludes diminished value, so the at-fault driver’s insurer usually won’t pay it. A claim against the driver personally is still possible, but harder.'];
+  if (state === 'Tennessee') return ['Hard to win in Tennessee', 'Tennessee courts award either the repair cost or the drop in market value, not both, so lost value on top of a full repair is hard to get.'];
+  if (state === 'New York') return ['Hard to win in New York', 'New York appeals courts generally don’t award lost resale value once a car is fully repaired, except for rare cars that were rising in value. Insurers may still negotiate, but a court is unlikely to order it.'];
+  let base = state === 'Michigan' ? ['You can claim, up to $3,000', 'Michigan limits this claim to $3,000 under its mini-tort law.'] : ['You can likely claim', 'Your state allows diminished value claims against the at-fault driver’s insurer.'];
+  if (state === 'Georgia') base[1] += ' Georgia also lets you claim from your own insurer.';
+  if (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state))
+    return ['Shared fault may block this claim', `${state} uses contributory negligence: if you were even partly at fault, you may recover nothing. If the other driver was clearly at fault, choose “The other driver” above.`];
+  if (fault === 'part') base[1] += ' Shared fault can reduce or rule out what you recover, depending on your state.';
+  return base;
+}
+
+function calc(){
+  const value = num($('#val').value), miles = num($('#mi').value), d = Number($('#dmg').value), state = st.value, fault = $('#fault').value;
+  let offer = value * 0.10 * d * mileMult(miles); if (state === 'Michigan') offer = Math.min(offer, 3000);
+  const [lo, hi] = LOSS[d]; let a = value * lo, b = value * hi; if (state === 'Michigan') { a = Math.min(a, 3000); b = Math.min(b, 3000); }
+  const v = verdict(state, fault), blocked = /not available|isn’t possible|may block/.test(v[0]);
+  $('#offer').textContent = usd(offer);
+  $('#claim').textContent = !value ? '—' : blocked ? '—' : usd(a) + '–' + usd(b);
+  $('#verdict').textContent = v[0] + '. ' + v[1];
+  const u = new URL('https://dv-copilot.vercel.app/'); u.searchParams.set('state', state); u.searchParams.set('utm_source', 'embed'); if (REF) u.searchParams.set('utm_campaign', REF); u.hash = 'check';
+  $('#go').href = u.toString();
+}
+document.querySelectorAll('input,select').forEach(e => { e.addEventListener('input', calc); e.addEventListener('change', calc); e.addEventListener('input', () => window.dvTrack && dvTrack('embed-used', true)); });
+$('#val').addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; });
+$('#mi').addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; });
+$('#go').addEventListener('click', () => window.dvTrack && dvTrack('embed-click' + (REF ? '-' + REF.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '')));
+window.dvTrack && dvTrack('embed-view' + (REF ? '-' + REF.toLowerCase().replace(/[^a-z0-9]+/g, '-') : ''), true);
+calc();
+</script>
+</body>
+</html>
