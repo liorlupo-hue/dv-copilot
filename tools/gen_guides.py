@@ -352,7 +352,7 @@ page('/es/perdida-total',
    ('Colorado Revised Statutes § 10-4-639 (inglés)', 'https://codes.findlaw.com/co/title-10-insurance/co-rev-st-sect-10-4-639/'),
    ('Illinois Department of Insurance: Total loss auto claims (inglés)', 'https://idoi.illinois.gov/consumers/consumerinsurance/total-loss-auto-claim.html'),
    ('Maine Bureau of Insurance: What is the appraisal clause? (inglés)', 'https://www.maine.gov/pfr/insurance/frequently-asked-questions/auto-claims')],
-  [('Guía de valor disminuido', '/es/guia-valor-disminuido'), ('Revisión gratis', '/es#calculadora'), ('Total loss guide (English)', '/total-loss-guide')],
+  [('Guía de valor disminuido', '/es/guia-valor-disminuido'), ('Revisión gratis', '/es#calculadora'), ('Vender un carro con accidente', '/es/vender-carro-con-accidente'), ('Total loss guide (English)', '/total-loss-guide')],
   [('Inicio', '/es'), ('Pérdida total', None)], lang='es',
   alt=[('en', '/total-loss-guide'), ('es', '/es/perdida-total'), ('x-default', '/total-loss-guide')])
 

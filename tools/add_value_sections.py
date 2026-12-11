@@ -148,9 +148,34 @@ ES_TL = section('valorpt', '¿Por qué pagar $49 si la calculadora es gratis?',
   '<p class="fine">Es una ilustración, no una predicción. La diferencia real depende de su carro y su mercado, y nadie puede prometer lo que pagará una aseguradora. El informe y las cartas están en inglés.</p></div>',
   '<a class="cta" href="/total-loss-calculator#tlr">Pedir el informe de pérdida total: $49</a><a href="/report?demo=tl">Ver un informe de ejemplo</a><span class="g">Garantía de devolución si no encontramos 5 carros comparables</span>')
 
+ES_SK = section('valorsk', '¿Por qué pagar $29 si el estimado es gratis?',
+  'El estimado gratis le dice más o menos cuánto podría recibir. El kit le ayuda a conseguir ese precio: un precio basado en anuncios reales cerca de usted, un anuncio honesto sobre el accidente y respuestas para los compradores que pregunten.',
+  [('No acepte la oferta más baja', 'Vea trade-in, oferta instantánea y venta privada lado a lado, con su precio de venta y su precio mínimo, para saber qué ofertas rechazar.'),
+   ('Venda más rápido diciendo la verdad', 'Un anuncio listo para publicar que menciona el accidente de la forma correcta. El comprador lo verá en el historial de todas formas, y la honestidad con registros genera confianza.'),
+   ('Responda con seguridad', 'Respuestas claras a lo que preguntan los compradores sobre el accidente, y un PDF con las pruebas de la reparación para mostrarles.')],
+  table('Estimado gratis', 'Kit $29', [
+    ('Precio aproximado según dónde venda', True, 'Con anuncios reales cerca de usted'),
+    ('Carros parecidos anunciados cerca, con enlace', False, True),
+    ('Su precio de venta y su precio mínimo', False, True),
+    ('Anuncio listo que menciona el accidente', False, True),
+    ('Respuestas a las preguntas de los compradores', False, True),
+    ('PDF con las pruebas de la reparación', False, True),
+  ], 'Qué recibe'),
+  '<div class="valmath"><h3>Lo que está en juego, con un ejemplo</h3><p style="margin:0 0 10px;color:var(--mut)">Un carro que valía $25,000 antes de un accidente moderado, ya reparado:</p><dl>'
+  '<dt>Trade-in en el concesionario</dt><dd>unos $16,400–$18,300</dd>'
+  '<dt>Oferta instantánea en línea</dt><dd>unos $17,950–$19,150</dd>'
+  '<dt>Venta privada con registros</dt><dd>unos $21,900–$23,500</dd>'
+  '<dt>Diferencia posible</dt><dd class="big">$3,600+</dd></dl>'
+  '<p style="margin:0"><b>El kit cuesta $29 una sola vez</b> ($19 si lo agrega a un informe de valor o de pérdida total).</p>'
+  '<p class="fine">Estimados con las mismas reglas que el estimado gratis. Una venta privada toma más tiempo y esfuerzo, y el precio real depende de su carro, su estado y su zona. El kit está en inglés.</p></div>',
+  '<a class="cta" href="#pedir">Pedir el kit: $29</a><a href="/report?demo=sk">Ver un kit de ejemplo</a>')
+
 put('index.html', DV, '<section id="how" class="band how">', 'value')
 put('total-loss-calculator.html', TL, '<section class="band" id="tlr"', 'tlvalue')
 put('sell-car-with-accident-history.html', SK, '<section class="band" id="skr"', 'skvalue')
 put('es/index.html', ES_DV, '<section class="band" style="background:var(--soft)"><div class="wrap">\n  <h2>Cómo funciona', 'valor')
 put('es/perdida-total.html', ES_TL, '<section class="band"><div class="wrap two">\n  <div class="prose"><h2>Fuentes</h2>', 'valorpt')
+p_es = ROOT + '/es/vender-carro-con-accidente.html'
+import os
+if os.path.exists(p_es): put('es/vender-carro-con-accidente.html', ES_SK, '<section class="band" id="pedir"', 'valorsk')
 print('ok')

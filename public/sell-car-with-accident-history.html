@@ -6,6 +6,7 @@
 <title>Sell a car with accident history for more | DV Copilot</title>
 <meta name="description" content="Selling a repaired car with an accident on its Carfax? See what it may bring by trade-in, instant offer or private sale, and how repair records help.">
 <link rel="canonical" href="https://dv-copilot.vercel.app/sell-car-with-accident-history">
+<link rel="alternate" hreflang="en" href="https://dv-copilot.vercel.app/sell-car-with-accident-history"><link rel="alternate" hreflang="es" href="https://dv-copilot.vercel.app/es/vender-carro-con-accidente"><link rel="alternate" hreflang="x-default" href="https://dv-copilot.vercel.app/sell-car-with-accident-history">
 <meta property="og:type" content="website"><meta property="og:title" content="Sell a car with accident history for more"><meta property="og:description" content="Where to sell a repaired car, what it may bring, and how repair records help. Free estimate."><meta property="og:url" content="https://dv-copilot.vercel.app/sell-car-with-accident-history"><meta property="og:site_name" content="DV Copilot">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,7 +190,7 @@ input:focus{border-color:var(--ink);outline:none}
   <p>A private sale with full records usually brings the most. Dealers and instant-offer buyers price in the worst case plus their own resale margin. They’re faster and simpler, so many owners use their offer as a floor while trying a private sale.</p>
   <h3>Is it worth fixing small things before selling?</h3>
   <p>Cheap fixes that buyers notice, like a cracked trim piece, a warning light or worn wiper blades, usually pay for themselves. Big repairs rarely do.</p>
-  <p class="hint">Related: <a href="/diminished-value-guide">Diminished value guide</a> · <a href="/diminished-value-appraisal">Do you need an appraisal?</a> · <a href="/total-loss-guide">Total loss guide</a></p>
+  <p class="hint">Related: <a href="/es/vender-carro-con-accidente" lang="es">En español</a> · <a href="/diminished-value-guide">Diminished value guide</a> · <a href="/diminished-value-appraisal">Do you need an appraisal?</a> · <a href="/total-loss-guide">Total loss guide</a></p>
 </div></section>
 </main>
 <footer class="band foot"><div class="wrap">
@@ -238,6 +239,10 @@ input:focus{border-color:var(--ink);outline:none}
   if (window.DVCar) DVCar.attach({ yr: '#syr', mk: '#smk', md: '#smd', hint: '#smdh' });
   $('#sdm').addEventListener('change', () => {}); $('#dmg').addEventListener('change', () => { $('#sdm').value = $('#dmg').value; });
   const q = new URLSearchParams(location.search); if (q.get('state')) $('#sst').value = q.get('state');
+  if (q.get('val') && num(q.get('val'))) { $('#val').value = num(q.get('val')).toLocaleString('en-US'); }
+  if (q.get('dmg') && document.querySelector('#dmg option[value="' + q.get('dmg').replace(/[^a-z]/g, '') + '"]')) { $('#dmg').value = q.get('dmg'); $('#sdm').value = q.get('dmg'); }
+  if (q.get('val') || q.get('dmg')) calc();
+  if (q.get('from') === 'es') window.dvTrack && dvTrack('es-sk-arrived', true);
   document.querySelectorAll('#skf input, #skf select').forEach(el => el.addEventListener('focus', () => window.dvTrack && dvTrack('sk-2-order-form-started', true)));
   $('#skf').addEventListener('submit', async e => {
     e.preventDefault();
