@@ -23,7 +23,7 @@ DV = section('value', 'Why pay $49 when the check is free?',
   'The free check gives you a number. An insurer won’t pay more because a website gave you a number. They respond to evidence they can check. The value report gives you that evidence, the letters to ask for your money, and a plan if they say no.',
   [('Proof the insurer can check', 'Real cars like yours for sale near you, each one linked, showing what your car was worth before the crash. That’s much harder to dismiss than a figure you typed in.'),
    ('The exact words to send', 'A demand letter, a reply to a low offer and a final notice, filled in with your car, your numbers and your state’s rules. Read, sign and send.'),
-   ('A plan if they still say no', 'A small claims kit: your state’s limit and deadline, a list of exhibits, and a short script for the hearing. No lawyer needed to file.')],
+   ('An answer for every excuse', 'Paste the adjuster’s reply and get a letter that answers each reason they gave: 17c, “you didn’t sell it”, “final offer” and more. If they still won’t pay, a small claims kit with a court script.')],
   table('Free check', 'Value report $49', [
     ('Whether your state allows the claim', True, True),
     ('The insurer’s likely 17c offer', True, 'Broken down line by line so you can challenge it'),
@@ -34,7 +34,8 @@ DV = section('value', 'Why pay $49 when the check is free?',
     ('Loss of use, rental and other costs', False, True),
     ('Small claims kit and court script', False, True),
     ('PDF to download or email to the insurer', False, True),
-    ('Money-back guarantee', '—', 'Full refund if we find fewer than 5 comparable cars'),
+    ('Answers to the insurer’s excuses (17c, “you didn’t sell it”, “final offer”)', False, True),
+    ('Results guarantee', '—', 'Full refund if the insurer doesn’t pay at least $49 more than its first offer'),
   ]),
   '<div class="valmath"><h3>What’s at stake, on an example</h3><p style="margin:0 0 10px;color:var(--mut)">A $30,000 car, major structural damage, 30,000 miles:</p><dl>'
   '<dt>What the 17c formula would offer</dt><dd>about $1,800</dd>'
@@ -43,7 +44,7 @@ DV = section('value', 'Why pay $49 when the check is free?',
   '<p style="margin:0"><b>The report costs $49 once.</b> No percentage of what you recover.</p>'
   + ALT([('Certified diminished value appraiser', 'usually a few hundred $'), ('Attorney or public adjuster', 'often a share of your payout'), ('Doing it yourself', 'hours of searching and writing'), ('DV Copilot value report', '$49 flat')]) +
   '<p class="fine">Example uses the same formulas as the free check. Your numbers will differ, and no one can promise what an insurer will pay. DV Copilot is self-help software, not a law firm or appraiser.</p></div>',
-  '<button class="cta" data-open>Get my value report: $49</button><a href="/report?demo=1">See a full sample report first</a><span class="g">Money-back guarantee if we can’t find 5 comparable cars</span>')
+  '<button class="cta" data-open>Get my value report: $49</button><a href="/report?demo=1">See a full sample report first</a><span class="g"><a href="/guarantee">Results guarantee</a>: your money back if the insurer doesn’t pay at least $49 more</span>')
 
 def tl_inside(L):
     rows = ''.join('<div class="inrow"><div><h3><span class="n">%d</span>%s</h3>%s</div>%s</div>' % (i + 1, h, t, pv) for i, (h, t, pv) in enumerate(L['rows']))
@@ -78,7 +79,7 @@ TL = tl_inside({
      '<p>A second letter that <b>invokes the appraisal clause</b> in your policy, so an independent appraiser can settle the value.</p><p>Plus a tracker with a 30-day reminder, and a PDF of everything to download or email.</p>',
      '<div class="pv"><span class="tag">Sample letter</span><div class="paper"><p>We have not been able to agree on the actual cash value of my vehicle. Your offer is $21,500; the market evidence I sent supports at least $24,990 plus applicable sales tax and fees.</p><p><mark>I am invoking the appraisal provision of my policy.</mark> My appraiser is [name]. Please name your appraiser within the time the policy allows…</p></div></div>'),
   ],
-  'also': ['A PDF of the whole report', 'Money-back guarantee if we find fewer than 5 comparable cars', 'Optional sell-ready kit for +$19'],
+  'also': ['A PDF of the whole report', 'A reply letter for whatever excuse the insurer gives', 'Results guarantee: money back if the insurer doesn’t pay at least $49 more', 'Optional sell-ready kit for +$19'],
   'table': table('Free calculator', 'Report $49', [
     ('Check the offer math', True, True),
     ('Find comparable cars for sale near you', 'You search and type them in', 'Done for you, each linked'),
@@ -87,11 +88,13 @@ TL = tl_inside({
     ('Counter-offer letter', False, True),
     ('Appraisal clause letter', False, True),
     ('PDF to send the insurer', False, True),
+    ('Reply letter for the insurer’s excuses', False, True),
+    ('Results guarantee', '—', 'Money back if they don’t pay at least $49 more'),
   ]),
   'math': '<div class="valmath"><h3>Is it worth $49?</h3><p style="margin:0 0 10px">In the sample, the offer is <b>$3,490 below market</b>. That’s more than 70 times the price of the report, before sales tax and fees.</p>'
     + ALT([('Independent appraiser (appraisal clause)', 'often a few hundred $'), ('Public adjuster or attorney', 'often a share of your payout'), ('DV Copilot total loss report', '$49 flat')]) +
     '<p class="fine">The sample is an example, not a prediction. Your gap depends on your car and your area, and no one can promise what an insurer will pay. DV Copilot is self-help software, not a law firm or public adjuster.</p></div>',
-  'cta': '<a class="cta" href="#tlr">Get the total loss report: $49</a><a href="/report?demo=tl">Open the full sample report</a><span class="g">Money-back guarantee if we can’t find 5 comparable cars</span>',
+  'cta': '<a class="cta" href="#tlr">Get the total loss report: $49</a><a href="/report?demo=tl">Open the full sample report</a><span class="g"><a href="/guarantee">Results guarantee</a>: your money back if the insurer doesn’t pay at least $49 more</span>',
 })
 
 SK = section('skvalue', 'Why pay $29 when the estimate is free?',
@@ -127,7 +130,7 @@ ES_DV = section('valor', '¿Por qué pagar $49 si la revisión es gratis?',
   'La revisión gratis le da un número. La aseguradora no va a pagar más porque una página web le dio un número: responde a pruebas que puede verificar. El informe le da esas pruebas, las cartas para pedir su dinero y un plan si le dicen que no.',
   [('Pruebas que la aseguradora puede verificar', 'Carros como el suyo en venta cerca de usted, cada uno con su enlace, que muestran cuánto valía su carro antes del choque. Es mucho más difícil de ignorar que una cifra que usted escribió.'),
    ('Las palabras exactas para enviar', 'Una carta de reclamo, una respuesta a una oferta baja y un aviso final, con los datos de su carro, sus números y las reglas de su estado. Léalas, fírmelas y envíelas.'),
-   ('Un plan si aun así dicen que no', 'Un kit para la corte de reclamos menores: el límite y el plazo de su estado, la lista de pruebas y un guion corto para la audiencia. No necesita abogado para presentar el caso.')],
+   ('Una respuesta para cada excusa', 'Pegue la respuesta del ajustador y reciba una carta que responde cada razón que dio: la fórmula 17c, “no ha vendido el carro”, “oferta final” y más. Si aun así no pagan, un kit para la corte de reclamos menores.')],
   table('Revisión gratis', 'Informe $49', [
     ('Si su estado permite el reclamo', True, True),
     ('La oferta probable con la fórmula 17c', True, 'Desglosada línea por línea para que pueda cuestionarla'),
@@ -138,7 +141,8 @@ ES_DV = section('valor', '¿Por qué pagar $49 si la revisión es gratis?',
     ('Pérdida de uso, carro de alquiler y otros gastos', False, True),
     ('Kit para la corte de reclamos menores', False, True),
     ('PDF para descargar o enviar a la aseguradora', False, True),
-    ('Garantía de devolución', '—', 'Reembolso total si encontramos menos de 5 carros comparables'),
+    ('Respuestas a las excusas de la aseguradora', False, True),
+    ('Garantía de resultados', '—', 'Reembolso total si la aseguradora no paga al menos $49 más que su primera oferta'),
   ], 'Qué recibe'),
   '<div class="valmath"><h3>Lo que está en juego, con un ejemplo</h3><p style="margin:0 0 10px;color:var(--mut)">Un carro de $30,000, daño estructural mayor, 30,000 millas:</p><dl>'
   '<dt>Lo que ofrecería la fórmula 17c</dt><dd>unos $1,800</dd>'
@@ -147,7 +151,7 @@ ES_DV = section('valor', '¿Por qué pagar $49 si la revisión es gratis?',
   '<p style="margin:0"><b>El informe cuesta $49 una sola vez.</b> Sin porcentaje de lo que reciba.</p>'
   + ALT([('Tasador certificado de valor disminuido', 'normalmente unos cientos de $'), ('Abogado o ajustador público', 'a menudo un porcentaje de su pago'), ('Hacerlo usted mismo', 'horas buscando y escribiendo'), ('Informe de DV Copilot', '$49 fijo')]) +
   '<p class="fine">El ejemplo usa las mismas fórmulas que la revisión gratis. Sus números serán distintos y nadie puede prometer lo que pagará una aseguradora. El informe y las cartas están en inglés, porque se envían a aseguradoras de EE. UU. DV Copilot es un programa de autoayuda, no un bufete de abogados ni un tasador.</p></div>',
-  '<a class="cta" href="/?buy=1" onclick="window.dvTrack && dvTrack(\'es-cta-click\'); try { sessionStorage.setItem(\'dv-buy-intent\', \'1\') } catch (e) {}">Obtener mi informe: $49</a><a href="/report?demo=1">Ver un informe de ejemplo</a><span class="g">Garantía de devolución si no encontramos 5 carros comparables</span>')
+  '<a class="cta" href="/?buy=1" onclick="window.dvTrack && dvTrack(\'es-cta-click\'); try { sessionStorage.setItem(\'dv-buy-intent\', \'1\') } catch (e) {}">Obtener mi informe: $49</a><a href="/report?demo=1">Ver un informe de ejemplo</a><span class="g"><a href="/guarantee">Garantía de resultados</a>: le devolvemos su dinero si la aseguradora no paga al menos $49 más</span>')
 
 ES_TL = tl_inside({
   'id': 'valorpt', 'h2': 'Qué recibe por $49',
@@ -166,7 +170,7 @@ ES_TL = tl_inside({
      '<p>Una segunda carta que <b>activa la cláusula de tasación</b> (“appraisal clause”) de su póliza, para que un tasador independiente decida el valor.</p><p>Además, un registro de su reclamo con un recordatorio a los 30 días, y un PDF con todo para descargar o enviar.</p>',
      '<div class="pv"><span class="tag">Carta de ejemplo (en inglés)</span><div class="paper" lang="en"><p>We have not been able to agree on the actual cash value of my vehicle. Your offer is $21,500; the market evidence I sent supports at least $24,990 plus applicable sales tax and fees.</p><p><mark>I am invoking the appraisal provision of my policy.</mark> My appraiser is [name]. Please name your appraiser within the time the policy allows…</p></div></div>'),
   ],
-  'also': ['Un PDF con todo el informe', 'Garantía de devolución si encontramos menos de 5 carros comparables', 'Kit para vender opcional por +$19'],
+  'also': ['Un PDF con todo el informe', 'Una carta de respuesta para la excusa que dé la aseguradora', 'Garantía de resultados: le devolvemos su dinero si no pagan al menos $49 más', 'Kit para vender opcional por +$19'],
   'table': table('Calculadora gratis', 'Informe $49', [
     ('Revisar la cuenta de la oferta', True, True),
     ('Buscar carros comparables en venta cerca', 'Usted los busca y los escribe', 'Lo hacemos por usted, con enlace'),
@@ -175,11 +179,13 @@ ES_TL = tl_inside({
     ('Carta de contraoferta', False, True),
     ('Carta de la cláusula de tasación', False, True),
     ('PDF para enviar a la aseguradora', False, True),
+    ('Carta de respuesta a las excusas de la aseguradora', False, True),
+    ('Garantía de resultados', '—', 'Reembolso si no pagan al menos $49 más'),
   ], 'Qué recibe'),
   'math': '<div class="valmath"><h3>¿Vale la pena pagar $49?</h3><p style="margin:0 0 10px">En el ejemplo, la oferta está <b>$3,490 por debajo del mercado</b>. Es más de 70 veces el precio del informe, antes del impuesto y los cargos.</p>'
     + ALT([('Tasador independiente (cláusula de tasación)', 'a menudo unos cientos de $'), ('Ajustador público o abogado', 'a menudo un porcentaje de su pago'), ('Informe de pérdida total de DV Copilot', '$49 fijo')]) +
     '<p class="fine">El ejemplo es ilustrativo, no una predicción. Su diferencia depende de su carro y su zona, y nadie puede prometer lo que pagará una aseguradora. DV Copilot es un programa de autoayuda, no un bufete de abogados ni un ajustador público.</p></div>',
-  'cta': '<a class="cta" href="/total-loss-calculator#tlr">Pedir el informe de pérdida total: $49</a><a href="/report?demo=tl">Ver el informe de ejemplo completo</a><span class="g">Garantía de devolución si no encontramos 5 carros comparables</span>',
+  'cta': '<a class="cta" href="/total-loss-calculator#tlr">Pedir el informe de pérdida total: $49</a><a href="/report?demo=tl">Ver el informe de ejemplo completo</a><span class="g"><a href="/guarantee">Garantía de resultados</a>: le devolvemos su dinero si la aseguradora no paga al menos $49 más</span>',
 })
 
 ES_SK = section('valorsk', '¿Por qué pagar $29 si el estimado es gratis?',

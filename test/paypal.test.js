@@ -308,3 +308,47 @@ test('contact endpoint hands /api/feedback requests to the feedback handler', as
   const r = res(); await h({ method: 'POST', url: '/api/contact?feedback=1', query: { feedback: '1' }, headers: {}, body: { message: 'hi' } }, r);
   assert.equal(seen.length, 1);
 });
+
+test('results guarantee: qualifies under $49 increase, verifies paid order, owner approves refund', async () => {
+  const results = require('../lib/results');
+  assert.equal(results.evaluate({ firstOffer: 900, finalAmount: 925 }).qualifies, true);
+  assert.equal(results.evaluate({ firstOffer: 900, finalAmount: 949 }).qualifies, false);
+  assert.equal(results.evaluate({ firstOffer: 0, finalAmount: 0 }).qualifies, true);
+  process.env.STATS_KEY = 'k'.repeat(20); process.env.PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID || 'id'; process.env.PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET || 'sec';
+  const mem = new Map();
+  const store = { configured: () => true, put: async (p, o) => mem.set(p, JSON.parse(JSON.stringify(o))), get: async p => mem.get(p) || null,
+    putFile: async (p, b, t) => mem.set(p, { buf: b, type: t }), getFile: async p => mem.get(p) || null, del: async p => mem.delete(p), list: async () => [] };
+  const sent = []; paypal._reset();
+  const f = fake({ status: 'COMPLETED' });
+  const h = require('../api/refund').makeHandler({ fetchImpl: f.fetchImpl, sendImpl: async m => sent.push(m), store });
+  const file = { name: 'offer.pdf', type: 'application/pdf', data: Buffer.from('%PDF-1.4 test').toString('base64') };
+  const base = { kind: 'results', order_id: ID, first_offer: '900', final_amount: '925', outcome: 'paid', sent_letter: true, final_answer: true, files: [file] };
+  let r = res(); await h({ method: 'POST', body: { ...base, final_amount: '2000' } }, r); assert.equal(r.code, 409);
+  r = res(); await h({ method: 'POST', body: { ...base, files: [] } }, r); assert.equal(r.code, 400);
+  r = res(); await h({ method: 'POST', body: { ...base, sent_letter: false } }, r); assert.equal(r.code, 400);
+  r = res(); await h({ method: 'POST', body: { ...base, files: [{ name: 'x.exe', type: 'application/x-msdownload', data: 'AAAA' }] } }, r); assert.equal(r.code, 400);
+  r = res(); await h({ method: 'POST', body: base }, r); assert.equal(r.code, 200, JSON.stringify(r.body));
+  const rec = mem.get('guarantee/' + ID + '/claim.json'); assert.equal(rec.firstOffer, 900); assert.equal(rec.files.length, 1);
+  assert.match(sent[0].subject, /Results guarantee claim/); assert.match(sent[0].text, /action=approve/);
+  r = res(); await h({ method: 'POST', body: base }, r); assert.equal(r.code, 409);
+  const page = () => { const o = res(); o.statusCode = 200; o.end = function (b) { this.html = b; }; return o; };
+  r = page(); await h({ method: 'GET', query: { action: 'approve', id: ID, sig: 'x'.repeat(32) } }, r); assert.equal(r.statusCode, 403);
+  r = page(); await h({ method: 'GET', query: { action: 'approve', id: ID, sig: results._sig('approve', ID) } }, r);
+  assert.match(String(r.html), /Refunded/, String(r.html)); assert.equal(mem.get('guarantee/' + ID + '/claim.json').status, 'refunded');
+  assert.ok(f.calls.some(c => /\/refund$/.test(c[1])), 'PayPal refund called');
+  r = page(); await h({ method: 'GET', query: { action: 'approve', id: ID, sig: results._sig('approve', ID) } }, r); assert.match(String(r.html), /Already handled/);
+});
+
+test('claim copilot: detects insurer reasons and answers each in the letter', () => {
+  const L = require('../public/letters.js');
+  assert.deepEqual(L.detect('We used our standard formula (17c). Since you have not sold the vehicle there is no realized loss. This is our final offer.', 'dv'), ['17c', 'notSold', 'final']);
+  assert.ok(L.detect('Per the CCC valuation report, sales tax is excluded.', 'tl').includes('valuation'));
+  assert.ok(!L.objections('dv').some(o => o.key === 'valuation')); assert.ok(!L.objections('tl').some(o => o.key === '17c'));
+  const R = { product: 'dv', vehicle: { year: 2022, make: 'Toyota', model: 'Camry', trim: 'SE', miles: 28000, zip: '75201' }, valueSource: 'market', value: 24990, market: { found: 37, radius: 100 } };
+  const d = { report: R, demand: 3000, theirOffer: 900, objKeys: ['17c', 'notSold'] };
+  const t = L.objReply(d);
+  assert.match(t, /You offered \$900/); assert.match(t, /Mabry/); assert.match(t, /no loss unless I sell/); assert.match(t, /renew my demand for \$3,000/);
+  const tl = L.objReply({ report: { ...R, product: 'tl' }, theirOffer: 21500, objKeys: ['taxFees'] });
+  assert.match(tl, /sales tax, title and registration/); assert.match(tl, /at least \$24,990/);
+  assert.match(L.objReply({ report: R, objKeys: ['silence'], demandDate: 'March 1, 2027' }), /letter of March 1, 2027/);
+});

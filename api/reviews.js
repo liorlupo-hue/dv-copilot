@@ -6,6 +6,7 @@
 const crypto = require('crypto');
 const paypal = require('../lib/paypal');
 const { send } = require('../lib/mail');
+const { blobStore } = require('../lib/blob');
 
 const OWNER = () => process.env.OWNER_EMAIL || 'lior.lupo@gmail.com';
 const SITE = () => process.env.SITE_URL || 'https://dv-copilot.vercel.app';
@@ -13,20 +14,6 @@ const OUTCOMES = { paid: 'Got paid', waiting: 'Waiting to hear back', denied: 'I
 const PRODUCTS = { dv: 'Diminished value report', tl: 'Total loss report', sk: 'Sell-ready kit' };
 const clip = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, n);
 
-function blobStore() {
-  const b = require('@vercel/blob');
-  return {
-    configured: () => Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-    put: (path, obj) => b.put(path, JSON.stringify(obj), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' }),
-    get: async path => {
-      const r = await b.get(path, { access: 'private', useCache: false }).catch(e => { if (e && e.name === 'BlobNotFoundError') return null; throw e; });
-      if (!r || r.statusCode !== 200) return null;
-      return JSON.parse(await new Response(r.stream).text());
-    },
-    del: path => b.del(path).catch(() => {}),
-    list: async prefix => (await b.list({ prefix, limit: 1000 })).blobs.map(x => x.pathname),
-  };
-}
 
 const sig = (action, id) => crypto.createHmac('sha256', String(process.env.STATS_KEY || '')).update(action + ':' + id).digest('hex').slice(0, 32);
 const sigOk = (action, id, s) => { const want = sig(action, id), got = String(s || ''); return Boolean(process.env.STATS_KEY) && got.length === want.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want)); };

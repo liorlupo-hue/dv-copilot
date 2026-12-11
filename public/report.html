@@ -260,6 +260,11 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
         <div class="full"><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
         <div class="full"><label for="address">Mailing address</label><textarea id="address" autocomplete="street-address"></textarea></div>
       </fieldset>
+      <fieldset id="objfs" hidden><legend>What did the insurer say?</legend>
+        <div class="full"><label for="theirReply">Paste their letter or email (optional)</label><textarea id="theirReply" rows="5" maxlength="8000" placeholder="Paste the adjuster’s reply here, and we’ll pick out the reasons they gave."></textarea><div class="hint">It stays on this device. We only use it to find the reasons below.</div></div>
+        <div class="full"><span class="lbl2">The reasons they gave (tick all that apply)</span><div id="objList" class="objlist"></div><p class="hint" id="objHint" role="status"></p></div>
+        <div><label for="replyDate">Date of their reply</label><input id="replyDate" type="date"></div>
+      </fieldset>
       <fieldset id="extra" hidden><legend>The insurer's reply</legend>
         <div><label for="theirOffer">Their offer (USD)</label><input id="theirOffer" inputmode="numeric"></div>
         <div><label for="theirMethod">How they calculated it</label><select id="theirMethod"><option value="17c">17c formula</option><option value="other">Other or not stated</option></select></div>
@@ -273,6 +278,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
         <button role="tab" aria-selected="false" data-t="counter">2. Reply to a low offer</button>
         <button role="tab" aria-selected="false" data-t="finalNotice">3. Final notice</button>
         <button role="tab" aria-selected="false" data-t="courtScript">4. Court script</button>
+        <button role="tab" aria-selected="false" data-t="objReply" class="copilot">They replied? Answer them</button>
       </div>
       <div class="gap" id="gap" hidden></div>
       <div id="letter" role="tabpanel" aria-live="polite"></div>
@@ -297,6 +303,9 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 <div class="nextbar" data-tab="letters" style="background:var(--soft);max-width:none;padding-inline:max(5vw,16px)"><a class="cta ghost" href="#estimate" data-go="estimate">← Estimate &amp; photos</a><a class="cta" href="#court" data-go="court">Next: Track &amp; small claims →</a></div>
 
 <style>
+.objlist{display:grid;gap:8px;margin-top:6px}.objlist label{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;cursor:pointer}.objlist input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
+.lbl2{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.tabs .copilot{border-style:dashed}
 .revout{white-space:pre-wrap;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:12px;background:var(--bg);font-size:15px;line-height:1.55;max-height:70vh;overflow:auto}
 .kit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:24px}
 .kit .card{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
@@ -328,7 +337,43 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
       <li>The police or accident report, if there is one</li>
     </ol><p class="hint">In the Letters tab, choose Court script for a short outline to read to the judge. You sue the at-fault driver, not their insurer; the insurer usually steps in to defend.</p></div>
   </div>
+  <div class="rg" id="rg">
+    <h3>Results guarantee</h3>
+    <p>If the insurer’s final answer isn’t at least <b>$49 more</b> than its first written offer, you get your whole payment back. Send a letter from this report first, then tell us how it ended. <a href="/guarantee" target="_blank" rel="noopener">Full terms</a></p>
+    <details id="rgd"><summary>Claim the results guarantee</summary>
+    <form id="rgf" novalidate>
+      <p class="reqnote"><span class="req">*</span> Required</p>
+      <div class="rg2">
+        <div><label for="rgFirst">The insurer’s first written offer (USD)<span class="req">*</span></label><input id="rgFirst" inputmode="numeric" placeholder="0 if they offered nothing"></div>
+        <div><label for="rgOut">How did it end?<span class="req">*</span></label><select id="rgOut"><option value="paid">They paid or made a final offer</option><option value="denied">They denied the claim</option></select></div>
+        <div id="rgFinalBox"><label for="rgFinal">Final amount paid or offered (USD)<span class="req">*</span></label><input id="rgFinal" inputmode="numeric"></div>
+        <div><label for="rgDate">Date of their final answer</label><input id="rgDate" type="date"></div>
+      </div>
+      <p class="rgcalc" id="rgCalc" role="status"></p>
+      <label class="lbl" for="rgFiles">Their letters or emails: the first offer and the final answer<span class="req">*</span></label>
+      <input id="rgFiles" type="file" accept="application/pdf,image/*" multiple>
+      <div class="hint">Up to 3 photos or PDFs. Photos are shrunk on your device before sending.</div>
+      <label class="lbl" for="rgNote">Anything we should know? (optional)</label>
+      <textarea id="rgNote" rows="2" maxlength="1500"></textarea>
+      <label class="ck2"><input type="checkbox" id="rgSent"> <span>I sent the insurer a letter from this report before their final answer.<span class="req">*</span></span></label>
+      <label class="ck2"><input type="checkbox" id="rgFinalOk"> <span>This is the insurer’s final answer in writing, and I’m not still negotiating.<span class="req">*</span></span></label>
+      <div class="acts"><button class="cta" type="submit" id="rgSend">Send my claim</button></div>
+      <p class="hint" id="rgMsg" role="status"></p>
+    </form></details>
+  </div>
 </div></section>
+<style>
+.rg{margin-top:28px;border:1.5px solid var(--ink);border-radius:16px;padding:20px 22px}
+.rg h3{margin:0 0 6px}.rg>p{margin:0 0 10px}
+.rg summary{cursor:pointer;font-weight:700;padding:6px 0}
+.rg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}@media(max-width:560px){.rg2{grid-template-columns:minmax(0,1fr)}}
+.rg label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.rg input[type=text],.rg input:not([type]),.rg input[type=date],.rg select,.rg textarea{width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.rg input[type=file]{margin:4px 0;font-size:15px;max-width:100%}
+.rg .ck2{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:12px 0 0}.rg .ck2 input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
+.rg .lbl{margin-top:12px}.rgcalc{margin:12px 0 0;font-weight:600}
+.rg .bad{border-color:#d33!important;outline:1px solid #d33}
+</style>
 <div class="nextbar" data-tab="court"><a class="cta ghost" href="#letters" data-go="letters">← Letters</a><a class="cta ghost" href="#summary" data-go="summary">Back to summary</a></div>
 
 <style>
@@ -511,7 +556,7 @@ if (sid && !params.get('order')) try { history.replaceState(null, '', '/report?o
 const demo = ['1', 'tl', 'sk'].includes(params.get('demo'));
 const demoSK = params.get('demo') === 'sk';
 const demoTL = params.get('demo') === 'tl';
-const FIELDS = ['demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate','louDays','louRate','rentalCovered','oop','appraisalFee','useStruct','estText'];
+const FIELDS = ['theirReply','replyDate','demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate','louDays','louRate','rentalCovered','oop','appraisalFee','useStruct','estText'];
 // Small claims limits and filing deadlines we have checked (see the state guides). Other states: we say so.
 const SC = {
   'Florida':    { limit: 8000,  years: 2, guide: 'florida',    note: 'County court. Plan on 2 years since the 2023 reform.' },
@@ -644,8 +689,10 @@ function applyTL(d){
   const tabs = document.querySelectorAll('.tabs button');
   if (tabs[0]) { tabs[0].dataset.t = 'tlCounter'; tabs[0].textContent = '1. Counter-offer'; }
   if (tabs[1]) { tabs[1].dataset.t = 'tlAppraisal'; tabs[1].textContent = '2. Invoke appraisal'; }
-  for (const b of [...tabs].slice(2)) b.hidden = true;
+  for (const b of [...tabs].slice(2)) b.hidden = !b.classList.contains('copilot');
+  const cp = document.querySelector('.tabs .copilot'); if (cp) cp.textContent = '3. They replied? Answer them';
   if (tab === 'demand' || tab === 'counter' || tab === 'finalNotice') tab = 'tlCounter';
+  for (const id of ['#theirMethod', '#theirBase']) { const f = $(id) && $(id).closest('div'); if (f) f.hidden = true; }
   const dw = $('#demand'); if (dw) { const f = dw.closest('div'); if (f) f.hidden = true; }
 }
 
@@ -750,6 +797,53 @@ async function load(){
   } catch (e) { fail('Connection problem', 'Check your connection and try again.', true); }
 }
 $('#retry').addEventListener('click', load);
+// Results guarantee claim: amounts + the insurer's letters go to the owner, who checks them and refunds.
+(function(){
+  const box = $('#rg'); if (!box) return;
+  const money = v => Number(String(v || '').replace(/[^0-9.]/g, '')) || 0;
+  const calc = () => {
+    const first = money($('#rgFirst').value), denied = $('#rgOut').value === 'denied', fin = denied ? 0 : money($('#rgFinal').value);
+    $('#rgFinalBox').hidden = denied;
+    const out = $('#rgCalc');
+    if (!$('#rgFirst').value.trim() || (!denied && !$('#rgFinal').value.trim())) { out.textContent = ''; return; }
+    const inc = fin - first;
+    out.textContent = inc < 49 ? (inc > 0 ? 'The insurer moved ' + usd(inc) + ', less than $49, so you qualify.' : 'The insurer didn’t move, so you qualify.') : 'The insurer moved ' + usd(inc) + ', so the guarantee doesn’t apply. Well done!';
+  };
+  ['#rgFirst', '#rgFinal', '#rgOut'].forEach(x => { $(x).addEventListener('input', calc); $(x).addEventListener('change', calc); });
+  $('#rgd').addEventListener('toggle', () => { if ($('#rgd').open) window.dvTrack && dvTrack('guarantee-claim-open', true); });
+  try { if (localStorage.getItem('dvrg:' + sid)) { $('#rgf').hidden = true; $('#rgMsg').textContent = ''; box.querySelector('summary').textContent = 'Claim sent. We’ll reply by email within 3 business days.'; } } catch (e) {}
+  const shrink = f => new Promise((ok, no) => {
+    const rd = new FileReader();
+    rd.onerror = () => no(new Error('read'));
+    if (f.type === 'application/pdf' || !/^image\/(jpeg|png|webp)$/.test(f.type)) { rd.onload = () => ok({ name: f.name, type: f.type === 'application/pdf' ? f.type : (f.type || 'image/jpeg'), data: String(rd.result).split(',')[1] }); rd.readAsDataURL(f); return; }
+    rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok({ name: f.name.replace(/\.\w+$/, '') + '.jpg', type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.82).split(',')[1] }); }; im.onerror = () => no(new Error('img')); im.src = rd.result; };
+    rd.readAsDataURL(f);
+  });
+  $('#rgf').addEventListener('submit', async e => {
+    e.preventDefault(); const m = $('#rgMsg'); m.textContent = '';
+    box.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
+    const denied = $('#rgOut').value === 'denied', files = [...$('#rgFiles').files].slice(0, 3), need = [];
+    if (!$('#rgFirst').value.trim()) { need.push('the first offer'); $('#rgFirst').classList.add('bad'); }
+    if (!denied && !$('#rgFinal').value.trim()) { need.push('the final amount'); $('#rgFinal').classList.add('bad'); }
+    if (!files.length) { need.push('their letters'); $('#rgFiles').classList.add('bad'); }
+    if (!$('#rgSent').checked) { need.push('the letter you sent'); $('#rgSent').classList.add('bad'); }
+    if (!$('#rgFinalOk').checked) { need.push('that it’s their final answer'); $('#rgFinalOk').classList.add('bad'); }
+    if (need.length) { m.textContent = 'Please add ' + need.join(', ') + '.'; return; }
+    if (demo) { m.textContent = 'In a real report this sends your claim to us. Sample reports can’t claim the guarantee.'; return; }
+    const b = $('#rgSend'); b.disabled = true; m.textContent = 'Preparing your files…';
+    try {
+      const enc = await Promise.all(files.map(shrink));
+      if (enc.reduce((a, f) => a + f.data.length * 0.75, 0) > 3 * 1024 * 1024) { m.textContent = 'The files are too big. Use fewer pages or photos.'; b.disabled = false; return; }
+      m.textContent = 'Sending…';
+      const r = await fetch('/api/refund', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'results', order_id: sid, first_offer: $('#rgFirst').value, final_amount: $('#rgFinal').value, outcome: $('#rgOut').value, answer_date: $('#rgDate').value, note: $('#rgNote').value, sent_letter: true, final_answer: true, files: enc }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { try { localStorage.setItem('dvrg:' + sid, '1'); } catch (e) {} window.dvTrack && dvTrack('guarantee-claim-sent', true); $('#rgf').hidden = true; box.querySelector('summary').textContent = 'Claim sent. We’ll check the letters and reply by email within 3 business days.'; }
+      else m.textContent = j.error || 'Something went wrong. Please try again.';
+    } catch (err) { m.textContent = 'We couldn’t read or send the files. Try photos or a PDF.'; }
+    b.disabled = false;
+  });
+})();
+
 // Customer review (verified by the paid order; published only after the owner approves it).
 (function(){
   const box = $('#rvStars'); let rating = 0;
@@ -963,6 +1057,8 @@ function formData(){
   d.accidentDate = fmtDate(d.accidentDate); d.demandDate = fmtDate(d.demandDate); d.vin = d.vin.toUpperCase();
   for (const k of ['louDays','louRate','oop','appraisalFee']) d[k] = num(d[k]);
   d.structural = $('#useStruct').checked && EST ? EST.groups : [];
+  d.replyDate = fmtDate(d.replyDate);
+  d.objKeys = [...document.querySelectorAll('#objList input:checked')].map(x => x.value);
   d.report = R;
   return d;
 }
@@ -973,8 +1069,9 @@ function update(){
   $('#total').textContent = usd(total);
   renderKit(total);
   $('#extra').hidden = tab === 'demand';
+  $('#objfs').hidden = tab !== 'objReply'; if (tab === 'objReply') buildObj();
   const gap = $('#gap'), off = Number(d.theirOffer);
-  gap.hidden = !(tab !== 'demand' && off > 0 && total > 0);
+  gap.hidden = !(tab !== 'demand' && off > 0 && total > 0) || (R && R.product === 'tl');
   if (!gap.hidden) {
     const diff = total - off, pct = Math.max(0, Math.min(100, off / total * 100));
     gap.innerHTML = '<div class="row2"><span>Their offer: <b></b></span><span>Your claim: <b></b></span></div><div class="g"></div><div class="bar"><i></i></div>';
@@ -985,6 +1082,29 @@ function update(){
   $('#letter').textContent = DVLetters[tab](d);
   save();
 }
+
+// Claim copilot: tick (or detect from the pasted reply) the reasons the insurer gave; the letter answers each.
+let objBuilt = '';
+function buildObj(){
+  if (!R) return; const prod = R.product === 'tl' ? 'tl' : 'dv'; if (objBuilt === prod) return; objBuilt = prod;
+  let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY + ':obj') || '[]'); } catch (e) {}
+  const box = $('#objList'); box.textContent = '';
+  for (const o of DVLetters.objections(prod)) {
+    const l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.value = o.key; i.checked = saved.includes(o.key);
+    l.append(i, document.createTextNode(' ' + o.label)); box.append(l);
+  }
+}
+function saveObj(){ try { localStorage.setItem(KEY + ':obj', JSON.stringify([...document.querySelectorAll('#objList input:checked')].map(x => x.value))); } catch (e) {} }
+$('#objList').addEventListener('change', () => { saveObj(); window.dvTrack && dvTrack('copilot-reason-ticked', true); update(); });
+$('#theirReply').addEventListener('input', () => {
+  clearTimeout(window.__objT); window.__objT = setTimeout(() => {
+    buildObj(); const found = DVLetters.detect($('#theirReply').value, R && R.product === 'tl' ? 'tl' : 'dv');
+    for (const i of document.querySelectorAll('#objList input')) if (found.includes(i.value)) i.checked = true;
+    $('#objHint').textContent = found.length ? 'We found ' + found.length + (found.length === 1 ? ' reason' : ' reasons') + ' in their reply and ticked ' + (found.length === 1 ? 'it' : 'them') + '. Check the list, then read your letter.' : ($('#theirReply').value.trim() ? 'We didn’t recognize a reason. Tick the ones that match.' : '');
+    if (found.length) window.dvTrack && dvTrack('copilot-detected', true);
+    saveObj(); update();
+  }, 400);
+});
 $('#lf').addEventListener('input', update);
 $('#estText').addEventListener('input', save);
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => {

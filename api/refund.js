@@ -1,13 +1,20 @@
-// POST /api/refund {order_id} -> full refund under the money-back guarantee.
+// POST /api/refund {order_id} -> full refund under the comparables guarantee.
 // Guarantee: if the value report can't find at least MIN_COMPS comparable listings, the $49 comes back.
 // We re-run the search here, so the decision never relies on what the browser says.
+//
+// POST /api/refund {order_id, kind:'results', ...} -> a results-guarantee claim (see lib/results.js and /guarantee).
+// GET  /api/refund?action=approve|reject|file&id=&sig=  -> owner links from the claim email.
 const { findComps, MIN_COMPS } = require('../lib/marketcheck');
 const paypal = require('../lib/paypal');
+const results = require('../lib/results');
 
-function makeHandler({ fetchImpl = fetch } = {}) {
+function makeHandler({ fetchImpl = fetch, sendImpl, store } = {}) {
+  const rh = results.makeHandler({ fetchImpl, sendImpl, store });
   return async function handler(req, res) {
+    if (req.method === 'GET' && req.query && req.query.action) return rh.owner(req, res);
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
     const body = typeof req.body === 'string' ? safeJson(req.body) : (req.body || {});
+    if (body.kind === 'results') return rh.claim(body, req, res);
     const id = String(body.order_id || '');
     if (!paypal.isOrderId(id)) return res.status(400).json({ error: 'Missing or invalid order link.' });
     if (!paypal.configured() || !process.env.MARKETCHECK_API_KEY) return res.status(500).json({ error: 'Refunds are not configured yet. Contact support.' });

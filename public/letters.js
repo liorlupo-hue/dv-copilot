@@ -198,7 +198,72 @@
     ], footer(d, 'Copy of my previous counter-offer letter and its exhibits.')).join('\n');
   }
 
-  const api = { demand, counter, finalNotice, courtScript, items, totalOf, tlCounter, tlAppraisal };
+
+  // Claim copilot: the insurer replied with a reason. Each entry answers one common reason with facts and a
+  // request for their evidence. No legal citations; where a point depends on the state, the letter asks
+  // the insurer to show its basis in writing instead of asserting the law.
+  const OBJ = [
+    { key: '17c', for: 'dv', label: 'They used the 17c formula or “our formula”', re: /17\s*-?\s*c|mabry|our (formula|calculation|method)|standard formula|base loss|10\s*%\s*cap/i,
+      text: d => ['You calculated your offer with the “17c” formula. That formula comes from a 2001 class-action settlement in Georgia (Mabry v. State Farm). It is a claims-handling method, not a measure of what my vehicle lost on the market:',
+        '• It caps the loss at 10% of the vehicle’s value before any other factor is applied.',
+        '• Its mileage factor cuts the loss to zero at 100,000 miles, whatever buyers actually pay.',
+        '• It does not look at what buyers pay for comparable vehicles with an accident on record.',
+        'My claim is based on the market evidence described below, not on a formula.'] },
+    { key: 'notSold', for: 'dv', label: 'They say you have no loss unless you sell the car', re: /\b(sell|sold|sale of the vehicle|trade[- ]?in|traded)\b.*\b(loss|diminish|value)|until (you|the vehicle is) (sell|sold)|no (actual|realized|realised) loss|loss (is|has) not been realized/i,
+      text: d => ['You stated that I have no loss unless I sell the vehicle. The loss is in the vehicle’s market value now: any buyer, dealer or lender looking at its history report today would value it lower than the same car without the accident. Keeping the car does not restore that value; it means I carry the loss for as long as I own it.',
+        'If you rely on a specific policy provision or law that requires a sale before this loss is paid, please identify it in writing.'] },
+    { key: 'appraisal', for: 'dv', label: 'They want a certified or professional appraisal', re: /apprais|certified|licensed|uspap|professional (opinion|valuation)|expert/i,
+      text: d => ['You asked for a professional appraisal. My claim is supported by market evidence you can check yourself: the comparable vehicles listed in the enclosed exhibit, each with its price, mileage and location.',
+        'Please identify which specific figure you dispute and the evidence behind your position. If you maintain that a certified appraisal is required, please confirm in writing whether you will reimburse its cost as part of this claim.'] },
+    { key: 'repaired', for: 'dv', label: 'They say the car was fully or properly repaired', re: /(properly|fully|completely|correctly) (repaired|restored)|pre-?(loss|accident) condition|quality repair|repairs? (were|was) (completed|done)|no (structural|frame)/i,
+      text: d => ['I do not dispute the quality of the repair. My claim is for the loss in market value that remains after a proper repair: the accident is now on the vehicle’s history report, and buyers pay less for a car with that record, however well it was fixed.'] },
+    { key: 'mileage', for: 'dv', label: 'They say the car is too old or has too many miles', re: /high mileage|mileage|too old|age of the vehicle|older vehicle|over 100,?000|100k|depreciat/i,
+      text: d => ['Age and mileage affect a car’s value, and the comparable vehicles I enclosed already have similar mileage and the same model year. They do not cancel the effect of the accident: buyers of cars like mine also pay less for one with an accident on record.'] },
+    { key: 'lease', for: 'dv', label: 'They say leased cars don’t qualify', re: /lease|lessor|lessee|leasing company/i,
+      text: d => ['You stated that the claim does not apply because the vehicle is leased. Under my lease I am responsible for the vehicle’s condition and value when it is returned or bought out, so the loss falls on me. [If you have it, add: “The lessor has authorized me in writing to pursue this claim; a copy is enclosed.”]',
+        'If you rely on a specific policy provision or law to deny this claim for leased vehicles, please identify it in writing.'] },
+    { key: 'notOwed', for: 'both', label: 'They say it isn’t covered or isn’t owed', re: /not (covered|owed|payable|recoverable|recogni[sz]ed|entitled)|do(es)? not (pay|cover|recogni[sz]e)|no (coverage|obligation)|outside the scope/i,
+      text: d => ['You stated that this part of my claim is not covered or not owed. Please identify in writing the specific policy provision or law you rely on, so I can review it. Until then, I maintain my claim as stated.'] },
+    { key: 'asking', for: 'both', label: 'They say listings are asking prices, not sales', re: /asking price|list(ed)? price|listings?|retail price|not (actual )?sales|dealer (ask|list)/i,
+      text: d => ['You noted that my comparable vehicles show asking prices. They show what sellers in my area are asking today for vehicles like mine, which is the market I would have to buy in. I am open to considering transaction data: please send the sources, vehicles and figures you used, so we can compare like with like.'] },
+    { key: 'prior', for: 'both', label: 'They mention prior damage or condition', re: /prior (damage|accident|loss)|previous (damage|accident)|pre-?existing|existing damage|condition (adjust|deduct)|wear and tear/i,
+      text: d => ['You referred to prior damage or the vehicle’s condition. Please send the records, inspection notes and photos you rely on, and the dollar amount of each deduction. [If true, add: “My vehicle had no prior reported accidents, and I enclose maintenance records.”]'] },
+    { key: 'valuation', for: 'tl', label: 'They rely on their valuation report (CCC, Mitchell, Audatex, J.D. Power)', re: /\bccc\b|mitchell|audatex|j\.?\s?d\.? power|valuation (report|tool|service|vendor)|market valuation/i,
+      text: d => ['Your offer relies on a third-party valuation report. Please send me the complete report, including every comparable vehicle with its source, mileage, options, location and each adjustment applied to it. The comparable vehicles I enclosed are listed for sale near me today and support a higher actual cash value.'] },
+    { key: 'taxFees', for: 'tl', label: 'Sales tax, title or fees are missing', re: /sales tax|\btax\b|title fee|registration|doc(ument)? fee|fees/i,
+      text: d => ['Please confirm in writing whether the settlement includes sales tax, title and registration fees, and if not, the provision of my policy or state law you rely on to leave them out.'] },
+    { key: 'final', for: 'both', label: 'They say the offer is final', re: /final offer|(is|our) final|not negotiable|non-?negotiable|best offer|will not (increase|revise|change)|unable to (increase|revise)|no further/i,
+      text: d => ['You described your offer as final. I do not accept it. If you will not revise it, please send me in writing the full calculation behind your figure and the evidence for each part of it, so that I can decide on my next steps, which may include a complaint to my state’s department of insurance or, for a diminished value claim, small claims court.'] },
+    { key: 'silence', for: 'both', label: 'They haven’t answered at all', re: /$^/,
+      text: d => ['I have not received a substantive response to my letter of ' + val(d.demandDate, '[date of your letter]') + '. Please acknowledge this claim and respond in writing within 15 days. If I do not hear from you, I will file a complaint with my state’s department of insurance.'] },
+  ];
+
+  function objections(product) { return OBJ.filter(o => o.for === 'both' || o.for === (product === 'tl' ? 'tl' : 'dv')).map(o => ({ key: o.key, label: o.label })); }
+  function detect(text, product) {
+    const t = String(text || ''); if (!t.trim()) return [];
+    return OBJ.filter(o => (o.for === 'both' || o.for === (product === 'tl' ? 'tl' : 'dv')) && o.re.test(t)).map(o => o.key);
+  }
+
+  function objReply(d) {
+    const r = d.report, tl = r.product === 'tl', keys = (d.objKeys || []).filter(k => OBJ.some(o => o.key === k));
+    const head = tl ? tlHeader(d) : header(d), off = Number(d.theirOffer) || 0;
+    const lines = head.concat([
+      'Thank you for your reply' + (d.replyDate ? ' of ' + d.replyDate : '') + ' regarding my claim.' + (off > 0 ? ' You offered ' + usd(off) + '. I do not accept that offer.' : ''),
+      '',
+    ]);
+    if (!keys.length) lines.push('[Choose the reasons the insurer gave, and this letter will answer each one.]', '');
+    for (const k of keys) { for (const p of OBJ.find(o => o.key === k).text(d)) lines.push(p); lines.push(''); }
+    if (!keys.includes('silence')) {
+      lines.push(tl ? (r.value ? 'The ' + r.market.found + ' comparable vehicles listed for sale near ZIP ' + r.vehicle.zip + ' have a median asking price of ' + usd(r.value) + '. The list is enclosed.' : 'Comparable vehicles listed for sale near me are enclosed.') : valueParagraph(r), '');
+      lines.push(tl
+        ? 'I ask that you revise the settlement to at least ' + usd(Math.max(r.value || 0, off)) + ' plus applicable sales tax and fees, or explain in writing, with documentation, why a lower figure is correct. If we cannot agree, I reserve my right to invoke the appraisal provision of my policy, where it applies.'
+        : 'I renew my demand for ' + usd(totalOf(d)) + '. If you do not agree, please send me the complete calculation behind your offer, with the source of each figure.');
+      lines.push('', 'Please respond in writing within 15 days.');
+    }
+    return lines.concat(footer(d, tl ? 'comparable vehicle listings; copies of my previous letters.' : 'comparable vehicle listings; copies of my previous letters.')).join('\n');
+  }
+
+  const api = { demand, counter, finalNotice, courtScript, items, totalOf, tlCounter, tlAppraisal, objReply, objections, detect };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DVLetters = api;
 })(this);
