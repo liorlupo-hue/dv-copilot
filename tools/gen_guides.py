@@ -355,3 +355,8 @@ page('/es/perdida-total',
   [('Guía de valor disminuido', '/es/guia-valor-disminuido'), ('Revisión gratis', '/es#calculadora'), ('Total loss guide (English)', '/total-loss-guide')],
   [('Inicio', '/es'), ('Pérdida total', None)], lang='es',
   alt=[('en', '/total-loss-guide'), ('es', '/es/perdida-total'), ('x-default', '/total-loss-guide')])
+
+# Re-add the "why pay" sections (one of them lives on a generated page).
+import os as _os, runpy as _runpy, sys as _sys
+_sys.argv = [_sys.argv[0], _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'public')]
+_runpy.run_path(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'add_value_sections.py'))

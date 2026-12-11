@@ -1,11 +1,11 @@
-# Inserts the "why pay" sections into the three product pages. Idempotent (replaces an existing one).
+# Inserts the "why pay" sections into the product pages (English and Spanish). Run again after tools/gen_guides.py. Idempotent (replaces an existing one).
 import re, sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else 'public'
 Y = '<span class="y" aria-label="Included">✓</span>'
 N = '<span class="no" aria-label="Not included">—</span>'
 
-def table(free_name, paid_name, rows):
-    out = ['<table class="vt"><thead><tr><th scope="col">What you get</th><th scope="col">' + free_name + '</th><th scope="col" class="paid">' + paid_name + '</th></tr></thead><tbody>']
+def table(free_name, paid_name, rows, first='What you get'):
+    out = ['<table class="vt"><thead><tr><th scope="col">' + first + '</th><th scope="col">' + free_name + '</th><th scope="col" class="paid">' + paid_name + '</th></tr></thead><tbody>']
     for label, f, p in rows:
         cell = lambda v: Y if v is True else (N if v is False else '<small>' + v + '</small>')
         out.append('<tr><th scope="row" style="font-weight:500">' + label + '</th><td>' + cell(f) + '</td><td class="paid">' + cell(p) + '</td></tr>')
@@ -98,7 +98,59 @@ def put(fname, sec, before_pat, sid):
     s = s[:i] + sec + s[i:]
     open(p, 'w').write(s)
 
+ES_DV = section('valor', '¿Por qué pagar $49 si la revisión es gratis?',
+  'La revisión gratis le da un número. La aseguradora no va a pagar más porque una página web le dio un número: responde a pruebas que puede verificar. El informe le da esas pruebas, las cartas para pedir su dinero y un plan si le dicen que no.',
+  [('Pruebas que la aseguradora puede verificar', 'Carros como el suyo en venta cerca de usted, cada uno con su enlace, que muestran cuánto valía su carro antes del choque. Es mucho más difícil de ignorar que una cifra que usted escribió.'),
+   ('Las palabras exactas para enviar', 'Una carta de reclamo, una respuesta a una oferta baja y un aviso final, con los datos de su carro, sus números y las reglas de su estado. Léalas, fírmelas y envíelas.'),
+   ('Un plan si aun así dicen que no', 'Un kit para la corte de reclamos menores: el límite y el plazo de su estado, la lista de pruebas y un guion corto para la audiencia. No necesita abogado para presentar el caso.')],
+  table('Revisión gratis', 'Informe $49', [
+    ('Si su estado permite el reclamo', True, True),
+    ('La oferta probable con la fórmula 17c', True, 'Desglosada línea por línea para que pueda cuestionarla'),
+    ('Cuánto valor perdió su carro', 'Rango aproximado', 'Con anuncios reales cerca de usted'),
+    ('Carros comparables con enlace, para enviar como prueba', False, True),
+    ('Revisión del presupuesto de reparación (daño estructural)', False, True),
+    ('Cartas de reclamo, respuesta y aviso final', False, True),
+    ('Pérdida de uso, carro de alquiler y otros gastos', False, True),
+    ('Kit para la corte de reclamos menores', False, True),
+    ('PDF para descargar o enviar a la aseguradora', False, True),
+    ('Garantía de devolución', '—', 'Reembolso total si encontramos menos de 5 carros comparables'),
+  ], 'Qué recibe'),
+  '<div class="valmath"><h3>Lo que está en juego, con un ejemplo</h3><p style="margin:0 0 10px;color:var(--mut)">Un carro de $30,000, daño estructural mayor, 30,000 millas:</p><dl>'
+  '<dt>Lo que ofrecería la fórmula 17c</dt><dd>unos $1,800</dd>'
+  '<dt>Pérdida típica en el mercado con ese daño</dt><dd>$4,500–$6,000</dd>'
+  '<dt>Lo que deja sobre la mesa si acepta la 17c</dt><dd class="big">hasta $4,200</dd></dl>'
+  '<p style="margin:0"><b>El informe cuesta $49 una sola vez.</b> Sin porcentaje de lo que reciba.</p>'
+  + ALT([('Tasador certificado de valor disminuido', 'normalmente unos cientos de $'), ('Abogado o ajustador público', 'a menudo un porcentaje de su pago'), ('Hacerlo usted mismo', 'horas buscando y escribiendo'), ('Informe de DV Copilot', '$49 fijo')]) +
+  '<p class="fine">El ejemplo usa las mismas fórmulas que la revisión gratis. Sus números serán distintos y nadie puede prometer lo que pagará una aseguradora. El informe y las cartas están en inglés, porque se envían a aseguradoras de EE. UU. DV Copilot es un programa de autoayuda, no un bufete de abogados ni un tasador.</p></div>',
+  '<a class="cta" href="/?buy=1" onclick="window.dvTrack && dvTrack(\'es-cta-click\'); try { sessionStorage.setItem(\'dv-buy-intent\', \'1\') } catch (e) {}">Obtener mi informe: $49</a><a href="/report?demo=1">Ver un informe de ejemplo</a><span class="g">Garantía de devolución si no encontramos 5 carros comparables</span>')
+
+ES_TL = section('valorpt', '¿Por qué pagar $49 si la calculadora es gratis?',
+  'La calculadora gratis revisa la cuenta de la aseguradora con los números que usted le da. El informe de pérdida total busca las pruebas por usted: carros como el suyo en venta cerca de usted. Le muestra cuánto está la oferta por debajo del mercado y le da una carta para pedir la diferencia.',
+  [('Sepa si la oferta es justa', 'Vea la oferta al lado de carros como el suyo que de verdad están en venta cerca de usted. En minutos sabrá si está cerca del mercado o muy por debajo.'),
+   ('Reclame con pruebas', 'Una carta de contraoferta basada en anuncios con enlace, que pide el informe de valuación de la aseguradora y el impuesto de venta y los cargos donde su estado lo exige.'),
+   ('El siguiente paso, listo', 'Si no ceden, el informe le explica la cláusula de tasación (“appraisal clause”) de su póliza y le da una carta para iniciarla.')],
+  table('Calculadora gratis', 'Informe $49', [
+    ('Revisar la oferta con sus propios números', True, True),
+    ('Carros comparables en venta cerca de usted', 'Usted los busca y los escribe', 'Los buscamos por usted, con enlace'),
+    ('Impuesto de venta, título y cargos', True, True),
+    ('Cuánto está la oferta por debajo del mercado', 'Según lo que usted escriba', 'Según anuncios reales cerca de usted'),
+    ('Carta de contraoferta', False, True),
+    ('Cláusula de tasación explicada, con carta', False, True),
+    ('PDF para descargar o enviar a la aseguradora', False, True),
+    ('Garantía de devolución', '—', 'Reembolso total si encontramos menos de 5 carros comparables'),
+  ], 'Qué recibe'),
+  '<div class="valmath"><h3>Lo que está en juego, con un ejemplo</h3><dl>'
+  '<dt>Oferta de la aseguradora</dt><dd>$18,000</dd>'
+  '<dt>Carros parecidos en venta cerca de usted</dt><dd>unos $19,500</dd>'
+  '<dt>Diferencia para reclamar</dt><dd class="big">$1,500</dd></dl>'
+  '<p style="margin:0"><b>Es 30 veces el precio del informe,</b> antes del impuesto de venta y los cargos, que muchos estados exigen incluir.</p>'
+  + ALT([('Tasador independiente (cláusula de tasación)', 'a menudo unos cientos de $'), ('Ajustador público o abogado', 'a menudo un porcentaje de su pago'), ('Informe de pérdida total de DV Copilot', '$49 fijo')]) +
+  '<p class="fine">Es una ilustración, no una predicción. La diferencia real depende de su carro y su mercado, y nadie puede prometer lo que pagará una aseguradora. El informe y las cartas están en inglés.</p></div>',
+  '<a class="cta" href="/total-loss-calculator#tlr">Pedir el informe de pérdida total: $49</a><a href="/report?demo=tl">Ver un informe de ejemplo</a><span class="g">Garantía de devolución si no encontramos 5 carros comparables</span>')
+
 put('index.html', DV, '<section id="how" class="band how">', 'value')
 put('total-loss-calculator.html', TL, '<section class="band" id="tlr"', 'tlvalue')
 put('sell-car-with-accident-history.html', SK, '<section class="band" id="skr"', 'skvalue')
+put('es/index.html', ES_DV, '<section class="band" style="background:var(--soft)"><div class="wrap">\n  <h2>Cómo funciona', 'valor')
+put('es/perdida-total.html', ES_TL, '<section class="band"><div class="wrap two">\n  <div class="prose"><h2>Fuentes</h2>', 'valorpt')
 print('ok')
