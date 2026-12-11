@@ -45,29 +45,54 @@ DV = section('value', 'Why pay $49 when the check is free?',
   '<p class="fine">Example uses the same formulas as the free check. Your numbers will differ, and no one can promise what an insurer will pay. DV Copilot is self-help software, not a law firm or appraiser.</p></div>',
   '<button class="cta" data-open>Get my value report: $49</button><a href="/report?demo=1">See a full sample report first</a><span class="g">Money-back guarantee if we can’t find 5 comparable cars</span>')
 
-TL = section('tlvalue', 'Why pay $49 when the calculator is free?',
-  'The free calculator checks the insurer’s math with the numbers you give it. The total loss report finds the evidence for you: real cars like yours for sale near you. It shows how far below market the offer is and gives you a letter that asks for the difference.',
-  [('Know if the offer is fair', 'See the offer next to cars like yours that are actually for sale near you. You’ll know in minutes whether it’s close to market or well below it.'),
-   ('Push back with proof', 'A counter-offer letter built on linked listings, asking for the insurer’s valuation report, plus sales tax and fees where your state requires them.'),
-   ('Your next step is ready', 'If they won’t move, the report explains the appraisal clause in your policy and gives you a letter to start it.')],
-  table('Free calculator', 'Total loss report $49', [
-    ('Check the offer against your own numbers', True, True),
-    ('Comparable cars for sale near you', 'You search and type them in', 'Found for you, each linked'),
+def tl_inside(L):
+    rows = ''.join('<div class="inrow"><div><h3><span class="n">%d</span>%s</h3>%s</div>%s</div>' % (i + 1, h, t, pv) for i, (h, t, pv) in enumerate(L['rows']))
+    return ('<section class="band val" id="%s" aria-labelledby="%sh"><div class="wrap">\n<h2 id="%sh">%s</h2>\n<p class="lead">%s</p>\n'
+            '<div class="inside">%s</div>\n<ul class="also">%s</ul>\n<div class="valgrid">%s%s</div>\n<div class="valcta">%s</div>\n</div></section>\n') % (
+            L['id'], L['id'], L['id'], L['h2'], L['lead'], rows, ''.join('<li>%s</li>' % a for a in L['also']), L['table'], L['math'], L['cta'])
+
+COMPS = [('Dallas, TX', '26,110', '$24,990'), ('Plano, TX', '31,840', '$25,450'), ('Irving, TX', '35,200', '$23,988'), ('Frisco, TX', '19,950', '$26,200')]
+
+def pv_value(tag, offer, market, gap):
+    return ('<div class="pv"><span class="tag">%s</span><div class="row"><span>%s</span><b>$21,500</b></div><div class="row"><span>%s</span><b>$24,990</b></div>'
+            '<div class="hl">%s</div></div>') % (tag, offer, market, gap)
+def pv_comps(tag, head, more, link):
+    return ('<div class="pv"><span class="tag">%s</span><table><tr><td colspan="3"><b>%s</b></td></tr>' % (tag, head) +
+            ''.join('<tr><td>%s</td><td>%s mi</td><td><a href="/report?demo=tl#value">%s ↗</a></td></tr>' % c for c in COMPS) +
+            '<tr><td colspan="3" style="color:var(--mut)">%s</td></tr></table></div>' % more)
+
+TL = tl_inside({
+  'id': 'tlvalue', 'h2': 'What you get for $49',
+  'lead': 'The free calculator only checks numbers you type in yourself. The report does the work for you: it finds the cars, works out what yours was really worth, and writes the letters. Here’s what’s inside, taken from our sample report for a 2022 Toyota Camry SE in Dallas.',
+  'rows': [
+    ('What your car was really worth',
+     '<p>We search cars like yours for sale within 100 miles of your ZIP code and use the median asking price. <b>That’s the number to ask for, not the insurer’s.</b></p><p>You see at once how far below market the offer is.</p>',
+     pv_value('Sample report', 'Insurer’s offer', 'Market value of 37 cars like yours', 'The offer is about $3,490 below market, before sales tax and fees')),
+    ('The proof, car by car',
+     '<p>Every comparable car with its price, mileage and location, <b>linked to the real ad.</b></p><p>It goes with your letter as Exhibit A, so the adjuster can check each one. That’s hard to wave away.</p>',
+     pv_comps('Sample report', '2022 Toyota Camry SE, for sale near 75201', '+ 33 more cars, each linked', '')),
+    ('A counter-offer letter, written for you',
+     '<p>Filled in with your car, the offer, the market value and the gap. It turns down the offer, <b>asks for the insurer’s full valuation report</b> and any condition deductions, and asks for <b>sales tax, title and registration fees</b>.</p><p>Edit it, sign it and send it.</p>',
+     '<div class="pv"><span class="tag">Sample letter</span><div class="paper"><p>Thank you for your total loss offer of $21,500 for my 2022 Toyota Camry SE (28,000 miles). I do not accept it, because it is below the vehicle’s actual cash value.</p><p>I found 37 comparable vehicles listed for sale within 100 miles of ZIP 75201, with a median asking price of $24,990. <mark>Your offer is $3,490 below that figure</mark>, before sales tax and fees.</p><p>Please send me:</p><ol><li>The complete valuation report used for your offer…</li><li>An explanation of any condition adjustment…</li><li>Confirmation that the settlement includes sales tax, title and registration fees…</li></ol></div></div>'),
+    ('Your next move if they won’t budge',
+     '<p>A second letter that <b>invokes the appraisal clause</b> in your policy, so an independent appraiser can settle the value.</p><p>Plus a tracker with a 30-day reminder, and a PDF of everything to download or email.</p>',
+     '<div class="pv"><span class="tag">Sample letter</span><div class="paper"><p>We have not been able to agree on the actual cash value of my vehicle. Your offer is $21,500; the market evidence I sent supports at least $24,990 plus applicable sales tax and fees.</p><p><mark>I am invoking the appraisal provision of my policy.</mark> My appraiser is [name]. Please name your appraiser within the time the policy allows…</p></div></div>'),
+  ],
+  'also': ['A PDF of the whole report', 'Money-back guarantee if we find fewer than 5 comparable cars', 'Optional sell-ready kit for +$19'],
+  'table': table('Free calculator', 'Report $49', [
+    ('Check the offer math', True, True),
+    ('Find comparable cars for sale near you', 'You search and type them in', 'Done for you, each linked'),
+    ('Market value of your car', 'Only from what you enter', 'Median of real local listings'),
     ('Sales tax, title and fees', True, True),
-    ('How far below market the offer is', 'Based on what you enter', 'Based on live local listings'),
     ('Counter-offer letter', False, True),
-    ('Appraisal clause explained, with a letter', False, True),
-    ('PDF to download or email to the insurer', False, True),
-    ('Money-back guarantee', '—', 'Full refund if we find fewer than 5 comparable cars'),
+    ('Appraisal clause letter', False, True),
+    ('PDF to send the insurer', False, True),
   ]),
-  '<div class="valmath"><h3>What’s at stake, on an example</h3><dl>'
-  '<dt>Insurer’s offer</dt><dd>$18,000</dd>'
-  '<dt>Similar cars for sale near you</dt><dd>around $19,500</dd>'
-  '<dt>Difference to ask for</dt><dd class="big">$1,500</dd></dl>'
-  '<p style="margin:0"><b>That’s 30 times the price of the report,</b> before sales tax and fees, which many states require insurers to include.</p>'
-  + ALT([('Independent appraiser (appraisal clause)', 'often a few hundred $'), ('Public adjuster or attorney', 'often a share of your payout'), ('DV Copilot total loss report', '$49 flat')]) +
-  '<p class="fine">An illustration, not a prediction. The real gap depends on your car and market, and no one can promise what an insurer will pay.</p></div>',
-  '<a class="cta" href="#tlr">Get the total loss report: $49</a><a href="/report?demo=tl">See a sample total loss report</a><span class="g">Money-back guarantee if we can’t find 5 comparable cars</span>')
+  'math': '<div class="valmath"><h3>Is it worth $49?</h3><p style="margin:0 0 10px">In the sample, the offer is <b>$3,490 below market</b>. That’s more than 70 times the price of the report, before sales tax and fees.</p>'
+    + ALT([('Independent appraiser (appraisal clause)', 'often a few hundred $'), ('Public adjuster or attorney', 'often a share of your payout'), ('DV Copilot total loss report', '$49 flat')]) +
+    '<p class="fine">The sample is an example, not a prediction. Your gap depends on your car and your area, and no one can promise what an insurer will pay. DV Copilot is self-help software, not a law firm or public adjuster.</p></div>',
+  'cta': '<a class="cta" href="#tlr">Get the total loss report: $49</a><a href="/report?demo=tl">Open the full sample report</a><span class="g">Money-back guarantee if we can’t find 5 comparable cars</span>',
+})
 
 SK = section('skvalue', 'Why pay $29 when the estimate is free?',
   'The free estimate tells you roughly what your car may bring. The sell-ready kit helps you actually get that price: a price built from real local listings, a listing that’s honest about the accident, and answers for the buyers who ask about it.',
@@ -124,29 +149,38 @@ ES_DV = section('valor', '¿Por qué pagar $49 si la revisión es gratis?',
   '<p class="fine">El ejemplo usa las mismas fórmulas que la revisión gratis. Sus números serán distintos y nadie puede prometer lo que pagará una aseguradora. El informe y las cartas están en inglés, porque se envían a aseguradoras de EE. UU. DV Copilot es un programa de autoayuda, no un bufete de abogados ni un tasador.</p></div>',
   '<a class="cta" href="/?buy=1" onclick="window.dvTrack && dvTrack(\'es-cta-click\'); try { sessionStorage.setItem(\'dv-buy-intent\', \'1\') } catch (e) {}">Obtener mi informe: $49</a><a href="/report?demo=1">Ver un informe de ejemplo</a><span class="g">Garantía de devolución si no encontramos 5 carros comparables</span>')
 
-ES_TL = section('valorpt', '¿Por qué pagar $49 si la calculadora es gratis?',
-  'La calculadora gratis revisa la cuenta de la aseguradora con los números que usted le da. El informe de pérdida total busca las pruebas por usted: carros como el suyo en venta cerca de usted. Le muestra cuánto está la oferta por debajo del mercado y le da una carta para pedir la diferencia.',
-  [('Sepa si la oferta es justa', 'Vea la oferta al lado de carros como el suyo que de verdad están en venta cerca de usted. En minutos sabrá si está cerca del mercado o muy por debajo.'),
-   ('Reclame con pruebas', 'Una carta de contraoferta basada en anuncios con enlace, que pide el informe de valuación de la aseguradora y el impuesto de venta y los cargos donde su estado lo exige.'),
-   ('El siguiente paso, listo', 'Si no ceden, el informe le explica la cláusula de tasación (“appraisal clause”) de su póliza y le da una carta para iniciarla.')],
-  table('Calculadora gratis', 'Informe $49', [
-    ('Revisar la oferta con sus propios números', True, True),
-    ('Carros comparables en venta cerca de usted', 'Usted los busca y los escribe', 'Los buscamos por usted, con enlace'),
+ES_TL = tl_inside({
+  'id': 'valorpt', 'h2': 'Qué recibe por $49',
+  'lead': 'La calculadora gratis solo revisa los números que usted escribe. El informe hace el trabajo por usted: busca los carros, calcula cuánto valía de verdad el suyo y escribe las cartas. Esto es lo que trae, tomado de nuestro informe de ejemplo para un Toyota Camry SE 2022 en Dallas. El informe y las cartas están en inglés.',
+  'rows': [
+    ('Cuánto valía de verdad su carro',
+     '<p>Buscamos carros como el suyo en venta a menos de 100 millas de su código postal y usamos el precio medio. <b>Ese es el número que debe pedir, no el de la aseguradora.</b></p><p>Verá de inmediato cuánto está la oferta por debajo del mercado.</p>',
+     pv_value('Ejemplo', 'Oferta de la aseguradora', 'Valor de mercado de 37 carros como el suyo', 'La oferta está unos $3,490 por debajo del mercado, antes del impuesto y los cargos')),
+    ('La prueba, carro por carro',
+     '<p>Cada carro comparable con su precio, millaje y ubicación, <b>con enlace al anuncio real.</b></p><p>Va junto a su carta como Prueba A, para que el ajustador pueda revisar cada uno. Es difícil de ignorar.</p>',
+     pv_comps('Ejemplo', 'Toyota Camry SE 2022, en venta cerca de 75201', '+ 33 carros más, cada uno con enlace', '')),
+    ('Una carta de contraoferta, escrita para usted',
+     '<p>Con los datos de su carro, la oferta, el valor de mercado y la diferencia. Rechaza la oferta, <b>pide el informe de valuación completo</b> de la aseguradora y cualquier descuento por condición, y pide el <b>impuesto de venta, el título y los cargos de registro</b>.</p><p>Edítela, fírmela y envíela.</p>',
+     '<div class="pv"><span class="tag">Carta de ejemplo (en inglés)</span><div class="paper" lang="en"><p>Thank you for your total loss offer of $21,500 for my 2022 Toyota Camry SE (28,000 miles). I do not accept it, because it is below the vehicle’s actual cash value.</p><p>I found 37 comparable vehicles listed for sale within 100 miles of ZIP 75201, with a median asking price of $24,990. <mark>Your offer is $3,490 below that figure</mark>, before sales tax and fees.</p><p>Please send me:</p><ol><li>The complete valuation report used for your offer…</li><li>An explanation of any condition adjustment…</li><li>Confirmation that the settlement includes sales tax, title and registration fees…</li></ol></div></div>'),
+    ('Su siguiente paso si no ceden',
+     '<p>Una segunda carta que <b>activa la cláusula de tasación</b> (“appraisal clause”) de su póliza, para que un tasador independiente decida el valor.</p><p>Además, un registro de su reclamo con un recordatorio a los 30 días, y un PDF con todo para descargar o enviar.</p>',
+     '<div class="pv"><span class="tag">Carta de ejemplo (en inglés)</span><div class="paper" lang="en"><p>We have not been able to agree on the actual cash value of my vehicle. Your offer is $21,500; the market evidence I sent supports at least $24,990 plus applicable sales tax and fees.</p><p><mark>I am invoking the appraisal provision of my policy.</mark> My appraiser is [name]. Please name your appraiser within the time the policy allows…</p></div></div>'),
+  ],
+  'also': ['Un PDF con todo el informe', 'Garantía de devolución si encontramos menos de 5 carros comparables', 'Kit para vender opcional por +$19'],
+  'table': table('Calculadora gratis', 'Informe $49', [
+    ('Revisar la cuenta de la oferta', True, True),
+    ('Buscar carros comparables en venta cerca', 'Usted los busca y los escribe', 'Lo hacemos por usted, con enlace'),
+    ('Valor de mercado de su carro', 'Solo según lo que usted escriba', 'Precio medio de anuncios reales'),
     ('Impuesto de venta, título y cargos', True, True),
-    ('Cuánto está la oferta por debajo del mercado', 'Según lo que usted escriba', 'Según anuncios reales cerca de usted'),
     ('Carta de contraoferta', False, True),
-    ('Cláusula de tasación explicada, con carta', False, True),
-    ('PDF para descargar o enviar a la aseguradora', False, True),
-    ('Garantía de devolución', '—', 'Reembolso total si encontramos menos de 5 carros comparables'),
+    ('Carta de la cláusula de tasación', False, True),
+    ('PDF para enviar a la aseguradora', False, True),
   ], 'Qué recibe'),
-  '<div class="valmath"><h3>Lo que está en juego, con un ejemplo</h3><dl>'
-  '<dt>Oferta de la aseguradora</dt><dd>$18,000</dd>'
-  '<dt>Carros parecidos en venta cerca de usted</dt><dd>unos $19,500</dd>'
-  '<dt>Diferencia para reclamar</dt><dd class="big">$1,500</dd></dl>'
-  '<p style="margin:0"><b>Es 30 veces el precio del informe,</b> antes del impuesto de venta y los cargos, que muchos estados exigen incluir.</p>'
-  + ALT([('Tasador independiente (cláusula de tasación)', 'a menudo unos cientos de $'), ('Ajustador público o abogado', 'a menudo un porcentaje de su pago'), ('Informe de pérdida total de DV Copilot', '$49 fijo')]) +
-  '<p class="fine">Es una ilustración, no una predicción. La diferencia real depende de su carro y su mercado, y nadie puede prometer lo que pagará una aseguradora. El informe y las cartas están en inglés.</p></div>',
-  '<a class="cta" href="/total-loss-calculator#tlr">Pedir el informe de pérdida total: $49</a><a href="/report?demo=tl">Ver un informe de ejemplo</a><span class="g">Garantía de devolución si no encontramos 5 carros comparables</span>')
+  'math': '<div class="valmath"><h3>¿Vale la pena pagar $49?</h3><p style="margin:0 0 10px">En el ejemplo, la oferta está <b>$3,490 por debajo del mercado</b>. Es más de 70 veces el precio del informe, antes del impuesto y los cargos.</p>'
+    + ALT([('Tasador independiente (cláusula de tasación)', 'a menudo unos cientos de $'), ('Ajustador público o abogado', 'a menudo un porcentaje de su pago'), ('Informe de pérdida total de DV Copilot', '$49 fijo')]) +
+    '<p class="fine">El ejemplo es ilustrativo, no una predicción. Su diferencia depende de su carro y su zona, y nadie puede prometer lo que pagará una aseguradora. DV Copilot es un programa de autoayuda, no un bufete de abogados ni un ajustador público.</p></div>',
+  'cta': '<a class="cta" href="/total-loss-calculator#tlr">Pedir el informe de pérdida total: $49</a><a href="/report?demo=tl">Ver el informe de ejemplo completo</a><span class="g">Garantía de devolución si no encontramos 5 carros comparables</span>',
+})
 
 ES_SK = section('valorsk', '¿Por qué pagar $29 si el estimado es gratis?',
   'El estimado gratis le dice más o menos cuánto podría recibir. El kit le ayuda a conseguir ese precio: un precio basado en anuncios reales cerca de usted, un anuncio honesto sobre el accidente y respuestas para los compradores que pregunten.',

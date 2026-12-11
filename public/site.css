@@ -103,3 +103,23 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .valnote li::before{content:"✓ ";color:var(--ink);font-weight:800}
 .val{overflow-x:clip}.vt{table-layout:fixed}.vt th[scope=row]{overflow-wrap:anywhere}
 .valalt li b{white-space:normal;text-align:right;max-width:55%}@media(max-width:560px){.vt{font-size:14px}.vt th,.vt td{padding:9px 8px}.vt td:nth-child(n+2),.vt th:nth-child(n+2){width:27%}}
+/* "What's inside" previews (total loss) */
+.inside{display:grid;gap:18px;margin:24px 0}
+.inrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px}
+@media(max-width:860px){.inrow{grid-template-columns:minmax(0,1fr);padding:18px}}
+.inrow h3{margin:0 0 8px;font-size:21px;display:flex;gap:10px;align-items:center}
+.inrow h3 .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--mintink);font-size:15px}
+.inrow p{margin:0 0 8px;color:var(--mut)}.inrow p b{color:var(--ink)}
+.pv{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:16px;font-size:14px;position:relative}
+.pv .tag{position:absolute;top:-10px;right:12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut)}
+.pv .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.pv .row b{font-variant-numeric:tabular-nums}
+.pv .hl{margin-top:10px;background:var(--mint);color:var(--mintink);border-radius:10px;padding:10px 12px;font-weight:700}
+.pv table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pv td{padding:6px 4px;border-bottom:1px solid var(--line)}.pv td:last-child{text-align:right}
+.pv td a{font-weight:600}
+.paper{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.55;max-height:230px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.paper p{margin:0 0 8px;color:var(--ink)}.paper ol{margin:0 0 8px;padding-left:20px}
+.paper mark{background:var(--mint);color:var(--mintink);padding:0 2px;border-radius:3px}
+.also{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 24px;padding:0;list-style:none;font-size:15px}
+.also li::before{content:"✓ ";font-weight:800}
