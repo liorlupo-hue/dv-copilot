@@ -69,3 +69,37 @@ a{color:inherit}button,select,input{font:inherit}
 .reqnote{font-size:13px;color:var(--mut);margin:0 0 8px}
 input.bad,select.bad,textarea.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
 input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
+
+/* "Why pay" value sections on the product pages */
+.val .lead{max-width:760px}
+.valcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:22px 0}
+.valcards>div{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.valcards .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--mintink);font-weight:800;margin-bottom:8px}
+.valcards h3{margin:0 0 6px;font-size:19px}
+.valcards p{margin:0;color:var(--mut)}
+.valgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.valgrid{grid-template-columns:minmax(0,1fr)}}
+.vt{width:100%;border-collapse:collapse;font-size:15px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vt th,.vt td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vt thead th{background:var(--soft);font-size:14px}
+.vt td:nth-child(n+2),.vt th:nth-child(n+2){text-align:center;width:24%}
+.vt tbody tr:last-child td{border-bottom:0}
+.vt .y{color:var(--mintink);background:var(--mint);border-radius:999px;display:inline-block;min-width:26px;font-weight:800}
+.vt .no{color:var(--mut)}
+.vt small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.vt .paid{background:color-mix(in srgb,var(--mint) 22%,transparent)}
+.valmath{border:1.5px solid var(--ink);border-radius:16px;padding:20px}
+.valmath h3{margin:0 0 10px;font-size:18px}
+.valmath dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0 0 12px}
+.valmath dt{color:var(--mut)}.valmath dd{margin:0;font-weight:700;text-align:right}
+.valmath .big{font:800 26px/1.1 "Space Grotesk",sans-serif}
+.valmath .fine{font-size:12px;color:var(--mut);margin:10px 0 0}
+.valalt{margin:16px 0 0;padding:0;list-style:none;font-size:14px}
+.valalt li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
+.valalt li b{white-space:nowrap}
+.valcta{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:22px}
+.valcta .g{font-size:14px;color:var(--mut)}
+.valnote{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.valnote li::before{content:"✓ ";color:var(--ink);font-weight:800}
+.val{overflow-x:clip}.vt{table-layout:fixed}.vt th[scope=row]{overflow-wrap:anywhere}
+.valalt li b{white-space:normal;text-align:right;max-width:55%}@media(max-width:560px){.vt{font-size:14px}.vt th,.vt td{padding:9px 8px}.vt td:nth-child(n+2),.vt th:nth-child(n+2){width:27%}}
