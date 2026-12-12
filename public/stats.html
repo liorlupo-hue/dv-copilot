@@ -46,6 +46,11 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!
     <p class="hint" style="margin:0 0 12px">How many visitors reached each step on the way to paying. “People” counts each visitor once per step.</p>
     <div class="grid2"><div><h3>Diminished value report</h3><div id="fdv"></div></div><div><h3>Total loss report</h3><div id="ftl"></div></div><div><h3>Sell-ready kit</h3><div id="fsk"></div></div></div>
     <h3 style="margin-top:18px">Where people get stuck</h3><table id="fother"></table>
+    <h2 style="margin-top:34px">App <span class="hint" style="font-weight:400;font-size:14px">same 7 / 30 days as above</span></h2>
+    <p class="hint" style="margin:0 0 12px">The installable version of the site. Android and computer browsers count installs; iPhones don’t report them, so iPhone installs show up only as app opens.</p>
+    <div class="tiles" id="appt"></div>
+    <h2 style="margin-top:34px">Features <span class="hint" style="font-weight:400;font-size:14px">same 7 / 30 days as above</span></h2>
+    <div class="grid2"><div><h3>Help and feedback</h3><table id="ffeat"></table></div><div><h3>Calculator on other sites</h3><table id="femb"></table></div></div>
     <h2 style="margin-top:34px">Who tried to buy <span class="hint" style="font-weight:400;font-size:14px">last 30 days</span></h2>
     <p class="hint" style="margin:0 0 12px">People who opened a checkout or order form, clicked pay, or reached PayPal, for any of the three reports. The state is the one they chose in the form; it’s recorded from December 8, 2026 on.</p>
     <div class="grid2"><div><h3>By country</h3><table id="trc"></table></div><div><h3>By US state</h3><table id="trs"></table></div></div>
@@ -102,7 +107,7 @@ function render(d) {
   table($('#ctry'), rows(d.countries), 'country', 'Country');
   table($('#dev'), rows(d.devices), 'deviceType', 'Device');
   $('#gen').textContent = 'Updated ' + new Date(d.generatedAt).toLocaleString();
-  FD = d; renderFunnel(); renderTried(d); renderSections(d);
+  FD = d; renderFunnel(); renderApp(); renderTried(d); renderSections(d);
   $('#out').hidden = false; $('#login').hidden = true;
 }
 
@@ -139,6 +144,27 @@ function renderFunnel() {
   const list = Object.keys(OTHER).filter(k => m[k]).sort((a, b) => m[b].v - m[a].v);
   if (!list.length) { const r = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.textContent = 'Nothing recorded yet'; td.style.color = 'var(--mut)'; r.append(td); t.append(r); }
   for (const k of list) { const r = document.createElement('tr'); for (const [x, n] of [[OTHER[k], false], [fmt(m[k].v), true], [fmt(m[k].p), true]]) { const td = document.createElement('td'); td.textContent = x; if (n) td.className = 'n'; r.append(td); } t.append(r); }
+}
+
+// ---- App and features (same funnel data and period as above)
+const APP = [['app-install-click', 'Clicked “Install the app”'], ['app-installed', 'Installed the app'], ['app-open', 'Opened the installed app']];
+const FEAT = { 'chat-open': 'Opened the chat bubble', 'chat-message': 'Chat messages sent', 'chat-human': 'Clicked “talk to a human”', 'chat-feedback-open': 'Opened the feedback form', 'chat-feedback-sent': 'Sent website feedback',
+  'review-submitted': 'Left a review', 'guarantee-claim-open': 'Opened the guarantee claim', 'guarantee-claim-sent': 'Sent a guarantee claim', 'copilot-detected': 'Pasted an insurer reply (reasons found)', 'copilot-reason-ticked': 'Ticked an insurer reason',
+  'es-sk-calculator-used': 'Spanish selling page: used the estimator', 'es-sk-order-click': 'Spanish selling page: clicked to order', 'es-sk-arrived': 'Spanish visitor reached the kit order form', 'partners-copy-code': 'Copied the embed code' };
+function kv(el, head, list) {
+  el.textContent = ''; const hr = document.createElement('tr'); head.forEach((h, i) => { const th = document.createElement('th'); th.textContent = h; if (i) th.className = 'n'; hr.append(th); }); el.append(hr);
+  if (!list.length) { const r = document.createElement('tr'), td = document.createElement('td'); td.colSpan = head.length; td.textContent = 'Nothing recorded yet'; td.style.color = 'var(--mut)'; r.append(td); el.append(r); return; }
+  for (const row of list) { const r = document.createElement('tr'); row.forEach((x, i) => { const td = document.createElement('td'); td.textContent = i ? fmt(x) : x; if (i) td.className = 'n'; r.append(td); }); el.append(r); }
+}
+function renderApp() {
+  if (!FD) return; const m = fmap(FP === '7' ? FD.funnel7 : FD.funnel30);
+  const t = $('#appt'); t.textContent = '';
+  for (const [k, name] of APP) { const d = document.createElement('div'); d.className = 'tile'; const b = document.createElement('b'); b.textContent = fmt((m[k] || {}).p || 0); const s = document.createElement('span'); s.textContent = name; d.append(b, s); t.append(d); }
+  kv($('#ffeat'), ['Signal', 'Times', 'People'], Object.keys(FEAT).filter(k => m[k]).sort((a, b) => m[b].v - m[a].v).map(k => [FEAT[k], m[k].v, m[k].p]));
+  // embed-view-<site> / embed-click-<site>, grouped by site
+  const sites = {};
+  for (const k of Object.keys(m)) { const x = k.match(/^embed-(view|click|used)(?:-(.+))?$/); if (!x) continue; const s = x[2] || '(no site name)'; sites[s] = sites[s] || { view: 0, click: 0 }; if (x[1] === 'view') sites[s].view += m[k].p; if (x[1] === 'click') sites[s].click += m[k].v; }
+  kv($('#femb'), ['Site', 'Visitors who saw it', 'Clicks to DV Copilot'], Object.keys(sites).filter(s => s !== 'preview').sort((a, b) => sites[b].view - sites[a].view).map(s => [s, sites[s].view, sites[s].click]));
 }
 // ---- Who tried to buy
 const REGION = (() => { try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; } })();
@@ -199,7 +225,7 @@ function renderSections(d) {
   }
   if (!box.children.length) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'No page visits recorded yet.'; box.append(p); }
 }
-document.querySelectorAll('[data-fp]').forEach(b => b.addEventListener('click', () => { FP = b.dataset.fp; document.querySelectorAll('[data-fp]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderFunnel(); }));
+document.querySelectorAll('[data-fp]').forEach(b => b.addEventListener('click', () => { FP = b.dataset.fp; document.querySelectorAll('[data-fp]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderFunnel(); renderApp(); }));
 async function load() {
   $('#err').textContent = ''; if (!KEY) { $('#login').hidden = false; return; }
   try {
