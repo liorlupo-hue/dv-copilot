@@ -123,3 +123,12 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .paper mark{background:var(--mint);color:var(--mintink);padding:0 2px;border-radius:3px}
 .also{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 24px;padding:0;list-style:none;font-size:15px}
 .also li::before{content:"✓ ";font-weight:800}
+
+/* card grid (state and insurer indexes) */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.scard{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1.5px solid var(--line);border-radius:16px;padding:22px;transition:border-color .15s,transform .15s}
+.scard:hover{border-color:var(--ink);transform:translateY(-2px)}
+.scard h2{font-size:26px}
+.scard p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.scard .go{font-weight:600}
+.vt.kv th[scope=row]{width:45%}.vt.kv td:nth-child(2){width:55%;text-align:left}

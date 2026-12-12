@@ -69,15 +69,43 @@ function verdict(state, fault){
   return base;
 }
 
+
+// Spanish version: /embed?lang=es
+const ES = q.get('lang') === 'es';
+if (ES) {
+  document.documentElement.lang = 'es';
+  const T = { '.hd': null };
+  document.querySelector('.hd').lastChild.textContent = ' Revisión de valor disminuido';
+  const lab = { st: 'Estado', fault: '¿Quién lo causó?', val: 'Valor del carro antes (USD)', mi: 'Millas', dmg: 'Daño' };
+  for (const id in lab) document.querySelector('label[for=' + id + ']').textContent = lab[id];
+  const fo = $('#fault').options; fo[0].text = 'El otro conductor'; fo[1].text = 'Los dos'; fo[2].text = 'Yo';
+  const dop = $('#dmg').options; ['Estructural severo (chasis, bolsas de aire)', 'Estructural y de paneles mayor', 'Estructural y de paneles moderado', 'Estructural o de paneles menor', 'Solo cosmético'].forEach((t, i) => dop[i].text = t);
+  const rows = document.querySelectorAll('.out .row span'); rows[0].textContent = 'Oferta probable de la aseguradora (17c)'; rows[1].textContent = 'Lo que podría reclamar';
+  $('#go').textContent = 'Obtener la evidencia y las cartas →';
+  document.querySelector('.fine').firstChild.textContent = 'Solo un estimado, no es asesoría legal. Por ';
+}
+function verdictES(state, fault) {
+  if (fault === 'me') return ['Normalmente no se puede reclamar a la otra aseguradora', 'El reclamo se hace a la aseguradora del conductor culpable. Si usted causó el choque, normalmente no hay a quién reclamar.'];
+  if (state === 'Nebraska') return ['En general no se permite en Nebraska', 'En Nebraska el daño a un carro reparable se mide como la reparación más la pérdida de uso, sin la pérdida de valor.'];
+  if (state === 'North Dakota') return ['En general no se permite en Dakota del Norte', 'La ley de Dakota del Norte mide el daño como la reparación más la pérdida de uso.'];
+  if (state === 'Massachusetts') return ['Difícil de ganar en Massachusetts', 'Desde 2025, la póliza estándar de Massachusetts excluye el valor disminuido.'];
+  if (state === 'Tennessee') return ['Difícil de ganar en Tennessee', 'Los tribunales de Tennessee dan la reparación o la baja de valor, no ambas.'];
+  if (state === 'New York') return ['Difícil de ganar en Nueva York', 'Los tribunales de apelación de Nueva York en general no dan la pérdida de valor después de una reparación completa.'];
+  let base = state === 'Michigan' ? ['Puede reclamar, hasta $3,000', 'Míchigan limita este reclamo a $3,000.'] : ['Probablemente puede reclamar', 'Su estado permite reclamar el valor disminuido a la aseguradora del conductor culpable.'];
+  if (state === 'Georgia') base[1] += ' En Georgia también puede reclamar a su propia aseguradora.';
+  if (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state)) return ['La culpa compartida puede impedir el reclamo', 'En este estado, si usted tuvo aunque sea parte de la culpa, puede no recibir nada.'];
+  if (fault === 'part') base[1] += ' La culpa compartida puede reducir o eliminar lo que recibe, según su estado.';
+  return base;
+}
 function calc(){
   const value = num($('#val').value), miles = num($('#mi').value), d = Number($('#dmg').value), state = st.value, fault = $('#fault').value;
   let offer = value * 0.10 * d * mileMult(miles); if (state === 'Michigan') offer = Math.min(offer, 3000);
   const [lo, hi] = LOSS[d]; let a = value * lo, b = value * hi; if (state === 'Michigan') { a = Math.min(a, 3000); b = Math.min(b, 3000); }
-  const v = verdict(state, fault), blocked = /not available|isn’t possible|may block/.test(v[0]);
+  const v = ES ? verdictES(state, fault) : verdict(state, fault), blocked = /not available|isn’t possible|may block|no se permite|no se puede|puede impedir/.test(v[0]);
   $('#offer').textContent = usd(offer);
   $('#claim').textContent = !value ? '—' : blocked ? '—' : usd(a) + '–' + usd(b);
   $('#verdict').textContent = v[0] + '. ' + v[1];
-  const u = new URL('https://dv-copilot.vercel.app/'); u.searchParams.set('state', state); u.searchParams.set('utm_source', 'embed'); if (REF) u.searchParams.set('utm_campaign', REF); u.hash = 'check';
+  const u = new URL(ES ? 'https://dv-copilot.vercel.app/es' : 'https://dv-copilot.vercel.app/'); u.searchParams.set('state', state); u.searchParams.set('utm_source', 'embed'); if (REF) u.searchParams.set('utm_campaign', REF); u.hash = ES ? 'calculadora' : 'check';
   $('#go').href = u.toString();
 }
 document.querySelectorAll('input,select').forEach(e => { e.addEventListener('input', calc); e.addEventListener('change', calc); e.addEventListener('input', () => window.dvTrack && dvTrack('embed-used', true)); });

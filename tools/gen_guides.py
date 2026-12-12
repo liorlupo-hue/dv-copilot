@@ -14,10 +14,10 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
     oth = ''.join(f'<a href="{u}">{t}</a>' for t, u in others)
     crumb = ' / '.join(f'<a href="{u}">{t}</a>' if u else t for t, u in crumbs)
     es = lang == 'es'
-    nav = ('<a href="/es" class="keep">Inicio</a><a href="/es/guia-valor-disminuido">Guía</a><a href="/total-loss-guide" lang="en">English</a><a class="pill" href="/total-loss-calculator#tlr">Informe</a>' if es else
+    nav = ('<a href="/es" class="keep">Inicio</a><a href="/es/guia-valor-disminuido">Guía</a><a href="/es/valor-disminuido">Estados</a><a class="pill" href="/es#calculadora">Revisión gratis</a>' if es else
            '<a href="/diminished-value-guide">Guide</a><a href="/total-loss-guide">Total loss</a><a href="/insurers" class="keep">Insurers</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a>')
     foot = ('''<footer class="band foot"><div class="wrap">
-  <p>© 2026 DV Copilot · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/support">Ayuda</a></p>
+  <p>© 2026 DV Copilot · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/es/valor-disminuido">Por estado</a> · <a href="/es/formula-17c">Fórmula 17c</a> · <a href="/es/carta-de-reclamo">Carta de reclamo</a> · <a href="/es/plazos-por-estado">Plazos por estado</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/es/vender-carro-con-accidente">Vender un carro con accidente</a> · <a href="/support">Ayuda</a></p>
   <p class="legal">DV Copilot es software de autoayuda, independiente y sin relación con ninguna aseguradora. No presentamos, negociamos ni manejamos reclamos, y no somos abogados, aseguradora, ajustadores ni tasadores. Nada aquí es asesoría legal. Revisado en diciembre de 2026.</p>
 </div></footer>''' if es else '''<footer class="band foot"><div class="wrap">
   <div class="cols">
@@ -580,6 +580,243 @@ page('/insurers/american-family',
   INS_ASIDE('American Family'),
   [('Insurance Journal: appeals panel on CCC software, noting the American Family settlement (2023)', 'https://www.insurancejournal.com/news/southeast/2023/07/07/728866.htm')],
   INS_OTHERS, [('Home', '/'), ('Insurers', '/insurers'), ('American Family', None)])
+
+# ================================================================ Spanish pages (Dec 2026)
+ES_ASIDE = ('Revise su reclamo',
+  '<p>Primero la revisión gratis: la oferta probable de la aseguradora con la fórmula 17c, cuánto podría reclamar y las reglas de su estado. Después, por $49: carros comparables en venta cerca de usted, cartas para cada paso y una respuesta para cada excusa del ajustador. Le devolvemos su dinero si la aseguradora no paga al menos $49 más que su primera oferta (<a href="/guarantee">términos, en inglés</a>).</p><a class="cta" href="/es#calculadora">Revisión gratis</a><p style="margin:12px 0 0;font-size:14px">El informe y las cartas están en inglés, porque se envían a aseguradoras de EE. UU.</p>',
+  '<a class="cta" href="/es#calculadora">Revisar mi reclamo gratis</a>')
+ES_STATES_OTHERS = [('Guía de valor disminuido', '/es/guia-valor-disminuido'), ('Todos los estados', '/es/valor-disminuido'), ('Plazos por estado', '/es/plazos-por-estado'), ('Fórmula 17c', '/es/formula-17c')]
+ES_STEPS = """<h2>Cómo hacer el reclamo</h2>
+<ol class="steps2"><li><b>Reúna el expediente de la reparación</b>La factura final, el presupuesto con las reparaciones estructurales, fotos y el número de reclamo de la aseguradora del otro conductor.</li>
+<li><b>Ponga precio a su carro antes del choque</b>Anuncios de carros del mismo año, modelo, versión y millaje en venta cerca de usted, cada uno con su enlace.</li>
+<li><b>Envíe una carta de reclamo por escrito</b>Al ajustador del conductor culpable. Pida la pérdida de valor en el mercado y, si no está de acuerdo, su cálculo completo. Vea la <a href="/es/carta-de-reclamo">carta de ejemplo</a>.</li>
+<li><b>Responda a la oferta baja</b>Muchas aseguradoras ofrecen con la <a href="/es/formula-17c">fórmula 17c</a>. Responda por escrito con evidencia del mercado.</li>
+<li><b>Si hace falta, vaya a la corte de reclamos menores</b>Contra el conductor culpable, antes del plazo. Normalmente no necesita abogado.</li></ol>"""
+
+def es_state(slug, name, verdict_label, h1_lede, rows, diffs, faq, sources, en_path=None):
+    tbl = ''.join('<tr><th scope="row" style="font-weight:500;text-align:left">%s</th><td><b>%s</b><br><small style="color:var(--mut)">%s</small></td></tr>' % r for r in rows)
+    body = ('<h2>En resumen</h2><div style="overflow-x:auto"><table class="vt kv" style="table-layout:auto">' + tbl + '</table></div>'
+            '<h2>Qué cambia en ' + name + '</h2><ul>' + ''.join('<li>%s</li>' % d for d in diffs) + '</ul>' + ES_STEPS +
+            '<h2>Preguntas frecuentes</h2>' + ''.join('<h3>%s</h3><p>%s</p>' % qa for qa in faq))
+    en = en_path or '/diminished-value/' + slug
+    page('/es/valor-disminuido/' + slug,
+      'Valor disminuido en %s: cómo reclamar | DV Copilot' % name,
+      'Cómo reclamar el valor disminuido de su carro en %s: si se permite, el plazo, el límite de la corte de reclamos menores y qué pasa si usted tuvo parte de la culpa.' % name,
+      'Valor disminuido en ' + name,
+      h1_lede, verdict_label, rows[0][1] + '. ' + rows[0][2] + '.',
+      body, ES_ASIDE, sources, ES_STATES_OTHERS,
+      [('Inicio', '/es'), ('Por estado', '/es/valor-disminuido'), (name, None)], lang='es',
+      alt=[('en', en), ('es', '/es/valor-disminuido/' + slug), ('x-default', en)])
+
+MWL = ('Matthiesen, Wickert & Lehrer: Diminution of value in all 50 states (2023)', 'https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-OF-VALUE-IN-ALL-50-STATES-00219945x9EBBF.pdf')
+NOLO = ('Nolo: Small claims court dollar limits in the 50 states', 'https://www.nolo.com/legal-encyclopedia/small-claims-suits-how-much-30031.html')
+JUSTIA = ('Justia: Comparative and contributory negligence laws, 50-state survey', 'https://justia.com/injury/negligence-theory/comparative-contributory-negligence-laws-50-state-survey')
+SL = ('Super Lawyers: Statute of limitations for property damage, by state', 'https://www.superlawyers.com/resources/personal-injury-plaintiff/what-is-the-statute-of-limitations-for-property-damage/')
+
+ES_ST = [
+ ('texas', 'Texas', 'Se puede reclamar',
+  'Texas es uno de los estados más claros para el valor disminuido: el Departamento de Seguros de Texas dijo por escrito que la aseguradora del conductor culpable puede deberlo. Con su propia póliza es distinto.',
+  [('A la aseguradora del culpable', 'Sí', 'Boletín B-0027-00 del Departamento de Seguros de Texas (TDI)'), ('A su propia aseguradora', 'No, si el carro quedó bien reparado', 'Mismo boletín'),
+   ('Plazo para demandar', '2 años', 'Civ. Prac. & Rem. Code §16.003'), ('Límite de reclamos menores', '$20,000', 'Corte de justicia (justice court), Gov’t Code §27.031'), ('Si usted tuvo parte de la culpa', 'Más del 50% = nada', 'Responsabilidad proporcional, capítulo 33')],
+  ['<b>El regulador lo dijo por escrito.</b> En el Boletín B-0027-00, el TDI dijo que una aseguradora puede deber a un tercero la pérdida de valor de mercado, se repare o no el carro. Cítelo en su carta.',
+   '<b>Una queja ante el TDI tiene peso.</b> Si el ajustador se niega a considerar la pérdida de valor, puede presentar una queja ante el TDI; la aseguradora tiene que responder.',
+   '<b>El límite de la corte de justicia es alto.</b> Con $20,000, casi cualquier reclamo de valor disminuido cabe ahí, y usted puede representarse a sí mismo.'],
+  [('¿Texas permite reclamar el valor disminuido?', 'Sí, a la aseguradora del conductor culpable, según el Boletín B-0027-00 del TDI. Su propia aseguradora normalmente no lo debe si el carro quedó bien reparado.'),
+   ('¿Cuánto tiempo tengo en Texas?', 'Dos años desde el accidente para demandar, según el Civil Practice and Remedies Code §16.003.')],
+  [('Texas Department of Insurance, Bulletin B-0027-00', 'https://www.tdi.texas.gov/bulletins/2000/b-0027-0.html'), ('Tex. Civ. Prac. & Rem. Code ch. 16 (§16.003)', 'https://statutes.capitol.texas.gov/Docs/CP/htm/CP.16.htm'), ('Tex. Gov’t Code ch. 27 (§27.031)', 'https://statutes.capitol.texas.gov/Docs/GV/htm/GV.27.htm'), ('Tex. Civ. Prac. & Rem. Code ch. 33', 'https://statutes.capitol.texas.gov/Docs/CP/htm/CP.33.htm')]),
+ ('california', 'California', 'Se puede reclamar, con evidencia',
+  'California no tiene una regla clara de los tribunales sobre el valor disminuido de terceros, pero muchas aseguradoras lo pagan. Un reclamo bien documentado y la corte de reclamos menores le dan ventaja.',
+  [('A la aseguradora del culpable', 'En general, sí', 'Muchas aseguradoras pagan; hay poca jurisprudencia'), ('A su propia aseguradora', 'En general, no', 'Ray v. Farmers Ins. Exch. (1988)'),
+   ('Plazo para demandar', '3 años', 'Code of Civil Procedure §338'), ('Límite de reclamos menores', '$12,500', 'Para personas; $6,250 para empresas'), ('Si usted tuvo parte de la culpa', 'Se reduce, no se pierde', 'Culpa comparativa pura')],
+  ['<b>No hay abogados en reclamos menores.</b> En la corte de reclamos menores de California ninguna de las partes puede llevar abogado, así que un buen paquete de evidencia pesa mucho.',
+   '<b>La culpa parcial no termina el reclamo.</b> Si usted tuvo el 20% de la culpa, aún puede recuperar el 80% de la pérdida.',
+   '<b>Su propia póliza normalmente no paga.</b> Reclame a la aseguradora del otro conductor.'],
+  [('¿Se puede reclamar el valor disminuido en California?', 'Normalmente sí, a la aseguradora del conductor culpable. Hay poca jurisprudencia, pero muchas aseguradoras pagan. Los reclamos a su propia aseguradora suelen fracasar.'),
+   ('¿Cuál es el límite de reclamos menores en California?', '$12,500 para personas y $6,250 para empresas. Ninguna parte puede llevar abogado.')],
+  [('California Courts Self-Help: Small claims', 'https://selfhelp.courts.ca.gov/small-claims'), ('Cal. Code of Civil Procedure §338', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=338.&lawCode=CCP')]),
+ ('florida', 'Florida', 'Se puede reclamar',
+  'Florida permite reclamar el valor disminuido al conductor culpable, pero la reforma de 2023 acortó el plazo y cambió la regla de la culpa.',
+  [('A la aseguradora del culpable', 'Sí', 'Reclamo de terceros por la pérdida de valor de mercado'), ('A su propia aseguradora', 'No', 'Siegle v. Progressive (Fla. 2002)'),
+   ('Plazo para demandar', 'Cuente con 2 años', 'Límite por negligencia desde la ley HB 837 (2023)'), ('Límite de reclamos menores', '$8,000', 'Corte del condado'), ('Si usted tuvo parte de la culpa', 'Más del 50% = nada', 'Culpa comparativa modificada desde 2023')],
+  ['<b>El plazo es más corto.</b> La ley HB 837 redujo de cuatro a dos años el plazo para demandar por negligencia en accidentes después del 24 de marzo de 2023. Hay otro plazo de cuatro años en la ley y los abogados no se ponen de acuerdo, así que no se arriesgue: resuelva o demande antes de dos años.',
+   '<b>Tener la mayor parte de la culpa termina el reclamo.</b> Si se determina que usted tuvo más del 50% de la culpa, no recupera nada.',
+   '<b>Cuidado con quién negocia por usted.</b> Los reguladores de Florida consideran que quien negocia un reclamo por usted a cambio de pago puede necesitar licencia de ajustador público. DV Copilot no negocia: usted envía las cartas.'],
+  [('¿Puedo reclamar a mi propio seguro en Florida?', 'En general no. En Siegle v. Progressive (2002), la Corte Suprema de Florida decidió que la promesa de “reparar o reemplazar” no incluye la pérdida de valor.'),
+   ('¿Cuánto tiempo tengo en Florida?', 'Cuente con dos años desde el accidente, por la reforma de 2023.')],
+  [('Florida Senate: CS/CS/HB 837 (2023) bill summary', 'https://www.flsenate.gov/Committees/BillSummaries/2023/html/837'), ('Florida Statutes §95.11', 'https://www.flsenate.gov/Laws/Statutes/2025/95.11'), ('American Bar Association: Florida tort reform, three key changes', 'https://www.americanbar.org/groups/litigation/resources/newsletters/mass-torts/florida-tort-reform-three-key-changes/')]),
+ ('arizona', 'Arizona', 'Se puede reclamar',
+  'Arizona permite reclamar el valor disminuido al conductor que causó el accidente. Su límite de reclamos menores es bajo, así que revise dónde presentar el caso.',
+  [('A la aseguradora del culpable', 'Sí', 'Farmers v. R.B.L. Inv. (1983)'), ('A su propia aseguradora', 'No', 'Johnson v. State Farm (1988)'),
+   ('Plazo para demandar', '2 años', 'Daños a la propiedad, A.R.S. § 12-542'), ('Límite de reclamos menores', '$3,500 a $5,000', 'Corte de justicia; las fuentes no coinciden'), ('Si usted tuvo parte de la culpa', 'Se reduce, no se pierde', 'Culpa comparativa pura')],
+  ['<b>Costo de reparación más la pérdida de valor comprobada.</b> Los tribunales de Arizona permiten el costo de reparación más cualquier pérdida de valor que usted pueda probar, y también la pérdida de uso.',
+   '<b>Revise el límite de reclamos menores.</b> La ley fija $3,500 en la división de reclamos menores; algunas guías dicen $5,000. Los reclamos más grandes pueden ir al registro civil normal de la corte de justicia.'],
+  [('¿Arizona permite reclamar el valor disminuido?', 'Sí, a la aseguradora del conductor culpable: costo de reparación más la pérdida de valor comprobada, y la pérdida de uso.'),
+   ('¿Cuánto tiempo tengo en Arizona?', 'Dos años desde el accidente, según A.R.S. § 12-542.')],
+  [MWL, SL, NOLO, JUSTIA]),
+ ('illinois', 'Illinois', 'Se puede reclamar',
+  'Illinois tiene uno de los plazos más largos del país para daños a la propiedad, y sus tribunales permiten el valor disminuido además del costo de reparación.',
+  [('A la aseguradora del culpable', 'Sí', 'Trailmobile v. Higgs (1973)'), ('A su propia aseguradora', 'No', 'Sims v. Allstate (Ill. App. 2006)'),
+   ('Plazo para demandar', '5 años', '735 ILCS 5/13-205'), ('Límite de reclamos menores', '$10,000', 'Reclamos menores de la corte de circuito'), ('Si usted tuvo parte de la culpa', 'Más del 50% = nada', 'Culpa comparativa modificada')],
+  ['<b>Costo de reparación más la pérdida de valor.</b> Los tribunales de Illinois permiten el costo de reparación, la pérdida de uso y, si el carro vale menos después de la reparación, la diferencia de valor.',
+   '<b>Cinco años para demandar.</b> Es mucho tiempo, pero los precios de carros como el suyo cambian rápido; ponga precio a su carro pronto.'],
+  [('¿Illinois permite reclamar el valor disminuido?', 'Sí, a la aseguradora del conductor culpable: costo de reparación, pérdida de uso y la baja del valor de mercado.'),
+   ('¿Cuánto tiempo tengo en Illinois?', 'Cinco años desde el accidente, según 735 ILCS 5/13-205.')],
+  [MWL, SL, NOLO, JUSTIA]),
+ ('new-york', 'Nueva York', 'Difícil de ganar',
+  'Nueva York es el más difícil de los estados grandes para el valor disminuido. Esta es la regla de los tribunales, la excepción, y lo que todavía puede hacer.',
+  [('Indemnización de la corte después de una reparación completa', 'En general, no', 'Freitas v Ahmed (4th Dept 2024)'), ('Excepción', 'Carros raros o que suben de valor', 'Franklin Corp. v Prahler (2011)'),
+   ('Plazo para demandar', '3 años', 'CPLR 214'), ('Límite de reclamos menores', '$10,000 en la ciudad de Nueva York', '$5,000 en cortes de ciudad; $3,000 en cortes de pueblo'), ('Si usted tuvo parte de la culpa', 'Se reduce, no se pierde', 'Culpa comparativa pura, CPLR 1411')],
+  ['<b>La regla de los tribunales.</b> Nueva York mide el daño al carro como lo menor entre el costo de reparación y la baja de valor. En 2024, en Freitas v Ahmed, se decidió que si la reparación deja bien el carro, el dueño no puede cobrar además el menor precio de reventa.',
+   '<b>La excepción es estrecha.</b> Aplica a bienes que subían de valor, como un carro de colección.',
+   '<b>Todavía puede pedirlo.</b> Algunas aseguradoras hacen un pequeño pago si se lo piden por escrito, pero usted tiene poca ventaja.'],
+  [('¿Nueva York permite reclamar el valor disminuido?', 'Los tribunales de apelación de Nueva York en general no conceden la pérdida de valor de reventa después de una reparación completa (Freitas v Ahmed, 2024), salvo carros raros o de colección.'),
+   ('¿Cuál es el límite de reclamos menores en Nueva York?', 'Hasta $10,000 en la ciudad de Nueva York, $5,000 en cortes de ciudad y $3,000 en cortes de pueblo.')],
+  [('Freitas v Ahmed, 2024 NY Slip Op 01628', 'https://www.nycourts.gov/reporter/3dseries/2024/2024_01628.htm'), ('NY Courts: Small claims guide for NYC', 'https://www.nycourts.gov/COURTS/nyc/smallclaims/pdfs/smallclaims.pdf'), ('NY Courts: Guide to small claims in city, town and village courts', 'https://www.nycourts.gov/legacypdfs/courthelp/pdfs/smallclaimshandbook.pdf')]),
+ ('georgia', 'Georgia', 'Se puede reclamar a ambas aseguradoras',
+  'En Georgia nació la fórmula 17c, y es el estado más favorable para el valor disminuido: puede reclamar a la aseguradora del conductor culpable o a la suya.',
+  [('A la aseguradora del culpable', 'Sí', 'Perma Ad Ideas v. Mayville (1981)'), ('A su propia aseguradora', 'Sí', 'State Farm v. Mabry (Ga. 2001)'),
+   ('Plazo para demandar', '4 años', 'Daños a la propiedad, O.C.G.A. § 9-3-31'), ('Límite de reclamos menores', '$15,000', 'Corte de magistrados'), ('Si usted tuvo parte de la culpa', '50% o más = nada', 'Culpa comparativa modificada')],
+  ['<b>Su propia póliza lo cubre.</b> En Mabry, la Corte Suprema de Georgia decidió que las aseguradoras deben pagar el valor disminuido junto con la reparación, aunque usted no lo pida.',
+   '<b>La fórmula 17c no es obligatoria.</b> Usarla no es mala fe de la aseguradora, pero usted puede rechazar el número y probar una pérdida mayor.',
+   '<b>Plazo largo y límite alto.</b> Cuatro años para demandar y $15,000 en la corte de magistrados.'],
+  [('¿Puedo reclamar a mi propio seguro en Georgia?', 'Sí. Según State Farm v. Mabry (2001), las aseguradoras de Georgia deben pagar el valor disminuido junto con la reparación. También puede reclamar a la aseguradora del culpable.'),
+   ('¿Cuánto tiempo tengo en Georgia?', 'Cuatro años desde el accidente, según O.C.G.A. § 9-3-31.')],
+  [MWL, ('State Farm v. Mabry, 274 Ga. 498 (2001)', 'https://law.justia.com/cases/georgia/supreme-court/2001/s01a0982-1.html'), SL, NOLO, JUSTIA]),
+ ('new-mexico', 'Nuevo México', 'Se puede reclamar',
+  'Nuevo México permite recuperar el valor que el carro pierde después de la reparación, con un tope, y la culpa parcial solo reduce lo que recibe.',
+  [('A la aseguradora del culpable', 'Sí', 'Hubbard v. Albuquerque Truck Ctr. (1998)'), ('A su propia aseguradora', 'No', 'Davis v. Farmers Ins. Co. of Ariz. (2006)'),
+   ('Plazo para demandar', '4 años', 'N.M. Stat. § 37-1-4'), ('Límite de reclamos menores', '$10,000', 'Corte de magistrados; Corte Metropolitana en Albuquerque'), ('Si usted tuvo parte de la culpa', 'Se reduce, no se pierde', 'Culpa comparativa pura, Scott v. Rizzo (1981)')],
+  ['<b>Hay un tope.</b> Se recupera lo menor entre (1) la reparación más la depreciación que queda después y (2) la baja del valor de mercado.',
+   '<b>La culpa parcial no termina el reclamo.</b> Nuevo México usa culpa comparativa pura.'],
+  [('¿Nuevo México permite reclamar el valor disminuido?', 'Sí, a la aseguradora del conductor culpable, con el tope de la baja del valor de mercado.'), ('¿Cuánto tiempo tengo?', 'Cuatro años, según N.M. Stat. § 37-1-4.')],
+  [("Hubbard v. Albuquerque Truck Center (N.M. Ct. App. 1998), FindLaw", "https://caselaw.findlaw.com/nm-court-of-appeals/1007092.html"), ("Davis v. Farmers Ins. Co. of Arizona, 2006-NMCA-099, NMOneSource", "https://nmonesource.com/nmos/nmca/en/371524/1/document.do"), ("N.M. Stat. § 37-1-4, Justia", "https://law.justia.com/codes/new-mexico/2021/chapter-37/article-1/section-37-1-4"), ("N.M. Stat. § 35-3-3 (magistrate court jurisdiction), Justia", "https://law.justia.com/codes/new-mexico/2019/chapter-35/article-3/section-35-3-3/"), ("N.M. Stat. § 34-8A-3 (metropolitan court jurisdiction), Justia", "https://law.justia.com/codes/new-mexico/2020/chapter-34/article-8a/section-34-8a-3/"), ("Scott v. Rizzo (N.M. 1981), Justia", "https://law.justia.com/cases/new-mexico/supreme-court/1981/96-n-m-682.html")]),
+ ('nevada', 'Nevada', 'Se puede reclamar',
+  'La División de Seguros de Nevada dice que la pérdida de valor puede pagarse en un reclamo a la póliza del conductor culpable, según las circunstancias.',
+  [('A la aseguradora del culpable', 'Sí, según el caso', 'Guía de autos 2024 de la División de Seguros de Nevada'), ('A su propia aseguradora', 'No', 'Depende de su póliza'),
+   ('Plazo para demandar', '3 años', 'Nev. Rev. Stat. § 11.190(3)(c)'), ('Límite de reclamos menores', '$10,000', 'Corte de justicia, NRS § 73.010'), ('Si usted tuvo parte de la culpa', 'Más del 50% = nada', 'NRS § 41.141')],
+  ['<b>Puede declarar el valor usted mismo.</b> En Dugan v. Gotsopoulos (2001), la Corte Suprema de Nevada decidió que el dueño puede declarar el valor del carro sin perito, y que Kelley Blue Book es admisible.',
+   '<b>Pérdida de uso sin haber rentado.</b> El mismo caso permite cobrar la pérdida de uso con el costo razonable de una renta, aunque usted no haya rentado un carro.'],
+  [('¿Nevada permite reclamar el valor disminuido?', 'Sí, en un reclamo a la aseguradora del conductor culpable, según las circunstancias.'), ('¿Cuánto tiempo tengo?', 'Tres años, según NRS § 11.190.')],
+  [("Nevada Division of Insurance: 2024 Auto Guide", "https://doi.nv.gov/uploadedFiles/doi.nv.gov/Content/Consumers/Automobile_Insurance/2024_Auto_Guide_FINAL.pdf"), ("Dugan v. Gotsopoulos (Nev. 2001) (FindLaw)", "https://caselaw.findlaw.com/court/nv-supreme-court/1366797.html"), ("Matthiesen, Wickert & Lehrer: Nevada law summary (diminution of value)", "https://www.mwl-law.com/state/nevada"), ("Nev. Rev. Stat. § 11.190 (Justia, 2024)", "https://law.justia.com/codes/nevada/chapter-11/statute-11-190"), ("Nev. Rev. Stat. ch. 73 (Nevada Legislature)", "https://www.leg.state.nv.us/nrs/nrs-073.html"), ("Nev. Rev. Stat. § 41.141 (Justia, 2024)", "https://law.justia.com/codes/nevada/chapter-41/statute-41-141")]),
+ ('colorado', 'Colorado', 'Se puede reclamar',
+  'Los tribunales de Colorado miden el daño al carro como la baja de su valor antes y después del choque, y han aceptado evidencia de que el carro perdió valor por el accidente.',
+  [('A la aseguradora del culpable', 'Sí', 'Trujillo v. Wilson (Colo. 1948)'), ('A su propia aseguradora', 'Depende de la póliza', 'Hyden v. Farmers Ins. Exch. (2000)'),
+   ('Plazo para demandar', '3 años', 'C.R.S. § 13-80-101(1)(n)'), ('Límite de reclamos menores', '$7,500', 'Corte del condado, división de reclamos menores'), ('Si usted tuvo parte de la culpa', '50% o más = nada', 'C.R.S. § 13-21-111(1)')],
+  ['<b>No hay ley de seguros sobre esto.</b> La División de Seguros de Colorado dice que ninguna ley de seguros del estado trata el valor disminuido, así que los reclamos se basan en decisiones de los tribunales.',
+   '<b>Tres años para choques de auto.</b> Más que el plazo de dos años de muchos otros daños.'],
+  [('¿Colorado permite reclamar el valor disminuido?', 'Sí, a la aseguradora del conductor culpable: la baja de valor antes y después del choque.'), ('¿Cuánto tiempo tengo?', 'Tres años para daños a la propiedad por un vehículo, según C.R.S. § 13-80-101.')],
+  [("Diminution in Value in All 50 States, Matthiesen, Wickert & Lehrer (law firm survey)", "https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-OF-VALUE-IN-ALL-50-STATES-00220869x9EBBF.pdf"), ("Hyden v. Farmers Ins. Exchange (Colo. App. 2000), vLex", "https://case-law.vlex.com/vid/hyden-v-farmers-ins-892990267"), ("C.R.S. § 13-80-101, Colorado Public Law", "https://colorado.public.law/statutes/crs_13-80-101"), ("Small Claims information, Colorado Judicial Branch", "https://www.coloradojudicial.gov/sites/default/files/2026-10/SmallClaimsInfoFor%20Website2026.pdf"), ("C.R.S. § 13-21-111, Colorado Public Law", "https://colorado.public.law/statutes/crs_13-21-111"), ("Auto Insurance, Colorado Division of Insurance", "https://doi.colorado.gov/insurance-products/auto-insurance"), ("Goodyear Tire & Rubber Co. v. Holmes, No. 07SC263 (Colo. 2008)", "https://coloradojudicial.gov/sites/default/files/2024-05/07SC263.pdf")]),
+ ('new-jersey', 'Nueva Jersey', 'Se puede reclamar, con prueba',
+  'En Nueva Jersey, un tribunal de apelación decidió que la pérdida de valor por el historial de accidente se puede cobrar al culpable, aun después de una reparación completa, si se prueba bien.',
+  [('A la aseguradora del culpable', 'Sí, con prueba suficiente', 'Fin. Servs. Vehicle Tr. v. Panter (2019)'), ('A su propia aseguradora', 'No', 'Kieffer v. High Point Ins. Co. (2011)'),
+   ('Plazo para demandar', '6 años', 'N.J.S.A. 2A:14-1'), ('Límite de reclamos menores', '$5,000', 'Sección de reclamos menores, Parte Civil Especial'), ('Si usted tuvo parte de la culpa', 'Más del 50% = nada', 'N.J.S.A. 2A:15-5.1')],
+  ['<b>La “letra escarlata” se puede cobrar.</b> En Panter (2019), el tribunal dijo que la pérdida de valor por el historial de accidente no es demasiado especulativa, pero hay que probarla con evidencia competente.',
+   '<b>Seis años para demandar,</b> uno de los plazos más largos del país.'],
+  [('¿Nueva Jersey permite reclamar el valor disminuido?', 'Sí, a la aseguradora del conductor culpable, si se prueba con evidencia suficiente (Panter, 2019).'), ('¿Cuánto tiempo tengo?', 'Seis años, según N.J.S.A. 2A:14-1.')],
+  [("Financial Services Vehicle Trust v. Panter, App. Div. opinion (Feb. 28, 2019)", "https://www.njcourts.gov/system/files/court-opinions/2019/a2142-17a2691-17a2709-17a3487-17.pdf"), ("Kieffer v. High Point Ins. Co. (App. Div. 2011), Leagle", "https://www.leagle.com/decision/innjco20110830301"), ("Marshall Dennehey case alert on Kieffer v. High Point", "https://marshalldennehey.com/articles/where-it-explicitly-excluded-diminution-value-coverage-insurance-policys-exclusionary"), ("N.J.S.A. 2A:14-1, Justia", "https://law.justia.com/codes/new-jersey/title-2a/section-2a-14-1/"), ("N.J. Courts FAQ: What is small claims court?", "https://www.njcourts.gov/faq/what-small-claims-court"), ("N.J.S.A. 2A:15-5.1, Justia", "https://law.justia.com/codes/new-jersey/title-2a/section-2a-15-5-1/"), ("N.J. Courts FAQ: What is the Special Civil Part?", "https://www.njcourts.gov/faq/what-special-civil-part")]),
+]
+for st in ES_ST: es_state(*st)
+
+# Spanish state index
+cards = ''.join('<a class="scard" href="/es/valor-disminuido/%s"><h2>%s</h2><p>%s</p><span class="go">Ver guía →</span></a>' % (st[0], st[1], st[2]) for st in ES_ST)
+page('/es/valor-disminuido',
+  'Valor disminuido por estado: guías en español | DV Copilot',
+  'Guías en español para reclamar el valor disminuido de su carro en Texas, California, Florida, Arizona, Illinois, Nueva York, Georgia, Nuevo México, Nevada, Colorado y Nueva Jersey.',
+  'Valor disminuido por estado',
+  'Las reglas cambian de un estado a otro: si se puede reclamar, el plazo, el límite de la corte de reclamos menores y qué pasa si usted tuvo parte de la culpa. Elija su estado.',
+  'Su estado no está en la lista',
+  'Tenemos guías en inglés para los 50 estados. La revisión gratis también le muestra las reglas de su estado en español.',
+  '<div class="sgrid">' + cards + '</div><p style="margin-top:18px">Otros estados: <a href="/diminished-value" lang="en">guías en inglés para los 50 estados</a>.</p>',
+  ES_ASIDE, [MWL], [('Guía de valor disminuido', '/es/guia-valor-disminuido'), ('Plazos por estado', '/es/plazos-por-estado'), ('Fórmula 17c', '/es/formula-17c'), ('Carta de reclamo', '/es/carta-de-reclamo')],
+  [('Inicio', '/es'), ('Por estado', None)], lang='es',
+  alt=[('en', '/diminished-value'), ('es', '/es/valor-disminuido'), ('x-default', '/diminished-value')])
+
+# Spanish 17c
+CALC17_ES = CALC17.replace('Try the 17c math', 'Pruebe la cuenta de la 17c').replace('Car value (USD)', 'Valor del carro (USD)').replace('>Damage<', '>Daño<').replace('>Miles<', '>Millas<') \
+  .replace('Severe structural', 'Estructural severo').replace('Major structural and panel', 'Estructural y de paneles mayor').replace('Moderate structural and panel', 'Estructural y de paneles moderado').replace('Minor structural or panel', 'Estructural o de paneles menor').replace('No structural damage', 'Sin daño estructural') \
+  .replace("'10% cap '", "'Tope del 10%: '").replace("' × damage '", "' × daño '").replace("' × mileage '", "' × millaje '").replace("'. A reported accident at this damage level often costs '", "'. Un accidente reportado con este daño suele costar '") \
+  .replace("'% of the car’s value on the market, about '", "'% del valor del carro en el mercado, unos '").replace("' to '", "' a '").replace("'Enter the car’s value.'", "'Escriba el valor del carro.'").replace("toLocaleString('en-US')", "toLocaleString('en-US')")
+page('/es/formula-17c',
+  'La fórmula 17c: cómo calculan el valor disminuido las aseguradoras | DV Copilot',
+  'Qué es la fórmula 17c del valor disminuido, de dónde viene (Mabry v. State Farm), cómo funciona cada multiplicador y por qué suele dar poco. Con calculadora.',
+  'La fórmula 17c, explicada',
+  'Si la aseguradora le ofreció poco por el valor que perdió su carro, es muy probable que haya usado la fórmula “17c”. Aquí le explicamos de dónde viene, cómo se calcula y por qué suele dar mucho menos de lo que los compradores realmente descuentan por un accidente.',
+  'En una línea',
+  'La 17c pone un tope del 10% del valor del carro y luego lo reduce dos veces: por el daño y por el millaje. Con más de 100,000 millas, no paga nada.',
+  f"""<h2>De dónde viene la 17c</h2>
+<p>En 2001, la Corte Suprema de Georgia decidió en <i>State Farm v. Mabry</i> que las pólizas de State Farm en Georgia cubrían el valor disminuido después de la reparación. {S(1)} Luego un tribunal ordenó a State Farm usar una fórmula para evaluarlo, y State Farm sigue usándola en Georgia. {S(2)} El nombre viene del párrafo 17(c) de esa orden. Otras aseguradoras de otros estados adoptaron el mismo método.</p>
+<p>Nunca fue una medida del valor de mercado. En 2022, un tribunal federal de apelaciones negó el estatus de demanda colectiva en un caso contra State Farm por la 17c, porque no se demostró que la fórmula <i>siempre</i> diera de menos. {S(3)} Eso deja espacio para demostrar, con evidencia, que dio de menos en <i>su</i> caso.</p>
+<h2>Cómo se calcula</h2>
+<ol class="steps2"><li><b>Base: 10% del valor del carro</b>El proceso de State Farm empieza con una pérdida base del diez por ciento del valor antes del choque. {S(4)} Es un tope: nada de lo que sigue lo puede subir.</li>
+<li><b>Multiplicador de daño, de 1.00 a 0.00</b>Daño estructural severo mantiene toda la base; daño menor, una cuarta parte; sin daño estructural, nada.</li>
+<li><b>Multiplicador de millaje, de 1.00 a 0.00</b>Con menos de 20,000 millas se mantiene todo; luego baja 0.20 por cada 20,000 millas. Con 100,000 millas o más, el resultado es $0.</li></ol>
+{CALC17_ES}
+<p>Ejemplo real: una carta de State Farm publicada, para un carro de $19,925, aplicó un modificador de daño del 10% y uno de millaje del 21%, y ofreció $41.84. {S(5)}</p>
+<h2>Por qué la 17c suele dar poco</h2>
+<ul><li><b>El tope del 10%.</b> La pérdida real de un carro con reparaciones estructurales suele pasar del 10%, pero la 17c nunca paga más.</li>
+<li><b>Dos recortes seguidos.</b> Un daño moderado en un carro con 50,000 millas se queda con solo el 30% del tope.</li>
+<li><b>No mira el mercado.</b> La fórmula no pregunta cuánto pagan los compradores por un carro como el suyo con un accidente en el historial.</li></ul>
+<h2>Cómo responder a una oferta 17c</h2>
+<p>No discuta los multiplicadores: reemplace la fórmula con evidencia del mercado. Carros como el suyo en venta cerca de usted, la factura que muestra la reparación estructural y una carta que pida el cálculo completo. Vea la <a href="/es/carta-de-reclamo">carta de ejemplo</a>.</p>""",
+  ES_ASIDE,
+  [('Justia: Baker v. State Farm (M.D. Ga. 2021), discussing Mabry', 'https://law.justia.com/cases/federal/district-courts/georgia/gamdce/4:2019cv00014/109259/34/'),
+   ('Repairer Driven News: court order in Baker v. State Farm (PDF)', 'https://www.repairerdrivennews.com/wp-content/uploads/2021/09/05314174443.pdf'),
+   ('Insurance Journal: appeals court on State Farm’s use of 17(c) (2022)', 'https://www.insurancejournal.com/news/southeast/2022/09/28/687040.htm'),
+   ('Justia: Baker v. State Farm, State Farm’s 17(c) process', 'https://law.justia.com/cases/federal/district-courts/georgia/gamdce/4:2019cv00014/109259/34/'),
+   ('Diminished Value of Georgia: published State Farm 17c letter (PDF)', 'https://diminishedvalueofgeorgia.com/wp-content/uploads/State-Farm-17c-Letter.pdf')],
+  [('Carta de reclamo', '/es/carta-de-reclamo'), ('Plazos por estado', '/es/plazos-por-estado'), ('Por estado', '/es/valor-disminuido'), ('Guía de valor disminuido', '/es/guia-valor-disminuido')],
+  [('Inicio', '/es'), ('Guía', '/es/guia-valor-disminuido'), ('Fórmula 17c', None)], lang='es',
+  alt=[('en', '/17c-formula'), ('es', '/es/formula-17c'), ('x-default', '/17c-formula')])
+
+# Spanish demand letter
+page('/es/carta-de-reclamo',
+  'Carta de reclamo por valor disminuido: ejemplo gratis | DV Copilot',
+  'Ejemplo gratis de una carta de reclamo por valor disminuido a la aseguradora del conductor culpable, explicada en español. Qué incluir y qué enviar con ella.',
+  'Carta de reclamo por valor disminuido: ejemplo gratis',
+  'La carta va en inglés, porque la lee un ajustador de una aseguradora de EE. UU. Aquí está un ejemplo real y lo que dice cada parte en español, para que sepa exactamente qué está enviando.',
+  'Lo que hace que funcione',
+  'Una cantidad exacta, evidencia del valor de su carro antes del choque y una petición del cálculo completo de la aseguradora por escrito.',
+  """<h2>Qué dice cada parte</h2>
+<ol class="steps2"><li><b>El reclamo</b>Usted reclama el valor disminuido de su carro, dañado en el accidente que causó el asegurado de ellos.</li>
+<li><b>La reparación</b>El carro ya se reparó, pero el accidente aparece en su historial y vale menos en el mercado. Esa pérdida es parte del daño.</li>
+<li><b>El daño estructural</b>La lista de reparaciones que los compradores consideran daño estructural.</li>
+<li><b>El valor antes del choque</b>El precio medio de carros comparables en venta cerca de usted, con ejemplos adjuntos.</li>
+<li><b>La cantidad que pide</b>El valor disminuido más otros gastos, como la pérdida de uso.</li>
+<li><b>Si no están de acuerdo</b>Les pide el método y cada cifra por escrito, y que respondan en 30 días.</li></ol>
+<h2>El ejemplo (en inglés, como se envía)</h2>
+<pre lang="en" style="white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px">__LETTER__</pre>
+<h2>Qué enviar con la carta</h2>
+<ul><li>El presupuesto y la factura final de la reparación</li><li>Fotos del daño</li><li>Carros comparables en venta cerca de usted</li><li>Recibos de otros gastos, como grúa o renta de carro</li></ul>
+<h2>Después de enviarla</h2>
+<p>Espere una contraoferta, muchas veces con la <a href="/es/formula-17c">fórmula 17c</a>. Respóndala por escrito. Si no avanza, el siguiente paso es un aviso final y luego la corte de reclamos menores; vea los <a href="/es/plazos-por-estado">plazos por estado</a>. Con el informe de $49, las cartas se llenan con los datos de su carro y anuncios reales de su zona.</p>""".replace('__LETTER__', LETTER_TXT),
+  ES_ASIDE, [MWL],
+  [('Fórmula 17c', '/es/formula-17c'), ('Plazos por estado', '/es/plazos-por-estado'), ('Por estado', '/es/valor-disminuido'), ('Guía de valor disminuido', '/es/guia-valor-disminuido')],
+  [('Inicio', '/es'), ('Guía', '/es/guia-valor-disminuido'), ('Carta de reclamo', None)], lang='es',
+  alt=[('en', '/diminished-value-demand-letter'), ('es', '/es/carta-de-reclamo'), ('x-default', '/diminished-value-demand-letter')])
+
+# Spanish deadlines
+ES_NAMES = {'District of Columbia': 'Distrito de Columbia', 'Hawaii': 'Hawái', 'Louisiana': 'Luisiana', 'Michigan': 'Míchigan', 'Mississippi': 'Misisipi', 'Missouri': 'Misuri', 'New Hampshire': 'Nuevo Hampshire', 'New Jersey': 'Nueva Jersey', 'New Mexico': 'Nuevo México', 'New York': 'Nueva York', 'North Carolina': 'Carolina del Norte', 'North Dakota': 'Dakota del Norte', 'Oregon': 'Oregón', 'Pennsylvania': 'Pensilvania', 'South Carolina': 'Carolina del Sur', 'South Dakota': 'Dakota del Sur', 'Tennessee': 'Tennessee', 'Virginia': 'Virginia', 'West Virginia': 'Virginia Occidental'}
+ES_HAVE = {st[0] for st in ES_ST}
+_sc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'small-claims.json')))
+ES_ROWS = ''.join('<tr><td><a href="%s">%s</a></td><td>%s</td><td>%s</td></tr>' % (
+    ('/es/valor-disminuido/' + (v.get('guide') or k.lower().replace(' ', '-'))) if (v.get('guide') or k.lower().replace(' ', '-')) in ES_HAVE else '/diminished-value/' + (v.get('guide') or k.lower().replace(' ', '-')),
+    ES_NAMES.get(k, k), (str(v['years']) + ' años') if v.get('years') else 'Ver guía',
+    ('$' + format(v['limit'], ',')) if isinstance(v.get('limit'), int) else (v.get('limit') or 'Varía')) for k, v in sorted(_sc.items(), key=lambda kv: ES_NAMES.get(kv[0], kv[0])))
+page('/es/plazos-por-estado',
+  'Plazos para reclamar el valor disminuido por estado | DV Copilot',
+  'Cuánto tiempo tiene para reclamar el valor disminuido de su carro en cada estado de EE. UU., y el máximo que puede pedir en la corte de reclamos menores.',
+  'Plazos para reclamar por estado',
+  'Un reclamo de valor disminuido al conductor culpable es un reclamo por daños a la propiedad, así que tiene un plazo para demandar. Si se le pasa, pierde el derecho. Estos son los plazos y los límites de reclamos menores de cada estado.',
+  'Antes de esperar a la aseguradora',
+  'El plazo corre mientras la aseguradora “revisa” su reclamo. Si se acerca, la corte de reclamos menores es su respaldo.',
+  f"""<h2>Plazos y límites de reclamos menores</h2>
+<p>El plazo es el tiempo que tiene para demandar por daños a la propiedad, contado desde el accidente en la mayoría de los estados. El límite es lo máximo que puede pedir en la corte de reclamos menores, donde normalmente no necesita abogado. Las reglas cambian y algunas tienen excepciones: abra la guía de su estado para ver la cita legal. {S(1)}</p>
+<div style="overflow-x:auto"><table class="vt" style="table-layout:auto;min-width:360px"><thead><tr><th>Estado</th><th>Plazo</th><th>Límite de reclamos menores</th></tr></thead><tbody>{ES_ROWS}</tbody></table></div>
+<p class="hint">Los estados con enlace en español tienen guía en español; los demás enlazan a la guía en inglés.</p>""",
+  ES_ASIDE, [('DV Copilot: state guides with statute citations (English)', 'https://dv-copilot.vercel.app/diminished-value')],
+  [('Por estado', '/es/valor-disminuido'), ('Fórmula 17c', '/es/formula-17c'), ('Carta de reclamo', '/es/carta-de-reclamo'), ('Guía de valor disminuido', '/es/guia-valor-disminuido')],
+  [('Inicio', '/es'), ('Plazos por estado', None)], lang='es',
+  alt=[('en', '/diminished-value-deadlines'), ('es', '/es/plazos-por-estado'), ('x-default', '/diminished-value-deadlines')])
 
 # Re-add the "why pay" sections (one of them lives on a generated page).
 import os as _os, runpy as _runpy, sys as _sys
