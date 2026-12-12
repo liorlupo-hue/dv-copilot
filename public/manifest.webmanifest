@@ -1,0 +1,23 @@
+{
+  "name": "DV Copilot: car claim help",
+  "short_name": "DV Copilot",
+  "description": "Check what the insurer owes you for your car’s lost value or total loss, and get the evidence and letters to ask for it.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b0c0c",
+  "lang": "en-US",
+  "categories": ["finance", "utilities", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Free diminished value check", "short_name": "Free check", "url": "/?source=app#check", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Total loss calculator", "short_name": "Total loss", "url": "/total-loss-calculator?source=app", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Help and support", "short_name": "Help", "url": "/support?source=app", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

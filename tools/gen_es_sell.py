@@ -38,6 +38,7 @@ html = f'''<!DOCTYPE html>
 <script type="application/ld+json">{ld}</script>
 {head_css}<script src="/funnel.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><script src="/pwa.js" defer></script>
 </head>
 <body>
 <header class="top">
