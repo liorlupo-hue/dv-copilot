@@ -1,4 +1,4 @@
-# Adds the installable-app tags to every DV Copilot page (public/) and to the page generators. Idempotent.
+# Adds the installable-app tags to every Divi Copilot AI page (public/) and to the page generators. Idempotent.
 import glob, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 TAGS = ('<link rel="manifest" href="/manifest.webmanifest">'

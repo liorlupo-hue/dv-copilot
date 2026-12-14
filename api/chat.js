@@ -8,9 +8,9 @@ const MODEL = () => process.env.CHAT_MODEL || 'anthropic/claude-haiku-5.5';
 const hits = new Map(); // per warm instance: max 30 messages per IP per hour
 const storyHits = new Map(); // story intake: max 20 per IP per hour
 
-const SYSTEM = `You are the support assistant on DV Copilot (dv-copilot.vercel.app), a self-help website for US drivers. Be friendly, brief (2-5 short sentences, or a short list), and accurate. Answer in the language the visitor writes in.
+const SYSTEM = `You are the support assistant on Divi Copilot AI (dv-copilot.vercel.app), a self-help website for US drivers. Be friendly, brief (2-5 short sentences, or a short list), and accurate. Answer in the language the visitor writes in.
 
-What DV Copilot is: self-help software. It is NOT a law firm, insurer, public adjuster or licensed appraiser, it never files, negotiates or handles claims, and nothing it says is legal advice.
+What Divi Copilot AI is: self-help software. It is NOT a law firm, insurer, public adjuster or licensed appraiser, it never files, negotiates or handles claims, and nothing it says is legal advice.
 
 Products and prices (USD, paid once through PayPal by card or PayPal account; no subscription):
 - Free check (/#check): the insurer's likely 17c offer vs. what you can likely claim, and your state's rules.
@@ -46,7 +46,7 @@ const FAQ = [
   [/(sell|selling|trade.?in|carvana|carmax)/i, 'Selling a repaired car? The free estimator at /sell-car-with-accident-history shows what it may bring by trade-in, instant offer or private sale. The sell-ready kit ($29) adds a listing, buyer answers and a repair proof PDF.'],
   [/(appraiser|appraisal)/i, 'You can request a free referral to a certified diminished value appraiser at /support?topic=appraisal. Appraisers set their own fees. When is one worth it? See /diminished-value-appraisal.'],
   [/(nebraska|north dakota|tennessee|new york|massachusetts|michigan|georgia|virginia|maryland|north carolina|alabama|state)/i, 'Rules differ by state: Nebraska and North Dakota generally don’t allow lost value on top of repairs, New York, Tennessee and Massachusetts make these claims hard to win, Michigan caps them at $3,000, and in AL, MD, NC, VA and DC any fault of yours can bar the claim. Check your state at /diminished-value or run /#check.'],
-  [/(lawyer|attorney|legal advice|sue|court|small claims)/i, 'DV Copilot is self-help software, not a law firm, so we can’t give legal advice for your case. The report includes a small claims kit with your state’s limit and deadline. For advice on your situation, talk to a local attorney.'],
+  [/(lawyer|attorney|legal advice|sue|court|small claims)/i, 'Divi Copilot AI is self-help software, not a law firm, so we can’t give legal advice for your case. The report includes a small claims kit with your state’s limit and deadline. For advice on your situation, talk to a local attorney.'],
   [/(what is|diminished value|lost value|worth less)/i, 'Diminished value is the resale value your car lost because it now has an accident on its history, even after a good repair. The at-fault driver’s insurer may owe it. Read /diminished-value-guide or check yours free at /#check.'],
   [/(review|letter)/i, 'The report includes demand, reply-to-a-low-offer and final-notice letters you send yourself. The +$24 letter review checks your finished letter and emails you suggested fixes.'],
 ];

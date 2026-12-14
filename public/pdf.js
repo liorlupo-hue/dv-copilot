@@ -160,7 +160,7 @@
     const pages = doc.getNumberOfPages();
     for (let i = 1; i <= pages; i++) {
       doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, MUT);
-      doc.text(doc.splitTextToSize('DV Copilot provides information and self-help tools and does not file or handle claims. It is not a law firm, insurer, public adjuster or licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales.', CW - 60), M, H - 34);
+      doc.text(doc.splitTextToSize('Divi Copilot AI provides information and self-help tools and does not file or handle claims. It is not a law firm, insurer, public adjuster or licensed appraiser, and nothing here is legal advice. Asking prices are listed prices, not completed sales.', CW - 60), M, H - 34);
       doc.text('Page ' + i + ' of ' + pages, W - M, H - 34, { align: 'right' });
     }
     return doc;

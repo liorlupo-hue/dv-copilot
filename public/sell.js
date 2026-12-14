@@ -148,7 +148,7 @@
     const pages = doc.getNumberOfPages();
     for (let i = 1; i <= pages; i++) {
       doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, MUT);
-      doc.text(doc.splitTextToSize('Information provided by the seller and prepared with DV Copilot, a self-help tool. DV Copilot did not inspect the vehicle and does not guarantee its condition. Verify with the original documents and an independent inspection.', CW - 70), M, H - 34);
+      doc.text(doc.splitTextToSize('Information provided by the seller and prepared with Divi Copilot AI, a self-help tool. Divi Copilot AI did not inspect the vehicle and does not guarantee its condition. Verify with the original documents and an independent inspection.', CW - 70), M, H - 34);
       doc.text('Page ' + i + ' of ' + pages, W - M, H - 34, { align: 'right' });
     }
     return doc;

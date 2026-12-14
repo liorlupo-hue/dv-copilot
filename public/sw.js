@@ -1,4 +1,4 @@
-// DV Copilot service worker: makes the site installable and keeps the public pages readable offline.
+// Divi Copilot AI service worker: makes the site installable and keeps the public pages readable offline.
 // Never caches API calls, reports, stats or anything personal.
 const V = 'dvc-v3', CORE = ['/', '/offline', '/site.css', '/chat.js', '/funnel.js', '/pwa.js', '/icons/icon-192.png', '/favicon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });

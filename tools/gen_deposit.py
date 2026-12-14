@@ -1,5 +1,5 @@
 # Builds the Deposit Back site's state data and pages from tools/deposit-data.json
-# (researched December 2026, every rule sourced) and the small claims table shared with DV Copilot.
+# (researched December 2026, every rule sourced) and the small claims table shared with Divi Copilot AI.
 # Run: python3 tools/gen_deposit.py
 import html, json, os, re, sys
 

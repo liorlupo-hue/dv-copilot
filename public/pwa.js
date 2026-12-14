@@ -18,15 +18,15 @@
   try { if (!sessionStorage.getItem('dvc:s')) { sessionStorage.setItem('dvc:s', '1'); store.set('dvc:visits', String((+store.get('dvc:visits') || 0) + 1)); } } catch (e) {}
 
   var T = es ? {
-    title: 'Instale DV Copilot', sub: 'Su reclamo y su informe a un toque. Gratis, sin tienda de apps.', install: 'Instalar', how: 'Cómo instalar', later: 'Ahora no',
+    title: 'Instale Divi Copilot AI', sub: 'Su reclamo y su informe a un toque. Gratis, sin tienda de apps.', install: 'Instalar', how: 'Cómo instalar', later: 'Ahora no',
     report: 'Guarde su informe en su teléfono', reportSub: 'Ábralo con un toque cuando la aseguradora responda.',
     steps: ['Toque <b>Compartir</b> <span class="pwa-ic">' + shareIcon() + '</span> abajo en Safari. En iOS nuevo, primero toque <b>⋯</b>.', 'Baje y toque <b>Agregar a inicio</b>.', 'Toque <b>Agregar</b>. El ícono verde DV aparece en su pantalla de inicio.'],
-    open: 'Abrir mi informe →', foot: '📲 Instalar la app de DV Copilot'
+    open: 'Abrir mi informe →', foot: '📲 Instalar la app de Divi Copilot AI'
   } : {
-    title: 'Install DV Copilot', sub: 'Your claim and report one tap away. Free, no app store.', install: 'Install', how: 'Show me how', later: 'Not now',
+    title: 'Install Divi Copilot AI', sub: 'Your claim and report one tap away. Free, no app store.', install: 'Install', how: 'Show me how', later: 'Not now',
     report: 'Keep your report on your phone', reportSub: 'Open it in one tap when the insurer replies.',
     steps: ['Tap <b>Share</b> <span class="pwa-ic">' + shareIcon() + '</span> at the bottom of Safari. On newer iOS, tap <b>⋯</b> first.', 'Scroll down and tap <b>Add to Home Screen</b>.', 'Tap <b>Add</b>. The green DV icon appears on your home screen.'],
-    open: 'Open my report →', foot: '📲 Install the DV Copilot app'
+    open: 'Open my report →', foot: '📲 Install the Divi Copilot AI app'
   };
   function shareIcon() { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'; }
 

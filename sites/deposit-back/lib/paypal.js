@@ -1,4 +1,4 @@
-// PayPal Orders v2 for the $19 letter kit. Same approach as DV Copilot: the case rides on the order
+// PayPal Orders v2 for the $19 letter kit. Same approach as Divi Copilot AI: the case rides on the order
 // (reference_id), so no database is needed. Env: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, optional PAYPAL_ENV=sandbox.
 const RULES = require('../rules.js');
 

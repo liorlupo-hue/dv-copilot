@@ -1,4 +1,4 @@
-# DV Copilot: אתר עם תשלום של $49 ודוח מלא
+# Divi Copilot AI: אתר עם תשלום של $49 ודוח מלא
 
 האתר החי: https://dv-copilot.vercel.app · כל push ל־`main` מתפרסם אוטומטית ב־Vercel.
 

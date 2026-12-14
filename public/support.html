@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Help and technical support | DV Copilot</title>
-<meta name="description" content="Answers to common problems with DV Copilot: payment, finding your value report, letters, printing, refunds, and how to contact support.">
+<title>Help and technical support | Divi Copilot AI</title>
+<meta name="description" content="Answers to common problems with Divi Copilot AI: payment, finding your value report, letters, printing, refunds, and how to contact support.">
 <link rel="canonical" href="https://dv-copilot.vercel.app/support">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="/"><i>DV</i>DV Copilot</a>
+  <a class="logo" href="/"><i>DV</i>Divi Copilot AI</a>
   <nav><a href="/diminished-value-guide">Guide</a><a href="/diminished-value">By state</a><a href="/support" class="keep">Help</a><a class="pill" href="/#check">Free check</a></nav>
 </header>
 
@@ -79,7 +79,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 
     <div class="cat">About the service</div>
     <details><summary>Is this legal advice?</summary>
-      <p>No. DV Copilot gives you information, market evidence and letter templates. It isn’t a law firm, an insurer, a public adjuster or a licensed appraiser. For a large claim or a refusal to pay, consider a lawyer or a certified appraisal.</p></details>
+      <p>No. Divi Copilot AI gives you information, market evidence and letter templates. It isn’t a law firm, an insurer, a public adjuster or a licensed appraiser. For a large claim or a refusal to pay, consider a lawyer or a certified appraisal.</p></details>
     <details><summary>What data do you keep?</summary>
       <p>Your order details (car, ZIP, state and email) are stored with PayPal to process the payment and build your value report. Letter details and estimate text stay on your device.</p></details>
   </div>
@@ -100,7 +100,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
           <label for="cst">State <span class="req" aria-hidden="true">*</span></label><input id="cst" autocomplete="address-level1" placeholder="Texas">
           <label for="cof">What the insurer offered so far (optional)</label><input id="cof" inputmode="numeric" placeholder="$1,200">
           <label for="cph">Phone (optional)</label><input id="cph" type="tel" autocomplete="tel">
-          <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px"><input type="checkbox" id="ccon" style="width:20px;height:20px;min-height:0;flex:none;margin-top:2px"> <span>I agree that DV Copilot may share these details with a licensed diminished value appraiser in my state, who will contact me with a quote. Appraisers set their own fees. <span class="req" aria-hidden="true">*</span></span></label>
+          <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px"><input type="checkbox" id="ccon" style="width:20px;height:20px;min-height:0;flex:none;margin-top:2px"> <span>I agree that Divi Copilot AI may share these details with a licensed diminished value appraiser in my state, who will contact me with a quote. Appraisers set their own fees. <span class="req" aria-hidden="true">*</span></span></label>
         </div>
         <label for="cm">Message<span id="cmreq"> <span class="req" aria-hidden="true">*</span></span></label><textarea id="cm"></textarea>
         <input type="text" id="cweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
@@ -119,11 +119,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 
 <footer class="band foot"><div class="wrap">
   <div class="cols">
-    <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Divi Copilot AI</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
     <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report.html?demo=1">Sample value report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/guarantee">Our guarantee</a></li><li><a href="/partners">Free calculator for your site</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
-  <p class="legal">DV Copilot provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice.</p>
+  <p class="legal">Divi Copilot AI provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice.</p>
 </div></footer>
 
 <script>
@@ -174,8 +174,8 @@ $('#run').addEventListener('click', async () => {
   try {
     const r = await fetch('/api/models?year=2022&make=Toyota', { cache: 'no-store' });
     const ms = Math.round(performance.now() - t0);
-    row(r.ok, 'DV Copilot servers', r.ok ? `Responding (${ms} ms)` : `Error ${r.status}. Try again in a few minutes.`);
-  } catch (e) { row(false, 'DV Copilot servers', 'Couldn’t reach our servers. Check your connection or a VPN or ad blocker.'); }
+    row(r.ok, 'Divi Copilot AI servers', r.ok ? `Responding (${ms} ms)` : `Error ${r.status}. Try again in a few minutes.`);
+  } catch (e) { row(false, 'Divi Copilot AI servers', 'Couldn’t reach our servers. Check your connection or a VPN or ad blocker.'); }
   row(true, 'Browser', navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 90));
 });
 }

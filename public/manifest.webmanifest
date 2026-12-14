@@ -1,6 +1,6 @@
 {
-  "name": "DV Copilot: car claim help",
-  "short_name": "DV Copilot",
+  "name": "Divi Copilot AI: car claim help",
+  "short_name": "Divi Copilot",
   "description": "Check what the insurer owes you for your car’s lost value or total loss, and get the evidence and letters to ask for it.",
   "id": "/",
   "start_url": "/?source=app",

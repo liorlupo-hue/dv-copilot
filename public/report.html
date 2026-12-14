@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Your value report · DV Copilot</title>
+<title>Your value report · Divi Copilot AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ a{color:inherit}button,select,input,textarea{font:inherit}
 .state{padding:56px max(5vw,16px);max-width:720px}.state h1{font-size:32px;margin-bottom:10px}.state p{color:var(--mut)}
 .sample{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:8px 16px}
 </style>
-<header class="top"><a class="logo" href="/">DV Copilot</a><span class="hdr"><span class="ord" id="ord"></span><button class="lnk" id="savelink" type="button" hidden>Copy link to this value report</button><a class="lnk" href="/support">Help</a></span></header>
+<header class="top"><a class="logo" href="/">Divi Copilot AI</a><span class="hdr"><span class="ord" id="ord"></span><button class="lnk" id="savelink" type="button" hidden>Copy link to this value report</button><a class="lnk" href="/support">Help</a></span></header>
 <div id="sample" class="sample" hidden>Sample report with made-up data, for preview only.</div>
 <section id="loading" class="state"><h1>Preparing your value report…</h1><p>We're confirming your payment and pulling market listings for your car. This takes a few seconds.</p></section>
 <section id="failed" class="state" hidden><h1 id="ft">Something went wrong</h1><p id="fm"></p><p>If you were charged and this keeps happening, see <a href="/support">Help</a> or reply to your payment receipt email and we'll sort it out.</p><button class="cta" id="retry" hidden>Try again</button></section>
@@ -443,7 +443,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
   <h2>Helpful next steps</h2>
   <p class="lead">Optional tools other drivers use after an accident.</p>
   <div class="partners" id="partners"></div>
-  <p class="pdisc" id="pdisc" hidden>Some of these are partner links: if you buy through them, DV Copilot may earn a commission at no extra cost to you. It doesn’t change your report.</p>
+  <p class="pdisc" id="pdisc" hidden>Some of these are partner links: if you buy through them, Divi Copilot AI may earn a commission at no extra cost to you. It doesn’t change your report.</p>
 </div></section>
 <section class="band sec next" data-tab="summary"><div class="wrap">
   <h2>Your path, step by step</h2>
@@ -545,7 +545,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 #rvw .ck{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:15px}
 #rvw .ck input{margin-top:4px;width:18px;height:18px;flex:none}
 </style>
-<h2 style="margin-top:0">How did DV Copilot work for you?</h2>
+<h2 style="margin-top:0">How did Divi Copilot AI work for you?</h2>
 <p id="rvwIntro">Your review helps other drivers decide. It appears on our <a href="/reviews" target="_blank" rel="noopener">reviews page</a> with a “Verified purchase” label, your first name and your state, never your email or order details.</p>
 <form id="rvwForm" novalidate>
   <p class="reqnote"><span class="req">*</span> Required</p>
@@ -559,12 +559,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
   </div>
   <label class="lbl" for="rvName">First name to show (optional)</label>
   <input type="text" id="rvName" maxlength="30" autocomplete="given-name" placeholder="Leave empty to show “Verified customer”">
-  <label class="ck"><input type="checkbox" id="rvOk"><span>I agree that DV Copilot can publish this review with my first name and state.<span class="req">*</span></span></label>
+  <label class="ck"><input type="checkbox" id="rvOk"><span>I agree that Divi Copilot AI can publish this review with my first name and state.<span class="req">*</span></span></label>
   <div class="acts"><button class="cta" type="submit" id="rvSend">Send my review</button></div>
   <p class="hint" id="rvMsg" role="status"></p>
 </form>
 </div></section>
-<footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>DV Copilot provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The likely claim range is an estimate based on typical resale losses, not a promise of payment. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="/support">Help and support</a> · Order <span id="ord2"></span></p>Divi Copilot AI provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The likely claim range is an estimate based on typical resale losses, not a promise of payment. Asking prices are listed prices, not completed sales. Check your state's rules and deadlines before you file.</div></footer>
 </main>
 
 <script src="partners.js"></script>
@@ -698,7 +698,7 @@ function renderPartners(){
 }
 // Total loss orders: the insurer's ACV offer against the market, and total loss letters.
 function applyTL(d){
-  document.title = 'Your total loss report · DV Copilot';
+  document.title = 'Your total loss report · Divi Copilot AI';
   $('#rh1').textContent = 'Your total loss report';
   const offer = Number(d.offer) || 0, mkt = d.valueSource === 'market' ? d.value : null;
   $('#ok').textContent = 'The insurer’s total loss offer';
@@ -725,7 +725,7 @@ function applyTL(d){
 
 // Sell-ready kit-only orders: the summary is about selling, and the claim tabs are hidden.
 function applySK(d){
-  document.title = 'Your sell-ready kit · DV Copilot';
+  document.title = 'Your sell-ready kit · Divi Copilot AI';
   $('#rh1').textContent = 'Your sell-ready kit';
   const se = d.sell, ch = se ? Object.fromEntries(se.channels.map(c => [c.key, c])) : {};
   $('#ok').textContent = 'Dealer trade-in, roughly';
@@ -1061,7 +1061,7 @@ $('#ics').addEventListener('click', () => {
   const d = new Date(base + 'T12:00:00'); d.setDate(d.getDate() + 30);
   const ymd = d.toISOString().slice(0, 10).replace(/-/g, ''), nx = new Date(d); nx.setDate(nx.getDate() + 1);
   const v = R.vehicle, url = location.href.split('#')[0];
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DV Copilot//EN','BEGIN:VEVENT','UID:' + Date.now() + '@dv-copilot','DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Divi Copilot AI//EN','BEGIN:VEVENT','UID:' + Date.now() + '@dv-copilot','DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
     'DTSTART;VALUE=DATE:' + ymd, 'DTEND;VALUE=DATE:' + nx.toISOString().slice(0, 10).replace(/-/g, ''),
     'SUMMARY:Diminished value claim: insurer reply due', 'DESCRIPTION:30 days since your letter about the ' + [v.year, v.make, v.model].join(' ') + '. If there is no fair offer\, send the next letter: ' + url,
     'END:VEVENT','END:VCALENDAR'].join('\r\n');

@@ -6,7 +6,7 @@ en = open(os.path.join(ROOT, 'sell-car-with-accident-history.html')).read()
 head_css = ''.join(re.findall(r'<style>.*?</style>\n', en.split('</head>')[0], flags=re.S))
 
 URL = 'https://dv-copilot.vercel.app/es/vender-carro-con-accidente'
-T = 'Vender un carro con accidente por más dinero | DV Copilot'
+T = 'Vender un carro con accidente por más dinero | Divi Copilot AI'
 D = '¿Va a vender un carro reparado con un accidente en Carfax? Vea cuánto podría recibir con trade-in, oferta instantánea o venta privada, y cómo ayudan los registros de reparación.'
 FAQ = [
  ('¿Un carro pierde valor después de un accidente aunque esté reparado?', 'Normalmente sí. Los compradores pagan menos por un carro con un accidente en su historial, aun con una buena reparación, porque no pueden ver qué se arregló. Mientras más grave el daño, mayor el descuento. Los registros claros lo reducen.'),
@@ -30,7 +30,7 @@ html = f'''<!DOCTYPE html>
 <meta name="description" content="{D}">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="en" href="https://dv-copilot.vercel.app/sell-car-with-accident-history"><link rel="alternate" hreflang="es" href="{URL}"><link rel="alternate" hreflang="x-default" href="https://dv-copilot.vercel.app/sell-car-with-accident-history">
-<meta property="og:type" content="website"><meta property="og:title" content="Vender un carro con accidente por más dinero"><meta property="og:description" content="Dónde vender un carro reparado, cuánto podría recibir y cómo ayudan los registros. Estimado gratis."><meta property="og:url" content="{URL}"><meta property="og:locale" content="es_US"><meta property="og:site_name" content="DV Copilot">
+<meta property="og:type" content="website"><meta property="og:title" content="Vender un carro con accidente por más dinero"><meta property="og:description" content="Dónde vender un carro reparado, cuánto podría recibir y cómo ayudan los registros. Estimado gratis."><meta property="og:url" content="{URL}"><meta property="og:locale" content="es_US"><meta property="og:site_name" content="Divi Copilot AI">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ html = f'''<!DOCTYPE html>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="/es"><i>DV</i>DV Copilot</a>
+  <a class="logo" href="/es"><i>DV</i>Divi Copilot AI</a>
   <nav><a href="/es" class="keep">Inicio</a><a href="/es/guia-valor-disminuido">Guía</a><a href="/sell-car-with-accident-history" lang="en">English</a><a class="pill" href="/es#calculadora">Revisión gratis</a></nav>
 </header>
 <main>
@@ -117,8 +117,8 @@ html = f'''<!DOCTYPE html>
 </div></section>
 </main>
 <footer class="band foot"><div class="wrap">
-  <p>© 2026 DV Copilot · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/support">Ayuda</a></p>
-  <p class="legal">DV Copilot es software de autoayuda independiente. No compramos, vendemos ni tasamos carros, no tenemos relación con Carfax, Carvana, CarMax ni ningún concesionario, y nada aquí es asesoría legal. Los estimados son aproximados, basados en descuentos típicos por accidente, no avalúos.</p>
+  <p>© 2026 Divi Copilot AI · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/support">Ayuda</a></p>
+  <p class="legal">Divi Copilot AI es software de autoayuda independiente. No compramos, vendemos ni tasamos carros, no tenemos relación con Carfax, Carvana, CarMax ni ningún concesionario, y nada aquí es asesoría legal. Los estimados son aproximados, basados en descuentos típicos por accidente, no avalúos.</p>
 </div></footer>
 <script>
 (function(){{

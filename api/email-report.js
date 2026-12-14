@@ -44,8 +44,8 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
           'Your diminished value report for the ' + car + ' is attached as a PDF. It includes the market value, the comparable listings (Exhibit C), the insurer’s likely 17c offer and your demand letter template.', '',
           'Next: fill in anything in [brackets], sign the letter and send it to the insurer yourself, with your repair estimate, photos and receipts.', '',
           'Your online value report, with the reply letters, estimate checker and small claims kit, stays here:', link, '',
-          'Questions? Just reply to this email.', '', 'DV Copilot', '',
-          'DV Copilot is self-help software. We don’t file or handle claims, and this is not legal advice.',
+          'Questions? Just reply to this email.', '', 'Divi Copilot AI', '',
+          'Divi Copilot AI is self-help software. We don’t file or handle claims, and this is not legal advice.',
         ].join('\n'),
       });
     } catch (err) {

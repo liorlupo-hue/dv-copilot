@@ -16,6 +16,7 @@ a{color:inherit}button,select,input{font:inherit}
 .top nav a{text-decoration:none;color:var(--mut);white-space:nowrap;padding:12px 0;margin:-12px 0}.top nav a.pill{margin:0}.logo i{flex:none}.top nav a:hover{color:var(--ink)}
 .top nav a.pill{color:var(--bg);background:var(--ink);padding:8px 16px;border-radius:999px;font-weight:600}
 @media(max-width:760px){.top nav a:not(.pill):not(.keep){display:none}}
+@media(max-width:400px){.top nav a.keep{display:none}.logo{white-space:nowrap}}
 
 /* buttons */
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .15s ease}

@@ -9,7 +9,7 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
     if alt:
         alt_links = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">\n' for l, p in alt)
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": h1, "dateModified": "2026-12-06",
-                     "author": {"@type": "Organization", "name": "DV Copilot"}, "mainEntityOfPage": url}, ensure_ascii=False)
+                     "author": {"@type": "Organization", "name": "Divi Copilot AI"}, "mainEntityOfPage": url}, ensure_ascii=False)
     src = ''.join(f'<li id="s{i}"><a href="{u}" rel="noopener">{t}</a></li>' for i, (t, u) in enumerate(sources, 1))
     oth = ''.join(f'<a href="{u}">{t}</a>' for t, u in others)
     crumb = ' / '.join(f'<a href="{u}">{t}</a>' if u else t for t, u in crumbs)
@@ -17,15 +17,15 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
     nav = ('<a href="/es" class="keep">Inicio</a><a href="/es/guia-valor-disminuido">Guía</a><a href="/es/valor-disminuido">Estados</a><a class="pill" href="/es#calculadora">Revisión gratis</a>' if es else
            '<a href="/diminished-value-guide">Guide</a><a href="/total-loss-guide">Total loss</a><a href="/insurers" class="keep">Insurers</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a>')
     foot = ('''<footer class="band foot"><div class="wrap">
-  <p>© 2026 DV Copilot · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/es/valor-disminuido">Por estado</a> · <a href="/es/formula-17c">Fórmula 17c</a> · <a href="/es/carta-de-reclamo">Carta de reclamo</a> · <a href="/es/plazos-por-estado">Plazos por estado</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/es/vender-carro-con-accidente">Vender un carro con accidente</a> · <a href="/support">Ayuda</a></p>
-  <p class="legal">DV Copilot es software de autoayuda, independiente y sin relación con ninguna aseguradora. No presentamos, negociamos ni manejamos reclamos, y no somos abogados, aseguradora, ajustadores ni tasadores. Nada aquí es asesoría legal. Revisado en diciembre de 2026.</p>
+  <p>© 2026 Divi Copilot AI · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/es/valor-disminuido">Por estado</a> · <a href="/es/formula-17c">Fórmula 17c</a> · <a href="/es/carta-de-reclamo">Carta de reclamo</a> · <a href="/es/plazos-por-estado">Plazos por estado</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/es/vender-carro-con-accidente">Vender un carro con accidente</a> · <a href="/support">Ayuda</a></p>
+  <p class="legal">Divi Copilot AI es software de autoayuda, independiente y sin relación con ninguna aseguradora. No presentamos, negociamos ni manejamos reclamos, y no somos abogados, aseguradora, ajustadores ni tasadores. Nada aquí es asesoría legal. Revisado en diciembre de 2026.</p>
 </div></footer>''' if es else '''<footer class="band foot"><div class="wrap">
   <div class="cols">
-    <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Divi Copilot AI</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
     <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li><li><a href="/17c-formula">The 17c formula</a></li><li><a href="/diminished-value-demand-letter">Sample demand letter</a></li><li><a href="/diminished-value-deadlines">Deadlines by state</a></li><li><a href="/total-loss-valuation-dispute">Dispute a valuation report</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report?demo=1">Sample value report</a></li><li><a href="/report?demo=tl">Sample total loss report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/guarantee">Our guarantee</a></li><li><a href="/partners">Free calculator for your site</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
-  <p class="legal">DV Copilot is independent and not affiliated with any insurer named on this site. It provides information and self-help tools, is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Last reviewed December 2026.</p>
+  <p class="legal">Divi Copilot AI is independent and not affiliated with any insurer named on this site. It provides information and self-help tools, is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Last reviewed December 2026.</p>
 </div></footer>''')
     note = ('Cada caso es distinto; esto es información pública, no una predicción de su resultado. Revisado en diciembre de 2026.' if es else
             'Every claim is different; these are public sources, not a prediction of your outcome. Last reviewed December 2026.')
@@ -37,7 +37,7 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-{alt_links}<meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="DV Copilot">
+{alt_links}<meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Divi Copilot AI">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@ def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, 
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="{'/es' if es else '/'}"><i>DV</i>DV Copilot</a>
+  <a class="logo" href="{'/es' if es else '/'}"><i>DV</i>Divi Copilot AI</a>
   <nav>{nav}</nav>
 </header>
 
@@ -89,7 +89,7 @@ TL_ASIDE = ('Check your total loss offer',
   '<p>Free calculator first. Then, for a flat $49: comparable cars for sale near you, the gap to the insurer’s offer, and a counter-offer letter and an appraisal-clause letter, ready to send.</p><a class="cta" href="/total-loss-calculator#tlr">Get the total loss report</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=tl">See a sample total loss report</a></p>',
   '<a class="cta" href="/total-loss-calculator">Check my offer, free</a>')
 page('/total-loss-guide',
-  'Car totaled? How to challenge the offer | DV Copilot',
+  'Car totaled? How to challenge the offer | Divi Copilot AI',
   'How insurers value a totaled car, what to check in the valuation report, the taxes and fees you may be owed, and how to push back on a low offer.',
   'Car totaled? How to check and challenge the offer',
   'When your car is declared a total loss, the insurer pays its “actual cash value”: what a car like yours sold for just before the crash. That number comes from a valuation report, and you can check every line of it.',
@@ -165,7 +165,7 @@ DV_ASIDE = ('Answer the low offer with evidence',
   '<p>Free check first. Then, for a flat $49: comparable cars for sale near you, the 17c math laid bare, a reply-to-a-low-offer letter and a final notice. Add a $24 letter review to check your reply before you send it.</p><a class="cta" href="/#check">Start the free check</a><p style="margin:12px 0 0;font-size:14px"><a href="/report?demo=1">See a sample value report</a></p>',
   '<a class="cta" href="/#check">Check my claim, free</a>')
 page('/diminished-value-offer-too-low',
-  'Diminished value offer too low? Answer 17c | DV Copilot',
+  'Diminished value offer too low? Answer 17c | Divi Copilot AI',
   'Got a low diminished value offer? How to spot the 17c formula, why it pays so little, and how to reply in writing with market evidence.',
   'Diminished value offer too low? How to answer 17c',
   'If the at-fault driver’s insurer offered a few hundred dollars for your car’s lost value, the number almost always comes from a formula called 17c. You don’t have to accept it, and you don’t have to argue about the formula: answer it with evidence.',
@@ -217,7 +217,7 @@ AP_ASIDE = ('Start with the evidence, add an appraiser if needed',
   '<p>Our $49 value report gives you local comparable cars, the 17c math and ready-to-send letters, which is enough for many claims. If yours needs more, ask us for a referral to a certified appraiser.</p><a class="cta" href="/#check">Start the free check</a><p style="margin:12px 0 0;font-size:14px"><a href="/support?topic=appraisal">Ask for an appraiser referral</a></p>',
   '<a class="cta" href="/support?topic=appraisal">Ask for an appraiser referral</a>')
 page('/diminished-value-appraisal',
-  'Do you need a diminished value appraisal? | DV Copilot',
+  'Do you need a diminished value appraisal? | Divi Copilot AI',
   'When your own evidence is enough for a diminished value claim, when a certified appraisal is worth paying for, and how to choose an appraiser.',
   'Do you need a diminished value appraisal?',
   'A diminished value appraisal is a written report from an independent appraiser on how much value your car lost. It can be strong evidence, but it costs money, so it pays to know when you need one.',
@@ -266,7 +266,7 @@ INS_ASIDE = lambda name: (f'Build your claim against {name}',
   '<a class="cta" href="/#check">Check my claim, free</a>')
 STEPS = lambda name: f'''<h2>How to claim diminished value from {name}</h2><ol class="steps2"><li><b>Use the claim already opened</b>Diminished value is part of the property damage claim against the at-fault driver’s policy. Have the claim number and adjuster’s name ready.</li><li><b>Wait for repairs to finish</b>Then collect the final invoice, the estimate with every line, and photos.</li><li><b>Price your car before the crash</b>Comparable listings near you are the evidence adjusters find hardest to dismiss.</li><li><b>Send a written demand</b>Ask for a specific amount and, if they disagree, for their full calculation in writing.</li><li><b>Answer the reply</b>Rebut a 17c offer point by point (see <a href="/diminished-value-offer-too-low">how to answer a low offer</a>). If they go quiet, send a final notice, then consider small claims court against their insured.</li></ol>'''
 page('/insurers/geico',
-  'GEICO diminished value and total loss claims | DV Copilot',
+  'GEICO diminished value and total loss claims | Divi Copilot AI',
   'How to claim diminished value from GEICO when its driver hit you, and what public court records show about GEICO total loss payouts, taxes and fees.',
   'GEICO diminished value and total loss claims',
   'GEICO is one of the largest auto insurers in the US, so if another driver hit you there’s a good chance it’s their insurer. Here’s how to make a diminished value claim, and what court records show about how GEICO has paid totaled cars.',
@@ -289,7 +289,7 @@ page('/insurers/geico',
 
 # ---------------------------------------------------------------- USAA
 page('/insurers/usaa',
-  'USAA diminished value claim for non-members | DV Copilot',
+  'USAA diminished value claim for non-members | Divi Copilot AI',
   'Hit by a USAA member? How to file a third-party diminished value claim, what USAA says about these claims, and how to answer a low offer.',
   'USAA diminished value claims',
   'You don’t need to be a USAA member to claim from USAA. If a USAA member caused the accident, you file a third-party claim against their policy, and diminished value is part of it.',
@@ -312,7 +312,7 @@ page('/insurers/usaa',
 
 # ---------------------------------------------------------------- Spanish total loss
 page('/es/perdida-total',
-  'Pérdida total: cómo reclamar la oferta | DV Copilot',
+  'Pérdida total: cómo reclamar la oferta | Divi Copilot AI',
   '¿Su carro es pérdida total? Cómo calculan la oferta, qué revisar en el informe de valuación, los impuestos y cargos que le deben, y cómo reclamar.',
   'Pérdida total: cómo revisar y reclamar la oferta',
   'Cuando la aseguradora declara su carro pérdida total (“total loss”), le debe su valor real en efectivo (“actual cash value”): lo que costaba un carro como el suyo justo antes del choque. Ese número sale de un informe que usted puede revisar línea por línea.',
@@ -379,7 +379,7 @@ function c(){var v=n(document.getElementById('c17v').value),d=Number(document.ge
 document.getElementById('c17o').textContent=v?('10% cap '+u(v*.1)+' × damage '+d.toFixed(2)+' × mileage '+k.toFixed(2)+' = '+u(o)+'. A reported accident at this damage level often costs '+(d>=1?'20–25':d>=.75?'15–20':d>=.5?'10–15':d>=.25?'5–10':'2–5')+'% of the car’s value on the market, about '+u(v*(d>=1?.2:d>=.75?.15:d>=.5?.1:d>=.25?.05:.02))+' to '+u(v*(d>=1?.25:d>=.75?.2:d>=.5?.15:d>=.25?.1:.05))+'.'):'Enter the car’s value.'}
 ['c17v','c17d','c17m'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',c);e.addEventListener('change',c)});c()})();</script>"""
 page('/17c-formula',
-  'The 17c formula: how insurers calculate diminished value (with calculator) | DV Copilot',
+  'The 17c formula: how insurers calculate diminished value (with calculator) | Divi Copilot AI',
   'What the 17c diminished value formula is, where it came from (Mabry v. State Farm), how each multiplier works, and why it usually comes in low. Free 17c calculator.',
   'The 17c formula, explained',
   'If an insurer offered you a small amount for your car’s lost value, there’s a good chance it used the “17c” formula. Here’s where it comes from, how the math works, and why it usually comes in far below what buyers actually knock off a car with an accident on record.',
@@ -411,7 +411,7 @@ page('/17c-formula',
 
 # ---------------------------------------------------------------- Total loss valuation report dispute
 page('/total-loss-valuation-dispute',
-  'How to dispute a CCC, Mitchell or Audatex total loss valuation | DV Copilot',
+  'How to dispute a CCC, Mitchell or Audatex total loss valuation | Divi Copilot AI',
   'Your insurer’s total loss offer comes from a valuation report by CCC One, Mitchell or Audatex. What to check line by line, the condition adjustment fight, and how to push back.',
   'How to dispute a total loss valuation report',
   'When your car is totaled, the offer usually comes from a valuation report made by a vendor such as CCC One, Mitchell or Audatex. You can ask for that report and check it line by line, and many drivers find adjustments they can challenge.',
@@ -444,7 +444,7 @@ page('/total-loss-valuation-dispute',
 # ---------------------------------------------------------------- Deadlines by state
 DEAD_ROWS = "<tr><td><a href=\"/diminished-value/alabama\">Alabama</a></td><td>2 years</td><td>$6,000</td><td>District Court, small claims docket. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/alaska\">Alaska</a></td><td>2 years</td><td>$10,000</td><td>District Court, small claims.</td></tr><tr><td><a href=\"/diminished-value/arizona\">Arizona</a></td><td>2 years</td><td>$3,500</td><td>Justice court small claims division; some guides cite $5,000. Larger claims can use the regular justice court docket.</td></tr><tr><td><a href=\"/diminished-value/arkansas\">Arkansas</a></td><td>3 years</td><td>$5,000</td><td>District Court, small claims division.</td></tr><tr><td><a href=\"/diminished-value/california\">California</a></td><td>3 years</td><td>$12,500</td><td>$6,250 if you\u2019re suing as a business. No lawyers allowed.</td></tr><tr><td><a href=\"/diminished-value/colorado\">Colorado</a></td><td>3 years</td><td>$7,500</td><td>County Court, small claims division.</td></tr><tr><td><a href=\"/diminished-value/connecticut\">Connecticut</a></td><td>2 years</td><td>$5,000</td><td>Superior Court, Small Claims Session.</td></tr><tr><td><a href=\"/diminished-value/delaware\">Delaware</a></td><td>2 years</td><td>$25,000</td><td>Justice of the Peace Court (civil).</td></tr><tr><td><a href=\"/diminished-value/district-of-columbia\">District of Columbia</a></td><td>3 years</td><td>$10,000</td><td>D.C. Superior Court, Small Claims Branch. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/florida\">Florida</a></td><td>2 years</td><td>$8,000</td><td>County court. Plan on 2 years since the 2023 reform.</td></tr><tr><td><a href=\"/diminished-value/georgia\">Georgia</a></td><td>4 years</td><td>$15,000</td><td>Magistrate court.</td></tr><tr><td><a href=\"/diminished-value/hawaii\">Hawaii</a></td><td>2 years</td><td>$5,000</td><td>District Court, Small Claims Division.</td></tr><tr><td><a href=\"/diminished-value/idaho\">Idaho</a></td><td>3 years</td><td>$15,000</td><td>Small claims department of the magistrate division.</td></tr><tr><td><a href=\"/diminished-value/illinois\">Illinois</a></td><td>5 years</td><td>$10,000</td><td>Small claims in circuit court.</td></tr><tr><td><a href=\"/diminished-value/indiana\">Indiana</a></td><td>2 years</td><td>$10,000</td><td>Small claims docket of circuit/superior courts; Marion County Small Claims Courts.</td></tr><tr><td><a href=\"/diminished-value/iowa\">Iowa</a></td><td>5 years</td><td>$6,500</td><td>Small claims, Iowa District Court.</td></tr><tr><td><a href=\"/diminished-value/kansas\">Kansas</a></td><td>2 years</td><td>$10,000</td><td>District court, small claims procedure.</td></tr><tr><td><a href=\"/diminished-value/kentucky\">Kentucky</a></td><td>2 years</td><td>$2,500</td><td>District Court small claims division.</td></tr><tr><td><a href=\"/diminished-value/louisiana\">Louisiana</a></td><td>2 years</td><td>$5,000</td><td>City court small claims division.</td></tr><tr><td><a href=\"/diminished-value/maine\">Maine</a></td><td>6 years</td><td>$10,000</td><td>District Court small claims.</td></tr><tr><td><a href=\"/diminished-value/maryland\">Maryland</a></td><td>3 years</td><td>$5,000</td><td>District Court of Maryland, small claims. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/massachusetts\">Massachusetts</a></td><td>3 years</td><td>$7,000</td><td>Small claims session of the District Court, Boston Municipal Court or Housing Court. The cap does not apply to property damage caused by a motor vehicle.</td></tr><tr><td><a href=\"/diminished-value/michigan\">Michigan</a></td><td>3 years</td><td>$7,000</td><td>Small claims division of the district court.</td></tr><tr><td><a href=\"/diminished-value/minnesota\">Minnesota</a></td><td>6 years</td><td>$20,000</td><td>Conciliation court (district court).</td></tr><tr><td><a href=\"/diminished-value/mississippi\">Mississippi</a></td><td>3 years</td><td>$3,500</td><td>Justice court.</td></tr><tr><td><a href=\"/diminished-value/missouri\">Missouri</a></td><td>5 years</td><td>$5,000</td><td>Small claims court (associate circuit judge).</td></tr><tr><td><a href=\"/diminished-value/montana\">Montana</a></td><td>2 years</td><td>$7,000</td><td>Small claims court (justice court).</td></tr><tr><td><a href=\"/diminished-value/nebraska\">Nebraska</a></td><td>4 years</td><td>$7,500</td><td>Small claims court (county court).</td></tr><tr><td><a href=\"/diminished-value/nevada\">Nevada</a></td><td>3 years</td><td>$10,000</td><td>Justice court small claims.</td></tr><tr><td><a href=\"/diminished-value/new-hampshire\">New Hampshire</a></td><td>3 years</td><td>$10,000</td><td>Circuit Court, District Division (small claims).</td></tr><tr><td><a href=\"/diminished-value/new-jersey\">New Jersey</a></td><td>6 years</td><td>$5,000</td><td>Superior Court, Law Division, Special Civil Part (Small Claims Section).</td></tr><tr><td><a href=\"/diminished-value/new-mexico\">New Mexico</a></td><td>4 years</td><td>$10,000</td><td>Magistrate Court; Bernalillo County Metropolitan Court in Albuquerque.</td></tr><tr><td><a href=\"/diminished-value/new-york\">New York</a></td><td>3 years</td><td>$10,000</td><td>In NYC. $5,000 in city courts outside NYC; $3,000 in town and village courts.</td></tr><tr><td><a href=\"/diminished-value/north-carolina\">North Carolina</a></td><td>3 years</td><td>$10,000</td><td>Magistrate court; some counties set a lower limit. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/north-dakota\">North Dakota</a></td><td>6 years</td><td>$15,000</td><td>Small Claims Court (district court judge or referee).</td></tr><tr><td><a href=\"/diminished-value/ohio\">Ohio</a></td><td>2 years</td><td>$6,000</td><td>Small claims division of municipal or county court.</td></tr><tr><td><a href=\"/diminished-value/oklahoma\">Oklahoma</a></td><td>2 years</td><td>$10,000</td><td>District court, small claims procedure.</td></tr><tr><td><a href=\"/diminished-value/oregon\">Oregon</a></td><td>6 years</td><td>$10,000</td><td>Circuit court small claims department.</td></tr><tr><td><a href=\"/diminished-value/pennsylvania\">Pennsylvania</a></td><td>2 years</td><td>$12,000</td><td>Magisterial district court.</td></tr><tr><td><a href=\"/diminished-value/rhode-island\">Rhode Island</a></td><td>10 years</td><td>$5,000</td><td>District Court small claims.</td></tr><tr><td><a href=\"/diminished-value/south-carolina\">South Carolina</a></td><td>3 years</td><td>$7,500</td><td>Magistrate court.</td></tr><tr><td><a href=\"/diminished-value/south-dakota\">South Dakota</a></td><td>6 years</td><td>$12,000</td><td>Small claims (magistrate court).</td></tr><tr><td><a href=\"/diminished-value/tennessee\">Tennessee</a></td><td>3 years</td><td>$25,000</td><td>General sessions court.</td></tr><tr><td><a href=\"/diminished-value/texas\">Texas</a></td><td>2 years</td><td>$20,000</td><td>Justice court.</td></tr><tr><td><a href=\"/diminished-value/utah\">Utah</a></td><td>3 years</td><td>$20,000</td><td>Small claims court (justice or district court).</td></tr><tr><td><a href=\"/diminished-value/vermont\">Vermont</a></td><td>3 years</td><td>$10,000</td><td>Superior court, small claims.</td></tr><tr><td><a href=\"/diminished-value/virginia\">Virginia</a></td><td>5 years</td><td>$5,000</td><td>General district court, small claims division. Any fault on your side can bar the claim.</td></tr><tr><td><a href=\"/diminished-value/washington\">Washington</a></td><td>3 years</td><td>$10,000</td><td>Small claims department of district court.</td></tr><tr><td><a href=\"/diminished-value/west-virginia\">West Virginia</a></td><td>2 years</td><td>$20,000</td><td>Magistrate court.</td></tr><tr><td><a href=\"/diminished-value/wisconsin\">Wisconsin</a></td><td>3 years</td><td>$5,000</td><td>Circuit court, small claims.</td></tr><tr><td><a href=\"/diminished-value/wyoming\">Wyoming</a></td><td>4 years</td><td>$6,000</td><td>Circuit court, small claims.</td></tr>"
 page('/diminished-value-deadlines',
-  'Diminished value claim deadlines and small claims limits by state | DV Copilot',
+  'Diminished value claim deadlines and small claims limits by state | Divi Copilot AI',
   'How long you have to file a diminished value claim in every US state, and the most you can ask for in small claims court. With links to each state guide.',
   'Diminished value deadlines by state',
   'A diminished value claim against the at-fault driver is a property damage claim, so it has a filing deadline (the statute of limitations). Miss it and you lose the right to sue. Here are the deadlines and small claims limits for every state.',
@@ -456,13 +456,13 @@ page('/diminished-value-deadlines',
 <h2>What this means for your claim</h2>
 <p>Insurers often take weeks to answer. Send your demand early, keep copies, and put a date on everything. If the deadline is within a few months and the claim isn’t settled, consider filing in small claims court; the insurer usually steps in to defend its driver.</p>""",
   CHECK_ASIDE,
-  [('DV Copilot state guides, with statute citations for each state', 'https://dv-copilot.vercel.app/diminished-value')],
+  [('Divi Copilot AI state guides, with statute citations for each state', 'https://dv-copilot.vercel.app/diminished-value')],
   [('Guides by state', '/diminished-value'), ('17c formula', '/17c-formula'), ('Sample demand letter', '/diminished-value-demand-letter'), ('Diminished value guide', '/diminished-value-guide')],
   [('Home', '/'), ('States', '/diminished-value'), ('Deadlines', None)])
 
 # ---------------------------------------------------------------- Do you have to sell?
 page('/diminished-value-without-selling',
-  'Do you have to sell your car to claim diminished value? | DV Copilot',
+  'Do you have to sell your car to claim diminished value? | Divi Copilot AI',
   'Adjusters sometimes say you have no loss until you sell. Why diminished value is measured at the time of the accident, and how to answer “you haven’t sold the car.”',
   'Do you have to sell your car to claim diminished value?',
   'A common reply from adjusters is that you have no loss because you haven’t sold the car. In a claim against the at-fault driver, that isn’t how property damage is usually measured.',
@@ -474,21 +474,21 @@ page('/diminished-value-without-selling',
 <h2>How to answer “you haven’t sold it”</h2>
 <p>Reply in writing:</p>
 <div class="callout" style="font-family:Georgia,serif">You stated that I have no loss unless I sell the vehicle. The loss is in the vehicle’s market value now: any buyer, dealer or lender looking at its history report today would value it lower than the same car without the accident. Keeping the car does not restore that value. If you rely on a specific policy provision or law that requires a sale before this loss is paid, please identify it in writing.</div>
-<p>Attach evidence of the market value before the accident, like comparable cars for sale near you. Every DV Copilot report includes a reply letter that answers this and other common excuses.</p>
+<p>Attach evidence of the market value before the accident, like comparable cars for sale near you. Every Divi Copilot AI report includes a reply letter that answers this and other common excuses.</p>
 <h2>Exceptions to know</h2>
 <ul><li><b>Your own insurer.</b> Most states don’t require your own insurer to pay diminished value under a standard policy; Georgia is the main exception. {S(3)}</li>
 <li><b>Nebraska</b> doesn’t allow diminished value claims against the other driver’s insurer.</li>
 <li><b>Salvage or rebuilt title.</b> If the car was totaled and rebuilt, the claim works differently. {S(3)}</li></ul>""",
   CHECK_ASIDE,
   [('McCormick, Wolf & Leonhardt: Diminution in value in all 50 states (PDF)', 'https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-IN-VALUE-IN-ALL-50-STATES.pdf'),
-   ('DV Copilot state guides, with the measure of damages and case citations', 'https://dv-copilot.vercel.app/diminished-value'),
+   ('Divi Copilot AI state guides, with the measure of damages and case citations', 'https://dv-copilot.vercel.app/diminished-value'),
    ('IRMI: Inherent diminished value claims for personal autos', 'https://www.irmi.com/articles/expert-commentary/inherent-diminished-value-claims-for-personal-autos')],
   [('Offer too low? Answer 17c', '/diminished-value-offer-too-low'), ('17c formula', '/17c-formula'), ('Sample demand letter', '/diminished-value-demand-letter'), ('Guides by state', '/diminished-value')],
   [('Home', '/'), ('Guide', '/diminished-value-guide'), ('Without selling', None)])
 
 # ---------------------------------------------------------------- Sample demand letter
 page('/diminished-value-demand-letter',
-  'Diminished value demand letter: free sample and template | DV Copilot',
+  'Diminished value demand letter: free sample and template | Divi Copilot AI',
   'A free sample diminished value demand letter to the at-fault driver’s insurer, what to include, and what to send with it. Copy it, or get one filled in with your car and local listings.',
   'Diminished value demand letter: free sample',
   'A short, factual letter works best: what happened, the repair, what your car was worth, how much you’re asking for and why, and a request for the insurer’s calculation if they disagree. Here’s a sample you can adapt.',
@@ -511,7 +511,7 @@ page('/diminished-value-demand-letter',
 # ---------------------------------------------------------------- More insurers
 INS_OTHERS = [('State Farm', '/insurers/state-farm'), ('GEICO', '/insurers/geico'), ('Progressive', '/insurers/progressive'), ('Allstate', '/insurers/allstate'), ('All insurers', '/insurers')]
 page('/insurers/farmers',
-  'Farmers Insurance diminished value claim | DV Copilot',
+  'Farmers Insurance diminished value claim | Divi Copilot AI',
   'How to claim diminished value from Farmers Insurance when its driver hit you, and what court records show about Farmers and diminished value.',
   'Farmers Insurance diminished value claims',
   'If a Farmers policyholder caused your accident, you can claim your car’s lost value as part of the property damage claim against their policy. Farmers has a long court history on diminished value, mostly about its own customers.',
@@ -530,7 +530,7 @@ page('/insurers/farmers',
   INS_OTHERS, [('Home', '/'), ('Insurers', '/insurers'), ('Farmers', None)])
 
 page('/insurers/liberty-mutual',
-  'Liberty Mutual diminished value and total loss claims | DV Copilot',
+  'Liberty Mutual diminished value and total loss claims | Divi Copilot AI',
   'How to claim diminished value from Liberty Mutual, and what lawsuits say about Liberty Mutual total loss payments, taxes, fees and condition adjustments.',
   'Liberty Mutual diminished value and total loss claims',
   'If a Liberty Mutual driver hit you, diminished value is part of your property damage claim against their policy. If Liberty Mutual totaled your own car, check its valuation report and whether taxes and fees are included.',
@@ -549,7 +549,7 @@ page('/insurers/liberty-mutual',
   INS_OTHERS, [('Home', '/'), ('Insurers', '/insurers'), ('Liberty Mutual', None)])
 
 page('/insurers/nationwide',
-  'Nationwide diminished value and total loss claims | DV Copilot',
+  'Nationwide diminished value and total loss claims | Divi Copilot AI',
   'How to claim diminished value from Nationwide when its driver hit you, and what a lawsuit says about title and registration fees on Nationwide total losses.',
   'Nationwide diminished value claims',
   'If a Nationwide policyholder caused your accident, your car’s lost value is part of the property damage claim against their policy. Here’s how to make it, and one issue to watch if Nationwide totals your own car.',
@@ -566,7 +566,7 @@ page('/insurers/nationwide',
   INS_OTHERS, [('Home', '/'), ('Insurers', '/insurers'), ('Nationwide', None)])
 
 page('/insurers/american-family',
-  'American Family (AmFam) diminished value and total loss claims | DV Copilot',
+  'American Family (AmFam) diminished value and total loss claims | Divi Copilot AI',
   'How to claim diminished value from American Family Insurance, and what its $5.7 million Washington settlement over total loss “negotiation discounts” means for you.',
   'American Family diminished value and total loss claims',
   'If an American Family driver hit you, your car’s lost value is part of the property damage claim against their policy. If AmFam totaled your own car, check its valuation for discounts on the comparable cars.',
@@ -600,7 +600,7 @@ def es_state(slug, name, verdict_label, h1_lede, rows, diffs, faq, sources, en_p
             '<h2>Preguntas frecuentes</h2>' + ''.join('<h3>%s</h3><p>%s</p>' % qa for qa in faq))
     en = en_path or '/diminished-value/' + slug
     page('/es/valor-disminuido/' + slug,
-      'Valor disminuido en %s: cómo reclamar | DV Copilot' % name,
+      'Valor disminuido en %s: cómo reclamar | Divi Copilot AI' % name,
       'Cómo reclamar el valor disminuido de su carro en %s: si se permite, el plazo, el límite de la corte de reclamos menores y qué pasa si usted tuvo parte de la culpa.' % name,
       'Valor disminuido en ' + name,
       h1_lede, verdict_label, rows[0][1] + '. ' + rows[0][2] + '.',
@@ -640,7 +640,7 @@ ES_ST = [
    ('Plazo para demandar', 'Cuente con 2 años', 'Límite por negligencia desde la ley HB 837 (2023)'), ('Límite de reclamos menores', '$8,000', 'Corte del condado'), ('Si usted tuvo parte de la culpa', 'Más del 50% = nada', 'Culpa comparativa modificada desde 2023')],
   ['<b>El plazo es más corto.</b> La ley HB 837 redujo de cuatro a dos años el plazo para demandar por negligencia en accidentes después del 24 de marzo de 2023. Hay otro plazo de cuatro años en la ley y los abogados no se ponen de acuerdo, así que no se arriesgue: resuelva o demande antes de dos años.',
    '<b>Tener la mayor parte de la culpa termina el reclamo.</b> Si se determina que usted tuvo más del 50% de la culpa, no recupera nada.',
-   '<b>Cuidado con quién negocia por usted.</b> Los reguladores de Florida consideran que quien negocia un reclamo por usted a cambio de pago puede necesitar licencia de ajustador público. DV Copilot no negocia: usted envía las cartas.'],
+   '<b>Cuidado con quién negocia por usted.</b> Los reguladores de Florida consideran que quien negocia un reclamo por usted a cambio de pago puede necesitar licencia de ajustador público. Divi Copilot AI no negocia: usted envía las cartas.'],
   [('¿Puedo reclamar a mi propio seguro en Florida?', 'En general no. En Siegle v. Progressive (2002), la Corte Suprema de Florida decidió que la promesa de “reparar o reemplazar” no incluye la pérdida de valor.'),
    ('¿Cuánto tiempo tengo en Florida?', 'Cuente con dos años desde el accidente, por la reforma de 2023.')],
   [('Florida Senate: CS/CS/HB 837 (2023) bill summary', 'https://www.flsenate.gov/Committees/BillSummaries/2023/html/837'), ('Florida Statutes §95.11', 'https://www.flsenate.gov/Laws/Statutes/2025/95.11'), ('American Bar Association: Florida tort reform, three key changes', 'https://www.americanbar.org/groups/litigation/resources/newsletters/mass-torts/florida-tort-reform-three-key-changes/')]),
@@ -720,7 +720,7 @@ for st in ES_ST: es_state(*st)
 # Spanish state index
 cards = ''.join('<a class="scard" href="/es/valor-disminuido/%s"><h2>%s</h2><p>%s</p><span class="go">Ver guía →</span></a>' % (st[0], st[1], st[2]) for st in ES_ST)
 page('/es/valor-disminuido',
-  'Valor disminuido por estado: guías en español | DV Copilot',
+  'Valor disminuido por estado: guías en español | Divi Copilot AI',
   'Guías en español para reclamar el valor disminuido de su carro en Texas, California, Florida, Arizona, Illinois, Nueva York, Georgia, Nuevo México, Nevada, Colorado y Nueva Jersey.',
   'Valor disminuido por estado',
   'Las reglas cambian de un estado a otro: si se puede reclamar, el plazo, el límite de la corte de reclamos menores y qué pasa si usted tuvo parte de la culpa. Elija su estado.',
@@ -737,7 +737,7 @@ CALC17_ES = CALC17.replace('Try the 17c math', 'Pruebe la cuenta de la 17c').rep
   .replace("'10% cap '", "'Tope del 10%: '").replace("' × damage '", "' × daño '").replace("' × mileage '", "' × millaje '").replace("'. A reported accident at this damage level often costs '", "'. Un accidente reportado con este daño suele costar '") \
   .replace("'% of the car’s value on the market, about '", "'% del valor del carro en el mercado, unos '").replace("' to '", "' a '").replace("'Enter the car’s value.'", "'Escriba el valor del carro.'").replace("toLocaleString('en-US')", "toLocaleString('en-US')")
 page('/es/formula-17c',
-  'La fórmula 17c: cómo calculan el valor disminuido las aseguradoras | DV Copilot',
+  'La fórmula 17c: cómo calculan el valor disminuido las aseguradoras | Divi Copilot AI',
   'Qué es la fórmula 17c del valor disminuido, de dónde viene (Mabry v. State Farm), cómo funciona cada multiplicador y por qué suele dar poco. Con calculadora.',
   'La fórmula 17c, explicada',
   'Si la aseguradora le ofreció poco por el valor que perdió su carro, es muy probable que haya usado la fórmula “17c”. Aquí le explicamos de dónde viene, cómo se calcula y por qué suele dar mucho menos de lo que los compradores realmente descuentan por un accidente.',
@@ -770,7 +770,7 @@ page('/es/formula-17c',
 
 # Spanish demand letter
 page('/es/carta-de-reclamo',
-  'Carta de reclamo por valor disminuido: ejemplo gratis | DV Copilot',
+  'Carta de reclamo por valor disminuido: ejemplo gratis | Divi Copilot AI',
   'Ejemplo gratis de una carta de reclamo por valor disminuido a la aseguradora del conductor culpable, explicada en español. Qué incluir y qué enviar con ella.',
   'Carta de reclamo por valor disminuido: ejemplo gratis',
   'La carta va en inglés, porque la lee un ajustador de una aseguradora de EE. UU. Aquí está un ejemplo real y lo que dice cada parte en español, para que sepa exactamente qué está enviando.',
@@ -803,7 +803,7 @@ ES_ROWS = ''.join('<tr><td><a href="%s">%s</a></td><td>%s</td><td>%s</td></tr>' 
     ES_NAMES.get(k, k), (str(v['years']) + ' años') if v.get('years') else 'Ver guía',
     ('$' + format(v['limit'], ',')) if isinstance(v.get('limit'), int) else (v.get('limit') or 'Varía')) for k, v in sorted(_sc.items(), key=lambda kv: ES_NAMES.get(kv[0], kv[0])))
 page('/es/plazos-por-estado',
-  'Plazos para reclamar el valor disminuido por estado | DV Copilot',
+  'Plazos para reclamar el valor disminuido por estado | Divi Copilot AI',
   'Cuánto tiempo tiene para reclamar el valor disminuido de su carro en cada estado de EE. UU., y el máximo que puede pedir en la corte de reclamos menores.',
   'Plazos para reclamar por estado',
   'Un reclamo de valor disminuido al conductor culpable es un reclamo por daños a la propiedad, así que tiene un plazo para demandar. Si se le pasa, pierde el derecho. Estos son los plazos y los límites de reclamos menores de cada estado.',
@@ -813,7 +813,7 @@ page('/es/plazos-por-estado',
 <p>El plazo es el tiempo que tiene para demandar por daños a la propiedad, contado desde el accidente en la mayoría de los estados. El límite es lo máximo que puede pedir en la corte de reclamos menores, donde normalmente no necesita abogado. Las reglas cambian y algunas tienen excepciones: abra la guía de su estado para ver la cita legal. {S(1)}</p>
 <div style="overflow-x:auto"><table class="vt" style="table-layout:auto;min-width:360px"><thead><tr><th>Estado</th><th>Plazo</th><th>Límite de reclamos menores</th></tr></thead><tbody>{ES_ROWS}</tbody></table></div>
 <p class="hint">Los estados con enlace en español tienen guía en español; los demás enlazan a la guía en inglés.</p>""",
-  ES_ASIDE, [('DV Copilot: state guides with statute citations (English)', 'https://dv-copilot.vercel.app/diminished-value')],
+  ES_ASIDE, [('Divi Copilot AI: state guides with statute citations (English)', 'https://dv-copilot.vercel.app/diminished-value')],
   [('Por estado', '/es/valor-disminuido'), ('Fórmula 17c', '/es/formula-17c'), ('Carta de reclamo', '/es/carta-de-reclamo'), ('Guía de valor disminuido', '/es/guia-valor-disminuido')],
   [('Inicio', '/es'), ('Plazos por estado', None)], lang='es',
   alt=[('en', '/diminished-value-deadlines'), ('es', '/es/plazos-por-estado'), ('x-default', '/diminished-value-deadlines')])

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Visitors · DV Copilot</title>
+<title>Visitors · Divi Copilot AI</title>
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/site.css">
 <style>
@@ -34,7 +34,7 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> DV Copilot</a><span style="color:var(--mut);font-size:14px">Visitors (private)</span></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> Divi Copilot AI</a><span style="color:var(--mut);font-size:14px">Visitors (private)</span></div></header>
 <main class="wrap" style="padding-top:28px;padding-bottom:60px">
   <h1 style="font-size:clamp(28px,4vw,40px)">Who’s visiting the site</h1>
   <p class="lead" id="sub">Numbers from Vercel Web Analytics. Visitors are counted without cookies, by country, not by IP address.</p>
@@ -168,7 +168,7 @@ function renderApp() {
   // embed-view-<site> / embed-click-<site>, grouped by site
   const sites = {};
   for (const k of Object.keys(m)) { const x = k.match(/^embed-(view|click|used)(?:-(.+))?$/); if (!x) continue; const s = x[2] || '(no site name)'; sites[s] = sites[s] || { view: 0, click: 0 }; if (x[1] === 'view') sites[s].view += m[k].p; if (x[1] === 'click') sites[s].click += m[k].v; }
-  kv($('#femb'), ['Site', 'Visitors who saw it', 'Clicks to DV Copilot'], Object.keys(sites).filter(s => s !== 'preview').sort((a, b) => sites[b].view - sites[a].view).map(s => [s, sites[s].view, sites[s].click]));
+  kv($('#femb'), ['Site', 'Visitors who saw it', 'Clicks to Divi Copilot AI'], Object.keys(sites).filter(s => s !== 'preview').sort((a, b) => sites[b].view - sites[a].view).map(s => [s, sites[s].view, sites[s].click]));
 }
 // ---- Who tried to buy
 const REGION = (() => { try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; } })();

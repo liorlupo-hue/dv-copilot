@@ -14,7 +14,7 @@ function safeJson(s) { try { return JSON.parse(s); } catch (e) { return {}; } }
 const clip = (s, n) => String(s == null ? '' : s).replace(/\u0000/g, '').slice(0, n);
 const usd = n => (Number(n) > 0 ? '$' + Math.round(Number(n)).toLocaleString('en-US') : 'not given');
 
-const SYSTEM = `You review self-help letters that US car owners send to an insurance company: diminished value demand letters, replies to low offers, final notices, and total loss counter-offers. The owner wrote the letter with DV Copilot templates and will send it themselves.
+const SYSTEM = `You review self-help letters that US car owners send to an insurance company: diminished value demand letters, replies to low offers, final notices, and total loss counter-offers. The owner wrote the letter with Divi Copilot AI templates and will send it themselves.
 
 Write a practical review in plain English for a non-lawyer:
 1. "Overall" — two or three sentences: is the letter ready to send, and the single most important fix.
@@ -113,7 +113,7 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send, chatImpl = ai.chat } 
           subject: 'Your letter review: ' + car,
           text: ['Hi,', '', 'Here is the review of your ' + type + ' for the ' + car + '.', '', review, '',
             'Your report and letters: ' + (process.env.SITE_URL || 'https://dv-copilot.vercel.app') + '/report?order=' + id, '',
-            'DV Copilot', 'DV Copilot is self-help software. We don’t file or handle claims, and this is not legal advice.'].join('\n') });
+            'Divi Copilot AI', 'Divi Copilot AI is self-help software. We don’t file or handle claims, and this is not legal advice.'].join('\n') });
         emailed = to.replace(/^(.).*(@.*)$/, '$1***$2');
       } catch (e) { console.error('review email failed', e && e.message); }
       try {

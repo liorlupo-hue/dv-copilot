@@ -42,8 +42,8 @@ DV = section('value', 'Why pay $49 when the check is free?',
   '<dt>Typical market loss at this damage level</dt><dd>$4,500–$6,000</dd>'
   '<dt>Left on the table if you accept 17c</dt><dd class="big">up to $4,200</dd></dl>'
   '<p style="margin:0"><b>The report costs $49 once.</b> No percentage of what you recover.</p>'
-  + ALT([('Certified diminished value appraiser', 'usually a few hundred $'), ('Attorney or public adjuster', 'often a share of your payout'), ('Doing it yourself', 'hours of searching and writing'), ('DV Copilot value report', '$49 flat')]) +
-  '<p class="fine">Example uses the same formulas as the free check. Your numbers will differ, and no one can promise what an insurer will pay. DV Copilot is self-help software, not a law firm or appraiser.</p></div>',
+  + ALT([('Certified diminished value appraiser', 'usually a few hundred $'), ('Attorney or public adjuster', 'often a share of your payout'), ('Doing it yourself', 'hours of searching and writing'), ('Divi Copilot AI value report', '$49 flat')]) +
+  '<p class="fine">Example uses the same formulas as the free check. Your numbers will differ, and no one can promise what an insurer will pay. Divi Copilot AI is self-help software, not a law firm or appraiser.</p></div>',
   '<button class="cta" data-open>Get my value report: $49</button><a href="/report?demo=1">See a full sample report first</a><span class="g"><a href="/guarantee">Results guarantee</a>: your money back if the insurer doesn’t pay at least $49 more</span>')
 
 def tl_inside(L):
@@ -92,8 +92,8 @@ TL = tl_inside({
     ('Results guarantee', '—', 'Money back if they don’t pay at least $49 more'),
   ]),
   'math': '<div class="valmath"><h3>Is it worth $49?</h3><p style="margin:0 0 10px">In the sample, the offer is <b>$3,490 below market</b>. That’s more than 70 times the price of the report, before sales tax and fees.</p>'
-    + ALT([('Independent appraiser (appraisal clause)', 'often a few hundred $'), ('Public adjuster or attorney', 'often a share of your payout'), ('DV Copilot total loss report', '$49 flat')]) +
-    '<p class="fine">The sample is an example, not a prediction. Your gap depends on your car and your area, and no one can promise what an insurer will pay. DV Copilot is self-help software, not a law firm or public adjuster.</p></div>',
+    + ALT([('Independent appraiser (appraisal clause)', 'often a few hundred $'), ('Public adjuster or attorney', 'often a share of your payout'), ('Divi Copilot AI total loss report', '$49 flat')]) +
+    '<p class="fine">The sample is an example, not a prediction. Your gap depends on your car and your area, and no one can promise what an insurer will pay. Divi Copilot AI is self-help software, not a law firm or public adjuster.</p></div>',
   'cta': '<a class="cta" href="#tlr">Get the total loss report: $49</a><a href="/report?demo=tl">Open the full sample report</a><span class="g"><a href="/guarantee">Results guarantee</a>: your money back if the insurer doesn’t pay at least $49 more</span>',
 })
 
@@ -149,8 +149,8 @@ ES_DV = section('valor', '¿Por qué pagar $49 si la revisión es gratis?',
   '<dt>Pérdida típica en el mercado con ese daño</dt><dd>$4,500–$6,000</dd>'
   '<dt>Lo que deja sobre la mesa si acepta la 17c</dt><dd class="big">hasta $4,200</dd></dl>'
   '<p style="margin:0"><b>El informe cuesta $49 una sola vez.</b> Sin porcentaje de lo que reciba.</p>'
-  + ALT([('Tasador certificado de valor disminuido', 'normalmente unos cientos de $'), ('Abogado o ajustador público', 'a menudo un porcentaje de su pago'), ('Hacerlo usted mismo', 'horas buscando y escribiendo'), ('Informe de DV Copilot', '$49 fijo')]) +
-  '<p class="fine">El ejemplo usa las mismas fórmulas que la revisión gratis. Sus números serán distintos y nadie puede prometer lo que pagará una aseguradora. El informe y las cartas están en inglés, porque se envían a aseguradoras de EE. UU. DV Copilot es un programa de autoayuda, no un bufete de abogados ni un tasador.</p></div>',
+  + ALT([('Tasador certificado de valor disminuido', 'normalmente unos cientos de $'), ('Abogado o ajustador público', 'a menudo un porcentaje de su pago'), ('Hacerlo usted mismo', 'horas buscando y escribiendo'), ('Informe de Divi Copilot AI', '$49 fijo')]) +
+  '<p class="fine">El ejemplo usa las mismas fórmulas que la revisión gratis. Sus números serán distintos y nadie puede prometer lo que pagará una aseguradora. El informe y las cartas están en inglés, porque se envían a aseguradoras de EE. UU. Divi Copilot AI es un programa de autoayuda, no un bufete de abogados ni un tasador.</p></div>',
   '<a class="cta" href="/?buy=1" onclick="window.dvTrack && dvTrack(\'es-cta-click\'); try { sessionStorage.setItem(\'dv-buy-intent\', \'1\') } catch (e) {}">Obtener mi informe: $49</a><a href="/report?demo=1">Ver un informe de ejemplo</a><span class="g"><a href="/guarantee">Garantía de resultados</a>: le devolvemos su dinero si la aseguradora no paga al menos $49 más</span>')
 
 ES_TL = tl_inside({
@@ -183,8 +183,8 @@ ES_TL = tl_inside({
     ('Garantía de resultados', '—', 'Reembolso si no pagan al menos $49 más'),
   ], 'Qué recibe'),
   'math': '<div class="valmath"><h3>¿Vale la pena pagar $49?</h3><p style="margin:0 0 10px">En el ejemplo, la oferta está <b>$3,490 por debajo del mercado</b>. Es más de 70 veces el precio del informe, antes del impuesto y los cargos.</p>'
-    + ALT([('Tasador independiente (cláusula de tasación)', 'a menudo unos cientos de $'), ('Ajustador público o abogado', 'a menudo un porcentaje de su pago'), ('Informe de pérdida total de DV Copilot', '$49 fijo')]) +
-    '<p class="fine">El ejemplo es ilustrativo, no una predicción. Su diferencia depende de su carro y su zona, y nadie puede prometer lo que pagará una aseguradora. DV Copilot es un programa de autoayuda, no un bufete de abogados ni un ajustador público.</p></div>',
+    + ALT([('Tasador independiente (cláusula de tasación)', 'a menudo unos cientos de $'), ('Ajustador público o abogado', 'a menudo un porcentaje de su pago'), ('Informe de pérdida total de Divi Copilot AI', '$49 fijo')]) +
+    '<p class="fine">El ejemplo es ilustrativo, no una predicción. Su diferencia depende de su carro y su zona, y nadie puede prometer lo que pagará una aseguradora. Divi Copilot AI es un programa de autoayuda, no un bufete de abogados ni un ajustador público.</p></div>',
   'cta': '<a class="cta" href="/total-loss-calculator#tlr">Pedir el informe de pérdida total: $49</a><a href="/report?demo=tl">Ver el informe de ejemplo completo</a><span class="g"><a href="/guarantee">Garantía de resultados</a>: le devolvemos su dinero si la aseguradora no paga al menos $49 más</span>',
 })
 

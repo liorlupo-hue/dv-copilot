@@ -286,7 +286,7 @@ page('/about', f'運営者情報・免責事項・プライバシーポリシー
   f'{NAME}は、もらい事故の被害にあった方が、評価損（格落ち）について基本的な知識と目安を得られるようにするための情報サイトです。',
   f'''<section class="band soft"><div class="wrap prose">
   <h2>運営者</h2>
-  <p>個人の開発者が運営しています（DV Copilotの運営者）。お問い合わせは英語または日本語で <a href="https://dv-copilot.vercel.app/support">お問い合わせフォーム</a> からお送りください。</p>
+  <p>個人の開発者が運営しています（Divi Copilot AIの運営者）。お問い合わせは英語または日本語で <a href="https://dv-copilot.vercel.app/support">お問い合わせフォーム</a> からお送りください。</p>
   <h2>免責事項</h2>
   <ul>
     <li>当サイトは法律事務所、保険会社、損害査定機関ではありません。個別の法律相談、示談交渉の代行、査定は行いません。</li>

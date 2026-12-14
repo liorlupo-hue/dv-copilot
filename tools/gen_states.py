@@ -80,7 +80,7 @@ def page(x):
     cc, cl = chip(x)
     desc = summary(x)
     meta = desc if len(desc) <= 200 else desc[:197].rsplit(' ', 1)[0] + '…'
-    title = f'Diminished value claims in {st} (2026 guide) | DV Copilot'
+    title = f'Diminished value claims in {st} (2026 guide) | Divi Copilot AI'
     tp, fp, dl, sc, fr = x['third_party'], x['first_party'], x['deadline'], x['small_claims'], x['fault_rule']
     q1 = f'Does {st} allow diminished value claims?'
     a1 = tp['detail'] + ('' if fp['answer'].lower().startswith('no') else f" Your own insurer: {fp['detail']}")
@@ -123,7 +123,7 @@ def page(x):
 <title>{e(title)}</title>
 <meta name="description" content="{e(meta)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(meta)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="DV Copilot">
+<meta property="og:type" content="article"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(meta)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Divi Copilot AI">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,7 +135,7 @@ def page(x):
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="/"><i>DV</i>DV Copilot</a>
+  <a class="logo" href="/"><i>DV</i>Divi Copilot AI</a>
   <nav><a href="/diminished-value-guide">Guide</a><a href="/diminished-value" class="keep">By state</a><a href="/insurers">Insurers</a><a href="/#pricing">Pricing</a><a href="/support">Help</a><a class="pill" href="/#check">Free check</a></nav>
 </header>
 
@@ -169,11 +169,11 @@ def page(x):
 </main>
 <footer class="band foot"><div class="wrap">
   <div class="cols">
-    <div><h4>DV Copilot</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Divi Copilot AI</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
     <div><h4>Diminished value by state</h4><ul><li><a href="/diminished-value-guide">Complete guide</a></li><li><a href="/diminished-value">All states</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li></ul></div>
     <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report.html?demo=1">Sample value report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/support">Help and support</a></li></ul></div>
   </div>
-  <p class="legal">DV Copilot provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Laws and court limits change; confirm your state's current rules and deadlines before you file. Last reviewed December 2026.</p>
+  <p class="legal">Divi Copilot AI provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Laws and court limits change; confirm your state's current rules and deadlines before you file. Last reviewed December 2026.</p>
 </div></footer>
 <script src="/chat.js" defer></script>
 </body>

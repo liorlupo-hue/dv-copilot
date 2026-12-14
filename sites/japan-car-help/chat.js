@@ -1,9 +1,9 @@
-// DV Copilot support bubble. Talks to /api/chat. Renders text safely (no innerHTML from replies).
+// Divi Copilot AI support bubble. Talks to /api/chat. Renders text safely (no innerHTML from replies).
 (function () {
   if (window.__dvChat) return; window.__dvChat = 1;
   var es = /^\/es(\/|$)/.test(location.pathname);
   var T = es ? {
-    title: 'Ayuda DV Copilot', hi: '¡Hola! Pregúntame sobre precios, cómo funciona un reclamo de valor disminuido, tu reporte o reembolsos.',
+    title: 'Ayuda Divi Copilot AI', hi: '¡Hola! Pregúntame sobre precios, cómo funciona un reclamo de valor disminuido, tu reporte o reembolsos.',
     ph: 'Escribe tu pregunta…', send: 'Enviar', human: 'Hablar con una persona', open: 'Abrir chat de ayuda', close: 'Cerrar',
     note: 'Respuestas automáticas, no asesoría legal.', err: 'No pude responder ahora. Escríbenos en /support.',
     sugg: ['¿Cuánto cuesta?', '¿Qué es el valor disminuido?', 'Perdí el enlace de mi reporte'],
@@ -12,7 +12,7 @@
       msg: 'Tu comentario', email: 'Tu email (opcional, si quieres respuesta)', send: 'Enviar comentario', back: '← Volver al chat',
       thanks: '¡Gracias! Recibimos tu comentario.', err: 'No se pudo enviar. Inténtalo de nuevo.', need: 'Escribe tu comentario.', bademail: 'Revisa el email.' }
   } : {
-    title: 'DV Copilot help', hi: 'Hi! Ask me about pricing, how diminished value or total loss claims work, your report, or refunds.',
+    title: 'Divi Copilot AI help', hi: 'Hi! Ask me about pricing, how diminished value or total loss claims work, your report, or refunds.',
     ph: 'Type your question…', send: 'Send', human: 'Talk to a human', open: 'Open help chat', close: 'Close',
     note: 'Automated answers, not legal advice.', err: 'I couldn’t answer right now. Please write to us at /support.',
     sugg: ['How much does it cost?', 'My insurer’s offer is too low', 'I lost my report link', 'Does my state allow a claim?'],
