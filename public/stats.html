@@ -34,7 +34,7 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> Divi Copilot AI</a><span style="color:var(--mut);font-size:14px">Visitors (private)</span></div></header>
+<header class="top"><div class="wrap" style="display:flex;align-items:center;gap:8px"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> Divi Copilot AI</a><span style="color:var(--mut);font-size:14px;margin-left:auto;padding-left:12px;white-space:nowrap">Visitors (private)</span></div></header>
 <main class="wrap" style="padding-top:28px;padding-bottom:60px">
   <h1 style="font-size:clamp(28px,4vw,40px)">Who’s visiting the site</h1>
   <p class="lead" id="sub">Numbers from Vercel Web Analytics. Visitors are counted without cookies, by country, not by IP address.</p>
@@ -49,6 +49,10 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!
     <h2 style="margin-top:34px">App <span class="hint" style="font-weight:400;font-size:14px">same 7 / 30 days as above</span></h2>
     <p class="hint" style="margin:0 0 12px">The installable version of the site. Android and computer browsers count installs; iPhones don’t report them, so iPhone installs show up only as app opens.</p>
     <div class="tiles" id="appt"></div>
+    <h2 style="margin-top:34px">AI assistant <span class="hint" style="font-weight:400;font-size:14px">same 7 / 30 days as above</span></h2>
+    <p class="hint" style="margin:0 0 12px">The “Tell us what happened” box: people who wrote their story, what happened next, and how they used it in their report. Numbers are people unless they say “times”.</p>
+    <div class="tiles" id="ait"></div>
+    <div class="grid2" style="margin-top:14px"><div><h3>Stories by page</h3><table id="aipage"></table></div><div><h3>From story to letter</h3><table id="aisteps"></table></div></div>
     <h2 style="margin-top:34px">Features <span class="hint" style="font-weight:400;font-size:14px">same 7 / 30 days as above</span></h2>
     <div class="grid2"><div><h3>Help and feedback</h3><table id="ffeat"></table></div><div><h3>Calculator on other sites</h3><table id="femb"></table></div></div>
     <h2 style="margin-top:34px">Who tried to buy <span class="hint" style="font-weight:400;font-size:14px">last 30 days</span></h2>
@@ -160,8 +164,21 @@ function kv(el, head, list) {
   if (!list.length) { const r = document.createElement('tr'), td = document.createElement('td'); td.colSpan = head.length; td.textContent = 'Nothing recorded yet'; td.style.color = 'var(--mut)'; r.append(td); el.append(r); return; }
   for (const row of list) { const r = document.createElement('tr'); row.forEach((x, i) => { const td = document.createElement('td'); td.textContent = i ? fmt(x) : x; if (i) td.className = 'n'; r.append(td); }); el.append(r); }
 }
+function renderAI(m) {
+  const P = k => (m[k] || {}).p || 0, V = k => (m[k] || {}).v || 0, sum = (ks, f) => ks.reduce((a, k) => a + f(k), 0);
+  const pages = [['dv', 'Value check (home page)'], ['tl', 'Total loss calculator'], ['sell', 'Selling page']];
+  const wrote = sum(pages.map(x => 'story-1-submit-' + x[0]), P), times = sum(pages.map(x => 'story-1-submit-' + x[0]), V);
+  const routed = Object.keys(m).filter(k => /^story-route-/.test(k)).reduce((a, k) => a + m[k].v, 0);
+  const emailed = sum(['letter-email-app', 'letter-email-gmail', 'letter-email-outlook'], P);
+  const tiles = [[wrote, 'People who wrote their story'], [times, 'Stories filled in (times)'], [P('story-open-checkout'), 'Went on to order after the story'], [P('story-report-prefilled'), 'Reports with letters filled from the story'], [emailed, 'Emailed a letter to the adjuster'], [P('letter-marked-sent'), 'Marked a letter as sent']];
+  const t = $('#ait'); t.textContent = '';
+  for (const [n, name] of tiles) { const d = document.createElement('div'); d.className = 'tile'; const b = document.createElement('b'); b.textContent = fmt(n); const sp = document.createElement('span'); sp.textContent = name; d.append(b, sp); t.append(d); }
+  kv($('#aipage'), ['Page', 'People', 'Times'], pages.filter(x => V('story-1-submit-' + x[0])).map(x => [x[1], P('story-1-submit-' + x[0]), V('story-1-submit-' + x[0])]));
+  kv($('#aisteps'), ['Step', 'People'], [['Read by AI', P('story-2-read-ai')], ['Read without AI (built-in rules)', P('story-2-read-basic')], ['Sent to a better-fitting page (times)', routed], ['Arrived on that page with details filled', sum(['story-3-arrived-dv', 'story-3-arrived-tl', 'story-3-arrived-sell'], P)],
+    ['Went on to order', P('story-open-checkout')], ['Letters pre-filled in the report', P('story-report-prefilled')], ['Used the story box in the report', sum(['story-report-used-ai', 'story-report-used-basic'], P)], ['Opened “Email it”', P('letter-email-open')], ['Emailed a letter', emailed], ['Marked a letter as sent', P('letter-marked-sent')]].filter(r => r[1]));
+}
 function renderApp() {
-  if (!FD) return; const m = fmap(FP === '7' ? FD.funnel7 : FD.funnel30);
+  if (!FD) return; const m = fmap(FP === '7' ? FD.funnel7 : FD.funnel30); renderAI(Object.assign({}, m, fmap(FP === '7' ? FD.ai7 : FD.ai30)));
   const t = $('#appt'); t.textContent = '';
   for (const [k, name] of APP) { const d = document.createElement('div'); d.className = 'tile'; const b = document.createElement('b'); b.textContent = fmt((m[k] || {}).p || 0); const s = document.createElement('span'); s.textContent = name; d.append(b, s); t.append(d); }
   kv($('#ffeat'), ['Signal', 'Times', 'People'], Object.keys(FEAT).filter(k => m[k]).sort((a, b) => m[b].v - m[a].v).map(k => [FEAT[k], m[k].v, m[k].p]));
