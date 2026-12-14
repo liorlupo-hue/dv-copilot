@@ -81,6 +81,8 @@ input:focus{border-color:var(--ink);outline:none}
     <div>
       <h1>Car totaled? Check if the offer is fair</h1>
       <p class="lede">Enter the insurer’s offer and the prices of a few cars like yours for sale near you. We’ll show the gap, what tax and fees should add, and whether the payout covers your loan. Free, and nothing leaves your device.</p>
+      <div data-story="tl"></div>
+
       <div class="panel">
         <h2>The offer</h2>
         <div class="g">
@@ -231,6 +233,7 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
 }
 </script>
 <script src="/carpick.js"></script>
+<script src="/story.js" defer></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;

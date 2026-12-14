@@ -85,6 +85,7 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
     <div class="eyebrow"><b></b>Free check · 30 seconds · no sign-up</div>
     <h1 id="h1">Not your fault? Your car just lost value, and the other driver's insurer owes you for it.</h1>
     <p class="lede">A repaired car with an accident on its history report sells for less. In almost every state you can claim that loss from the at-fault driver's insurer. Check what they'll likely offer, free.</p>
+    <div data-story="dv"></div>
     <form id="f" onsubmit="return false">
       <div><label for="st">State</label><select id="st"></select></div>
       <div><label for="fault">Who was at fault?</label>
@@ -437,6 +438,13 @@ async function decodeVin(){
   } catch (e) { h.textContent = 'VIN lookup didn’t load. Pick the car from the lists.'; }
 }
 $('#vinGo').addEventListener('click', decodeVin);
+// Used by the story assistant (/story.js) to fill the car.
+window.dvSetCar = c => { if (c.year && YEARS.includes(String(c.year))) $('#yr').value = String(c.year);
+  if (c.make) $('#mk').value = MAKES.find(m => m.toLowerCase() === String(c.make).toLowerCase()) || c.make;
+  if (c.trim && !$('#tr').value) $('#tr').value = c.trim;
+  if (c.vin && !$('#vinI').value) $('#vinI').value = c.vin;
+  if (c.model) { pendingModel = c.model; $('#md').value = c.model; }
+  loadedKey = ''; return loadModels(); };
 $('#vinI').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (e.target.value.length === 17) decodeVin(); });
 
 async function loadModels(){
@@ -454,7 +462,7 @@ async function loadModels(){
     mdC.set(cache[key]);
     md.placeholder = cache[key].length ? 'Select model' : 'Type the model';
     hint.textContent = cache[key].length ? `${cache[key].length} ${mk} models for ${y}` : 'We couldn’t find models for this year and make. Type it in.';
-    if (pendingModel) { const hit = cache[key].find(x => x.toLowerCase() === pendingModel.toLowerCase()); md.value = hit || pendingModel; pendingModel = ''; }
+    if (pendingModel) { const p = pendingModel.toLowerCase(), L = cache[key]; const hit = L.find(x => x.toLowerCase() === p) || L.find(x => x.toLowerCase().replace(/[^a-z0-9]/g, '') === p.replace(/[^a-z0-9]/g, '')) || L.find(x => x.toLowerCase().startsWith(p + ' ')); md.value = hit || pendingModel; pendingModel = ''; }
     else if (md.value && cache[key].length && !cache[key].some(x => x.toLowerCase() === md.value.trim().toLowerCase())) md.value = '';
   } catch (e) {
     if (mine !== modelReq) return;
@@ -498,6 +506,7 @@ $('#wf').addEventListener('submit', async e => {
 (function(){ const r = document.getElementById('rev'), k = document.getElementById('sellx'), t = document.getElementById('tot'); if (!r || !t) return;
   const upd = () => { t.querySelector('b').textContent = '$' + (49 + (r.checked ? 24 : 0) + (k && k.checked ? 19 : 0)); }; r.addEventListener('change', upd); if (k) k.addEventListener('change', upd); upd(); })();
 </script>
+<script src="/story.js" defer></script>
 <script src="/chat.js" defer></script>
 </body>
 </html>

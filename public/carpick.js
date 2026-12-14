@@ -42,7 +42,7 @@ const MAKES = ['Acura', 'Alfa Romeo', 'Aston Martin', 'Audi', 'Bentley', 'BMW', 
 
 function attach({ yr, mk, md, hint }){
   const $ = s => document.querySelector(s), cache = {};
-  let req = 0, loadedKey = '';
+  let req = 0, loadedKey = '', pending = '';
   const wrap = el => el.closest('.combo');
   $(yr).addEventListener('blur', e => { const y = window.dvYear ? window.dvYear(e.target.value) : ''; if (YEARS.includes(y)) e.target.value = y; });
   const yrC = combo(wrap($(yr)), () => load()), mkC = combo(wrap($(mk)), () => load()), mdC = combo(wrap($(md)));
@@ -60,14 +60,25 @@ function attach({ yr, mk, md, hint }){
       mdC.set(cache[key]);
       mdI.placeholder = cache[key].length ? 'Select model' : 'Type the model';
       if (h) h.textContent = cache[key].length ? `${cache[key].length} ${m} models for ${y}` : 'We couldn’t find models for this year and make. Type it in.';
-      if (mdI.value && cache[key].length && !cache[key].some(x => x.toLowerCase() === mdI.value.trim().toLowerCase())) mdI.value = '';
+      if (pending) { const p = pending.toLowerCase(), list = cache[key]; const hit = list.find(x => x.toLowerCase() === p) || list.find(x => x.toLowerCase().replace(/[^a-z0-9]/g, '') === p.replace(/[^a-z0-9]/g, '')) || list.find(x => x.toLowerCase().startsWith(p + ' ')); mdI.value = hit || pending; pending = ''; }
+      else if (mdI.value && cache[key].length && !cache[key].some(x => x.toLowerCase() === mdI.value.trim().toLowerCase())) mdI.value = '';
     } catch (e) {
       if (mine !== req) return; loadedKey = '';
       mdC.set([]); mdI.placeholder = 'Type the model'; if (h) h.textContent = 'The model list didn’t load. Type the model instead.';
     }
   }
   load();
-  return { load };
+  // Used by the story assistant: fill year, make, model (kept even if the list spells it differently) and trim.
+  function setCar(c, trimSel) {
+    if (c.year && YEARS.includes(String(c.year))) $(yr).value = String(c.year);
+    if (c.make) $(mk).value = MAKES.find(x => x.toLowerCase() === String(c.make).toLowerCase()) || c.make;
+    if (c.model) { pending = c.model; $(md).value = c.model; }
+    if (c.trim && trimSel && $(trimSel) && !$(trimSel).value) $(trimSel).value = c.trim;
+    loadedKey = ''; return load();
+  }
+  const api = { load, setCar };
+  (window.DVCar.forms = window.DVCar.forms || {})[yr] = api;
+  return api;
 }
-window.DVCar = { combo, attach, YEARS, MAKES };
+window.DVCar = { combo, attach, YEARS, MAKES, forms: {} };
 })();

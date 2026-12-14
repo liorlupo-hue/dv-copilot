@@ -2,9 +2,11 @@
 // The support bubble. Uses a small, cheap model through Vercel AI Gateway; if the AI isn't available,
 // answers from a built-in FAQ so the bubble always works. Nothing is stored.
 const ai = require('../lib/ai');
+const intake = require('../lib/intake');
 
 const MODEL = () => process.env.CHAT_MODEL || 'anthropic/claude-haiku-5.5';
 const hits = new Map(); // per warm instance: max 30 messages per IP per hour
+const storyHits = new Map(); // story intake: max 20 per IP per hour
 
 const SYSTEM = `You are the support assistant on DV Copilot (dv-copilot.vercel.app), a self-help website for US drivers. Be friendly, brief (2-5 short sentences, or a short list), and accurate. Answer in the language the visitor writes in.
 
@@ -67,6 +69,18 @@ function makeHandler({ chatImpl = ai.chat, fetchImpl = fetch } = {}) {
     }
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
     let body = req.body || {}; if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+    // Story intake: POST {mode:'intake', text} -> {fields, missing, warnings, mode}. The text is read, not stored.
+    if (body.mode === 'intake') {
+      const text = clip(body.text, 4000);
+      if (text.length < 15) return res.status(400).json({ error: 'Tell us a little more about what happened.' });
+      const ip = String((req.headers && (req.headers['x-forwarded-for'] || '')).split(',')[0] || 'x').trim();
+      const hour = Date.now() - 3600e3, recent = (storyHits.get(ip) || []).filter(t => t > hour);
+      if (recent.length >= 20) return res.status(429).json({ error: 'Too many tries. Please wait an hour, or fill in the form yourself.' });
+      recent.push(Date.now()); storyHits.set(ip, recent);
+      const oidc = req.headers && req.headers['x-vercel-oidc-token'];
+      const out = await intake.read(text, { chatImpl, model: process.env.INTAKE_MODEL || MODEL(), oidc, fetchImpl, aiOk: ai.configured(oidc) || chatImpl !== ai.chat });
+      return res.status(200).json(out);
+    }
     const msgs = (Array.isArray(body.messages) ? body.messages : [])
       .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
       .slice(-10).map(m => ({ role: m.role, content: clip(m.content, 1200) }));

@@ -150,7 +150,11 @@ function renderFunnel() {
 const APP = [['app-card-shown', 'Saw the install card'], ['app-install-click', 'Tapped install / how to install'], ['app-installed', 'Installed the app'], ['app-open', 'Opened the installed app']];
 const FEAT = { 'chat-open': 'Opened the chat bubble', 'chat-message': 'Chat messages sent', 'chat-human': 'Clicked “talk to a human”', 'chat-feedback-open': 'Opened the feedback form', 'chat-feedback-sent': 'Sent website feedback',
   'review-submitted': 'Left a review', 'guarantee-claim-open': 'Opened the guarantee claim', 'guarantee-claim-sent': 'Sent a guarantee claim', 'copilot-detected': 'Pasted an insurer reply (reasons found)', 'copilot-reason-ticked': 'Ticked an insurer reason',
-  'es-sk-calculator-used': 'Spanish selling page: used the estimator', 'es-sk-order-click': 'Spanish selling page: clicked to order', 'es-sk-arrived': 'Spanish visitor reached the kit order form', 'partners-copy-code': 'Copied the embed code' };
+  'es-sk-calculator-used': 'Spanish selling page: used the estimator', 'es-sk-order-click': 'Spanish selling page: clicked to order', 'es-sk-arrived': 'Spanish visitor reached the kit order form', 'partners-copy-code': 'Copied the embed code',
+  'story-1-submit-dv': 'AI assistant: story written (value check)', 'story-1-submit-tl': 'AI assistant: story written (total loss)', 'story-1-submit-sell': 'AI assistant: story written (selling)',
+  'story-2-read-ai': 'AI assistant: read by AI', 'story-2-read-basic': 'AI assistant: read without AI (fallback)', 'story-open-checkout': 'AI assistant: went on to order',
+  'story-report-prefilled': 'Report: letters pre-filled from the story', 'story-report-used-ai': 'Report: story box used (AI)', 'story-report-used-basic': 'Report: story box used (fallback)',
+  'letter-email-open': 'Report: opened “Email it”', 'letter-email-app': 'Report: emailed a letter (email app)', 'letter-email-gmail': 'Report: emailed a letter (Gmail)', 'letter-email-outlook': 'Report: emailed a letter (Outlook)', 'letter-marked-sent': 'Report: marked a letter as sent' };
 function kv(el, head, list) {
   el.textContent = ''; const hr = document.createElement('tr'); head.forEach((h, i) => { const th = document.createElement('th'); th.textContent = h; if (i) th.className = 'n'; hr.append(th); }); el.append(hr);
   if (!list.length) { const r = document.createElement('tr'), td = document.createElement('td'); td.colSpan = head.length; td.textContent = 'Nothing recorded yet'; td.style.color = 'var(--mut)'; r.append(td); el.append(r); return; }

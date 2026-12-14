@@ -201,6 +201,17 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #letter{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:22px;white-space:pre-wrap;font:15px/1.6 Georgia,"Times New Roman",serif;min-height:420px;overflow-wrap:anywhere}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.storyfill{border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;margin:0 0 16px;box-shadow:4px 4px 0 var(--mint)}
+.storyfill summary{cursor:pointer;font-weight:700;font-size:17px}.storyfill .ai{font:700 11px/1 system-ui,sans-serif;background:var(--mint);color:var(--mintink);border-radius:999px;padding:4px 8px;margin-right:6px;vertical-align:2px}
+.storyfill textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
+.storynote{background:var(--okbg);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600;margin:0 0 14px}
+.mailbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;background:var(--soft)}
+.mailbox .mrow{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin:0 0 8px}.mailbox .mrow label{margin:0;font-weight:600}
+.mailbox input{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.mailbox a.cta{text-decoration:none}
+.sentq{margin-top:12px;background:var(--mint);color:var(--mintink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.sentq .cta.ghost{border-color:var(--mintink);color:var(--mintink)}
+@media print{.storyfill,.storynote,.mailbox,.sentq{display:none!important}}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
 .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 #extra[hidden]{display:none}
@@ -217,6 +228,13 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
 <section class="band sec builder" id="letters" data-tab="letters"><div class="wrap">
   <h2>Your letters</h2>
   <p class="lead">Fill in your details once. Each letter updates as you type, and nothing you enter leaves this device. You send the letters yourself, by email or certified mail.</p>
+  <p class="storynote" id="storyNote" hidden role="status"></p>
+  <details class="storyfill" id="storyfill"><summary><span class="ai">AI</span> Tell us what happened, and we’ll fill in your letters</summary>
+    <p class="hint" style="font-size:15px;margin:10px 0 8px">Write it in your own words: the other driver’s insurer, claim number, adjuster and their email, the accident date, the repair bill, days without your car, towing, and any offer they made. We fill in the fields below; you check them.</p>
+    <textarea id="sfText" rows="5" maxlength="4000" placeholder="Example: The other driver (Alex Morgan) is insured by GEICO, claim 0412-77-981. Adjuster is Dana Lee, dana.lee@geico.com. The crash was on September 14. Repairs were $8,900 and I was without my car for 12 days; I paid $150 for towing. They offered $600 for the lost value."></textarea>
+    <div class="acts"><button class="cta" type="button" id="sfGo">Fill in my letters</button></div>
+    <p class="hint" id="sfMsg" role="status"></p>
+  </details>
   <details class="replies"><summary>What the adjuster says, and what to send back</summary>
     <div class="scroll"><table class="stack resp">
         <thead><tr><th>What the adjuster says</th><th>What it means and what to do</th><th>Next step</th></tr></thead>
@@ -242,6 +260,7 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
         <div><label for="insurer">Other driver's insurer</label><input id="insurer"></div>
         <div><label for="claimNo">Claim number</label><input id="claimNo"></div>
         <div><label for="adjuster">Adjuster's name</label><input id="adjuster"></div>
+        <div><label for="adjEmail">Adjuster's email</label><input id="adjEmail" type="email" autocomplete="off" inputmode="email"><div class="hint">For “Email it”. On their letters or emails.</div></div>
         <div><label for="insuredName">At-fault driver</label><input id="insuredName"></div>
         <div><label for="accidentDate">Accident date</label><input id="accidentDate" type="date"></div>
         <div><label for="repairCost">Repair cost (USD)</label><input id="repairCost" inputmode="numeric"></div>
@@ -283,7 +302,14 @@ textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:
       </div>
       <div class="gap" id="gap" hidden></div>
       <div id="letter" role="tabpanel" aria-live="polite"></div>
-      <div class="acts"><button class="cta" id="copy">Copy letter</button><button class="cta ghost" id="print">Print letter</button></div>
+      <div class="acts"><button class="cta" id="mailBtn" type="button">Email it</button><button class="cta ghost" id="copy">Copy letter</button><button class="cta ghost" id="print">Print letter</button></div>
+      <div class="mailbox" id="mailbox" hidden>
+        <div class="mrow"><label for="mailTo">To</label><input id="mailTo" type="email" placeholder="adjuster@insurer.com" inputmode="email"></div>
+        <div class="mrow"><label for="mailSubj">Subject</label><input id="mailSubj"></div>
+        <div class="acts" style="margin-top:8px"><a class="cta" id="mailApp" href="#">Open my email app</a><a class="cta ghost" id="mailGmail" href="#" target="_blank" rel="noopener">Gmail</a><a class="cta ghost" id="mailOutlook" href="#" target="_blank" rel="noopener">Outlook</a></div>
+        <p class="hint" id="mailHint">The letter opens in a new email, addressed and ready. It’s also copied, so if anything is cut off, paste it in. Attach your PDF value report before you send. Keep a copy, or send it by certified mail too.</p>
+      </div>
+      <div class="sentq" id="sentq" hidden><span id="sentqT">Sent it?</span> <button class="cta ghost" type="button" id="sentYes">Yes, mark it sent today</button></div>
       <p class="hint" id="cmsg" role="status"></p>
       <div class="pdfbox" id="pdfbox"><h3>Done filling in your details?</h3><p>Get the whole value report as one PDF: vehicle, market value, comparable listings, 17c math, estimate findings, your photos and your demand letter, ready to send.</p>
         <div class="acts"><button class="cta" type="button" id="pdfMail">Email me my value report (PDF)</button><button class="cta ghost" type="button" id="pdfGet">Download PDF</button></div>
@@ -557,7 +583,7 @@ if (sid && !params.get('order')) try { history.replaceState(null, '', '/report?o
 const demo = ['1', 'tl', 'sk'].includes(params.get('demo'));
 const demoSK = params.get('demo') === 'sk';
 const demoTL = params.get('demo') === 'tl';
-const FIELDS = ['theirReply','replyDate','demand','insurer','claimNo','adjuster','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate','louDays','louRate','rentalCovered','oop','appraisalFee','useStruct','estText'];
+const FIELDS = ['theirReply','replyDate','demand','insurer','claimNo','adjuster','adjEmail','insuredName','accidentDate','repairCost','vin','name','phone','email','address','theirOffer','theirMethod','theirBase','demandDate','louDays','louRate','rentalCovered','oop','appraisalFee','useStruct','estText'];
 // Small claims limits and filing deadlines we have checked (see the state guides). Other states: we say so.
 const SC = {
   'Florida':    { limit: 8000,  years: 2, guide: 'florida',    note: 'County court. Plan on 2 years since the 2023 reform.' },
@@ -933,7 +959,7 @@ function render(d){
   restore();
   if (!$('#vin').value && v.vin) $('#vin').value = v.vin;
   if (!$('#demand').value && cl && cl.mid) $('#demand').value = cl.mid.toLocaleString('en-US');
-  runEstimate(false); renderTrack(); update();
+  runEstimate(false); renderTrack(); update(); autoStory(); syncMailBtn();
   const g = d.guarantee;
   $('#guar').hidden = !(g && g.eligible) || demo;
   if (g) $('#gmin').textContent = g.minComps;
@@ -1081,6 +1107,7 @@ function update(){
     gap.querySelector('i').style.width = pct + '%';
   }
   $('#letter').textContent = DVLetters[tab](d);
+  if (!$('#mailbox').hidden) { if (!$('#mailSubj').dataset.edited) $('#mailSubj').value = mailSubject(); mailLinks(); }
   save();
 }
 
@@ -1109,7 +1136,88 @@ $('#theirReply').addEventListener('input', () => {
 $('#lf').addEventListener('input', update);
 $('#estText').addEventListener('input', save);
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => {
-  tab = b.dataset.t; for (const x of document.querySelectorAll('.tabs button')) x.setAttribute('aria-selected', String(x === b)); update();
+  tab = b.dataset.t; for (const x of document.querySelectorAll('.tabs button')) x.setAttribute('aria-selected', String(x === b)); update(); $('#sentq').hidden = true; syncMailBtn();
+});
+// Story assistant: fills the claim fields from what the customer wrote (here, or on the page before checkout).
+function applyStory(f, overwrite){
+  if (!f) return 0; let n = 0;
+  const put = (id, v) => { const el = $('#' + id); if (!el || v === '' || v == null) return; if (el.value && !overwrite) return; el.value = v; n++; };
+  const money = v => v ? Number(v).toLocaleString('en-US') : '';
+  put('insurer', f.insurer); put('claimNo', f.claimNo); put('adjuster', f.adjuster); put('adjEmail', f.adjusterEmail);
+  put('insuredName', f.atFaultDriver); put('accidentDate', f.accidentDate); put('repairCost', money(f.repairCost));
+  put('vin', f.vin); put('louDays', f.rentalDays || ''); put('oop', money(f.otherCosts)); put('theirOffer', money(f.offer));
+  if (f.rentalPaid === true && $('#rentalCovered').value !== 'yes') { $('#rentalCovered').value = 'yes'; n++; }
+  if (n) { update(); renderTrack(); }
+  return n;
+}
+const STORY_KEY = 'dvc:story';
+function storyMatchesCar(f){
+  const v = (R && R.vehicle) || {};
+  if (f.year && v.year && String(f.year) !== String(v.year)) return false;
+  if (f.make && v.make && String(f.make).toLowerCase() !== String(v.make).toLowerCase()) return false;
+  return true;
+}
+function autoStory(){
+  if (demo || !R) return;
+  try {
+    const once = 'dvc:storyApplied:' + sid; if (localStorage.getItem(once)) return;
+    const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null');
+    if (!s || !s.fields || Date.now() - s.at > 30 * 864e5 || !storyMatchesCar(s.fields)) return;
+    $('#sfText').value = s.text || '';
+    const n = applyStory(s.fields, false); localStorage.setItem(once, '1');
+    if (n) { const p = $('#storyNote'); p.hidden = false; p.textContent = 'We filled in ' + n + (n === 1 ? ' detail' : ' details') + ' from what you told us before checkout. Check them below.'; window.dvTrack && dvTrack('story-report-prefilled', true); }
+  } catch (e) {}
+}
+$('#sfGo').addEventListener('click', async () => {
+  const t = $('#sfText').value.trim(), m = $('#sfMsg'), b = $('#sfGo');
+  if (t.length < 15) { m.textContent = 'Tell us a little more: the insurer, claim number, dates and amounts.'; return; }
+  b.disabled = true; m.textContent = 'Reading what you wrote…';
+  try {
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'intake', text: t, page: 'report' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { m.textContent = j.error || 'We couldn’t read that just now. Fill in the fields below.'; return; }
+    const n = applyStory(j.fields, true);
+    window.dvTrack && dvTrack('story-report-used-' + j.mode, true);
+    m.textContent = n ? 'Filled in ' + n + (n === 1 ? ' field' : ' fields') + '. Check them below, then read your letter.' : 'We didn’t find claim details in that. Try adding the insurer, claim number, dates and amounts.';
+    if (n) setTimeout(() => $('#lf').scrollIntoView({ block: 'start', behavior: 'smooth' }), 300);
+  } catch (e) { m.textContent = 'We couldn’t reach the assistant. Fill in the fields below.'; }
+  finally { b.disabled = false; }
+});
+// Email it: opens the customer's own email with the letter, addressed to the adjuster. We never send it for them.
+const SENT_STEP = { demand: 'sent1', tlCounter: 'sent1', counter: 'sent2', objReply: 'sent2', tlAppraisal: 'sent2', finalNotice: 'sent3' };
+function mailSubject(){
+  const d = formData(), v = (R && R.vehicle) || {}, car = [v.year, v.make, v.model].filter(Boolean).join(' ');
+  const claim = d.claimNo ? 'Claim ' + d.claimNo : 'Claim';
+  const what = { demand: 'Diminished value claim', counter: 'Response to your diminished value offer', finalNotice: 'Final notice: diminished value claim', objReply: 'Response to your letter', tlCounter: 'Total loss valuation dispute', tlAppraisal: 'Invoking the appraisal clause' }[tab] || 'Claim';
+  return [what, claim, car, d.name].filter(Boolean).join(' – ');
+}
+function mailLinks(){
+  const to = $('#mailTo').value.trim(), su = $('#mailSubj').value, body = $('#letter').textContent;
+  $('#mailApp').href = 'mailto:' + encodeURIComponent(to).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+  $('#mailGmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+  $('#mailOutlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(to) + '&subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+}
+function syncMailBtn(){ const court = tab === 'courtScript'; $('#mailBtn').hidden = court; if (court) { $('#mailbox').hidden = true; $('#sentq').hidden = true; } else if (!$('#mailbox').hidden) { delete $('#mailSubj').dataset.edited; $('#mailSubj').value = mailSubject(); mailLinks(); } }
+$('#mailBtn').addEventListener('click', async () => {
+  const box = $('#mailbox'); box.hidden = false;
+  $('#mailTo').value = $('#adjEmail').value.trim() || $('#mailTo').value; $('#mailSubj').value = mailSubject(); mailLinks();
+  try { await navigator.clipboard.writeText($('#letter').textContent); $('#cmsg').textContent = 'Letter copied too.'; } catch (e) {}
+  if (!$('#mailTo').value) $('#mailTo').focus();
+  window.dvTrack && dvTrack('letter-email-open', true);
+});
+$('#mailTo').addEventListener('input', () => { if (!$('#adjEmail').value || $('#adjEmail').value === $('#mailTo').dataset.last) { $('#adjEmail').value = $('#mailTo').value; $('#mailTo').dataset.last = $('#mailTo').value; save(); } mailLinks(); });
+$('#mailSubj').addEventListener('input', () => { $('#mailSubj').dataset.edited = '1'; mailLinks(); });
+for (const [id, k] of [['#mailApp', 'app'], ['#mailGmail', 'gmail'], ['#mailOutlook', 'outlook']]) $(id).addEventListener('click', () => {
+  mailLinks(); window.dvTrack && dvTrack('letter-email-' + k, true);
+  const st = SENT_STEP[tab]; if (st) { $('#sentq').hidden = false; $('#sentqT').textContent = 'Sent it? We’ll start your 30-day reminder from today.'; $('#sentYes').dataset.step = st; }
+});
+$('#sentYes').addEventListener('click', () => {
+  const st = $('#sentYes').dataset.step || SENT_STEP[tab]; if (!st) return;
+  const all = track(), day = new Date().toISOString().slice(0, 10); all[st] = { done: true, date: day };
+  try { localStorage.setItem(TKEY, JSON.stringify(all)); } catch (e) {}
+  if (st === 'sent1' && !$('#demandDate').value) $('#demandDate').value = day;
+  renderTrack(); update(); window.dvTrack && dvTrack('letter-marked-sent', true);
+  $('#sentq').hidden = true; $('#cmsg').textContent = 'Marked as sent. Your progress is in the Track & small claims tab. If they don’t answer in 30 days, send the next letter.';
 });
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#letter').textContent); $('#cmsg').textContent = 'Copied.'; }

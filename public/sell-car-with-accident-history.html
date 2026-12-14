@@ -94,6 +94,8 @@ input:focus{border-color:var(--ink);outline:none}
     <div>
       <h1>Selling a repaired car? Get more for it</h1>
       <p class="lede">An accident on the history report costs value, but how much depends on where you sell and what you can prove about the repair. See a rough guide for your car. Free, and nothing leaves your device.</p>
+      <div data-story="sell"></div>
+
       <div class="panel">
         <h2>Your car</h2>
         <div class="g">
@@ -198,6 +200,7 @@ input:focus{border-color:var(--ink);outline:none}
   <p class="legal">DV Copilot is independent self-help software. We don’t buy, sell or appraise cars, aren’t affiliated with Carfax, Carvana, CarMax or any dealer, and nothing here is legal advice. Estimates are rough guides based on typical accident discounts, not appraisals.</p>
 </div></footer>
 <script src="/carpick.js"></script>
+<script src="/story.js" defer></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
