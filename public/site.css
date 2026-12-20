@@ -145,3 +145,4 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .paybox .pb-roi{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--mint);color:var(--mintink);font-weight:600;font-size:14.5px}
 .paybox .pb-roi:empty{display:none}
 .paybox .pb-fine{margin:10px 0 0;font-size:12px;color:var(--mut)}
+.paybox p.pb-h{color:var(--ink)}
