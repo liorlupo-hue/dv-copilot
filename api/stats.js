@@ -64,7 +64,7 @@ function makeHandler({ fetchImpl = fetch, now = () => new Date() } = {}) {
         q('aggregate', { by: 'requestPath', since: ago(30), until, limit: 100 }),
         q('aggregate', { by: 'requestPath', since: ago(7), until, limit: 60, filter: AI }),
         q('aggregate', { by: 'requestPath', since: ago(30), until, limit: 60, filter: AI }),
-        q('aggregate', { by: 'requestPath', since: ago(90), until, limit: 60, filter: WHY }),
+        q('aggregate', { by: 'requestPath', since: ago(30), until, limit: 60, filter: WHY }),
       ]);
       return res.status(200).json({ generatedAt: t.toISOString(), today, week, month, daily, pages, referrers, countries, devices, funnel7, funnel30, tryCountry, tryState, allPages, ai7, ai30, why30 });
     } catch (err) {
