@@ -201,6 +201,7 @@ input:focus{border-color:var(--ink);outline:none}
 </div></footer>
 <script src="/carpick.js"></script>
 <script src="/story.js" defer></script>
+<script src="/whynot.js" defer></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
@@ -247,7 +248,7 @@ input:focus{border-color:var(--ink);outline:none}
   if (q.get('dmg') && document.querySelector('#dmg option[value="' + q.get('dmg').replace(/[^a-z]/g, '') + '"]')) { $('#dmg').value = q.get('dmg'); $('#sdm').value = q.get('dmg'); }
   if (q.get('val') || q.get('dmg')) calc();
   if (q.get('from') === 'es') window.dvTrack && dvTrack('es-sk-arrived', true);
-  document.querySelectorAll('#skf input, #skf select').forEach(el => el.addEventListener('focus', () => window.dvTrack && dvTrack('sk-2-order-form-started', true)));
+  document.querySelectorAll('#skf input, #skf select').forEach(el => el.addEventListener('focus', () => { window.dvTrack && dvTrack('sk-2-order-form-started', true); window.dvWhyNot && dvWhyNot.arm('sk', document.querySelector('#skf')); }));
   $('#skf').addEventListener('submit', async e => {
     e.preventDefault();
     const method = (e.submitter && e.submitter.dataset.method) || 'card', msg = $('#smsg');
@@ -258,7 +259,7 @@ input:focus{border-color:var(--ink);outline:none}
     const need = checks.find(x => !x[1]);
     if (need) { window.dvTrack && dvTrack('sk-3x-missing-fields', true); window.dvTrack && dvTrack('sk-3x-missing-' + need[0].slice(2), true); if (window.dvCheckFields) dvCheckFields(checks, msg); else msg.textContent = need[2]; return; }
     window.dvCheckFields && dvCheckFields(checks, msg);
-    window.dvTrack && dvTrack('sk-3-pay-click-' + method); { const x = body.state; if (window.dvTrack && x) dvTrack('st-sk-pay-' + String(x || '').toLowerCase().replace(/[^a-z]+/g, '-'), true); }
+    window.dvWhyNot && dvWhyNot.paid('sk'); window.dvTrack && dvTrack('sk-3-pay-click-' + method); { const x = body.state; if (window.dvTrack && x) dvTrack('st-sk-pay-' + String(x || '').toLowerCase().replace(/[^a-z]+/g, '-'), true); }
     const btns = [...document.querySelectorAll('#skf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
     try {

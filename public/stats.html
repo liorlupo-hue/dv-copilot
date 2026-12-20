@@ -55,6 +55,9 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!
     <div class="grid2" style="margin-top:14px"><div><h3>Stories by page</h3><table id="aipage"></table></div><div><h3>From story to letter</h3><table id="aisteps"></table></div></div>
     <h2 style="margin-top:34px">Features <span class="hint" style="font-weight:400;font-size:14px">same 7 / 30 days as above</span></h2>
     <div class="grid2"><div><h3>Help and feedback</h3><table id="ffeat"></table></div><div><h3>Calculator on other sites</h3><table id="femb"></table></div></div>
+    <h2 style="margin-top:34px">Why they didn’t buy <span class="hint" style="font-weight:400;font-size:14px">last 90 days</span></h2>
+    <p class="hint" style="margin:0 0 12px">Asked once, with one tap, when someone leaves an order form without paying. Anything they typed is emailed to you as “Why I didn’t buy” feedback.</p>
+    <table id="why"></table>
     <h2 style="margin-top:34px">Who tried to buy <span class="hint" style="font-weight:400;font-size:14px">last 30 days</span></h2>
     <p class="hint" style="margin:0 0 12px">People who opened a checkout or order form, clicked pay, or reached PayPal, for any of the three reports. The state is the one they chose in the form; it’s recorded from December 8, 2026 on.</p>
     <div class="grid2"><div><h3>By country</h3><table id="trc"></table></div><div><h3>By US state</h3><table id="trs"></table></div></div>
@@ -111,7 +114,7 @@ function render(d) {
   table($('#ctry'), rows(d.countries), 'country', 'Country');
   table($('#dev'), rows(d.devices), 'deviceType', 'Device');
   $('#gen').textContent = 'Updated ' + new Date(d.generatedAt).toLocaleString();
-  FD = d; renderFunnel(); renderApp(); renderTried(d); renderSections(d);
+  FD = d; renderFunnel(); renderApp(); renderTried(d); renderSections(d); renderWhy(d);
   $('#out').hidden = false; $('#login').hidden = true;
 }
 
@@ -186,6 +189,15 @@ function renderApp() {
   const sites = {};
   for (const k of Object.keys(m)) { const x = k.match(/^embed-(view|click|used)(?:-(.+))?$/); if (!x) continue; const s = x[2] || '(no site name)'; sites[s] = sites[s] || { view: 0, click: 0 }; if (x[1] === 'view') sites[s].view += m[k].p; if (x[1] === 'click') sites[s].click += m[k].v; }
   kv($('#femb'), ['Site', 'Visitors who saw it', 'Clicks to Divi Copilot AI'], Object.keys(sites).filter(s => s !== 'preview').sort((a, b) => sites[b].view - sites[a].view).map(s => [s, sites[s].view, sites[s].click]));
+}
+// ---- Why they didn't buy
+const WHYR = [['price', 'The price'], ['unsure', 'Not sure it works for them'], ['notready', 'Not yet: waiting on the insurer'], ['trust', 'Not sure about paying here'], ['notus', 'Not in the US'], ['broken', 'Something didn’t work'], ['other', 'Something else']];
+function renderWhy(d) {
+  const m = fmap(d.why30), P = k => (m[k] || {}).p || 0, prods = ['dv', 'tl', 'sk'];
+  const list = WHYR.map(([k, name]) => [name, ...prods.map(p => P('why-' + p + '-' + k))]).filter(r => r[1] + r[2] + r[3]);
+  const asked = prods.reduce((a, p) => a + P('why-' + p + '-shown'), 0), skipped = prods.reduce((a, p) => a + P('why-' + p + '-dismissed'), 0);
+  if (asked) list.push(['Asked, closed without answering', ...prods.map(p => P('why-' + p + '-dismissed'))], ['Asked in total', ...prods.map(p => P('why-' + p + '-shown'))]);
+  kv($('#why'), ['Reason', 'Diminished value', 'Total loss', 'Sell kit'], list);
 }
 // ---- Who tried to buy
 const REGION = (() => { try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; } })();

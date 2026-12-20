@@ -360,7 +360,7 @@ function calc(){
 calc();
 
 const dlg = $('#dlg');
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { window.dvTrack && dvTrack('dv-2-checkout-open', true); stTrack('open'); $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { window.dvTrack && dvTrack('dv-2-checkout-open', true); window.dvWhyNot && dvWhyNot.arm('dv'); stTrack('open'); $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
 // Links from other pages (e.g. the Spanish page) can open checkout directly with ?buy=1.
 // Someone arriving from outside (a shared or copied link) sees the free check first, not a payment form.
 if (new URLSearchParams(location.search).get('buy') === '1') {
@@ -368,10 +368,11 @@ if (new URLSearchParams(location.search).get('buy') === '1') {
   try { ours = sessionStorage.getItem('dv-buy-intent') === '1'; sessionStorage.removeItem('dv-buy-intent'); } catch (e) {}
   try { ours = ours || (!!document.referrer && new URL(document.referrer).origin === location.origin); } catch (e) {}
   try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])buy=1&?/, '$1').replace(/[?&]$/, '') + '#check'); } catch (e) {}
-  if (ours) setTimeout(() => { try { window.dvTrack && dvTrack('dv-2-checkout-open', true); stTrack('open'); window.dvTrack && dvTrack('dv-from-buy-link', true); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
+  if (ours) setTimeout(() => { try { window.dvTrack && dvTrack('dv-2-checkout-open', true); window.dvWhyNot && dvWhyNot.arm('dv'); stTrack('open'); window.dvTrack && dvTrack('dv-from-buy-link', true); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); } catch (e) {} }, 300);
   else { window.dvTrack && dvTrack('dv-buy-link-external', true); setTimeout(() => { try { $('#check').scrollIntoView({ block: 'start' }); } catch (e) {} }, 100); }
 }
 $('#cl').addEventListener('click', () => dlg.close());
+dlg.addEventListener('close', () => { window.dvWhyNot && dvWhyNot.maybe('dv'); });
 const DMG = {'1':'severe','0.75':'major','0.5':'moderate','0.25':'minor','0':'none'};
 
 // Combo boxes: type to filter, or open the list and pick. Arrow keys, Enter and Escape work.
@@ -490,7 +491,7 @@ $('#wf').addEventListener('submit', async e => {
     miles: String(num($('#mi').value)), value: String(num($('#val').value)), method, review: $('#rev').checked, sell: $('#sellx').checked };
   const v = verdict(body.state, body.fault);
   if (body.fault === 'me' || NOCLAIM.includes(body.state)) { window.dvTrack && dvTrack('dv-3x-not-eligible'); msg.textContent = v[0] + '. ' + v[1] + ' We won’t charge you for a claim you can’t make.'; return; }
-  window.dvTrack && dvTrack('dv-3-pay-click-' + method); stTrack('pay'); if (body.review) window.dvTrack && dvTrack('dv-3-with-review'); if (body.sell) window.dvTrack && dvTrack('dv-3-with-sell');
+  window.dvWhyNot && dvWhyNot.paid('dv'); window.dvTrack && dvTrack('dv-3-pay-click-' + method); stTrack('pay'); if (body.review) window.dvTrack && dvTrack('dv-3-with-review'); if (body.sell) window.dvTrack && dvTrack('dv-3-with-sell');
   btn.disabled = btn2.disabled = true; msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
   try {
     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -507,6 +508,7 @@ $('#wf').addEventListener('submit', async e => {
   const upd = () => { t.querySelector('b').textContent = '$' + (49 + (r.checked ? 24 : 0) + (k && k.checked ? 19 : 0)); }; r.addEventListener('change', upd); if (k) k.addEventListener('change', upd); upd(); })();
 </script>
 <script src="/story.js" defer></script>
+<script src="/whynot.js" defer></script>
 <script src="/chat.js" defer></script>
 </body>
 </html>

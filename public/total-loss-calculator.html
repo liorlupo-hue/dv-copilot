@@ -234,6 +234,7 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
 </script>
 <script src="/carpick.js"></script>
 <script src="/story.js" defer></script>
+<script src="/whynot.js" defer></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
@@ -241,7 +242,7 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
   const upd = () => { $('#ttot').textContent = '$' + (49 + ($('#trev').checked ? 24 : 0) + ($('#tsell').checked ? 19 : 0)); }; $('#trev').addEventListener('change', upd); $('#tsell').addEventListener('change', upd);
   const off = document.getElementById('offer'); if (off) { const sync = () => { if (!$('#tof').dataset.touched) $('#tof').value = off.value; }; off.addEventListener('input', sync); sync(); }
   $('#tof').addEventListener('input', () => { $('#tof').dataset.touched = '1'; });
-  document.querySelectorAll('#tlf input, #tlf select').forEach(el => el.addEventListener('focus', () => window.dvTrack && dvTrack('tl-2-order-form-started', true)));
+  document.querySelectorAll('#tlf input, #tlf select').forEach(el => el.addEventListener('focus', () => { window.dvTrack && dvTrack('tl-2-order-form-started', true); window.dvWhyNot && dvWhyNot.arm('tl', document.querySelector('#tlf')); }));
   document.querySelectorAll('input:not([type=checkbox])').forEach(el => { if (!el.closest('#tlf')) el.addEventListener('input', () => window.dvTrack && dvTrack('tl-1-calculator-used', true)); });
   $('#tlf').addEventListener('submit', async e => {
     e.preventDefault();
@@ -254,7 +255,7 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
     const need = checks.find(x => !x[1]);
     if (need) { window.dvTrack && dvTrack('tl-3x-missing-fields', true); window.dvTrack && dvTrack('tl-3x-missing-' + need[0].slice(2), true); if (window.dvCheckFields) dvCheckFields(checks, msg); else msg.textContent = 'Fill in the year, make, model, mileage, ZIP, state and the insurer’s offer.'; return; }
     window.dvCheckFields && dvCheckFields(checks, msg);
-    window.dvTrack && dvTrack('tl-3-pay-click-' + method); { const x = body.state; if (window.dvTrack && x) dvTrack('st-tl-pay-' + String(x || '').toLowerCase().replace(/[^a-z]+/g, '-'), true); } if (body.review) window.dvTrack && dvTrack('tl-3-with-review'); if (body.sell) window.dvTrack && dvTrack('tl-3-with-sell');
+    window.dvWhyNot && dvWhyNot.paid('tl'); window.dvTrack && dvTrack('tl-3-pay-click-' + method); { const x = body.state; if (window.dvTrack && x) dvTrack('st-tl-pay-' + String(x || '').toLowerCase().replace(/[^a-z]+/g, '-'), true); } if (body.review) window.dvTrack && dvTrack('tl-3-with-review'); if (body.sell) window.dvTrack && dvTrack('tl-3-with-sell');
     const btns = [...document.querySelectorAll('#tlf button[data-method]')]; btns.forEach(b => b.disabled = true);
     msg.textContent = method === 'card' ? 'Opening the secure card form…' : 'Opening PayPal…';
     try {
