@@ -117,6 +117,22 @@ input:focus{border-color:var(--ink);outline:none}
         <div><dt>Left after loan payoff</dt><dd id="o7"></dd></div>
       </dl>
       <p class="say" id="say"></p>
+      <div class="paybox" id="paybox">
+        <p class="pb-h">Your own prices won’t move an adjuster. Evidence will.</p>
+        <p class="pb-t">Insurers raise total loss offers when you send comparable cars they can check, a written counter-offer and, if needed, an appraisal clause demand. The $49 report gives you all three:</p>
+        <ol>
+          <li><b>Proof:</b> cars like yours for sale within 100 miles, each linked</li>
+          <li><b>Your counter-offer:</b> a letter with the fair payout, tax and fees spelled out</li>
+          <li><b>If they won’t move:</b> an appraisal clause letter, ready to send</li>
+        </ol>
+        <dl>
+          <div><dt>Independent total loss appraiser</dt><dd>$300–$600 typical</dd></div>
+          <div><dt>Public adjuster or claim service</dt><dd>often a share of your payout</dd></div>
+          <div class="us"><dt>Divi Copilot AI total loss report</dt><dd>$49 flat</dd></div>
+        </dl>
+        <p class="pb-roi" id="pbroi"></p>
+        <a class="cta" href="#tlr" style="margin-top:12px;display:block;text-align:center">Get the total loss report: $49</a>
+      </div>
     </aside>
   </div>
 </div></section>
@@ -225,6 +241,7 @@ function calc(){
   else if (fair > offer) say.textContent = `The offer is ${usd(fair - offer)} (${Math.round((fair - offer) / fair * 100)}%) below what cars like yours are listed for. Ask for ${usd(payout)} with your comparables attached.`;
   else say.textContent = 'The offer is at or above your comparables. Check that tax and fees are included before you accept.';
   if (fair && loan > payout) say.textContent += ` Your loan is ${usd(loan - payout)} more than the payout; gap insurance, if you have it, may cover the difference.`;
+  $('#pbroi').textContent = fair && comps.length >= 3 && fair > offer && offer ? `At stake: about ${usd(fair - offer)} below market. The report costs $49, and if the insurer doesn’t pay at least $49 more than its first offer, you get it back.` : '';
   $('#gapline').textContent = comps.length ? `Median of ${comps.length} listing${comps.length > 1 ? 's' : ''}` : '';
 }
 document.querySelectorAll('input:not([type=checkbox])').forEach(i => { const order = !!i.closest('#tlf'); if (!order) i.addEventListener('input', calc); if (i.id !== 'tax' && (!order || i.id === 'tmi' || i.id === 'tof')) i.addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : (e.target.placeholder ? '' : '0'); }); });

@@ -133,3 +133,15 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .scard p{margin:0;color:var(--mut);font-size:15px;flex:1}
 .scard .go{font-weight:600}
 .vt.kv th[scope=row]{width:45%}.vt.kv td:nth-child(2){width:55%;text-align:left}
+/* "Why pay" box inside the free result panels */
+.paybox{margin:18px 0 14px;border:1.5px solid currentColor;border-radius:14px;padding:16px 18px;background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--ink)}
+.paybox .pb-h{margin:0 0 6px;font:700 18px/1.25 "Space Grotesk",sans-serif}
+.paybox .pb-t{margin:0 0 10px;font-size:14.5px;color:var(--mut)}
+.paybox ol{margin:0 0 12px;padding-left:20px;display:grid;gap:5px;font-size:14.5px}
+.paybox dl{margin:0;display:grid}
+.paybox dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.paybox dt{color:var(--mut)}.paybox dd{margin:0;font-weight:700;text-align:right}.paybox .us dd{white-space:nowrap}
+.paybox dl .us dt{color:var(--ink);font-weight:700}.paybox dl .us dd{color:var(--ok)}
+.paybox .pb-roi{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--mint);color:var(--mintink);font-weight:600;font-size:14.5px}
+.paybox .pb-roi:empty{display:none}
+.paybox .pb-fine{margin:10px 0 0;font-size:12px;color:var(--mut)}
