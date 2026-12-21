@@ -41,3 +41,11 @@ test('/api/chat mode:intake uses the AI when available and falls back when it fa
   r = res(); await bad({ method: 'POST', headers: {}, body: { mode: 'intake', text: 'hi' } }, r);
   assert.equal(r.code, 400);
 });
+
+test('reasoning models get no temperature and more tokens', () => {
+  const { body } = require('../lib/ai');
+  const a = body('openai/gpt-5-mini', 700, 0, []);
+  assert.equal(a.temperature, undefined); assert.ok(a.max_tokens >= 2000); assert.equal(a.reasoning_effort, 'low');
+  const b = body('anthropic/claude-haiku-5.5', 700, 0.2, []);
+  assert.equal(b.temperature, 0.2); assert.equal(b.max_tokens, 700);
+});
