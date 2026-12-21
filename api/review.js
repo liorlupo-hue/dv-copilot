@@ -112,7 +112,7 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send, chatImpl = ai.chat } 
         await sendImpl({ to, fetchImpl,
           subject: 'Your letter review: ' + car,
           text: ['Hi,', '', 'Here is the review of your ' + type + ' for the ' + car + '.', '', review, '',
-            'Your report and letters: ' + (process.env.SITE_URL || 'https://dv-copilot.vercel.app') + '/report?order=' + id, '',
+            'Your report and letters: ' + (process.env.SITE_URL || 'https://divicopilot.com') + '/report?order=' + id, '',
             'Divi Copilot AI', 'Divi Copilot AI is self-help software. We don’t file or handle claims, and this is not legal advice.'].join('\n') });
         emailed = to.replace(/^(.).*(@.*)$/, '$1***$2');
       } catch (e) { console.error('review email failed', e && e.message); }

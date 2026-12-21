@@ -30,7 +30,7 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
     const to = paypal.payerEmail(p.order);
     if (!to) return res.status(400).json({ error: 'There’s no email on this order. Use Download PDF instead.', fallback: true });
 
-    const link = (process.env.SITE_URL || 'https://dv-copilot.vercel.app') + '/report?order=' + id;
+    const link = (process.env.SITE_URL || 'https://divicopilot.com') + '/report?order=' + id;
     const v = paypal.orderCase(p.order);
     const car = v.value ? [v.value.year, v.value.make, v.value.model].join(' ') : 'your car';
 

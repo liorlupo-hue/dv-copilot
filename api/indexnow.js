@@ -4,7 +4,7 @@ const KEY = 'a5d55bc0ecb6218f7d59398afeef48cf';
 
 function makeHandler({ fetchImpl = fetch } = {}) {
   return async function handler(req, res) {
-    const site = (process.env.SITE_URL || 'https://dv-copilot.vercel.app').replace(/\/$/, '');
+    const site = (process.env.SITE_URL || 'https://divicopilot.com').replace(/\/$/, '');
     const host = new URL(site).host;
     try {
       const xml = await (await fetchImpl(site + '/sitemap.xml')).text();

@@ -319,7 +319,7 @@ page('/about', f'About, disclaimer and privacy | {NAME}', f'About {NAME}, our di
   f'About {NAME}', f'{NAME} explains driving, accidents and insurance in Japan in plain English for the foreign residents who need it.',
   f'''<section class="band soft"><div class="wrap prose">
   <h2>Who runs it</h2>
-  <p>An independent developer (the maker of Divi Copilot AI). Contact us through the <a href="https://dv-copilot.vercel.app/support">contact form</a>.</p>
+  <p>An independent developer (the maker of Divi Copilot AI). Contact us through the <a href="https://divicopilot.com/support">contact form</a>.</p>
   <h2>Disclaimer</h2>
   <ul>
     <li>We are not a law firm, insurer, government office or appraiser, and we don’t negotiate claims.</li>

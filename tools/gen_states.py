@@ -5,7 +5,7 @@ import html, json, os, re
 
 HERE = os.path.dirname(__file__)
 ROOT = os.path.join(HERE, '..', 'public')
-SITE = 'https://dv-copilot.vercel.app'
+SITE = 'https://divicopilot.com'
 DATA = json.load(open(os.path.join(HERE, 'states-data.json')))
 HAND = ['florida', 'texas', 'california', 'new-york', 'georgia', 'north-carolina', 'washington', 'pennsylvania', 'illinois', 'arizona']
 e = lambda s: html.escape(str(s), quote=True)

@@ -1,7 +1,7 @@
 # Builds the guide pages added in December 2026. Run: python3 tools/gen_guides.py
 import json, os
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'public')
-SITE = 'https://dv-copilot.vercel.app'
+SITE = 'https://divicopilot.com'
 
 def page(path, title, desc, h1, lede, tip_k, tip, body, aside, sources, others, crumbs, lang='en', alt=None):
     url = SITE + path
@@ -456,7 +456,7 @@ page('/diminished-value-deadlines',
 <h2>What this means for your claim</h2>
 <p>Insurers often take weeks to answer. Send your demand early, keep copies, and put a date on everything. If the deadline is within a few months and the claim isn’t settled, consider filing in small claims court; the insurer usually steps in to defend its driver.</p>""",
   CHECK_ASIDE,
-  [('Divi Copilot AI state guides, with statute citations for each state', 'https://dv-copilot.vercel.app/diminished-value')],
+  [('Divi Copilot AI state guides, with statute citations for each state', 'https://divicopilot.com/diminished-value')],
   [('Guides by state', '/diminished-value'), ('17c formula', '/17c-formula'), ('Sample demand letter', '/diminished-value-demand-letter'), ('Diminished value guide', '/diminished-value-guide')],
   [('Home', '/'), ('States', '/diminished-value'), ('Deadlines', None)])
 
@@ -481,7 +481,7 @@ page('/diminished-value-without-selling',
 <li><b>Salvage or rebuilt title.</b> If the car was totaled and rebuilt, the claim works differently. {S(3)}</li></ul>""",
   CHECK_ASIDE,
   [('McCormick, Wolf & Leonhardt: Diminution in value in all 50 states (PDF)', 'https://www.mwl-law.com/wp-content/uploads/2018/02/DIMINUTION-IN-VALUE-IN-ALL-50-STATES.pdf'),
-   ('Divi Copilot AI state guides, with the measure of damages and case citations', 'https://dv-copilot.vercel.app/diminished-value'),
+   ('Divi Copilot AI state guides, with the measure of damages and case citations', 'https://divicopilot.com/diminished-value'),
    ('IRMI: Inherent diminished value claims for personal autos', 'https://www.irmi.com/articles/expert-commentary/inherent-diminished-value-claims-for-personal-autos')],
   [('Offer too low? Answer 17c', '/diminished-value-offer-too-low'), ('17c formula', '/17c-formula'), ('Sample demand letter', '/diminished-value-demand-letter'), ('Guides by state', '/diminished-value')],
   [('Home', '/'), ('Guide', '/diminished-value-guide'), ('Without selling', None)])
@@ -813,7 +813,7 @@ page('/es/plazos-por-estado',
 <p>El plazo es el tiempo que tiene para demandar por daños a la propiedad, contado desde el accidente en la mayoría de los estados. El límite es lo máximo que puede pedir en la corte de reclamos menores, donde normalmente no necesita abogado. Las reglas cambian y algunas tienen excepciones: abra la guía de su estado para ver la cita legal. {S(1)}</p>
 <div style="overflow-x:auto"><table class="vt" style="table-layout:auto;min-width:360px"><thead><tr><th>Estado</th><th>Plazo</th><th>Límite de reclamos menores</th></tr></thead><tbody>{ES_ROWS}</tbody></table></div>
 <p class="hint">Los estados con enlace en español tienen guía en español; los demás enlazan a la guía en inglés.</p>""",
-  ES_ASIDE, [('Divi Copilot AI: state guides with statute citations (English)', 'https://dv-copilot.vercel.app/diminished-value')],
+  ES_ASIDE, [('Divi Copilot AI: state guides with statute citations (English)', 'https://divicopilot.com/diminished-value')],
   [('Por estado', '/es/valor-disminuido'), ('Fórmula 17c', '/es/formula-17c'), ('Carta de reclamo', '/es/carta-de-reclamo'), ('Guía de valor disminuido', '/es/guia-valor-disminuido')],
   [('Inicio', '/es'), ('Plazos por estado', None)], lang='es',
   alt=[('en', '/diminished-value-deadlines'), ('es', '/es/plazos-por-estado'), ('x-default', '/diminished-value-deadlines')])

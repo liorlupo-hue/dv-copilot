@@ -5,7 +5,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
 en = open(os.path.join(ROOT, 'sell-car-with-accident-history.html')).read()
 head_css = ''.join(re.findall(r'<style>.*?</style>\n', en.split('</head>')[0], flags=re.S))
 
-URL = 'https://dv-copilot.vercel.app/es/vender-carro-con-accidente'
+URL = 'https://divicopilot.com/es/vender-carro-con-accidente'
 T = 'Vender un carro con accidente por más dinero | Divi Copilot AI'
 D = '¿Va a vender un carro reparado con un accidente en Carfax? Vea cuánto podría recibir con trade-in, oferta instantánea o venta privada, y cómo ayudan los registros de reparación.'
 FAQ = [
@@ -29,7 +29,7 @@ html = f'''<!DOCTYPE html>
 <title>{T}</title>
 <meta name="description" content="{D}">
 <link rel="canonical" href="{URL}">
-<link rel="alternate" hreflang="en" href="https://dv-copilot.vercel.app/sell-car-with-accident-history"><link rel="alternate" hreflang="es" href="{URL}"><link rel="alternate" hreflang="x-default" href="https://dv-copilot.vercel.app/sell-car-with-accident-history">
+<link rel="alternate" hreflang="en" href="https://divicopilot.com/sell-car-with-accident-history"><link rel="alternate" hreflang="es" href="{URL}"><link rel="alternate" hreflang="x-default" href="https://divicopilot.com/sell-car-with-accident-history">
 <meta property="og:type" content="website"><meta property="og:title" content="Vender un carro con accidente por más dinero"><meta property="og:description" content="Dónde vender un carro reparado, cuánto podría recibir y cómo ayudan los registros. Estimado gratis."><meta property="og:url" content="{URL}"><meta property="og:locale" content="es_US"><meta property="og:site_name" content="Divi Copilot AI">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

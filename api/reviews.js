@@ -9,7 +9,7 @@ const { send } = require('../lib/mail');
 const { blobStore } = require('../lib/blob');
 
 const OWNER = () => process.env.OWNER_EMAIL || 'lior.lupo@gmail.com';
-const SITE = () => process.env.SITE_URL || 'https://dv-copilot.vercel.app';
+const SITE = () => process.env.SITE_URL || 'https://divicopilot.com';
 const OUTCOMES = { paid: 'Got paid', waiting: 'Waiting to hear back', denied: 'Insurer said no', notyet: 'Haven’t sent it yet' };
 const PRODUCTS = { dv: 'Diminished value report', tl: 'Total loss report', sk: 'Sell-ready kit' };
 const clip = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, n);

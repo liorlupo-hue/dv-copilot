@@ -8,7 +8,7 @@ const MODEL = () => process.env.CHAT_MODEL || 'anthropic/claude-haiku-5.5';
 const hits = new Map(); // per warm instance: max 30 messages per IP per hour
 const storyHits = new Map(); // story intake: max 20 per IP per hour
 
-const SYSTEM = `You are the support assistant on Divi Copilot AI (dv-copilot.vercel.app), a self-help website for US drivers. Be friendly, brief (2-5 short sentences, or a short list), and accurate. Answer in the language the visitor writes in.
+const SYSTEM = `You are the support assistant on Divi Copilot AI (divicopilot.com), a self-help website for US drivers. Be friendly, brief (2-5 short sentences, or a short list), and accurate. Answer in the language the visitor writes in.
 
 What Divi Copilot AI is: self-help software. It is NOT a law firm, insurer, public adjuster or licensed appraiser, it never files, negotiates or handles claims, and nothing it says is legal advice.
 

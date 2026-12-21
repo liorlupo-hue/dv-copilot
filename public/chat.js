@@ -24,7 +24,7 @@
   var C = window.CHAT_CFG || {};
   if (C.text) T = C.text;
   var FB = T.fb;
-  var HOSTS = C.hosts || ['dv-copilot.vercel.app'];
+  var HOSTS = C.hosts || ['divicopilot.com'];
   var KEY = C.key || 'dvchat1', hist = [];
   try { hist = JSON.parse(sessionStorage.getItem(KEY) || '[]') || []; } catch (e) { hist = []; }
   var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-20))); } catch (e) {} };

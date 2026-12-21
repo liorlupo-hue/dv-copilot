@@ -9,7 +9,7 @@ async function notifyOwner(order, capture, c, sendImpl) {
   if (!mailer()) return;
   const test = process.env.PAYPAL_ENV === 'sandbox';
   const amount = capture && capture.amount ? '$' + capture.amount.value : '$49.00';
-  const site = process.env.SITE_URL || 'https://dv-copilot.vercel.app';
+  const site = process.env.SITE_URL || 'https://divicopilot.com';
   try {
     await sendImpl({ to: process.env.OWNER_EMAIL || 'lior.lupo@gmail.com',
       subject: 'New sale: ' + amount + (c.product === 'sk' ? ' sell-ready kit (' : c.product === 'tl' ? ' total loss report (' : ' DV value report (') + [c.year, c.make, c.model].join(' ') + ', ' + c.state + ')' + (test ? ' [TEST]' : ''),
