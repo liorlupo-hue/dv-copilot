@@ -342,7 +342,7 @@ function verdict(state, fault){
   return base;
 }
 
-let last = null, touched = false;
+let last = null, touched = false, ownVal = false;
 window.dvCtx = () => last && last.value ? last : null;
 function calc(){
   const value = num($('#val').value), miles = num($('#mi').value), d = Number($('#dmg').value), m = mileMult(miles);
@@ -371,7 +371,7 @@ function calc(){
   $('#math').textContent = `${usd(value)} × 10% cap × ${d.toFixed(2)} damage × ${m.toFixed(2)} mileage${state === 'Michigan' && value * 0.1 * d * m > 3000 ? ', limited to $3,000' : ''}`;
   const lost = blocked || !value ? 0 : cMid, dl = $('#paybox dl').children, top = Math.max(600, lost * 0.35);
   [600, lost * 0.35, 49].forEach((v, i) => dl[i].style.setProperty('--w', (v / top * 100) + '%'));
-  last = { state, fault, value, miles, dmg: d, mult: m, offer, lo: rr(value * lo), hi: rr(value * hi), blocked, example: !touched };
+  last = { state, fault, value, miles, dmg: d, mult: m, offer, lo: rr(value * lo), hi: rr(value * hi), blocked, example: !ownVal };
   dvViz.steps($('#vsteps'), last);
   $('#explain').hidden = !value;
   $('#peek').textContent = ''; if (value) { const x = document.createElement('b'); x.textContent = blocked ? 'See the answer' : usd(last.lo) + '–' + usd(last.hi); const w = document.createElement('span'); w.append(blocked ? 'Your state and fault' : 'You can likely claim', x); $('#peek').append(w, '↓'); }
@@ -379,7 +379,7 @@ function calc(){
   const v = $('#verdict'); v.textContent = '';
   const b = document.createElement('b'); b.textContent = h; v.append(b, document.createTextNode(t));
 }
-['#st','#fault','#val','#mi','#dmg'].forEach(s => $(s).addEventListener('input', () => { if (!touched) { touched = true; $('#extag').hidden = true; } calc(); peek(); }));
+['#st','#fault','#val','#mi','#dmg'].forEach(s => $(s).addEventListener('input', () => { touched = true; if (s === '#val') ownVal = true; $('#extag').hidden = ownVal; $('#extag').textContent = 'Still using an example car value of $' + $('#val').value + '. Enter yours.'; calc(); peek(); }));
 $('#explain').addEventListener('click', () => { window.dvTrack && dvTrack('explain-click', true); window.dvAsk && dvAsk('Explain my result in simple words. Why is the insurer’s offer different from what I can claim?'); });
 let vsSeen = false; const peek = () => $('#peek').classList.toggle('on', touched && !vsSeen);
 $('#peek').addEventListener('click', () => { window.dvTrack && dvTrack('viz-peek', true); $('.vs').scrollIntoView({ block: 'start', behavior: 'smooth' }); });

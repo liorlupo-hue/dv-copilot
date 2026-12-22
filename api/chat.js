@@ -72,7 +72,7 @@ function ctxLine(c) {
   if (c.blocked === true) out.push('the free check says a claim generally is not possible here');
   else if (n(c.lo) != null && n(c.hi)) out.push('likely claim range ' + usd(n(c.lo)) + ' to ' + usd(n(c.hi)));
   if (!out.length) return '';
-  return '\n\nThe visitor’s free-check result on screen' + (c.example === true ? ' (these are the page’s example numbers, not theirs yet: say so)' : '') + ': ' + out.join('; ') + '. These are estimates. When they ask about “my result”, “my offer” or “my car”, explain with these exact numbers in everyday words, one step at a time, and end with one clear next step. Do not make up other figures.';
+  return '\n\nThe visitor’s free-check result on screen' + (c.example === true ? ' (the car value is still the page’s example, not theirs: say so and ask them to enter their own)' : '') + ': ' + out.join('; ') + '. These are estimates. When they ask about “my result”, “my offer” or “my car”, explain with these exact numbers in everyday words, one step at a time, and end with one clear next step. Do not make up other figures.';
 }
 
 function makeHandler({ chatImpl = ai.chat, fetchImpl = fetch } = {}) {

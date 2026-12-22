@@ -1,6 +1,6 @@
 // Divi Copilot AI service worker: makes the site installable and keeps the public pages readable offline.
 // Never caches API calls, reports, stats or anything personal.
-const V = 'dvc-v6', CORE = ['/', '/offline', '/site.css', '/chat.js', '/funnel.js', '/pwa.js', '/icons/icon-192.png', '/favicon.svg'];
+const V = 'dvc-v7', CORE = ['/', '/offline', '/site.css', '/viz.js', '/story.js', '/chat.js', '/funnel.js', '/pwa.js', '/icons/icon-192.png', '/favicon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const SKIP = /^\/(api|_vercel|_f|stats|report|embed)(\/|$|\?)/;
@@ -13,7 +13,12 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(r).then(m => m || caches.match('/offline'))));
     return;
   }
-  if (/\.(css|js|png|svg|jpg|webp|woff2?|webmanifest)$/.test(u.pathname)) {
+  if (/\.(css|js)$/.test(u.pathname)) {
+    // Scripts and styles must match the page they come with: network first, cache only when offline.
+    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; }).catch(() => caches.match(r)));
+    return;
+  }
+  if (/\.(png|svg|jpg|webp|woff2?|webmanifest)$/.test(u.pathname)) {
     // Static files: serve from cache at once, refresh in the background.
     e.respondWith(caches.open(V).then(c => c.match(r).then(m => { const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => m); return m || net; })));
   }

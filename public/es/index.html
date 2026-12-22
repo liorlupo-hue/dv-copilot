@@ -143,7 +143,7 @@ const usd = n => '$' + Math.round(n).toLocaleString('en-US');
 const mm = m => m < 20000 ? 1 : m < 40000 ? .8 : m < 60000 ? .6 : m < 80000 ? .4 : m < 100000 ? .2 : 0;
 const RANGE = { '1': [.20, .25], '0.75': [.15, .20], '0.5': [.10, .15], '0.25': [.05, .10], '0': [.02, .05] };
 const CONTRIB = ['Alabama', 'Maryland', 'North Carolina', 'Virginia', 'District of Columbia'];
-let last = null, touched = false;
+let last = null, touched = false, ownVal = false;
 window.dvCtx = () => last && last.value ? last : null;
 function calc() {
   const st = $('#st').value, fa = $('#fa').value, v = num($('#va').value), m = num($('#mi').value), d = $('#da').value;
@@ -169,7 +169,7 @@ function calc() {
   $('#pbroi').textContent = !blocked && v && mid > offer ? `En juego: unos ${usd(mid - offer)} más que la oferta 17c. El informe cuesta $49, y si la aseguradora no paga al menos $49 más que su primera oferta, se lo devolvemos.` : '';
   const lost = blocked ? 0 : mid, dl = $('#paybox dl').children, top = Math.max(600, lost * 0.35);
   [600, lost * 0.35, 49].forEach((x, i) => dl[i].style.setProperty('--w', (x / top * 100) + '%'));
-  last = { state: st, fault: fa, value: v, miles: m, dmg: Number(d), mult: mm(m), offer, lo: r(v * lo), hi: r(v * hi), blocked, example: !touched };
+  last = { state: st, fault: fa, value: v, miles: m, dmg: Number(d), mult: mm(m), offer, lo: r(v * lo), hi: r(v * hi), blocked, example: !ownVal };
   dvViz.steps($('#vsteps'), last); $('#explain').hidden = !v;
   $('#ver').textContent = blocked ? (fa === 'me' ? 'Si usted tuvo la culpa, normalmente no puede reclamar valor disminuido.' : `En ${st === 'Nebraska' ? 'Nebraska' : 'Dakota del Norte'} normalmente no se puede reclamar.`)
     : st === 'West Virginia' ? 'Posible con pruebas: West Virginia exige probar daño estructural y una baja real del valor después de la reparación.'
@@ -177,7 +177,7 @@ function calc() {
     : hard ? 'Puede intentarlo, pero en su situación es difícil ganar.' : 'Puede reclamar: su estado permite reclamar valor disminuido a la aseguradora del conductor culpable.';
   $('#buy').href = '/?buy=1&state=' + encodeURIComponent(st);
 }
-for (const id of ['#st', '#fa', '#va', '#mi', '#da']) $(id).addEventListener('input', () => { if (!touched) { touched = true; $('#extag').hidden = true; } calc(); });
+for (const id of ['#st', '#fa', '#va', '#mi', '#da']) $(id).addEventListener('input', () => { touched = true; if (id === '#va') ownVal = true; $('#extag').hidden = ownVal; $('#extag').textContent = 'Todavía usa un valor de ejemplo de $' + $('#va').value + '. Escriba el suyo.'; calc(); });
 $('#explain').addEventListener('click', () => { window.dvTrack && dvTrack('explain-click', true); window.dvAsk && dvAsk('Explíqueme mi resultado con palabras sencillas. ¿Por qué la oferta es distinta de lo que puedo reclamar?'); });
 calc();
 </script>
