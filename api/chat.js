@@ -57,6 +57,24 @@ function faq(text) {
 
 const clip = (s, n) => String(s == null ? '' : s).replace(/\u0000/g, '').slice(0, n);
 
+// The visitor's own free-check numbers, so "explain my result" can use them. Whitelisted: only known
+// states and options and plain numbers get into the prompt.
+function ctxLine(c) {
+  if (!c || typeof c !== 'object') return '';
+  const n = v => { const x = Number(v); return Number.isFinite(x) && x >= 0 && x < 5e6 ? Math.round(x) : null; }, usd = v => '$' + v.toLocaleString('en-US'), out = [];
+  if (intake.STATES.includes(c.state)) out.push('state ' + c.state);
+  const F = { no: 'other driver at fault', part: 'shared or unsure fault', me: 'visitor at fault' }; if (Object.hasOwn(F, c.fault)) out.push(F[c.fault]);
+  if (n(c.value)) out.push('car value ' + usd(n(c.value)));
+  if (n(c.miles) != null) out.push('mileage ' + n(c.miles).toLocaleString('en-US'));
+  if ([0, 0.25, 0.5, 0.75, 1].includes(c.dmg)) out.push('17c damage multiplier ' + c.dmg);
+  if ([0, 0.2, 0.4, 0.6, 0.8, 1].includes(c.mult)) out.push('17c mileage multiplier ' + c.mult);
+  if (n(c.offer) != null) out.push('likely 17c offer ' + usd(n(c.offer)));
+  if (c.blocked === true) out.push('the free check says a claim generally is not possible here');
+  else if (n(c.lo) != null && n(c.hi)) out.push('likely claim range ' + usd(n(c.lo)) + ' to ' + usd(n(c.hi)));
+  if (!out.length) return '';
+  return '\n\nThe visitor’s free-check result on screen' + (c.example === true ? ' (these are the page’s example numbers, not theirs yet: say so)' : '') + ': ' + out.join('; ') + '. These are estimates. When they ask about “my result”, “my offer” or “my car”, explain with these exact numbers in everyday words, one step at a time, and end with one clear next step. Do not make up other figures.';
+}
+
 function makeHandler({ chatImpl = ai.chat, fetchImpl = fetch } = {}) {
   return async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
@@ -71,14 +89,18 @@ function makeHandler({ chatImpl = ai.chat, fetchImpl = fetch } = {}) {
     let body = req.body || {}; if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
     // Story intake: POST {mode:'intake', text} -> {fields, missing, warnings, mode}. The text is read, not stored.
     if (body.mode === 'intake') {
-      const text = clip(body.text, 4000);
-      if (text.length < 15) return res.status(400).json({ error: 'Tell us a little more about what happened.' });
+      const text = clip(body.text, 4000), images = intake.cleanImages(body.images);
+      if (Array.isArray(body.images) && body.images.length && !images.length) return res.status(400).json({ error: 'We couldn’t open that photo. Try a JPG or PNG, or a screenshot.' });
+      // fast:true is the instant rule-based pass shown while the AI is still reading. No AI, no cost.
+      if (body.fast === true) return text.length < 8 ? res.status(400).json({ error: 'Too short.' }) : res.status(200).json(await intake.read(text, {}));
+      if (text.length < 15 && !images.length) return res.status(400).json({ error: 'Tell us a little more about what happened.' });
       const ip = String((req.headers && (req.headers['x-forwarded-for'] || '')).split(',')[0] || 'x').trim();
       const hour = Date.now() - 3600e3, recent = (storyHits.get(ip) || []).filter(t => t > hour);
       if (recent.length >= 20) return res.status(429).json({ error: 'Too many tries. Please wait an hour, or fill in the form yourself.' });
       recent.push(Date.now()); storyHits.set(ip, recent);
       const oidc = req.headers && req.headers['x-vercel-oidc-token'];
-      const out = await intake.read(text, { chatImpl, model: process.env.INTAKE_MODEL || MODEL(), oidc, fetchImpl, aiOk: ai.configured(oidc) || chatImpl !== ai.chat });
+      const out = await intake.read(text, { chatImpl, model: process.env.INTAKE_MODEL || MODEL(), oidc, fetchImpl, images, aiOk: ai.configured(oidc) || chatImpl !== ai.chat });
+      if (images.length && !out.photosRead && text.length < 15) return res.status(502).json({ error: 'We couldn’t read the photo just now. Please try again, or type what it says.' });
       return res.status(200).json(out);
     }
     const msgs = (Array.isArray(body.messages) ? body.messages : [])
@@ -96,7 +118,7 @@ function makeHandler({ chatImpl = ai.chat, fetchImpl = fetch } = {}) {
     if (ai.configured(oidc) || chatImpl !== ai.chat) {
       try {
         const page = clip(body.page, 120);
-        const reply = await chatImpl({ system: SYSTEM + (page ? '\n\nThe visitor is on page: ' + page : ''), messages: msgs, model: MODEL(), maxTokens: 400, temperature: 0.2, oidc, fetchImpl, timeoutMs: 20000 });
+        const reply = await chatImpl({ system: SYSTEM + (page ? '\n\nThe visitor is on page: ' + page : '') + ctxLine(body.ctx), messages: msgs, model: MODEL(), maxTokens: 400, temperature: 0.2, oidc, fetchImpl, timeoutMs: 20000 });
         return res.status(200).json({ reply: clip(reply, 2000), mode: 'ai' });
       } catch (e) { console.error('chat AI failed', e && e.message); }
     }
@@ -107,4 +129,5 @@ function makeHandler({ chatImpl = ai.chat, fetchImpl = fetch } = {}) {
 module.exports = makeHandler();
 module.exports.makeHandler = makeHandler;
 module.exports.faq = faq;
+module.exports.ctxLine = ctxLine;
 module.exports.SYSTEM = SYSTEM;

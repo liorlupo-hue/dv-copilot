@@ -116,6 +116,7 @@ input:focus{border-color:var(--ink);outline:none}
         <div><dt><b>Fair payout to ask for</b></dt><dd id="o6"></dd></div>
         <div><dt>Left after loan payoff</dt><dd id="o7"></dd></div>
       </dl>
+      <div id="vline"></div>
       <p class="say" id="say"></p>
       <div class="paybox" id="paybox">
         <p class="pb-h">Your own prices won’t move an adjuster. Evidence will.</p>
@@ -216,6 +217,7 @@ input:focus{border-color:var(--ink);outline:none}
   <p class="legal">Divi Copilot AI provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice.</p>
 </div></footer>
 
+<script src="/viz.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -241,6 +243,7 @@ function calc(){
   else if (fair > offer) say.textContent = `The offer is ${usd(fair - offer)} (${Math.round((fair - offer) / fair * 100)}%) below what cars like yours are listed for. Ask for ${usd(payout)} with your comparables attached.`;
   else say.textContent = 'The offer is at or above your comparables. Check that tax and fees are included before you accept.';
   if (fair && loan > payout) say.textContent += ` Your loan is ${usd(loan - payout)} more than the payout; gap insurance, if you have it, may cover the difference.`;
+  dvViz.tl($('#vline'), { offer, comps, fair });
   $('#pbroi').textContent = fair && comps.length >= 3 && fair > offer && offer ? `At stake: about ${usd(fair - offer)} below market. The report costs $49, and if the insurer doesn’t pay at least $49 more than its first offer, you get it back.` : '';
   $('#gapline').textContent = comps.length ? `Median of ${comps.length} listing${comps.length > 1 ? 's' : ''}` : '';
 }

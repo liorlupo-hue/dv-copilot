@@ -127,7 +127,8 @@
     box.textContent = ''; add('assistant', T.hi);
     hist.forEach(function (m) { add(m.role, m.content); });
     sg.textContent = '';
-    if (!hist.length) T.sugg.forEach(function (s) {
+    var cx = window.dvCtx && window.dvCtx(), sug = cx && !cx.example ? (es ? ['Explíqueme mi resultado', '¿Qué hago ahora?'] : ['Explain my result', 'What should I do next?']).concat(T.sugg.slice(0, 2)) : T.sugg;
+    if (!hist.length) sug.forEach(function (s) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = s;
       b.addEventListener('click', function () { ask(s); }); sg.appendChild(b);
     });
@@ -139,7 +140,7 @@
     hist.push({ role: 'user', content: q.slice(0, 600) }); save(); add('user', q);
     var w = add('assistant', '…', 'w');
     track('chat-message'); track('chat-first-message', true);
-    fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10), page: location.pathname }) })
+    fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10), page: location.pathname, ctx: window.dvCtx ? window.dvCtx() : undefined }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) { var t = (j && j.reply) || T.err; w.remove(); hist.push({ role: 'assistant', content: t }); save(); add('assistant', t); })
       .catch(function () { w.remove(); add('assistant', T.err); })
@@ -150,6 +151,7 @@
     if (!open && !fbBox.hidden) fbShow(false);
     if (open) { render(); track('chat-open'); setTimeout(function () { if (window.innerWidth > 520) inp.focus(); }, 30); }
   }
+  window.dvAsk = function (q) { if (p.hidden) toggle(true); if (!fbBox.hidden) fbShow(false); ask(q); };
   btn.addEventListener('click', function () { toggle(p.hidden); });
   cl.addEventListener('click', function () { toggle(false); btn.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) toggle(false); });

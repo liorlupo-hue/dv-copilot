@@ -30,7 +30,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-heigh
 a{color:inherit}button,select,input{font:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.vs{display:grid;border-radius:16px;overflow:hidden}
+.right .vs{scroll-margin-top:84px}.vs{display:grid;border-radius:16px;overflow:hidden}
 .vs-off{background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.38));padding:16px 18px}
 .vs .mid{font:700 clamp(30px,4vw,42px)/1 "Space Grotesk",sans-serif;white-space:nowrap;margin-top:6px;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:color-mix(in srgb,var(--warn) 80%,transparent);opacity:.8}
 .vs-off .math{margin-top:6px}
@@ -94,7 +94,7 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
       <div><label for="val">Car value before the accident</label><input id="val" inputmode="numeric" value="32,000" aria-describedby="valh"><div class="hint" id="valh">From Kelley Blue Book or a similar guide, USD</div></div>
       <div><label for="mi">Mileage</label><input id="mi" inputmode="numeric" value="28,000"></div>
       <div class="full"><label for="dmg">Damage on your repair estimate</label>
-        <select id="dmg" aria-describedby="dmgh">
+        <select id="dmg" data-carpick aria-describedby="dmgh">
           <option value="1">Severe structural damage</option>
           <option value="0.75">Major structural and panel damage</option>
           <option value="0.5" selected>Moderate structural and panel damage</option>
@@ -104,17 +104,15 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
     </form>
   </section>
   <section class="right" aria-live="polite" aria-labelledby="k">
+    <div><span class="extag" id="extag">Example numbers. Change the details to see yours.</span></div>
     <div class="vs">
       <div class="vs-off"><div class="kicker" id="k">What the insurer will likely offer (17c formula)</div><div class="mid" id="offer">$0</div><div class="math" id="math"></div></div>
       <div class="vs-claim"><div class="kicker" id="ck">What you can likely claim</div><div class="big" id="claim">$0</div><div class="range" id="crange"></div></div>
       <div class="vs-gap" id="cgap"></div>
     </div>
     <div class="verdict" id="verdict"></div>
-    <ul class="why">
-      <li>17c caps your loss at 10% of the car's value before anything else is applied.</li>
-      <li>Its mileage multiplier drops the offer to $0 once a car passes 100,000 miles.</li>
-      <li>It ignores what buyers actually pay for cars like yours with an accident on record.</li>
-    </ul>
+    <div id="vsteps"></div>
+    <button type="button" class="asklink" id="explain">Explain my result in plain words</button>
     <div class="paybox" id="paybox">
       <p class="pb-h">This free number is an estimate. Insurers pay on proof.</p>
       <p class="pb-t">An adjuster won’t raise an offer because a calculator said so. They move when you send market evidence, a written demand and answers to their excuses. That’s what the $49 report gives you:</p>
@@ -193,15 +191,10 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
 .scard:hover{border-color:var(--ink);transform:translateY(-2px)}.scard h3{font-size:22px}.scard p{margin:0;color:var(--mut);font-size:15px;flex:1}.scard .chip{align-self:flex-start}.scard .go{font-weight:600;font-size:15px}
 </style>
 <section id="states" class="band states" style="padding-top:0"><div class="wrap">
-  <h2>The rules depend on your state</h2>
-  <p class="sub">Deadlines, small claims limits and who pays all change at the state line. Start with a detailed guide.</p>
-  <div class="sgrid">
-    <a class="scard" href="/diminished-value/florida"><span class="chip yes">Claims allowed</span><h3>Florida</h3><p>From the at-fault insurer only. Plan on a 2-year deadline since 2023.</p><span class="go">Florida guide →</span></a>
-    <a class="scard" href="/diminished-value/texas"><span class="chip yes">Claims allowed</span><h3>Texas</h3><p>The state insurance department says insurers may owe it. $20,000 justice court.</p><span class="go">Texas guide →</span></a>
-    <a class="scard" href="/diminished-value/california"><span class="chip yes">Claims allowed</span><h3>California</h3><p>Many insurers pay. 3 years to sue, $12,500 small claims, no lawyers.</p><span class="go">California guide →</span></a>
-    <a class="scard" href="/diminished-value/new-york"><span class="chip hard">Hard to win</span><h3>New York</h3><p>Courts generally don’t award lost value after a full repair. Collector cars differ.</p><span class="go">New York guide →</span></a>
-  </div>
-  <p class="sub" style="margin-top:18px">More state guides: <a href="/diminished-value/georgia">Georgia</a> · <a href="/diminished-value/north-carolina">North Carolina</a> · <a href="/diminished-value/washington">Washington</a> · <a href="/diminished-value/pennsylvania">Pennsylvania</a> · <a href="/diminished-value/illinois">Illinois</a> · <a href="/diminished-value/arizona">Arizona</a></p>
+  <h2>Can you claim where you live?</h2>
+  <p class="sub">In most states, yes. A few cap it, limit it or haven’t decided. Every state has its own guide with deadlines, court limits and sources.</p>
+  <div data-statemap></div>
+  <p class="sub" style="margin-top:18px">Popular guides: <a href="/diminished-value/florida">Florida</a> · <a href="/diminished-value/texas">Texas</a> · <a href="/diminished-value/california">California</a> · <a href="/diminished-value/new-york">New York</a> · <a href="/diminished-value/georgia">Georgia</a> · <a href="/diminished-value/north-carolina">North Carolina</a> · <a href="/diminished-value/washington">Washington</a> · <a href="/diminished-value/pennsylvania">Pennsylvania</a> · <a href="/diminished-value/illinois">Illinois</a> · <a href="/diminished-value/arizona">Arizona</a></p>
   <p class="sub" style="margin-top:6px"><a href="/diminished-value">All states →</a> · <a href="/diminished-value-guide">The complete diminished value guide →</a></p>
 </div></section>
 
@@ -314,6 +307,8 @@ input.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15
   </form>
 </dialog>
 
+<button type="button" class="peek" id="peek"></button>
+<script src="/viz.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -325,7 +320,7 @@ st.innerHTML = STATES.map(s => `<option${s === pick ? ' selected' : ''}>${s}</op
 
 // Per-state markers for the stats page (/_f/st-dv-open-texas, /_f/st-dv-pay-texas). Only the state, nothing personal.
 const stTrack = k => { const x = st.value; if (window.dvTrack && x) dvTrack('st-dv-' + k + '-' + String(x || '').toLowerCase().replace(/[^a-z]+/g, '-'), true); };
-const NOCLAIM = ['Nebraska', 'North Dakota'], HARD = ['Massachusetts', 'New York', 'Tennessee'];
+const NOCLAIM = ['Nebraska', 'North Dakota'], HARD = ['Massachusetts', 'New York', 'Tennessee'], UNSETTLED = ['Alaska', 'Hawaii', 'Idaho', 'Montana', 'South Dakota', 'Wyoming'];
 const num = v => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
 const mileMult = m => m < 20000 ? 1 : m < 40000 ? 0.8 : m < 60000 ? 0.6 : m < 80000 ? 0.4 : m < 100000 ? 0.2 : 0;
@@ -337,6 +332,8 @@ function verdict(state, fault){
   if (state === 'Massachusetts') return ['Hard to win in Massachusetts', 'Since a 2025 court ruling, the standard Massachusetts auto policy excludes diminished value, so the at-fault driver’s insurer usually won’t pay it. A claim against the driver personally is still possible, but harder.'];
   if (state === 'Tennessee') return ['Hard to win in Tennessee', 'Tennessee courts award either the repair cost or the drop in market value, not both, so lost value on top of a full repair is hard to get.'];
   if (state === 'New York') return ['Hard to win in New York', 'New York appeals courts generally don’t award lost resale value once a car is fully repaired, except for rare cars that were rising in value. Insurers may still negotiate, but a court is unlikely to order it.'];
+  if (state === 'West Virginia') return ['Possible with the right proof in West Virginia', 'West Virginia allows lost value on top of repairs only if you prove structural damage and a real drop in value after the repair. Cosmetic damage doesn’t qualify.'];
+  if (UNSETTLED.includes(state)) return ['Possible, but unsettled in ' + state, 'No court decision there squarely says yes or no for a repaired car. You can still ask the at-fault driver’s insurer, with less certainty than in most states.' + (fault === 'part' ? ' Shared fault can reduce or rule out what you recover.' : '')];
   let base = state === 'Michigan' ? ['You can claim, up to $3,000', 'Michigan limits this claim to $3,000 under its mini-tort law.'] : ['You can likely claim', 'Your state allows diminished value claims against the at-fault driver’s insurer.'];
   if (state === 'Georgia') base[1] += ' Georgia also lets you claim from your own insurer.';
   if (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state))
@@ -345,6 +342,8 @@ function verdict(state, fault){
   return base;
 }
 
+let last = null, touched = false;
+window.dvCtx = () => last && last.value ? last : null;
 function calc(){
   const value = num($('#val').value), miles = num($('#mi').value), d = Number($('#dmg').value), m = mileMult(miles);
   let offer = value * 0.10 * d * m;
@@ -356,7 +355,7 @@ function calc(){
   const cMid = rr(value * (lo + hi) / 2);
   const blocked = fault === 'me' || NOCLAIM.includes(state);
   const hard = HARD.includes(state) || (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state));
-  $('#ck').textContent = blocked ? 'What you can likely claim' : hard ? 'What you could ask for (hard to win here)' : state === 'Michigan' ? 'What you can likely claim (up to $3,000 in Michigan)' : 'What you can likely claim';
+  $('#ck').textContent = blocked ? 'What you can likely claim' : hard ? 'What you could ask for (hard to win here)' : state === 'Michigan' ? 'What you can likely claim (up to $3,000 in Michigan)' : UNSETTLED.includes(state) || state === 'West Virginia' ? 'What you could ask for' : 'What you can likely claim';
   if (blocked) {
     $('#claim').textContent = '$0';
     $('#crange').textContent = fault === 'me' ? 'Diminished value is claimed from the at-fault driver’s insurer, so there’s usually no one to claim from.' : verdict(state, fault)[1];
@@ -370,11 +369,21 @@ function calc(){
   $('#pbsvc').textContent = !blocked && value ? `up to 35% of your payout (≈ ${usd(cMid * 0.35)})` : 'up to 35% of your payout';
   $('#pbroi').textContent = !blocked && value && cMid > offer ? `At stake: about ${usd(cMid - offer)} more than the 17c offer. The report costs $49, and if the insurer doesn’t pay at least $49 more than its first offer, you get it back.` : '';
   $('#math').textContent = `${usd(value)} × 10% cap × ${d.toFixed(2)} damage × ${m.toFixed(2)} mileage${state === 'Michigan' && value * 0.1 * d * m > 3000 ? ', limited to $3,000' : ''}`;
+  const lost = blocked || !value ? 0 : cMid, dl = $('#paybox dl').children, top = Math.max(600, lost * 0.35);
+  [600, lost * 0.35, 49].forEach((v, i) => dl[i].style.setProperty('--w', (v / top * 100) + '%'));
+  last = { state, fault, value, miles, dmg: d, mult: m, offer, lo: rr(value * lo), hi: rr(value * hi), blocked, example: !touched };
+  dvViz.steps($('#vsteps'), last);
+  $('#explain').hidden = !value;
+  $('#peek').textContent = ''; if (value) { const x = document.createElement('b'); x.textContent = blocked ? 'See the answer' : usd(last.lo) + '–' + usd(last.hi); const w = document.createElement('span'); w.append(blocked ? 'Your state and fault' : 'You can likely claim', x); $('#peek').append(w, '↓'); }
   const [h, t] = verdict(state, fault);
   const v = $('#verdict'); v.textContent = '';
   const b = document.createElement('b'); b.textContent = h; v.append(b, document.createTextNode(t));
 }
-['#st','#fault','#val','#mi','#dmg'].forEach(s => $(s).addEventListener('input', calc));
+['#st','#fault','#val','#mi','#dmg'].forEach(s => $(s).addEventListener('input', () => { if (!touched) { touched = true; $('#extag').hidden = true; } calc(); peek(); }));
+$('#explain').addEventListener('click', () => { window.dvTrack && dvTrack('explain-click', true); window.dvAsk && dvAsk('Explain my result in simple words. Why is the insurer’s offer different from what I can claim?'); });
+let vsSeen = false; const peek = () => $('#peek').classList.toggle('on', touched && !vsSeen);
+$('#peek').addEventListener('click', () => { window.dvTrack && dvTrack('viz-peek', true); $('.vs').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+if (window.IntersectionObserver) new IntersectionObserver(e => { const r = e[e.length - 1]; vsSeen = r.isIntersecting || r.boundingClientRect.top < 0; peek(); }).observe($('.right'));
 ['#val','#mi'].forEach(s => $(s).addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; }));
 calc();
 

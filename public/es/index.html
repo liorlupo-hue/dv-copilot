@@ -53,42 +53,13 @@ h1{font:700 clamp(36px,5vw,60px)/1.04 "Space Grotesk",sans-serif;letter-spacing:
   <div>
     <h1>¿Le chocaron el carro y no fue su culpa?</h1>
     <p class="lead">Aunque lo reparen perfecto, su carro ahora vale menos, porque el accidente queda en su historial (Carfax). En casi todos los estados, la aseguradora del otro conductor le debe esa pérdida. Se llama <b>valor disminuido</b> (“diminished value”).</p>
-    <style>.story{border:1.5px solid var(--ink);border-radius:18px;padding:18px 18px 16px;margin:0 0 22px;background:var(--bg);box-shadow:4px 4px 0 var(--mint)}
-.story h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}.story h2 .ai{font:700 11px/1 system-ui,sans-serif;letter-spacing:.04em;background:var(--mint);color:var(--mintink);border-radius:999px;padding:4px 8px}
-.story p.sub{margin:0 0 10px;color:var(--mut);font-size:15px}
-.story textarea{width:100%;min-height:110px;resize:vertical;font:inherit;font-size:16px;line-height:1.45;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
-.story textarea:focus{outline:none;border-color:var(--ink)}
-.story .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-.story .priv{font-size:13px;color:var(--mut);flex:1 1 220px}
-.story .sres{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
-.story .sres[hidden]{display:none}
-.story .sum{font-weight:600;margin:0 0 10px}
-.story .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
-.story .chips li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:14px}
-.story .chips li b{font-weight:700}
-.story .need{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 10px}
-.story .need button{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
-.story .warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 10px}
-.story .route{background:var(--mint);color:var(--mintink);border-radius:12px;padding:12px;margin:0 0 10px;font-size:15px}
-.story .route a{color:inherit;font-weight:700}
-.story .ok{color:var(--ok);font-weight:600;margin:0 0 10px}
-.story .busy{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:stspin .7s linear infinite;vertical-align:-3px;margin-right:8px}
-@keyframes stspin{to{transform:rotate(360deg)}}
-.flash-fill{animation:stflash 1.6s ease-out}@keyframes stflash{0%{box-shadow:0 0 0 3px var(--mint)}100%{box-shadow:0 0 0 0 transparent}}.story .row{margin-top:10px}</style>
-    <div class="story" id="esStory" lang="es">
-      <h2>Cuéntenos qué pasó <span class="ai">ASISTENTE IA</span></h2>
-      <p class="sub">Escríbalo con sus propias palabras, en español o en inglés. Nuestra IA llena la revisión por usted.</p>
-      <textarea id="esText" placeholder="Ejemplo: El 3 de marzo un conductor se pasó la luz roja y chocó mi Toyota Camry SE 2021 (28,000 millas) en Dallas, TX 75201. Daño al chasis, la reparación costó $14,200. Su aseguradora es State Farm. Me ofrecieron $900 por el valor perdido. El carro valía unos $27,500."></textarea>
-      <div class="row"><button class="cta" type="button" id="esGo">Llenar con IA</button></div>
-      <p class="priv">Lo que escriba solo se usa para llenar este formulario. No escriba números de seguro social ni de tarjetas.</p>
-      <div class="sres" id="esRes" hidden></div>
-    </div>
+    <div data-story="dv"></div>
     <form class="calc" id="calculadora" onsubmit="return false">
       <div><label for="st">Estado</label><select id="st"><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option selected>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
       <div><label for="fa">¿Quién tuvo la culpa?</label><select id="fa"><option value="no">El otro conductor</option><option value="part">Culpa compartida</option><option value="me">Yo</option></select></div>
       <div><label for="va">Valor del carro antes del choque (USD)</label><input id="va" inputmode="numeric" value="32,000"></div>
       <div><label for="mi">Millaje</label><input id="mi" inputmode="numeric" value="28,000"></div>
-      <div class="full"><label for="da">Daño según el estimado del taller</label><select id="da">
+      <div class="full"><label for="da">Daño según el estimado del taller</label><select id="da" data-carpick>
         <option value="1">Daño estructural grave (chasis, soldaduras, bolsas de aire)</option>
         <option value="0.75">Daño estructural y de paneles mayor</option>
         <option value="0.5" selected>Daño estructural y de paneles moderado</option>
@@ -98,12 +69,15 @@ h1{font:700 clamp(36px,5vw,60px)/1.04 "Space Grotesk",sans-serif;letter-spacing:
     <p class="note">Busque en el estimado del taller palabras como “frame”, “structural”, “weld” o “sectioning”: indican daño estructural.</p>
   </div>
   <aside class="panel" aria-live="polite">
+    <div><span class="extag" id="extag">Números de ejemplo. Cambie los datos para ver los suyos.</span></div>
     <div class="vs">
       <div class="vs-off"><div class="k">Lo que probablemente ofrecerá la aseguradora (fórmula 17c)</div><b id="off">$0</b><p class="note" id="math" style="margin:6px 0 0;color:var(--mut)"></p></div>
       <div class="vs-claim"><div class="k" id="ck">Lo que probablemente puede reclamar</div><b id="cl">$0</b><p id="cr"></p></div>
       <div class="vs-gap" id="gap"></div>
     </div>
     <div class="verdict" id="ver"></div>
+    <div id="vsteps"></div>
+    <button type="button" class="asklink" id="explain">Explíqueme mi resultado con palabras sencillas</button>
     <div class="paybox" id="paybox">
       <p class="pb-h">Este número gratis es un estimado. Las aseguradoras pagan con pruebas.</p>
       <p class="pb-t">Un ajustador no sube la oferta porque una calculadora lo dijo. Cede cuando usted envía pruebas del mercado, un reclamo por escrito y respuestas a sus excusas. Eso es lo que le da el informe de $49:</p>
@@ -162,12 +136,15 @@ h1{font:700 clamp(36px,5vw,60px)/1.04 "Space Grotesk",sans-serif;letter-spacing:
   <p>© 2026 Divi Copilot AI · <a href="/es/guia-valor-disminuido">Guía</a> · <a href="/es/valor-disminuido">Por estado</a> · <a href="/es/formula-17c">Fórmula 17c</a> · <a href="/es/carta-de-reclamo">Carta de reclamo</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/es/vender-carro-con-accidente">Vender un carro con accidente</a> · <a href="/support">Ayuda</a> · <a href="/">English</a></p>
   <p class="note">Divi Copilot AI es software de autoayuda. No presentamos, negociamos ni manejamos reclamos, y no actuamos en su nombre. No somos un bufete de abogados, una aseguradora, un ajustador público ni un tasador con licencia, y nada aquí es asesoría legal. Los montos son estimados, no garantías.</p>
 </div></footer>
+<script src="/viz.js"></script>
 <script>
 const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
 const mm = m => m < 20000 ? 1 : m < 40000 ? .8 : m < 60000 ? .6 : m < 80000 ? .4 : m < 100000 ? .2 : 0;
 const RANGE = { '1': [.20, .25], '0.75': [.15, .20], '0.5': [.10, .15], '0.25': [.05, .10], '0': [.02, .05] };
 const CONTRIB = ['Alabama', 'Maryland', 'North Carolina', 'Virginia', 'District of Columbia'];
+let last = null, touched = false;
+window.dvCtx = () => last && last.value ? last : null;
 function calc() {
   const st = $('#st').value, fa = $('#fa').value, v = num($('#va').value), m = num($('#mi').value), d = $('#da').value;
   const cap = st === 'Michigan' ? 3000 : Infinity, r = n => Math.min(cap, Math.round(n / 50) * 50);
@@ -190,49 +167,21 @@ function calc() {
   $('#paybox').hidden = blocked;
   $('#pbsvc').textContent = !blocked && v ? `hasta 35% de su pago (≈ ${usd(mid * 0.35)})` : 'hasta 35% de su pago';
   $('#pbroi').textContent = !blocked && v && mid > offer ? `En juego: unos ${usd(mid - offer)} más que la oferta 17c. El informe cuesta $49, y si la aseguradora no paga al menos $49 más que su primera oferta, se lo devolvemos.` : '';
+  const lost = blocked ? 0 : mid, dl = $('#paybox dl').children, top = Math.max(600, lost * 0.35);
+  [600, lost * 0.35, 49].forEach((x, i) => dl[i].style.setProperty('--w', (x / top * 100) + '%'));
+  last = { state: st, fault: fa, value: v, miles: m, dmg: Number(d), mult: mm(m), offer, lo: r(v * lo), hi: r(v * hi), blocked, example: !touched };
+  dvViz.steps($('#vsteps'), last); $('#explain').hidden = !v;
   $('#ver').textContent = blocked ? (fa === 'me' ? 'Si usted tuvo la culpa, normalmente no puede reclamar valor disminuido.' : `En ${st === 'Nebraska' ? 'Nebraska' : 'Dakota del Norte'} normalmente no se puede reclamar.`)
+    : st === 'West Virginia' ? 'Posible con pruebas: West Virginia exige probar daño estructural y una baja real del valor después de la reparación.'
+    : ['Alaska', 'Hawaii', 'Idaho', 'Montana', 'South Dakota', 'Wyoming'].includes(st) ? 'Posible, pero sin definir: ningún tribunal de su estado lo ha decidido claramente. Puede pedirlo, con menos certeza.'
     : hard ? 'Puede intentarlo, pero en su situación es difícil ganar.' : 'Puede reclamar: su estado permite reclamar valor disminuido a la aseguradora del conductor culpable.';
   $('#buy').href = '/?buy=1&state=' + encodeURIComponent(st);
 }
-for (const id of ['#st', '#fa', '#va', '#mi', '#da']) $(id).addEventListener('input', calc);
+for (const id of ['#st', '#fa', '#va', '#mi', '#da']) $(id).addEventListener('input', () => { if (!touched) { touched = true; $('#extag').hidden = true; } calc(); });
+$('#explain').addEventListener('click', () => { window.dvTrack && dvTrack('explain-click', true); window.dvAsk && dvAsk('Explíqueme mi resultado con palabras sencillas. ¿Por qué la oferta es distinta de lo que puedo reclamar?'); });
 calc();
 </script>
 <script src="/chat.js" defer></script>
-<script>
-(function(){
-  const $ = s => document.querySelector(s), track = (s, o) => window.dvTrack && dvTrack(s, o);
-  const usd = v => '$' + Number(v).toLocaleString('en-US');
-  const set = (sel, v) => { const el = $(sel); if (!el || v === '' || v == null) return false; const o = el.tagName === 'SELECT' ? [...el.options].find(o => o.value === String(v) || o.textContent === String(v)) : null; if (el.tagName === 'SELECT' && !o) return false; el.value = o ? o.value : v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); return true; };
-  const DMG = { severe: '1', major: '0.75', moderate: '0.5', minor: '0.25', none: '0' };
-  const DMG_ES = { severe: 'grave', major: 'mayor', moderate: 'moderado', minor: 'menor', none: 'sin daño estructural' };
-  const FAULT_ES = { no: 'el otro conductor', part: 'culpa compartida', me: 'usted' };
-  const NEED = { state: 'estado', value: 'valor del carro', miles: 'millaje', damage: 'daño', fault: 'quién tuvo la culpa' };
-  const res = $('#esRes'), go = $('#esGo'), ta = $('#esText');
-  go.addEventListener('click', async () => {
-    const text = ta.value.trim();
-    if (text.length < 15) { res.hidden = false; res.textContent = 'Cuéntenos un poco más: su carro, dónde vive y qué pasó.'; ta.focus(); return; }
-    go.disabled = true; const old = go.textContent; go.textContent = 'Leyendo lo que escribió…'; track('story-1-submit-es');
-    try {
-      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'intake', text, page: 'dv' }) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.fields) { res.hidden = false; res.textContent = 'No pudimos leerlo ahora. Llene el formulario de abajo.'; return; }
-      const f = j.fields; track('story-2-read-' + j.mode, true);
-      try { localStorage.setItem('dvc:story', JSON.stringify({ text, fields: f, at: Date.now() })); } catch (e) {}
-      set('#st', f.state); if (f.fault) set('#fa', f.fault); if (f.value) set('#va', Number(f.value).toLocaleString('en-US'));
-      if (f.miles) set('#mi', Number(f.miles).toLocaleString('en-US')); if (f.damage) set('#da', DMG[f.damage]);
-      res.textContent = ''; res.hidden = false;
-      const car = [f.year, f.make, f.model, f.trim].filter(Boolean).join(' ');
-      const bits = [car && 'Carro: ' + car, f.miles && 'Millaje: ' + Number(f.miles).toLocaleString('en-US'), f.state && 'Estado: ' + f.state, f.fault && 'Culpa: ' + FAULT_ES[f.fault], f.damage && 'Daño: ' + DMG_ES[f.damage], f.value && 'Valor: ' + usd(f.value), f.repairCost && 'Reparación: ' + usd(f.repairCost), f.insurer && 'Aseguradora: ' + f.insurer].filter(Boolean);
-      const p = document.createElement('p'); p.className = 'sum'; p.textContent = bits.length ? 'Esto entendimos: ' + bits.join(' · ') + '.' : 'No encontramos muchos datos. Llene el formulario de abajo.'; res.append(p);
-      const miss = Object.keys(NEED).filter(k => !f[k]);
-      if (miss.length) { const m = document.createElement('p'); m.className = 'priv'; m.textContent = 'Falta: ' + miss.map(k => NEED[k]).join(', ') + '. Complételo abajo.'; res.append(m); }
-      const a = document.createElement('a'); a.href = '/?story=1#check'; a.className = 'cta ghost'; a.style.marginTop = '10px'; a.textContent = 'Seguir al informe con sus datos (en inglés) →';
-      a.addEventListener('click', () => track('story-route-es')); res.append(a);
-      $('#calculadora').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    } catch (e) { res.hidden = false; res.textContent = 'No pudimos conectar con el asistente. Llene el formulario de abajo.'; }
-    finally { go.disabled = false; go.textContent = old; }
-  });
-})();
-</script>
+<script src="/story.js" defer></script>
 </body>
 </html>
