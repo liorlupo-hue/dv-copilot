@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=9af4e728">
 <style>
 /* VOICE: plain, confident consumer-advocate; money tool, newspaper-graphics clarity
    IDEA: the insurer's worksheet, opened up and annotated against them
@@ -44,9 +44,9 @@ a{color:inherit}button,select,input{font:inherit}
 .total{margin:6px 0 0;font-size:16px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I claim diminished value in my state?","acceptedAnswer":{"@type":"Answer","text":"If the other driver was at fault, usually yes. Nebraska and North Dakota are the exceptions. Michigan limits these claims to $3,000, the standard Massachusetts policy has excluded them since a 2025 ruling, and New York and Tennessee courts generally don't award lost value after a full repair. Georgia also lets you claim from your own insurer."}},{"@type":"Question","name":"What is the 17c formula?","acceptedAnswer":{"@type":"Answer","text":"A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage."}}]}</script>
-<script src="/funnel.js"></script>
+<script src="/funnel.js?v=273958f2"></script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><script src="/pwa.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><script src="/pwa.js?v=d1fc88e8" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://divicopilot.com/#org","name":"Divi Copilot AI","alternateName":["DV Copilot","Divi Copilot"],"url":"https://divicopilot.com/","logo":"https://divicopilot.com/icons/icon-512.png"},{"@type":"WebSite","@id":"https://divicopilot.com/#site","name":"Divi Copilot AI","alternateName":"DV Copilot","url":"https://divicopilot.com/","publisher":{"@id":"https://divicopilot.com/#org"},"inLanguage":"en-US"},{"@type":"WebApplication","name":"Divi Copilot AI","url":"https://divicopilot.com/","inLanguage":"en-US","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Free diminished value calculator and claim help for US drivers: see what the insurer will likely offer vs. what you can claim, with comparable cars and ready-to-send letters.","publisher":{"@id":"https://divicopilot.com/#org"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Revisión gratis"},{"@type":"Offer","price":"49","priceCurrency":"USD","name":"Informe de valor disminuido"}]}]}</script>
 </head>
 <body>
@@ -308,7 +308,7 @@ input.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15
 </dialog>
 
 <button type="button" class="peek" id="peek"></button>
-<script src="/viz.js"></script>
+<script src="/viz.js?v=5b2de09b"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -535,8 +535,8 @@ $('#wf').addEventListener('submit', async e => {
 (function(){ const r = document.getElementById('rev'), k = document.getElementById('sellx'), t = document.getElementById('tot'); if (!r || !t) return;
   const upd = () => { t.querySelector('b').textContent = '$' + (49 + (r.checked ? 24 : 0) + (k && k.checked ? 19 : 0)); }; r.addEventListener('change', upd); if (k) k.addEventListener('change', upd); upd(); })();
 </script>
-<script src="/story.js" defer></script>
-<script src="/whynot.js" defer></script>
-<script src="/chat.js" defer></script>
+<script src="/story.js?v=aeac6599" defer></script>
+<script src="/whynot.js?v=6a6b8d3f" defer></script>
+<script src="/chat.js?v=d6ddf2b4" defer></script>
 </body>
 </html>

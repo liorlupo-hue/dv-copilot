@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=9af4e728">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -38,9 +38,9 @@ h1{font:700 clamp(36px,5vw,60px)/1.04 "Space Grotesk",sans-serif;letter-spacing:
 .faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font-weight:600;cursor:pointer}
 .note{font-size:14px;color:var(--mut)}
 </style>
-<script src="/funnel.js"></script>
+<script src="/funnel.js?v=273958f2"></script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><script src="/pwa.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><script src="/pwa.js?v=d1fc88e8" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://divicopilot.com/#org","name":"Divi Copilot AI","alternateName":["DV Copilot","Divi Copilot"],"url":"https://divicopilot.com/","logo":"https://divicopilot.com/icons/icon-512.png"},{"@type":"WebApplication","name":"Divi Copilot AI","url":"https://divicopilot.com/es","inLanguage":"es-US","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Revisión gratis del valor disminuido de su carro en EE. UU.: lo que la aseguradora probablemente ofrecerá vs. lo que puede reclamar, con cartas listas para enviar.","publisher":{"@id":"https://divicopilot.com/#org"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Revisión gratis"},{"@type":"Offer","price":"49","priceCurrency":"USD","name":"Informe de valor disminuido"}]}]}</script>
 </head>
 <body>
@@ -136,7 +136,7 @@ h1{font:700 clamp(36px,5vw,60px)/1.04 "Space Grotesk",sans-serif;letter-spacing:
   <p>© 2026 Divi Copilot AI · <a href="/es/guia-valor-disminuido">Guía</a> · <a href="/es/valor-disminuido">Por estado</a> · <a href="/es/formula-17c">Fórmula 17c</a> · <a href="/es/carta-de-reclamo">Carta de reclamo</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/es/vender-carro-con-accidente">Vender un carro con accidente</a> · <a href="/support">Ayuda</a> · <a href="/">English</a></p>
   <p class="note">Divi Copilot AI es software de autoayuda. No presentamos, negociamos ni manejamos reclamos, y no actuamos en su nombre. No somos un bufete de abogados, una aseguradora, un ajustador público ni un tasador con licencia, y nada aquí es asesoría legal. Los montos son estimados, no garantías.</p>
 </div></footer>
-<script src="/viz.js"></script>
+<script src="/viz.js?v=5b2de09b"></script>
 <script>
 const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
@@ -181,7 +181,7 @@ for (const id of ['#st', '#fa', '#va', '#mi', '#da']) $(id).addEventListener('in
 $('#explain').addEventListener('click', () => { window.dvTrack && dvTrack('explain-click', true); window.dvAsk && dvAsk('Explíqueme mi resultado con palabras sencillas. ¿Por qué la oferta es distinta de lo que puedo reclamar?'); });
 calc();
 </script>
-<script src="/chat.js" defer></script>
-<script src="/story.js" defer></script>
+<script src="/chat.js?v=d6ddf2b4" defer></script>
+<script src="/story.js?v=aeac6599" defer></script>
 </body>
 </html>

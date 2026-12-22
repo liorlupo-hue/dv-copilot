@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=9af4e728">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do insurers value a totaled car?","acceptedAnswer":{"@type":"Answer","text":"Most use a valuation report that compares your car with similar cars recently for sale or sold nearby, then adjusts for mileage, options and condition. The result is the actual cash value (ACV) they offer."}},
 {"@type":"Question","name":"Can I negotiate a total loss offer?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ask for the valuation report, check every comparable and adjustment, and send your own comparable listings. Many policies also have an appraisal clause for disputes about the amount."}},
@@ -65,9 +65,9 @@ input:focus{border-color:var(--ink);outline:none}
 #tlf .combo .tog svg{width:18px;height:18px;display:block}
 .hint{font-size:13px;color:var(--mut);margin-top:4px;min-height:1em}
 </style>
-<script src="/funnel.js"></script>
+<script src="/funnel.js?v=273958f2"></script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><script src="/pwa.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><script src="/pwa.js?v=d1fc88e8" defer></script>
 </head>
 <body>
 <header class="top">
@@ -217,7 +217,7 @@ input:focus{border-color:var(--ink);outline:none}
   <p class="legal">Divi Copilot AI provides information and self-help tools. We don’t file, negotiate or handle claims for you. It is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice.</p>
 </div></footer>
 
-<script src="/viz.js"></script>
+<script src="/viz.js?v=5b2de09b"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -252,9 +252,9 @@ calc();
 try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); document.querySelectorAll('#chk input').forEach((c, i) => { c.checked = !!saved[i]; c.addEventListener('change', () => localStorage.setItem('dvc:tlchk', JSON.stringify([...document.querySelectorAll('#chk input')].map(x => x.checked)))); }); } catch (e) {}
 }
 </script>
-<script src="/carpick.js"></script>
-<script src="/story.js" defer></script>
-<script src="/whynot.js" defer></script>
+<script src="/carpick.js?v=a89fdf7f"></script>
+<script src="/story.js?v=aeac6599" defer></script>
+<script src="/whynot.js?v=6a6b8d3f" defer></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
@@ -288,6 +288,6 @@ try { const saved = JSON.parse(localStorage.getItem('dvc:tlchk') || '[]'); docum
   });
 })();
 </script>
-<script src="/chat.js" defer></script>
+<script src="/chat.js?v=d6ddf2b4" defer></script>
 </body>
 </html>
