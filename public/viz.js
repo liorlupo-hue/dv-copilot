@@ -83,7 +83,7 @@
     var tg = h('div', 'tg'), bs = {};
     ['frame', 'bags', 'paint'].forEach(function (k) { var b = h('button', '', T[k]); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { ex[k] = !ex[k]; if (k === 'paint' && ex.paint) { on = {}; ex.frame = ex.bags = false; } else if (ex[k]) ex.paint = false; upd(); }); bs[k] = b; tg.append(b); });
     w.append(tg); var out = h('p', 'lv'); out.setAttribute('aria-live', 'polite'); w.append(out);
-    sel.parentElement.insertBefore(w, sel);
+    var fold = h('details', 'pickd'); fold.append(h('summary', '', es ? '¿No está seguro? Toque el daño en un dibujo' : 'Not sure? Tap the damage on a drawing'), w); sel.after(fold);
     function paint() { zs.forEach(function (p, i) { p.setAttribute('aria-pressed', String(!!on[i])); }); for (var k in bs) bs[k].setAttribute('aria-pressed', String(ex[k])); }
     function upd() {
       paint(); var n = Object.keys(on).filter(function (k) { return on[k]; }).length;

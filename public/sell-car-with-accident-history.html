@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=f4a2275f">
+<link rel="stylesheet" href="/site.css?v=46fcc767">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does a car lose value after an accident even if it’s repaired?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Buyers pay less for a car with an accident on its history report, even after a good repair, because they can’t see what was fixed. Clear repair records reduce that worry."}},
 {"@type":"Question","name":"Where should I sell a car with accident history?","acceptedAnswer":{"@type":"Answer","text":"A private sale with full repair records usually brings the most. Dealers and instant-offer buyers price in the worst case and their resale margin, so they usually offer less, but they are faster."}},
@@ -94,7 +94,7 @@ input:focus{border-color:var(--ink);outline:none}
     <div>
       <h1>Selling a repaired car? Get more for it</h1>
       <p class="lede">An accident on the history report costs value, but how much depends on where you sell and what you can prove about the repair. See a rough guide for your car. Free, and nothing leaves your device.</p>
-      <div data-story="sell"></div>
+      <details class="ai"><summary>Rather tell us in your own words? AI fills this in</summary><div data-story="sell"></div></details>
 
       <div class="panel">
         <h2>Your car</h2>
@@ -126,30 +126,23 @@ input:focus{border-color:var(--ink);outline:none}
       </dl>
       <p class="say" id="say"></p>
       <p class="hint">A rough guide from typical accident discounts, not an appraisal. Get two or three real quotes before you decide.</p>
-      <div class="paybox" id="paybox"><p class="pb-h">Buyers will ask about the accident. Have the answers ready.</p><p class="pb-t">The $29 kit writes your listing and your answers. Look inside yours:</p><div id="look"></div><a class="cta" href="#skr" style="margin-top:12px;display:flex">Get the sell-ready kit: $29</a></div>
+      <div class="pay" id="paybox"><h2>Buyers will ask about the accident. Be ready.</h2><p>An open seller with records is easier to trust. The $29 kit gives you:</p><ol><li><b>A price</b> from cars like yours for sale near you</li><li><b>A listing</b> that tells the truth about the accident</li><li><b>Answers</b> for buyers, and a repair PDF to show them</li></ol><a class="cta" href="#skr">Get my kit: $29</a><p class="in"><a href="#inside">Look inside the kit first</a></p></div>
     </aside>
   </div>
 </div></section>
 
-<section class="band val" id="skvalue" aria-labelledby="skvalueh"><div class="wrap">
-<h2 id="skvalueh">Why pay $29 when the estimate is free?</h2>
-<p class="lead">The free estimate tells you roughly what your car may bring. The sell-ready kit helps you actually get that price: a price built from real local listings, a listing that’s honest about the accident, and answers for the buyers who ask about it.</p>
-<div class="valcards"><div><span class="n">1</span><h3>Don’t settle for the lowest offer</h3><p>See trade-in, instant offer and private sale side by side, with an asking price and a walk-away price, so you know which offers to turn down.</p></div><div><span class="n">2</span><h3>Sell faster by being upfront</h3><p>A ready-to-post listing that discloses the accident the right way. Buyers see it on the history report anyway, and honesty with records builds trust.</p></div><div><span class="n">3</span><h3>Answer buyers with confidence</h3><p>Clear answers to the questions buyers ask about the accident, and a repair proof PDF with your records to show them.</p></div></div>
-<div class="valgrid"><table class="vt"><thead><tr><th scope="col">What you get</th><th scope="col">Free estimate</th><th scope="col" class="paid">Sell-ready kit $29</th></tr></thead><tbody><tr><th scope="row" style="font-weight:500">Rough price by how you sell</th><td><span class="y" aria-label="Included">✓</span></td><td class="paid"><small>From live listings near you</small></td></tr><tr><th scope="row" style="font-weight:500">Similar cars listed near you, each linked</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Your asking price and walk-away price</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Ready-to-post listing that discloses the accident</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Answers to buyers’ questions about the accident</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Repair proof PDF to show buyers</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr></tbody></table><div class="valmath"><h3>What’s at stake, on an example</h3><p style="margin:0 0 10px;color:var(--mut)">A car worth $25,000 before a moderate accident, now repaired:</p><dl><dt>Dealer trade-in</dt><dd>about $16,400–$18,300</dd><dt>Instant online offer</dt><dd>about $17,950–$19,150</dd><dt>Private sale with repair records</dt><dd>about $21,900–$23,500</dd><dt>Possible difference</dt><dd class="big">$3,600+</dd></dl><p style="margin:0"><b>The kit costs $29 once</b> ($19 if you add it to a value or total loss report).</p><p class="fine">Estimates from the same rules of thumb as the free estimator. Private sales take more time and effort, and real prices depend on your car, its condition and your area.</p></div></div>
-<div class="valcta"><a class="cta" href="#skr">Get the sell-ready kit: $29</a><a href="/report?demo=sk">See a sample kit</a></div>
+<section class="band" id="inside" aria-labelledby="insh"><div class="wrap narrow" id="skvalue">
+  <h2 class="h" id="insh">Look inside your kit</h2>
+  <p class="s">This text already uses the records you ticked.</p>
+  <div id="look"></div>
+  <div class="end"><a class="cta" href="#skr">Get my kit: $29</a><a href="/report?demo=sk">See a full sample kit</a></div>
+  <details class="cmp"><summary>Compare free and paid, line by line</summary><table class="vt"><thead><tr><th scope="col">What you get</th><th scope="col">Free estimate</th><th scope="col" class="paid">Sell-ready kit $29</th></tr></thead><tbody><tr><th scope="row" style="font-weight:500">Rough price by how you sell</th><td><span class="y" aria-label="Included">✓</span></td><td class="paid"><small>From live listings near you</small></td></tr><tr><th scope="row" style="font-weight:500">Similar cars listed near you, each linked</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Your asking price and walk-away price</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Ready-to-post listing that discloses the accident</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Answers to buyers’ questions about the accident</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Repair proof PDF to show buyers</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr></tbody></table></details>
 </div></section>
 <section class="band" id="skr" aria-labelledby="skrh"><div class="wrap">
   <div class="tlbox">
     <div>
       <h2 id="skrh">Get the sell-ready kit: $29</h2>
       <p class="lead">Everything you need to sell your repaired car honestly and for the best price, built for your car and your area.</p>
-      <ul class="tlul">
-        <li>What cars like yours are listed for near you, every listing linked</li>
-        <li>Expected price by trade-in, instant offer and private sale, with your asking price and walk-away price</li>
-        <li>A ready-to-post listing that discloses the accident the right way</li>
-        <li>Answers to the questions buyers ask about the accident</li>
-        <li>A repair proof pack PDF to show buyers, with your photos and records</li>
-      </ul>
       <p class="hint">Bought a value or total loss report from us? Add the kit from your report for $19.</p>
     </div>
     <form id="skf" novalidate>
@@ -172,7 +165,7 @@ input:focus{border-color:var(--ink);outline:none}
   </div>
 </div></section>
 
-<section class="band soft"><div class="wrap prose">
+<section class="band soft"><div class="wrap prose"><details class="xt big"><summary>Free guide: how to sell a car with accident history</summary>
   <h2>How to sell a car with accident history for more</h2>
   <ol class="steps2">
     <li><b>Claim the diminished value first</b>If someone else caused the accident, their insurer may owe you for the value your car lost. Claim it before you sell, so you’re paid for the loss either way. <a href="/#check">Check your claim free</a>.</li>
@@ -195,7 +188,7 @@ input:focus{border-color:var(--ink);outline:none}
   <h3>Is it worth fixing small things before selling?</h3>
   <p>Cheap fixes that buyers notice, like a cracked trim piece, a warning light or worn wiper blades, usually pay for themselves. Big repairs rarely do.</p>
   <p class="hint">Related: <a href="/es/vender-carro-con-accidente" lang="es">En español</a> · <a href="/diminished-value-guide">Diminished value guide</a> · <a href="/diminished-value-appraisal">Do you need an appraisal?</a> · <a href="/total-loss-guide">Total loss guide</a></p>
-</div></section>
+</details></div></section>
 </main>
 <footer class="band foot"><div class="wrap">
   <p class="legal">Divi Copilot AI is independent self-help software. We don’t buy, sell or appraise cars, aren’t affiliated with Carfax, Carvana, CarMax or any dealer, and nothing here is legal advice. Estimates are rough guides based on typical accident discounts, not appraisals.</p>

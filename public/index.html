@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=f4a2275f">
+<link rel="stylesheet" href="/site.css?v=46fcc767">
 <style>
 /* VOICE: plain, confident consumer-advocate; money tool, newspaper-graphics clarity
    IDEA: the insurer's worksheet, opened up and annotated against them
@@ -53,7 +53,7 @@ a{color:inherit}button,select,input{font:inherit}
 
 <header class="top">
   <a class="logo" href="/"><i>DV</i>Divi Copilot AI</a>
-  <nav><a href="/diminished-value-guide">Guide</a><a href="/diminished-value" class="keep">By state</a><a href="/insurers">Insurers</a><a href="/total-loss-calculator">Total loss</a><a href="#pricing">Pricing</a><a href="/support">Help</a><a href="/es" lang="es">Español</a><a class="pill" href="#check">Free check</a></nav>
+  <nav><a href="/total-loss-calculator">Car totaled</a><a href="/sell-car-with-accident-history">Selling the car</a><a href="/diminished-value-guide">Guide</a><a href="/support">Help</a><a href="/es" lang="es" class="keep">Español</a><a class="pill" href="#check">Free check</a></nav>
 </header>
 
 <style>
@@ -83,10 +83,9 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
 </style>
 <main id="check" class="hero">
   <section class="left" aria-labelledby="h1">
-    <div class="eyebrow"><b></b>Free check · 30 seconds · no sign-up</div>
-    <h1 id="h1">Not your fault? Your car just lost value, and the other driver's insurer owes you for it.</h1>
-    <p class="lede">A repaired car with an accident on its history report sells for less. In almost every state you can claim that loss from the at-fault driver's insurer. Check what they'll likely offer, free.</p>
-    <div data-story="dv"></div>
+    <h1 id="h1">Not your fault? Claim the value your car lost.</h1>
+    <p class="lede">Even after a perfect repair, the accident stays on your car’s history, so it sells for less. The other driver’s insurer usually owes you that loss. They rarely tell you.</p>
+    <details class="ai"><summary>Have the repair estimate? Snap a photo and AI fills this in</summary><div data-story="dv"></div></details>
     <form id="f" onsubmit="return false">
       <div><label for="st">State</label><select id="st"></select></div>
       <div><label for="fault">Who was at fault?</label>
@@ -94,150 +93,53 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
       <div><label for="val">Car value before the accident</label><input id="val" inputmode="numeric" value="32,000" aria-describedby="valh"><div class="hint" id="valh">From Kelley Blue Book or a similar guide, USD</div></div>
       <div><label for="mi">Mileage</label><input id="mi" inputmode="numeric" value="28,000"></div>
       <div class="full"><label for="dmg">Damage on your repair estimate</label>
-        <select id="dmg" data-carpick aria-describedby="dmgh">
+        <select id="dmg" data-carpick>
           <option value="1">Severe structural damage</option>
           <option value="0.75">Major structural and panel damage</option>
           <option value="0.5" selected>Moderate structural and panel damage</option>
           <option value="0.25">Minor structural and panel damage</option>
           <option value="0">No structural damage or replaced panels</option>
-        </select><div class="hint" id="dmgh">Look for frame or "structural" lines and replaced panels on the body shop's estimate.</div></div>
+        </select></div>
     </form>
   </section>
   <section class="right" aria-live="polite" aria-labelledby="k">
-    <div><span class="extag" id="extag">Example numbers. Change the details to see yours.</span></div>
+    <div><span class="extag" id="extag">Example numbers. Enter your car to see yours.</span></div>
     <div class="vs">
-      <div class="vs-off"><div class="kicker" id="k">What the insurer will likely offer (17c formula)</div><div class="mid" id="offer">$0</div><div class="math" id="math"></div></div>
+      <div class="vs-off"><div class="kicker" id="k">What the insurer will likely offer</div><div class="mid" id="offer">$0</div></div>
       <div class="vs-claim"><div class="kicker" id="ck">What you can likely claim</div><div class="big" id="claim">$0</div><div class="range" id="crange"></div></div>
-      <div class="vs-gap" id="cgap"></div>
     </div>
     <div class="verdict" id="verdict"></div>
-    <div id="vsteps"></div>
-    <button type="button" class="asklink" id="explain">Explain my result in plain words</button>
-    <div class="paybox" id="paybox">
-      <p class="pb-h">The adjuster’s first question: “What is that number based on?”</p>
-      <p class="pb-t">The free check gives you the number. The $49 report gives you the answer. Look inside yours:</p>
-      <div id="look"></div>
-      <dl>
-        <div><dt>Certified diminished value appraiser</dt><dd>$300–$600 typical</dd></div>
-        <div><dt>Claim service that handles it for you</dt><dd id="pbsvc">up to 35% of your payout</dd></div>
-        <div class="us"><dt>Divi Copilot AI value report</dt><dd>$49 flat</dd></div>
-      </dl>
-      <p class="pb-roi" id="pbroi"></p>
+    <div class="pay" id="paybox">
+      <h2 id="payh">How do you ask for the rest? With proof.</h2>
+      <p>An insurer rarely raises an offer because you say so. The $49 report is what you send them:</p>
+      <ol><li><b>Proof</b> of what your car was worth: cars like it for sale near you</li><li><b>A letter</b> asking for your amount, ready to sign</li><li><b>Answers</b> for when they say no</li></ol>
+      <button class="cta" data-open>Get my report: $49</button>
+      <p class="risk"><b>No result, no cost.</b> If the insurer doesn’t pay at least $49 more than its first offer, we refund you. <a href="/guarantee">Terms</a></p>
+      <p class="in"><a href="#inside">Look inside the report first</a></p>
     </div>
-    <button class="cta" data-open>Get my proof and letters: $49</button>
-    <p class="risk"><b>No result, no cost.</b> If the insurer doesn’t pay at least $49 more than its first offer, we refund you. <a href="/guarantee">Terms</a></p>
-    <p style="margin:8px 0 0;font-size:14px"><a href="#value">Compare free and paid</a> · <a href="/report?demo=1">See a sample report</a></p>
+    <details class="mathd"><summary>How we got these numbers</summary><p class="math" id="math"></p><div id="vsteps"></div><button type="button" class="asklink" id="explain">Explain my result in plain words</button></details>
   </section>
 </main>
 
-<style>
-.trust{border-bottom:1px solid var(--line)}
-.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
-.trust li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mut)}
-.trust li b{display:block;color:var(--ink);font:700 16px "Space Grotesk",sans-serif}
-.trust svg{flex:none;width:28px;height:28px;padding:5px;border-radius:8px;background:var(--mint);color:var(--mintink)}
-</style>
-<section class="band trust" aria-label="Why Divi Copilot AI" style="padding-block:28px"><div class="wrap"><ul>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Honest first</b>If a claim isn’t worth it, we say so and you pay nothing.</span></li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span><b>Real market data</b>Live listings of cars like yours, every one linked.</span></li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span><b>A letter for every step</b>From the first demand to small claims, with replies to the insurer’s usual excuses.</span></li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.7 2.5 1.7c0 2.4-5 1.4-5 3.8 0 1 1 1.7 2.5 1.7s2.5-.6 2.5-1.6"/></svg><span><b>Flat $49, results guaranteed</b>Money back if the insurer doesn’t pay at least $49 more. <a href="/guarantee">Terms</a></span></li>
-</ul></div></section>
+<section class="band soft" id="value" aria-labelledby="whyh"><div class="wrap">
+  <h2 class="h" id="whyh">Why do I need the report?</h2>
+  <ol class="why3"><li><h3>They offer too little</h3><p>Many insurers use a formula that never pays more than 10% of your car’s value, and usually far less.</p></li><li><h3>You send the report</h3><p>It shows what cars like yours are listed for near you, and asks for your amount in writing.</p></li><li><h3>They say no? You’re ready</h3><p>The report has your reply to their usual excuses, and a small claims plan if they still won’t pay.</p></li></ol>
+  <p class="cost">An appraiser typically charges <b>$300–$600</b>. A claim service can take <b>up to 35%</b> of your payout. The report is <b>$49, once</b>.</p>
+</div></section>
+<section class="band" id="inside" aria-labelledby="insh"><div class="wrap narrow" id="pricing">
+  <h2 class="h" id="insh">Look inside your report</h2>
+  <p class="s">These pages already use your numbers from the free check.</p>
+  <div id="look"></div>
+  <div class="end"><button class="cta" data-open>Get my report: $49</button><a href="/report?demo=1">See a full sample report</a></div>
+</div></section>
+<section class="band soft"><div class="wrap narrow"><h2 class="h">Something else happened?</h2><div class="oth"><a href="/total-loss-calculator"><b>The insurer totaled my car</b><span>Check if their offer is fair</span></a><a href="/sell-car-with-accident-history"><b>I want to sell the car</b><span>See what it may bring, and how to list it</span></a></div></div></section>
+<section class="band" id="faq"><div class="wrap narrow"><h2 class="h">Common questions</h2><div class="acc"><details><summary>Can I claim in my state?</summary><p>If the other driver was at fault, usually yes. Nebraska and North Dakota are the exceptions. Michigan limits these claims to $3,000, the standard Massachusetts policy has excluded them since a 2025 ruling, and New York and Tennessee courts generally don’t award lost value after a full repair. Georgia also lets you claim from your own insurer. <a href="/diminished-value">See your state</a>.</p></details><details><summary>Do you deal with the insurer for me?</summary><p>No. You send the letters yourself, and you decide what to accept. Divi Copilot AI is a self-help tool. We don’t file or negotiate claims, and we’re not a law firm, insurer, public adjuster or appraiser.</p></details><details><summary>What is the 17c formula?</summary><p>A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car’s value and shrinks it for damage and mileage. <a href="/17c-formula">How it works</a>.</p></details><details><summary>What if it doesn’t work?</summary><p>If their final answer isn’t at least $49 more than their first offer, our <a href="/guarantee">results guarantee</a> refunds your payment. You also get your money back if we can’t find at least 5 cars like yours for sale near you.</p></details><details><summary>Do I need a certified appraisal instead?</summary><p>Maybe, for a high-value car or an insurer that insists on one. Only a licensed appraiser can give you that. <a href="/support?topic=appraisal">Ask for a referral</a>.</p></details></div></div></section>
 
-<style>
-.how h2,.pricing h2,.faq h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;list-style:none;padding:0;margin:0;counter-reset:s}
-.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
-.steps li::before{content:counter(s);font:700 34px "Space Grotesk",sans-serif;display:block;margin-bottom:6px}
-.steps h3{font-size:19px;margin-bottom:6px}.steps p{margin:0;color:var(--mut)}
-</style>
-<style>
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
-@media(max-width:800px){.gallery{grid-template-columns:minmax(0,1fr);gap:22px}}
-.gallery figure{margin:0}.gallery img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--soft,#eef3f1)}
-.gallery figcaption{margin-top:10px;font-weight:600;font-size:16px;line-height:1.4}.gallery small{display:block;margin-top:4px;font-weight:400;font-size:12px;color:var(--mut)}
-</style>
-<section class="band val" id="value" aria-labelledby="valueh"><div class="wrap">
-<h2 id="valueh">Why pay $49 when the check is free?</h2>
-<p class="lead">Because a number on its own is easy to turn down. A claim is stronger when it comes with evidence, in writing, from someone who has an answer ready when they say no.</p>
-<div class="valgrid"><div class="ba"><div class="ba-c"><h3>With the free check</h3><p>You have an estimate, and you have to find the proof and the words yourself.</p><ul><li class="n">No cars to point to</li><li class="n">No letter to send</li><li class="n">No answer when they say no</li></ul></div><div class="ba-c on"><h3>With the $49 report</h3><p>You have a documented claim you can send today.</p><ul><li>Cars like yours, each linked, as proof</li><li>A demand letter with your number in it</li><li>A reply to each excuse, and a small claims plan</li></ul></div></div><div class="valmath"><h3>What’s at stake, on an example</h3><p style="margin:0 0 10px;color:var(--mut)">A $30,000 car, major structural damage, 30,000 miles:</p><dl><dt>What the 17c formula would offer</dt><dd>about $1,800</dd><dt>Typical market loss at this damage level</dt><dd>$4,500–$6,000</dd><dt>Left on the table if you accept 17c</dt><dd class="big">up to $4,200</dd></dl><p style="margin:0"><b>The report costs $49 once.</b> No percentage of what you recover.</p><ul class="valalt"><li><span>Certified diminished value appraiser</span><b>$300–$600 typical</b></li><li><span>Claim service, attorney or public adjuster</span><b>often a share of your payout, up to 35%</b></li><li><span>Doing it yourself</span><b>hours of searching and writing</b></li><li><span>Divi Copilot AI value report</span><b>$49 flat</b></li></ul><p class="fine">Example uses the same formulas as the free check. Your numbers will differ, and no one can promise what an insurer will pay. Divi Copilot AI is self-help software, not a law firm or appraiser.</p></div></div>
-<details class="cmp"><summary>Compare free and paid, line by line</summary><table class="vt"><thead><tr><th scope="col">What you get</th><th scope="col">Free check</th><th scope="col" class="paid">Value report $49</th></tr></thead><tbody><tr><th scope="row" style="font-weight:500">Whether your state allows the claim</th><td><span class="y" aria-label="Included">✓</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">The insurer’s likely 17c offer</th><td><span class="y" aria-label="Included">✓</span></td><td class="paid"><small>Broken down line by line so you can challenge it</small></td></tr><tr><th scope="row" style="font-weight:500">How much value your car lost</th><td><small>Rule-of-thumb range</small></td><td class="paid"><small>From live listings near you</small></td></tr><tr><th scope="row" style="font-weight:500">Comparable cars, each linked, to send as proof</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Repair estimate check for structural work</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Demand, reply and final-notice letters</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Loss of use, rental and other costs</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Small claims kit and court script</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">PDF to download or email to the insurer</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Answers to the insurer’s excuses (17c, “you didn’t sell it”, “final offer”)</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Results guarantee</th><td><small>—</small></td><td class="paid"><small>Full refund if the insurer doesn’t pay at least $49 more than its first offer</small></td></tr></tbody></table></details>
-<div class="valcta"><button class="cta" data-open>Get my value report: $49</button><a href="/report?demo=1">See a full sample report first</a><span class="g"><a href="/guarantee">Results guarantee</a>: your money back if the insurer doesn’t pay at least $49 more</span></div>
-</div></section>
-<section class="band" id="why" aria-labelledby="whyh" style="padding-bottom:12px"><div class="wrap">
-  <h2 id="whyh">Repaired isn’t the same as worth the same</h2>
-  <p class="lead" style="max-width:720px">Once an accident is on your car’s history report, it typically sells for thousands less, however good the repair. That lost value is a separate claim, and the at-fault driver’s insurer rarely offers it unless you ask.</p>
-  <div class="gallery"><figure><img src="https://images.unsplash.com/photo-1597328290883-50c5787b7c7e?auto=format&amp;fit=crop&amp;w=400&amp;h=264&amp;q=70" srcset="https://images.unsplash.com/photo-1597328290883-50c5787b7c7e?auto=format&amp;fit=crop&amp;w=800&amp;h=528&amp;q=60 2x" width="400" height="264" alt="Silver car with a crushed hood after a front-end collision" loading="lazy" decoding="async"><figcaption>Front-end hit: even after a perfect repair, it shows on Carfax.<small>Photo: <a href="https://unsplash.com/photos/damaged-silver-car-with-crushed-hood-CSkriQWeTVs?utm_source=dv_copilot&amp;utm_medium=referral" rel="noopener" target="_blank">Clark Van Der Beken</a> / Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1713623311317-d3c43a4be4cf?auto=format&amp;fit=crop&amp;w=400&amp;h=264&amp;q=70" srcset="https://images.unsplash.com/photo-1713623311317-d3c43a4be4cf?auto=format&amp;fit=crop&amp;w=800&amp;h=528&amp;q=60 2x" width="400" height="264" alt="A car that crashed into another car" loading="lazy" decoding="async"><figcaption>Two-car crash: the at-fault driver’s insurer owes you the lost value.<small>Photo: <a href="https://unsplash.com/photos/a-car-that-has-crashed-into-another-car-XcjVef6uvYA?utm_source=dv_copilot&amp;utm_medium=referral" rel="noopener" target="_blank">Anthony Maw</a> / Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1673187139211-1e7ec3dd60ec?auto=format&amp;fit=crop&amp;w=400&amp;h=264&amp;q=70" srcset="https://images.unsplash.com/photo-1673187139211-1e7ec3dd60ec?auto=format&amp;fit=crop&amp;w=800&amp;h=528&amp;q=60 2x" width="400" height="264" alt="Red car on a flatbed tow truck" loading="lazy" decoding="async"><figcaption>Towed and repaired: buyers still pay less for it.<small>Photo: <a href="https://unsplash.com/photos/a-red-car-is-on-a-flatbed-tow-truck-kE__1vnDxg4?utm_source=dv_copilot&amp;utm_medium=referral" rel="noopener" target="_blank">Usman Malik</a> / Unsplash</small></figcaption></figure></div>
-</div></section>
-<section id="how" class="band how"><div class="wrap">
-  <h2>From a low offer to a well-documented claim, in four steps</h2>
-  <ol class="steps">
-    <li><h3>Free check</h3><p>Your state, who was at fault and the damage tell us if a claim is possible and worth it. If it isn't, we say so and you pay nothing.</p></li>
-    <li><h3>Your car's real value</h3><p>We pull live listings of cars like yours near you, so the insurer can't start from a low book value. Every listing is linked.</p></li>
-    <li><h3>Your demand letter</h3><p>A letter written for your state's rules, with the evidence attached. You send it to the at-fault driver's insurer yourself.</p></li>
-    <li><h3>Answer the low offer</h3><p>Paste the adjuster's reply. You get a point-by-point response to their 17c math, and the next letter if they go quiet.</p></li>
-    <li><h3>Ready for small claims</h3><p>If they won't move: your state's limit and deadline, the exhibits to bring, and a short script to read to the judge.</p></li>
-  </ol>
-</div></section>
-
-<style>
-.states h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}.states .sub{color:var(--mut);margin:0 0 24px;max-width:60ch}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-.scard{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1.5px solid var(--line);border-radius:16px;padding:20px;transition:border-color .15s,transform .15s}
-.scard:hover{border-color:var(--ink);transform:translateY(-2px)}.scard h3{font-size:22px}.scard p{margin:0;color:var(--mut);font-size:15px;flex:1}.scard .chip{align-self:flex-start}.scard .go{font-weight:600;font-size:15px}
-</style>
-<section id="states" class="band states" style="padding-top:0"><div class="wrap">
-  <h2>Can you claim where you live?</h2>
-  <p class="sub">In most states, yes. A few cap it, limit it or haven’t decided. Every state has its own guide with deadlines, court limits and sources.</p>
-  <div data-statemap></div>
-  <p class="sub" style="margin-top:18px">Popular guides: <a href="/diminished-value/florida">Florida</a> · <a href="/diminished-value/texas">Texas</a> · <a href="/diminished-value/california">California</a> · <a href="/diminished-value/new-york">New York</a> · <a href="/diminished-value/georgia">Georgia</a> · <a href="/diminished-value/north-carolina">North Carolina</a> · <a href="/diminished-value/washington">Washington</a> · <a href="/diminished-value/pennsylvania">Pennsylvania</a> · <a href="/diminished-value/illinois">Illinois</a> · <a href="/diminished-value/arizona">Arizona</a></p>
-  <p class="sub" style="margin-top:6px"><a href="/diminished-value">All states →</a> · <a href="/diminished-value-guide">The complete diminished value guide →</a></p>
-</div></section>
-
-<style>
-.pricing{background:var(--soft)}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
-.plan{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
-.plan.main{border-color:var(--ink);border-width:2px}
-.plan h3{font-size:20px}.price{font:700 40px "Space Grotesk",sans-serif;margin:10px 0 4px}
-.plan ul{padding-left:18px;margin:12px 0 0;color:var(--mut)}.plan li{margin:4px 0}
-.plan .cta{margin-top:auto;padding-top:0;align-self:stretch}.plan .gap{flex:1;min-height:18px}
-.note{color:var(--mut);font-size:14px;margin-top:16px}
-</style>
-<section id="pricing" class="band pricing"><div class="wrap">
-  <h2>One flat price. No cut of your payout.</h2>
-  <div class="plans">
-    <div class="plan"><h3>Free check</h3><div class="price">$0</div><ul><li>Eligibility for your state</li><li>The insurer's likely 17c offer</li><li>An honest "not worth it" when it isn't</li></ul><div class="gap"></div><a class="cta" href="#check">Run the free check</a></div>
-    <div class="plan main"><h3>Full value report</h3><div class="price">$49</div><ul><li>Your car's pre-accident value from live local listings</li><li>Every listing, linked, to send with your letter</li><li>The insurer's 17c math, broken down</li><li>Repair estimate checker that flags structural work</li><li>Demand, reply and final-notice letter templates you send yourself, with loss of use and other costs</li><li>Small claims kit: your limit, deadline, exhibits and a court script</li><li>Reply letters for the insurer’s excuses: 17c, “you didn’t sell it”, “final offer”</li><li><b><a href="/guarantee">Results guarantee</a>:</b> full refund if the insurer doesn’t pay at least $49 more than its first offer</li></ul><div class="gap"></div><button class="cta" data-open>Get my value report</button></div>
-    <div class="plan"><h3>Car totaled?</h3><div class="price">$49</div><ul><li>Your car’s real market value, from cars like yours for sale near you, each linked</li><li>How far below market the offer is, plus tax and fees</li><li>A counter-offer letter written for you</li><li>An appraisal clause letter if they won’t move</li><li>Same results guarantee</li></ul><div class="gap"></div><a class="cta ghost" href="/total-loss-calculator#tlr" style="align-self:stretch">Get the total loss report</a></div>
-    <div class="plan"><h3>Selling it?</h3><div class="price">$29</div><ul><li>What it may bring by trade-in, instant offer or private sale</li><li>A listing that discloses the accident the right way</li><li>A repair proof PDF for buyers. $19 added to a report</li></ul><div class="gap"></div><a class="cta ghost" href="/sell-car-with-accident-history" style="align-self:flex-start">See the free estimate</a></div>
-    <div class="plan"><h3>Certified appraisal</h3><div class="price">Appraiser's fee</div><ul><li>A USPAP-compliant report from a licensed appraiser</li><li>For high-value cars or a stubborn insurer</li></ul><div class="gap"></div><a class="cta ghost" href="/support?topic=appraisal" style="align-self:stretch">Ask for an appraiser referral</a></div>
-  </div>
-  <p class="note">Independent diminished value appraisals typically cost $225 to $600.</p>
-</div></section>
-
-<style>
-.faq dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px}
-.faq dt{font:700 18px "Space Grotesk",sans-serif;padding-top:16px;border-top:1px solid var(--line)}
-.faq dd{margin:6px 0 10px;color:var(--mut)}
-</style>
-<section class="band" aria-labelledby="isnt" style="padding-top:0"><div class="wrap">
-  <div style="border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px">
-    <div><h2 id="isnt" style="font-size:22px;margin:0 0 8px">What Divi Copilot AI is</h2><p style="margin:0;color:var(--mut)">A self-help tool. It estimates your car’s pre-accident value from public listings, shows the insurer’s likely 17c math, and fills in letter templates. You review everything and send it yourself.</p></div>
-    <div><h2 style="font-size:22px;margin:0 0 8px">What it isn’t</h2><p style="margin:0;color:var(--mut)">We don’t file or negotiate claims, contact insurers, or act on your behalf. We’re not a public adjuster, appraiser, insurer or law firm. For a certified appraisal or legal advice, use a licensed professional.</p></div>
-  </div>
-</div></section>
-<section id="faq" class="band faq"><div class="wrap">
-  <h2>Questions drivers ask</h2>
-  <dl>
-    <div><dt>Can I claim diminished value in my state?</dt><dd>If the other driver was at fault, usually yes. Nebraska and North Dakota are the exceptions. Michigan limits these claims to $3,000, the standard Massachusetts policy has excluded them since a 2025 ruling, and New York and Tennessee courts generally don’t award lost value after a full repair. Georgia also lets you claim from your own insurer. <a href="/diminished-value">See the state guides</a>.</dd></div>
-    <div><dt>What is the 17c formula?</dt><dd>A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car's value and shrinks it for damage and mileage. Appraisers have long argued it understates real losses.</dd></div>
-    <div><dt>What if the insurer won’t pay more?</dt><dd>First, answer them: paste the adjuster’s reply into your report, and it writes a letter that answers each reason they gave, like the 17c formula, “you haven’t sold the car” or “this is our final offer”. If their final answer still isn’t at least $49 more than their first offer, our <a href="/guarantee">results guarantee</a> refunds your payment in full.</dd></div>
-    <div><dt>What if you can’t find cars like mine?</dt><dd>Then you get your money back. If the value report finds fewer than 5 comparable cars for sale near you, a refund button appears at the top of your value report, and the full $49 goes back to your card. You keep the letters.</dd></div>
-    <div><dt>Do you negotiate with the insurer for me?</dt><dd>No. You send the letters yourself, which keeps you in control and keeps our price flat. If you want someone to represent you, talk to an attorney.</dd></div>
-    <div><dt>Is this legal advice or an appraisal?</dt><dd>Neither. Divi Copilot AI gives you information, market data and letter templates. A certified appraisal comes only from a licensed appraiser.</dd></div>
-  </dl>
-</div></section>
+<footer class="band foot"><div class="wrap">
+  <p class="fl"><a href="/diminished-value-guide">Diminished value guide</a><a href="/diminished-value">Guides by state</a><a href="/insurers">Guides by insurer</a><a href="/diminished-value-demand-letter">Sample demand letter</a><a href="/diminished-value-deadlines">Deadlines by state</a><a href="/total-loss-guide">Total loss guide</a><a href="/total-loss-valuation-dispute">Dispute a valuation</a><a href="/reviews">Reviews</a><a href="/guarantee">Guarantee</a><a href="/partners">For your site</a><a href="/support">Help</a></p>
+  <p class="fl"><a href="/diminished-value/florida">Florida</a><a href="/diminished-value/texas">Texas</a><a href="/diminished-value/california">California</a><a href="/diminished-value/new-york">New York</a><a href="/diminished-value/georgia">Georgia</a><a href="/diminished-value/north-carolina">North Carolina</a><a href="/diminished-value/washington">Washington</a><a href="/diminished-value/pennsylvania">Pennsylvania</a><a href="/diminished-value/illinois">Illinois</a><a href="/diminished-value/arizona">Arizona</a></p>
+  <p class="legal">Divi Copilot AI is self-help software: it calculates values from public listing data and generates letter templates that you review and send yourself. We don’t file, negotiate or handle claims, contact insurers for you, or act on your behalf. Divi Copilot AI is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The 17c estimate shows how many insurers calculate diminished value. The likely claim range is an estimate based on typical resale losses for each damage level, not a promise of what you’ll be paid; your actual loss and your insurer’s offer may differ. Laws change. Check your state's rules and deadlines before you file.</p>
+</div></footer>
 
 <style>
 dialog{border:0;border-radius:16px;padding:28px;max-width:440px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
@@ -271,19 +173,10 @@ input.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15
 .vinbox{display:flex;gap:8px}.vinbox input{text-transform:uppercase;letter-spacing:.04em}.vinbox .cta{margin-top:0;min-height:48px;padding:0 16px;flex:none}
 .guarline{font-size:14px;color:var(--mut);margin:10px 0 0}.guarline b{color:var(--ink)}
 </style>
-<footer class="band foot"><div class="wrap">
-  <div class="cols">
-    <div><h4>Divi Copilot AI</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
-    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Complete guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value/florida">Florida</a></li><li><a href="/diminished-value/texas">Texas</a></li><li><a href="/diminished-value/california">California</a></li><li><a href="/diminished-value/new-york">New York</a></li><li><a href="/diminished-value">All states</a></li><li><a href="/17c-formula">The 17c formula</a></li><li><a href="/diminished-value-demand-letter">Sample demand letter</a></li><li><a href="/diminished-value-deadlines">Deadlines by state</a></li><li><a href="/total-loss-valuation-dispute">Dispute a valuation report</a></li></ul></div>
-    <div><h4>Product</h4><ul><li><a href="#check">Free check</a></li><li><a href="/report.html?demo=1">Sample value report</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/guarantee">Our guarantee</a></li><li><a href="/partners">Free calculator for your site</a></li><li><a href="/support">Help and support</a></li></ul></div>
-  </div>
-  <p class="legal">Divi Copilot AI is self-help software: it calculates values from public listing data and generates letter templates that you review and send yourself. We don’t file, negotiate or handle claims, contact insurers for you, or act on your behalf. Divi Copilot AI is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. The 17c estimate shows how many insurers calculate diminished value. The likely claim range is an estimate based on typical resale losses for each damage level, not a promise of what you’ll be paid; your actual loss and your insurer’s offer may differ. Laws change. Check your state's rules and deadlines before you file.</p>
-</div></footer>
-
 <dialog id="dlg" aria-labelledby="dh">
   <h3 id="dh">Your full value report, $49</h3>
-  <div class="dg"><b id="dgAsk"></b><ul><li>Cars like yours for sale near you, each linked</li><li>A demand letter with your number in it</li><li>Replies to 17c, “you didn’t sell it” and “final offer”</li><li>A small claims kit if they won’t pay</li></ul></div>
-  <p>A few details about the car so we can find listings like it. You'll pay securely with PayPal, by card or PayPal account, then land on your value report.</p>
+  <div class="dg"><b id="dgAsk"></b>Proof of your car’s value, a letter asking for your amount, and answers for when they say no.</div>
+  <p>Tell us the car so we can find others like it. Your report opens right after payment.</p>
   <form id="wf" novalidate>
     <p class="reqnote"><span class="req" aria-hidden="true">*</span> Required</p>
     <div class="vinrow"><label for="vinI">VIN <span class="opt">(optional, fills in the car for you)</span></label>
@@ -296,8 +189,10 @@ input.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15
       <div><label for="tr">Trim (optional)</label><input id="tr" placeholder="SE"></div>
       <div><label for="zip">ZIP code <span class="req" aria-hidden="true">*</span></label><input id="zip" inputmode="numeric" maxlength="5" required placeholder="75201" autocomplete="postal-code"></div>
     </div>
+    <details class="xt"><summary>Add extras (optional)</summary>
     <label class="addon"><input type="checkbox" id="rev"> <span><b>Add a letter review: +$24</b><br>Check your finished letter before you send it: in about a minute you get a written review of what to fix, what evidence to add, and a stronger rewrite. Automated, AI-assisted.</span></label>
     <label class="addon"><input type="checkbox" id="sellx"> <span><b>Add the sell-ready kit: +$19</b><br>For when you sell this car: prices by trade-in, instant offer and private sale, a listing that discloses the accident the right way, and a repair proof PDF for buyers. $29 on its own.</span></label>
+    </details>
     <p class="total" id="tot">Total: <b>$49</b></p>
     <p class="guarline"><b>Results guarantee:</b> if the insurer doesn’t pay at least $49 more than its first offer, you get your money back. Also refunded if we can’t find 5 comparable cars. <a href="/guarantee" target="_blank" rel="noopener">Terms</a></p>
     <div class="row"><button class="cta" type="submit" id="pay" data-method="card" style="white-space:nowrap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pay by card</button><button class="cta ghost" type="submit" id="payPP" data-method="paypal" style="white-space:nowrap">Pay with PayPal</button><button class="cta ghost" type="button" id="cl">Close</button><div class="hint" style="flex-basis:100%;margin:2px 0 0;font-size:13px">Card payments are processed securely by PayPal. No PayPal account needed.</div><div id="msg" role="status" style="flex-basis:100%;margin-top:4px"></div></div>
@@ -305,7 +200,7 @@ input.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15
 </dialog>
 
 <button type="button" class="peek" id="peek"></button>
-<script src="/viz.js?v=5b2de09b"></script>
+<script src="/viz.js?v=6852d3f0"></script>
 <script src="/letters.js?v=be5f0de3"></script><script src="/preview.js?v=08aaa14c"></script>
 <script>
 {
@@ -340,7 +235,7 @@ function verdict(state, fault){
   return base;
 }
 
-let last = null, touched = false, ownVal = false;
+let peekKind = '', last = null, touched = false, ownVal = false;
 window.dvCtx = () => last && last.value ? last : null;
 function calc(){
   const value = num($('#val').value), miles = num($('#mi').value), d = Number($('#dmg').value), m = mileMult(miles);
@@ -357,37 +252,47 @@ function calc(){
   if (blocked) {
     $('#claim').textContent = '$0';
     $('#crange').textContent = fault === 'me' ? 'Diminished value is claimed from the at-fault driver’s insurer, so there’s usually no one to claim from.' : verdict(state, fault)[1];
-    $('#cgap').textContent = '';
   } else {
     $('#claim').textContent = value ? 'About ' + usd(cMid) : '$0';
-    $('#crange').textContent = value ? `Likely range ${usd(rr(value * lo))} to ${usd(rr(value * hi))}, the ${Math.round(lo * 100)}–${Math.round(hi * 100)}% a reported accident at this damage level typically takes off resale.${hard ? ' Courts in ' + state + (fault === 'part' ? ' can bar your claim if you were even partly at fault' : ' often reject these claims') + ', so insurers may pay less or nothing.' : ' Your $49 value report backs it with real listings.'}` : 'Enter your car’s value to see it.';
-    $('#cgap').textContent = value && cMid > offer ? `About ${usd(cMid - offer)} more than the 17c offer.` : '';
+    $('#crange').textContent = value ? `Likely range ${usd(rr(value * lo))} to ${usd(rr(value * hi))}, the ${Math.round(lo * 100)}–${Math.round(hi * 100)}% a reported accident at this damage level typically takes off resale.${hard ? ' Courts in ' + state + (fault === 'part' ? ' can bar your claim if you were even partly at fault' : ' often reject these claims') + ', so insurers may pay less or nothing.' : ''}` : 'Enter your car’s value to see it.';
   }
   const pb = $('#paybox'); pb.hidden = blocked;
-  $('#pbsvc').textContent = !blocked && value ? `up to 35% of your payout (≈ ${usd(cMid * 0.35)})` : 'up to 35% of your payout';
-  $('#pbroi').textContent = !blocked && value && cMid > offer ? `At stake: about ${usd(cMid - offer)} more than the 17c offer. The report costs $49.` : '';
+  const more = !blocked && value && cMid > offer;
+  $('#payh').textContent = hard ? 'Still want to try? Bring proof.' : more ? `How do you ask for the other ${usd(cMid - offer)}? With proof.` : 'How do you ask for your money? With proof.';
   $('#math').textContent = `${usd(value)} × 10% cap × ${d.toFixed(2)} damage × ${m.toFixed(2)} mileage${state === 'Michigan' && value * 0.1 * d * m > 3000 ? ', limited to $3,000' : ''}`;
-  const lost = blocked || !value ? 0 : cMid, dl = $('#paybox dl').children, top = Math.max(600, lost * 0.35);
-  [600, lost * 0.35, 49].forEach((v, i) => dl[i].style.setProperty('--w', (v / top * 100) + '%'));
   last = { state, fault, value, miles, dmg: d, mult: m, offer, mid: cMid, lo: rr(value * lo), hi: rr(value * hi), blocked, example: !ownVal };
   dvViz.steps($('#vsteps'), last); dvPreview($('#look'), { kind: 'dv', value: blocked ? 0 : value, mid: blocked ? 0 : cMid });
-  $('#dgAsk').textContent = !blocked && value && cMid > offer ? `Your estimate: about ${usd(cMid - offer)} more than the 17c offer.` : '';
+  $('#dgAsk').textContent = !blocked && value && cMid > offer ? `Your estimate: about ${usd(cMid - offer)} more than their likely offer.` : '';
   $('#explain').hidden = !value;
-  $('#peek').textContent = ''; if (value) { const x = document.createElement('b'); x.textContent = blocked ? 'See the answer' : usd(last.lo) + '–' + usd(last.hi); const w = document.createElement('span'); w.append(blocked ? 'Your state and fault' : 'You can likely claim', x); $('#peek').append(w, '↓'); }
   const [h, t] = verdict(state, fault);
   const v = $('#verdict'); v.textContent = '';
   const b = document.createElement('b'); b.textContent = h; v.append(b, document.createTextNode(t));
+  v.hidden = h === 'You can likely claim' && fault === 'no' && state !== 'Georgia'; // only show it when there is something to warn about
+  $('#inside').hidden = blocked; peekKind = blocked ? '' : 'pay';
 }
 ['#st','#fault','#val','#mi','#dmg'].forEach(s => $(s).addEventListener('input', () => { touched = true; if (s === '#val') ownVal = true; $('#extag').hidden = ownVal; $('#extag').textContent = 'Still using an example car value of $' + $('#val').value + '. Enter yours.'; calc(); peek(); }));
 $('#explain').addEventListener('click', () => { window.dvTrack && dvTrack('explain-click', true); window.dvAsk && dvAsk('Explain my result in simple words. Why is the insurer’s offer different from what I can claim?'); });
-let vsSeen = false; const peek = () => $('#peek').classList.toggle('on', touched && !vsSeen);
-$('#peek').addEventListener('click', () => { window.dvTrack && dvTrack('viz-peek', true); $('.vs').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-if (window.IntersectionObserver) new IntersectionObserver(e => { const r = e[e.length - 1]; vsSeen = r.isIntersecting || r.boundingClientRect.top < 0; peek(); }).observe($('.right'));
+// Phone bar: first points to the result, then (once it has been seen) offers the report.
+const inView = e => { const r = e.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight - 70 && r.bottom > 80; };
+let mode = '';
+function peek(){
+  const vs = $('.vs').getBoundingClientRect(), below = vs.top > innerHeight - 90;
+  const buttons = [...document.querySelectorAll('.pay .cta, .end .cta')].some(inView);
+  const m = below ? (touched ? 'see' : '') : vs.bottom < 80 && !buttons && peekKind === 'pay' ? 'pay' : '';
+  const p = $('#peek'); p.classList.toggle('on', !!m); if (!m) { mode = ''; return; }
+  const key = m + (last ? last.lo + '-' + last.hi : ''); if (key === mode) return; mode = key; p.dataset.m = m;
+  const w = document.createElement('span'), x = document.createElement('b');
+  x.textContent = m === 'pay' ? 'Get my report: $49' : last.blocked ? 'See the answer' : usd(last.lo) + '–' + usd(last.hi);
+  w.append(m === 'pay' ? 'Results guarantee' : last.blocked ? 'Your state and fault' : 'You can likely claim', x); p.replaceChildren(w, m === 'pay' ? '→' : '↓');
+}
+addEventListener('scroll', peek, { passive: true });
+$('#peek').addEventListener('click', () => { if ($('#peek').dataset.m === 'pay') { window.dvTrack && dvTrack('peek-pay', true); return openPay(); } window.dvTrack && dvTrack('viz-peek', true); $('.vs').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 ['#val','#mi'].forEach(s => $(s).addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; }));
 calc();
 
 const dlg = $('#dlg');
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { window.dvTrack && dvTrack('dv-2-checkout-open', true); window.dvWhyNot && dvWhyNot.arm('dv'); stTrack('open'); $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }));
+function openPay(){ window.dvTrack && dvTrack('dv-2-checkout-open', true); window.dvWhyNot && dvWhyNot.arm('dv'); stTrack('open'); $('#msg').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', openPay));
 // Links from other pages (e.g. the Spanish page) can open checkout directly with ?buy=1.
 // Someone arriving from outside (a shared or copied link) sees the free check first, not a payment form.
 if (new URLSearchParams(location.search).get('buy') === '1') {
