@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=9af4e728">
+<link rel="stylesheet" href="/site.css?v=f4a2275f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Un carro pierde valor después de un accidente aunque esté reparado?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente sí. Los compradores pagan menos por un carro con un accidente en su historial, aun con una buena reparación, porque no pueden ver qué se arregló. Mientras más grave el daño, mayor el descuento. Los registros claros lo reducen."}}, {"@type": "Question", "name": "¿Conviene venderlo en privado o entregarlo como trade-in?", "acceptedAnswer": {"@type": "Answer", "text": "Una venta privada con todos los registros suele dar más dinero. Los concesionarios y las ofertas instantáneas calculan el peor caso más su propio margen. Son más rápidos y fáciles, así que muchos dueños usan esa oferta como mínimo mientras intentan una venta privada."}}, {"@type": "Question", "name": "¿Puedo borrar un accidente de Carfax?", "acceptedAnswer": {"@type": "Answer", "text": "No, si de verdad ocurrió. Puede pedir que corrijan información equivocada. Ocultarle a un comprador un accidente conocido puede ser ilegal; decirlo desde el principio, con los registros de reparación, es la mejor estrategia."}}]}</script>
 <style>
 .th{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -112,6 +112,7 @@ input:focus{border-color:var(--ink);outline:none}
       </dl>
       <p class="say" id="say"></p>
       <p class="hint">Un estimado basado en descuentos típicos por accidente, no un avalúo. Pida dos o tres cotizaciones reales antes de decidir.</p>
+      <div class="paybox" id="paybox"><p class="pb-h">Los compradores preguntarán por el accidente. Tenga las respuestas listas.</p><p class="pb-t">El kit de $29 escribe su anuncio y sus respuestas. Mire el suyo por dentro:</p><div id="look"></div><a class="cta" href="#pedir" style="margin-top:12px;display:flex">Obtener el kit: $29</a></div>
     </aside>
   </div>
 </div></section>
@@ -166,6 +167,7 @@ input:focus{border-color:var(--ink);outline:none}
   <p>© 2026 Divi Copilot AI · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/support">Ayuda</a></p>
   <p class="legal">Divi Copilot AI es software de autoayuda independiente. No compramos, vendemos ni tasamos carros, no tenemos relación con Carfax, Carvana, CarMax ni ningún concesionario, y nada aquí es asesoría legal. Los estimados son aproximados, basados en descuentos típicos por accidente, no avalúos.</p>
 </div></footer>
+<script src="/sell.js?v=961eddc4"></script><script src="/preview.js?v=08aaa14c"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
@@ -194,6 +196,7 @@ input:focus{border-color:var(--ink);outline:none}
     $('#ask').textContent = v ? usd(r50(rows[0][2] * 1.04)) : '—';
     $('#floor').textContent = v ? usd(rows[0][1]) : '—';
     $('#conf').textContent = have + ' de ' + docs.length + ' registros';
+    { const on = k => docs.some(x => x.value === k && x.checked); dvPreview($('#look'), { kind: 'sk', sell: { damageKey: d, cleanValue: v, invoice: on('invoice'), oem: on('oem'), cert: on('cert'), frame: on('frame'), calib: on('calib'), photos: on('photos'), inspect: on('inspect'), warranty: on('warranty') ? 'written' : '' } }); }
     const missing = docs.filter(x => !x.checked).map(x => x.parentNode.textContent.trim());
     const gap = v ? usd(rows[0][2] - rows[3][2]) : '';
     $('#say').textContent = !v ? 'Escriba el valor de su carro con historial limpio para ver el estimado.'

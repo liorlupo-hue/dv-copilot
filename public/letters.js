@@ -263,7 +263,10 @@
     return lines.concat(footer(d, tl ? 'comparable vehicle listings; copies of my previous letters.' : 'comparable vehicle listings; copies of my previous letters.')).join('\n');
   }
 
-  const api = { demand, counter, finalNotice, courtScript, items, totalOf, tlCounter, tlAppraisal, objReply, objections, detect };
+  // The text that answers one reason, for the preview on the free pages.
+  const replyLines = k => OBJ.find(o => o.key === k).text({ report: {} });
+
+  const api = { replyLines, demand, counter, finalNotice, courtScript, items, totalOf, tlCounter, tlAppraisal, objReply, objections, detect };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DVLetters = api;
 })(this);

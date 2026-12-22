@@ -198,3 +198,24 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .extag{display:inline-block;margin:0 0 10px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;border:1.5px dashed currentColor}.extag[hidden]{display:none}
 .asklink{background:none;border:0;padding:0;margin:14px 0 0;color:inherit;font:600 15px/1.4 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
 .paybox .us dd{flex:none}.paybox .cta{height:auto;padding:13px 18px;line-height:1.25}
+
+/* "Look inside" preview of the paid report (preview.js) */
+.pv-in{margin:0 0 16px}.pv-in[hidden]{display:none}
+.pv-tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--ink)}
+.pv-tabs button{flex:1 1 auto;min-height:46px;padding:6px 4px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--ink);font:600 14px/1.2 Inter,sans-serif;cursor:pointer}
+.pv-tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.pv-pane{padding-top:14px}.pv-pane h4{margin:0 0 4px;font:700 19px/1.2 "Space Grotesk",sans-serif;color:var(--ink)}.pv-d{margin:0 0 12px;font-size:14.5px;color:var(--mut)}
+.pv-paper{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 8px 22px rgba(0,0,0,.09)}
+.pv-tag{display:inline-block;margin-bottom:10px;font:600 12.5px/1.2 Inter,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.pv-txt{font:15px/1.55 Georgia,"Times New Roman",serif;max-height:250px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.pv-txt p{margin:0 0 9px;color:var(--ink)}
+.pv-txt mark{background:light-dark(#b8f5d0,#1d6b45);color:inherit;font-weight:700;border-radius:4px;padding:1px 4px}
+.pv-rest{display:block;margin-top:8px;font:600 13px/1.3 Inter,sans-serif;color:var(--mut);text-align:center}
+.pv-paper table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.pv-paper td{padding:8px 0;border-bottom:1px solid var(--line)}.pv-paper td:last-child{text-align:right;font-weight:700}.pv-more{margin:10px 0 0;font-size:13.5px;color:var(--mut)}
+.pv-ex{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.pv-ex button{min-height:42px;padding:7px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px/1.25 Inter,sans-serif;text-align:left;cursor:pointer}.pv-ex button[aria-pressed=true]{border-color:var(--warn);color:var(--warn)}
+.pv-b{max-width:92%;border-radius:16px;padding:11px 14px;font-size:14.5px;line-height:1.45;margin-bottom:8px}.pv-b small{display:block;font-weight:700;font-size:12.5px;margin-bottom:3px;opacity:.8}.pv-b p{margin:0 0 6px;color:inherit}.pv-b p:last-child{margin:0}
+.pv-b.them{background:var(--warnbg);color:var(--ink);border-bottom-left-radius:4px}.pv-b.me{background:#0b0c0c;color:#fff;margin-left:auto;border-bottom-right-radius:4px;outline:1px solid rgba(255,255,255,.18)}
+.risk{margin:12px 0 0;font-size:14.5px;line-height:1.45}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.ba-c{border:1.5px solid var(--line);border-radius:16px;padding:20px}.ba-c.on{background:var(--mint);color:var(--mintink);border-color:transparent}
+.ba-c h3{font-size:20px;margin:0 0 8px}.ba-c p{margin:0 0 12px}.ba-c ul{list-style:none;margin:0;padding:0;font-weight:600}.ba-c li{padding:9px 0 9px 26px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);position:relative}.ba-c li::before{content:"✓";position:absolute;left:2px;font-weight:800}.ba-c li.n{color:var(--mut);font-weight:500}.ba-c li.n::before{content:"✕"}
+.cmp{margin-top:18px}.cmp summary{cursor:pointer;font-weight:600;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
+.dg{background:var(--okbg);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}.dg b{color:var(--ok);display:block;margin-bottom:4px}.dg b:empty{display:none}.dg ul{margin:0;padding-left:18px}.dg li{margin:2px 0}

@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=9af4e728">
+<link rel="stylesheet" href="/site.css?v=f4a2275f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does a car lose value after an accident even if it’s repaired?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Buyers pay less for a car with an accident on its history report, even after a good repair, because they can’t see what was fixed. Clear repair records reduce that worry."}},
 {"@type":"Question","name":"Where should I sell a car with accident history?","acceptedAnswer":{"@type":"Answer","text":"A private sale with full repair records usually brings the most. Dealers and instant-offer buyers price in the worst case and their resale margin, so they usually offer less, but they are faster."}},
@@ -126,6 +126,7 @@ input:focus{border-color:var(--ink);outline:none}
       </dl>
       <p class="say" id="say"></p>
       <p class="hint">A rough guide from typical accident discounts, not an appraisal. Get two or three real quotes before you decide.</p>
+      <div class="paybox" id="paybox"><p class="pb-h">Buyers will ask about the accident. Have the answers ready.</p><p class="pb-t">The $29 kit writes your listing and your answers. Look inside yours:</p><div id="look"></div><a class="cta" href="#skr" style="margin-top:12px;display:flex">Get the sell-ready kit: $29</a></div>
     </aside>
   </div>
 </div></section>
@@ -202,6 +203,7 @@ input:focus{border-color:var(--ink);outline:none}
 <script src="/carpick.js?v=a89fdf7f"></script>
 <script src="/story.js?v=aeac6599" defer></script>
 <script src="/whynot.js?v=6a6b8d3f" defer></script>
+<script src="/sell.js?v=961eddc4"></script><script src="/preview.js?v=08aaa14c"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
@@ -230,6 +232,7 @@ input:focus{border-color:var(--ink);outline:none}
     $('#ask').textContent = v ? usd(r50(rows[0][3] * 1.04)) : '—';
     $('#floor').textContent = v ? usd(rows[0][2]) : '—';
     $('#conf').textContent = have + ' of ' + docs.length + ' records';
+    { const on = k => docs.some(x => x.value === k && x.checked); dvPreview($('#look'), { kind: 'sk', sell: { damageKey: d, cleanValue: v, invoice: on('invoice'), oem: on('oem'), cert: on('cert'), frame: on('frame'), calib: on('calib'), photos: on('photos'), inspect: on('inspect'), warranty: on('warranty') ? 'written' : '' } }); }
     const missing = docs.filter(x => !x.checked).map(x => x.parentNode.textContent.trim());
     const gap = v ? usd(rows[0][3] - rows[3][3]) : '';
     $('#say').textContent = !v ? 'Enter your car’s clean-history value to see the estimate.'
