@@ -247,3 +247,4 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .sit a:hover{border-color:var(--ink)}.sit a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.sit a[aria-current] span{color:inherit;opacity:.8}
 @media(max-width:560px){.sit{padding-inline:10px}.sit a{padding:9px 5px}.sit b{font-size:15px}.sit span{font-size:12.5px}}
 .ai>summary,.mathd>summary{font-size:16px!important;line-height:1.35}
+div:has(>select[data-carpick=words]){grid-column:1/-1}
