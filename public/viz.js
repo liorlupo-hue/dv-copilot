@@ -90,7 +90,7 @@
       var v = ex.frame && ex.bags ? '1' : ex.frame || ex.bags ? '0.75' : n >= 3 ? '0.5' : n ? '0.25' : ex.paint ? '0' : '';
       if (!v) { out.textContent = ''; return; }
       out.textContent = ''; out.append(h('b', '', T.set + T.lv[v]), document.createTextNode(T.setN));
-      own = true; sel.value = v; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); own = false;
+      own = true; sel.value = sel.dataset.carpick === 'words' ? { '1': 'severe', '0.75': 'major', '0.5': 'moderate', '0.25': 'minor', '0': 'none' }[v] : v; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); own = false;
       try { window.dvTrack && dvTrack('viz-damage-tap', true); } catch (e) {}
     }
     // The list or the AI changed the level: the drawing no longer describes it, so clear it.

@@ -101,7 +101,7 @@ input:focus{border-color:var(--ink);outline:none}
         <h2>Your car</h2>
         <div class="g">
           <div><label for="val">Value with a clean history (USD)</label><input id="val" inputmode="numeric" value="25,000"><div class="hint">Private-party value from Kelley Blue Book or similar</div></div>
-          <div><label for="dmg">Damage that was repaired</label><select id="dmg"><option value="severe">Severe structural damage (frame, airbags)</option><option value="major">Major structural and panel damage</option><option value="moderate" selected>Moderate structural and panel damage</option><option value="minor">Minor structural or panel damage</option><option value="none">Cosmetic only, no structural repair</option></select></div>
+          <div><label for="dmg">Damage that was repaired</label><select id="dmg" data-carpick="words"><option value="severe">Severe structural damage (frame, airbags)</option><option value="major">Major structural and panel damage</option><option value="moderate" selected>Moderate structural and panel damage</option><option value="minor">Minor structural or panel damage</option><option value="none">Cosmetic only, no structural repair</option></select></div>
         </div>
         <h2 style="margin-top:22px">Repair records you have</h2>
         <p class="hint" style="margin:0 0 6px;font-size:14px">Tick what you can show a buyer. Each one answers a question buyers ask.</p>
@@ -166,6 +166,11 @@ input:focus{border-color:var(--ink);outline:none}
   </div>
 </div></section>
 
+<section class="band" id="states" aria-labelledby="smh"><div class="wrap">
+  <h2 class="h" id="smh">Someone else caused the accident? Claim before you sell</h2>
+  <p class="s">Their insurer may owe you the value your car lost, on top of the sale price. Tap your state to see if you can claim.</p>
+  <div data-statemap></div>
+</div></section>
 <section class="band soft"><div class="wrap prose"><details class="xt big"><summary>Free guide: how to sell a car with accident history</summary>
   <h2>How to sell a car with accident history for more</h2>
   <ol class="steps2">
@@ -197,7 +202,7 @@ input:focus{border-color:var(--ink);outline:none}
 <script src="/carpick.js?v=a89fdf7f"></script>
 <script src="/story.js?v=aeac6599" defer></script>
 <script src="/whynot.js?v=6a6b8d3f" defer></script>
-<script src="/sell.js?v=961eddc4"></script><script src="/preview.js?v=08aaa14c"></script>
+<script src="/viz.js?v=700f873e"></script><script src="/sell.js?v=961eddc4"></script><script src="/preview.js?v=08aaa14c"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;

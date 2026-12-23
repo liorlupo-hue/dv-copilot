@@ -96,7 +96,7 @@ input:focus{border-color:var(--ink);outline:none}
         <h2>Su carro</h2>
         <div class="g">
           <div><label for="val">Valor con historial limpio (USD)</label><input id="val" inputmode="numeric" value="25,000"><div class="hint">Valor de venta privada en Kelley Blue Book o similar</div></div>
-          <div><label for="dmg">Daño que se reparó</label><select id="dmg"><option value="severe">Daño estructural severo (chasis, bolsas de aire)</option><option value="major">Daño estructural y de paneles mayor</option><option value="moderate" selected>Daño estructural y de paneles moderado</option><option value="minor">Daño estructural o de paneles menor</option><option value="none">Solo cosmético, sin reparación estructural</option></select></div>
+          <div><label for="dmg">Daño que se reparó</label><select id="dmg" data-carpick="words"><option value="severe">Daño estructural severo (chasis, bolsas de aire)</option><option value="major">Daño estructural y de paneles mayor</option><option value="moderate" selected>Daño estructural y de paneles moderado</option><option value="minor">Daño estructural o de paneles menor</option><option value="none">Solo cosmético, sin reparación estructural</option></select></div>
         </div>
         <h2 style="margin-top:22px">Registros de reparación que tiene</h2>
         <p class="hint" style="margin:0 0 6px;font-size:14px">Marque lo que puede mostrarle a un comprador. Cada uno responde una pregunta que hacen los compradores.</p>
@@ -146,6 +146,11 @@ input:focus{border-color:var(--ink);outline:none}
   </div>
 </div></section>
 
+<section class="band" id="states" aria-labelledby="smh"><div class="wrap">
+  <h2 class="h" id="smh">¿El choque fue culpa de otra persona? Reclame antes de vender</h2>
+  <p class="s">Su aseguradora podría deberle el valor que perdió su carro, además del precio de venta. Toque su estado para ver si puede reclamar.</p>
+  <div data-statemap></div>
+</div></section>
 <section class="band soft"><div class="wrap prose"><details class="xt big"><summary>Guía gratis: cómo vender un carro con accidente</summary>
   <h2>Cómo vender un carro con accidente por más dinero</h2>
   <ol class="steps2">
@@ -168,7 +173,7 @@ input:focus{border-color:var(--ink);outline:none}
   <p>© 2026 Divi Copilot AI · <a href="/es">Inicio</a> · <a href="/es/guia-valor-disminuido">Guía de valor disminuido</a> · <a href="/es/perdida-total">Pérdida total</a> · <a href="/support">Ayuda</a></p>
   <p class="legal">Divi Copilot AI es software de autoayuda independiente. No compramos, vendemos ni tasamos carros, no tenemos relación con Carfax, Carvana, CarMax ni ningún concesionario, y nada aquí es asesoría legal. Los estimados son aproximados, basados en descuentos típicos por accidente, no avalúos.</p>
 </div></footer>
-<script src="/sell.js?v=961eddc4"></script><script src="/preview.js?v=08aaa14c"></script>
+<script src="/viz.js?v=700f873e"></script><script src="/sell.js?v=961eddc4"></script><script src="/preview.js?v=08aaa14c"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
