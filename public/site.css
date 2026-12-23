@@ -238,3 +238,4 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .ai{border:1.5px solid var(--ink);border-radius:14px;margin:0 0 18px;max-width:560px}.ai>summary{cursor:pointer;padding:13px 16px;font-weight:600;line-height:1.35}.ai[open]>summary{border-bottom:1px solid var(--line)}.ai .story{border:0!important;box-shadow:none!important;margin:0!important}
 .mathd{margin-top:14px}.mathd>summary,.xt>summary,.pickd>summary{cursor:pointer;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}.pickd>summary{font-size:14px}.xt.big>summary{font-size:19px}
 .fl{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 14px}.fl a{padding:6px 0}
+.th{font-size:clamp(21px,2.4vw,27px);margin:34px 0 14px}
