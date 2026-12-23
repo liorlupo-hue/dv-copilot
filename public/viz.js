@@ -107,12 +107,12 @@
   var SY = { yes: '', strict: '•', cap: '$', open: '?', hard: '!', no: '×' };
   function map(el) {
     el.className = 'vz-map'; var g = h('div', 'g'), info = h('div', 'info'), btn = {}; info.setAttribute('aria-live', 'polite');
-    G.forEach(function (c) { var a = c.slice(0, 2), k = ST[a] || 'yes', b = h('button', 't ' + k, a); b.type = 'button'; b.style.gridRow = +c[2] + 1; b.style.gridColumn = parseInt(c[3], 16) + 1; if (SY[k]) b.append(h('i', '', SY[k])); b.setAttribute('aria-label', N[a] + ': ' + K[k][0]); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { show(a); try { window.dvTrack && dvTrack('viz-map-tap', true); } catch (e) {} }); btn[a] = b; g.append(b); });
+    G.forEach(function (c) { var a = c.slice(0, 2), k = ST[a] || 'yes', b = h('button', 't ' + k, a); b.type = 'button'; b.translate = false; b.style.gridRow = +c[2] + 1; b.style.gridColumn = parseInt(c[3], 16) + 1; if (SY[k]) b.append(h('i', '', SY[k])); b.setAttribute('aria-label', N[a] + ': ' + K[k][0]); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { show(a); try { window.dvTrack && dvTrack('viz-map-tap', true); } catch (e) {} }); btn[a] = b; g.append(b); });
     var lg = h('ul', 'lg'); ['yes', 'strict', 'cap', 'open', 'hard', 'no'].forEach(function (k) { var li = h('li'); li.append(h('i', 't ' + k, SY[k] || ' '), document.createTextNode(K[k][0])); lg.append(li); });
     el.append(g, h('div', 'side')); el.lastChild.append(info, lg);
     function show(a) {
       var k = ST[a] || 'yes', slug = N[a].toLowerCase().replace(/ /g, '-'); for (var x in btn) btn[x].setAttribute('aria-pressed', String(x === a));
-      info.textContent = ''; info.append(h('b', 'nm', N[a]), h('span', 'st ' + k, K[k][0]), h('p', '', K[k][1]));
+      info.textContent = ''; var nm = h('b', 'nm', N[a]); nm.translate = false; info.append(nm, h('span', 'st ' + k, K[k][0]), h('p', '', K[k][1]));
       var r = h('div', 'ac'), l = h('a', '', es ? K.guide + N[a] + ' (en inglés)' : 'Read the ' + N[a] + ' guide'); l.href = '/diminished-value/' + slug;
       var sel = document.querySelector('#st');
       // On a page with the free check, tapping a state also fills it in on the form.
