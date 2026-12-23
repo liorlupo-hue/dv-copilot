@@ -115,6 +115,8 @@
       info.textContent = ''; info.append(h('b', 'nm', N[a]), h('span', 'st ' + k, K[k][0]), h('p', '', K[k][1]));
       var r = h('div', 'ac'), l = h('a', '', es ? K.guide + N[a] + ' (en inglés)' : 'Read the ' + N[a] + ' guide'); l.href = '/diminished-value/' + slug;
       var sel = document.querySelector('#st');
+      // On a page with the free check, tapping a state also fills it in on the form.
+      if (sel && document.querySelector(es ? '#calculadora' : '#f')) { sel.value = N[a]; sel.dispatchEvent(new Event('input', { bubbles: true })); }
       if (k !== 'no') { var c = h('a', 'cta', K.check); c.href = (es ? '/es' : '/') + '?state=' + encodeURIComponent(N[a]) + (es ? '#calculadora' : '#check'); if (sel && document.querySelector(es ? '#calculadora' : '#f')) c.addEventListener('click', function (e) { e.preventDefault(); sel.value = N[a]; sel.dispatchEvent(new Event('input', { bubbles: true })); (document.querySelector(es ? '#calculadora' : '#f')).scrollIntoView({ block: 'center', behavior: 'smooth' }); }); r.append(c); }
       r.append(l); info.append(r);
     }

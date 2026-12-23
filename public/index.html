@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=20db7cbb">
+<link rel="stylesheet" href="/site.css?v=07b08b86">
 <style>
 /* VOICE: plain, confident consumer-advocate; money tool, newspaper-graphics clarity
    IDEA: the insurer's worksheet, opened up and annotated against them
@@ -82,10 +82,17 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.right{order:0}.left{order:-1}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main id="check" class="hero">
-  <section class="left" aria-labelledby="h1">
+<section class="band htop" aria-labelledby="h1"><div class="wrap">
     <h1 id="h1">Not your fault? Claim the value your car lost.</h1>
     <p class="lede">Even after a perfect repair, the accident stays on your car’s history, so it sells for less. The other driver’s insurer usually owes you that loss. They rarely tell you.</p>
+  <div id="states">
+    <h2>Can you claim where you live? Tap your state</h2>
+    <div data-statemap></div>
+  </div>
+</div></section>
+<main id="check" class="hero">
+  <section class="left" aria-labelledby="fh">
+    <h2 class="fh" id="fh">Check your car, free</h2>
     <details class="ai"><summary>Have the repair estimate? Snap a photo and AI fills this in</summary><div data-story="dv"></div></details>
     <form id="f" onsubmit="return false">
       <div><label for="st">State</label><select id="st"></select></div>
@@ -145,13 +152,6 @@ select:hover,input:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--lin
   <h2 class="h" id="galh">Repaired isn’t the same as worth the same</h2>
   <p class="lead" style="max-width:720px">Once an accident is on your car’s history report, it typically sells for thousands less, however good the repair. That lost value is a separate claim, and the at-fault driver’s insurer rarely offers it unless you ask.</p>
   <div class="gallery"><figure><img src="https://images.unsplash.com/photo-1597328290883-50c5787b7c7e?auto=format&amp;fit=crop&amp;w=400&amp;h=264&amp;q=70" srcset="https://images.unsplash.com/photo-1597328290883-50c5787b7c7e?auto=format&amp;fit=crop&amp;w=800&amp;h=528&amp;q=60 2x" width="400" height="264" alt="Silver car with a crushed hood after a front-end collision" loading="lazy" decoding="async"><figcaption>Front-end hit: even after a perfect repair, it shows on Carfax.<small>Photo: <a href="https://unsplash.com/photos/damaged-silver-car-with-crushed-hood-CSkriQWeTVs?utm_source=dv_copilot&amp;utm_medium=referral" rel="noopener" target="_blank">Clark Van Der Beken</a> / Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1713623311317-d3c43a4be4cf?auto=format&amp;fit=crop&amp;w=400&amp;h=264&amp;q=70" srcset="https://images.unsplash.com/photo-1713623311317-d3c43a4be4cf?auto=format&amp;fit=crop&amp;w=800&amp;h=528&amp;q=60 2x" width="400" height="264" alt="A car that crashed into another car" loading="lazy" decoding="async"><figcaption>Two-car crash: the at-fault driver’s insurer owes you the lost value.<small>Photo: <a href="https://unsplash.com/photos/a-car-that-has-crashed-into-another-car-XcjVef6uvYA?utm_source=dv_copilot&amp;utm_medium=referral" rel="noopener" target="_blank">Anthony Maw</a> / Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1673187139211-1e7ec3dd60ec?auto=format&amp;fit=crop&amp;w=400&amp;h=264&amp;q=70" srcset="https://images.unsplash.com/photo-1673187139211-1e7ec3dd60ec?auto=format&amp;fit=crop&amp;w=800&amp;h=528&amp;q=60 2x" width="400" height="264" alt="Red car on a flatbed tow truck" loading="lazy" decoding="async"><figcaption>Towed and repaired: buyers still pay less for it.<small>Photo: <a href="https://unsplash.com/photos/a-red-car-is-on-a-flatbed-tow-truck-kE__1vnDxg4?utm_source=dv_copilot&amp;utm_medium=referral" rel="noopener" target="_blank">Usman Malik</a> / Unsplash</small></figcaption></figure></div>
-</div></section>
-<section id="states" class="band states"><div class="wrap">
-  <h2 class="h">Can you claim where you live?</h2>
-  <p class="lead">In most states, yes. A few cap it, limit it or haven’t decided. Every state has its own guide with deadlines, court limits and sources.</p>
-  <div data-statemap></div>
-  <p class="lead" style="margin-top:18px">Popular guides: <a href="/diminished-value/florida">Florida</a> · <a href="/diminished-value/texas">Texas</a> · <a href="/diminished-value/california">California</a> · <a href="/diminished-value/new-york">New York</a> · <a href="/diminished-value/georgia">Georgia</a> · <a href="/diminished-value/north-carolina">North Carolina</a> · <a href="/diminished-value/washington">Washington</a> · <a href="/diminished-value/pennsylvania">Pennsylvania</a> · <a href="/diminished-value/illinois">Illinois</a> · <a href="/diminished-value/arizona">Arizona</a></p>
-  <p class="lead" style="margin-top:6px"><a href="/diminished-value">All states →</a> · <a href="/diminished-value-guide">The complete diminished value guide →</a></p>
 </div></section>
 <section class="band soft"><div class="wrap narrow"><h2 class="h">Something else happened?</h2><div class="oth"><a href="/total-loss-calculator"><b>The insurer totaled my car</b><span>Check if their offer is fair</span></a><a href="/sell-car-with-accident-history"><b>I want to sell the car</b><span>See what it may bring, and how to list it</span></a></div></div></section>
 <section class="band" id="faq"><div class="wrap narrow"><h2 class="h">Common questions</h2><div class="acc"><details><summary>Can I claim in my state?</summary><p>If the other driver was at fault, usually yes. Nebraska and North Dakota are the exceptions. Michigan limits these claims to $3,000, the standard Massachusetts policy has excluded them since a 2025 ruling, and New York and Tennessee courts generally don’t award lost value after a full repair. Georgia also lets you claim from your own insurer. <a href="/diminished-value">See your state</a>.</p></details><details><summary>Do you deal with the insurer for me?</summary><p>No. You send the letters yourself, and you decide what to accept. Divi Copilot AI is a self-help tool. We don’t file or negotiate claims, and we’re not a law firm, insurer, public adjuster or appraiser.</p></details><details><summary>What is the 17c formula?</summary><p>A calculation from a 2001 Georgia settlement with State Farm that many insurers still use. It starts from 10% of the car’s value and shrinks it for damage and mileage. <a href="/17c-formula">How it works</a>.</p></details><details><summary>What if it doesn’t work?</summary><p>If their final answer isn’t at least $49 more than their first offer, our <a href="/guarantee">results guarantee</a> refunds your payment. You also get your money back if we can’t find at least 5 cars like yours for sale near you.</p></details><details><summary>Do I need a certified appraisal instead?</summary><p>Maybe, for a high-value car or an insurer that insists on one. Only a licensed appraiser can give you that. <a href="/support?topic=appraisal">Ask for a referral</a>.</p></details></div></div></section>
@@ -221,7 +221,7 @@ input.bad{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15
 </dialog>
 
 <button type="button" class="peek" id="peek"></button>
-<script src="/viz.js?v=700f873e"></script>
+<script src="/viz.js?v=75826404"></script>
 <script src="/letters.js?v=be5f0de3"></script><script src="/preview.js?v=08aaa14c"></script>
 <script>
 {

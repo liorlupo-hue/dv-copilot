@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=20db7cbb">
+<link rel="stylesheet" href="/site.css?v=07b08b86">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -50,10 +50,17 @@ h1{font:700 clamp(36px,5vw,60px)/1.04 "Space Grotesk",sans-serif;letter-spacing:
 </header>
 <nav class="sit" aria-label="¿Qué pasó con su carro?"><div><a href="/es" aria-current="page"><b>Lo repararon</b><span>Reclame el valor perdido</span></a><a href="/es/perdida-total"><b>Pérdida total</b><span>Revise la oferta</span></a><a href="/es/vender-carro-con-accidente"><b>Quiero venderlo</b><span>Precio y anuncio</span></a></div></nav>
 <main>
-<section class="band"><div class="wrap hero">
-  <div>
+<section class="band htop"><div class="wrap">
     <h1>¿No fue su culpa? Reclame el valor que perdió su carro.</h1>
     <p class="lead">Aunque lo reparen perfecto, el accidente queda en el historial y su carro se vende por menos. La aseguradora del otro conductor normalmente le debe esa pérdida. Casi nunca se lo dicen.</p>
+  <div id="states">
+    <h2>¿Puede reclamar donde vive? Toque su estado</h2>
+    <div data-statemap></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h2 class="fh">Revise su carro gratis</h2>
     <details class="ai"><summary>¿Tiene el estimado del taller? Tómele una foto y la IA llena esto</summary><div data-story="dv"></div></details>
     <form class="calc" id="calculadora" onsubmit="return false">
       <div><label for="st">Estado</label><select id="st"><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option selected>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
@@ -109,7 +116,7 @@ h1{font:700 clamp(36px,5vw,60px)/1.04 "Space Grotesk",sans-serif;letter-spacing:
   <p><a href="/es/valor-disminuido/texas">Texas</a> · <a href="/es/valor-disminuido/california">California</a> · <a href="/es/valor-disminuido/florida">Florida</a> · <a href="/es/valor-disminuido/arizona">Arizona</a> · <a href="/es/valor-disminuido/illinois">Illinois</a> · <a href="/es/valor-disminuido/new-york">Nueva York</a> · <a href="/es/valor-disminuido/georgia">Georgia</a> · <a href="/es/valor-disminuido/new-mexico">Nuevo México</a> · <a href="/es/valor-disminuido/nevada">Nevada</a> · <a href="/es/valor-disminuido/colorado">Colorado</a> · <a href="/es/valor-disminuido/new-jersey">Nueva Jersey</a></p>
   <p class="note">Divi Copilot AI es software de autoayuda. No presentamos, negociamos ni manejamos reclamos, y no actuamos en su nombre. No somos un bufete de abogados, una aseguradora, un ajustador público ni un tasador con licencia, y nada aquí es asesoría legal. Los montos son estimados, no garantías.</p>
 </div></footer>
-<script src="/viz.js?v=700f873e"></script>
+<script src="/viz.js?v=75826404"></script>
 <script src="/letters.js?v=be5f0de3"></script><script src="/preview.js?v=08aaa14c"></script>
 <script>
 const $ = s => document.querySelector(s), num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;

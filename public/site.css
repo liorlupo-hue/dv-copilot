@@ -249,3 +249,4 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .ai>summary,.mathd>summary{font-size:16px!important;line-height:1.35}
 div:has(>select[data-carpick=words]){grid-column:1/-1}
 .maptop{margin:0 0 34px;padding:0 0 30px;border-bottom:1.5px solid var(--line)}.maptop h2{font-size:clamp(23px,2.8vw,32px);margin:0 0 18px}.maptop .s{margin:-10px 0 18px}
+.htop{padding-block:clamp(24px,3.4vw,48px) clamp(26px,3vw,42px);border-bottom:1.5px solid var(--line)}.htop h1{font-size:clamp(32px,4.6vw,56px);max-width:20ch;margin:0 0 12px;letter-spacing:-.02em}.htop .lede,.htop .lead{color:var(--mut);font-size:17px;max-width:66ch;margin:0 0 24px}.htop h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 16px}.fh{font-size:clamp(25px,3vw,36px);margin:0 0 18px}
