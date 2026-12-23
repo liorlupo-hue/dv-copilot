@@ -239,3 +239,11 @@ input[type=checkbox].bad{outline:2px solid #c0392b;outline-offset:2px}
 .mathd{margin-top:14px}.mathd>summary,.xt>summary,.pickd>summary{cursor:pointer;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}.pickd>summary{font-size:14px}.xt.big>summary{font-size:19px}
 .fl{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 14px}.fl a{padding:6px 0}
 .th{font-size:clamp(21px,2.4vw,27px);margin:34px 0 14px}
+/* Three situations as tabs under the header */
+.sit{background:var(--soft);border-bottom:1.5px solid var(--ink);padding:12px max(5vw,16px) 0}
+.sit>div{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sit a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:62px;padding:10px 14px;text-align:center;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+.sit b{font:700 18px/1.15 "Space Grotesk",sans-serif}.sit span{font-size:14px;color:var(--mut);line-height:1.25}
+.sit a:hover{border-color:var(--ink)}.sit a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.sit a[aria-current] span{color:inherit;opacity:.8}
+@media(max-width:560px){.sit{padding-inline:10px}.sit a{padding:9px 5px}.sit b{font-size:15px}.sit span{font-size:12.5px}}
+.ai>summary,.mathd>summary{font-size:16px!important;line-height:1.35}
