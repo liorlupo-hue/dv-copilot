@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=583a9217">
+<link rel="stylesheet" href="/site.css?v=20db7cbb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Un carro pierde valor después de un accidente aunque esté reparado?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente sí. Los compradores pagan menos por un carro con un accidente en su historial, aun con una buena reparación, porque no pueden ver qué se arregló. Mientras más grave el daño, mayor el descuento. Los registros claros lo reducen."}}, {"@type": "Question", "name": "¿Conviene venderlo en privado o entregarlo como trade-in?", "acceptedAnswer": {"@type": "Answer", "text": "Una venta privada con todos los registros suele dar más dinero. Los concesionarios y las ofertas instantáneas calculan el peor caso más su propio margen. Son más rápidos y fáciles, así que muchos dueños usan esa oferta como mínimo mientras intentan una venta privada."}}, {"@type": "Question", "name": "¿Puedo borrar un accidente de Carfax?", "acceptedAnswer": {"@type": "Answer", "text": "No, si de verdad ocurrió. Puede pedir que corrijan información equivocada. Ocultarle a un comprador un accidente conocido puede ser ilegal; decirlo desde el principio, con los registros de reparación, es la mejor estrategia."}}]}</script>
 <style>
 .th{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -88,10 +88,15 @@ input:focus{border-color:var(--ink);outline:none}
 <main>
 <section class="band"><div class="wrap">
   <div class="crumbs"><a href="/es">Inicio</a> / Vender un carro con accidente</div>
-  <div class="th">
-    <div>
       <h1>¿Va a vender un carro reparado? Saque más por él</h1>
       <p class="lede">Un accidente en el historial le quita valor, pero cuánto depende de dónde lo venda y de lo que pueda probar sobre la reparación. Vea un estimado para su carro. Es gratis y nada sale de su dispositivo.</p>
+  <div class="maptop" id="states">
+  <h2 class="h" id="smh">¿El choque fue culpa de otra persona? Reclame antes de vender</h2>
+  <p class="s">Su aseguradora podría deberle el valor que perdió su carro, además del precio de venta. Toque su estado para ver si puede reclamar.</p>
+  <div data-statemap></div>
+  </div>
+  <div class="th">
+    <div>
       <div class="panel">
         <h2>Su carro</h2>
         <div class="g">
@@ -123,7 +128,7 @@ input:focus{border-color:var(--ink);outline:none}
   <p class="s">Este texto ya usa los registros que marcó. Está en inglés.</p>
   <div id="look"></div>
   <div class="end"><a class="cta" href="#pedir">Obtener mi kit: $29</a><a href="/report?demo=sk">Ver un kit completo de ejemplo</a></div>
-  <h3 class="th">Comparar gratis y pagado</h3><table class="vt"><thead><tr><th scope="col">Qué recibe</th><th scope="col">Estimado gratis</th><th scope="col" class="paid">Kit $29</th></tr></thead><tbody><tr><th scope="row" style="font-weight:500">Precio aproximado según dónde venda</th><td><span class="y" aria-label="Included">✓</span></td><td class="paid"><small>Con anuncios reales cerca de usted</small></td></tr><tr><th scope="row" style="font-weight:500">Carros parecidos anunciados cerca, con enlace</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Su precio de venta y su precio mínimo</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Anuncio listo que menciona el accidente</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Respuestas a las preguntas de los compradores</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">PDF con las pruebas de la reparación</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr></tbody></table>
+  <h3 class="vth">Comparar gratis y pagado</h3><table class="vt"><thead><tr><th scope="col">Qué recibe</th><th scope="col">Estimado gratis</th><th scope="col" class="paid">Kit $29</th></tr></thead><tbody><tr><th scope="row" style="font-weight:500">Precio aproximado según dónde venda</th><td><span class="y" aria-label="Included">✓</span></td><td class="paid"><small>Con anuncios reales cerca de usted</small></td></tr><tr><th scope="row" style="font-weight:500">Carros parecidos anunciados cerca, con enlace</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Su precio de venta y su precio mínimo</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Anuncio listo que menciona el accidente</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Respuestas a las preguntas de los compradores</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">PDF con las pruebas de la reparación</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr></tbody></table>
 </div></section>
 <section class="band" id="pedir"><div class="wrap">
   <div class="tlbox">
@@ -146,11 +151,6 @@ input:focus{border-color:var(--ink);outline:none}
   </div>
 </div></section>
 
-<section class="band" id="states" aria-labelledby="smh"><div class="wrap">
-  <h2 class="h" id="smh">¿El choque fue culpa de otra persona? Reclame antes de vender</h2>
-  <p class="s">Su aseguradora podría deberle el valor que perdió su carro, además del precio de venta. Toque su estado para ver si puede reclamar.</p>
-  <div data-statemap></div>
-</div></section>
 <section class="band soft"><div class="wrap prose"><details class="xt big"><summary>Guía gratis: cómo vender un carro con accidente</summary>
   <h2>Cómo vender un carro con accidente por más dinero</h2>
   <ol class="steps2">

@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=583a9217">
+<link rel="stylesheet" href="/site.css?v=20db7cbb">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does a car lose value after an accident even if it’s repaired?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Buyers pay less for a car with an accident on its history report, even after a good repair, because they can’t see what was fixed. Clear repair records reduce that worry."}},
 {"@type":"Question","name":"Where should I sell a car with accident history?","acceptedAnswer":{"@type":"Answer","text":"A private sale with full repair records usually brings the most. Dealers and instant-offer buyers price in the worst case and their resale margin, so they usually offer less, but they are faster."}},
@@ -91,10 +91,15 @@ input:focus{border-color:var(--ink);outline:none}
 <main>
 <section class="band"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> / Sell a car with accident history</div>
-  <div class="th">
-    <div>
       <h1>Selling a repaired car? Get more for it</h1>
       <p class="lede">An accident on the history report costs value, but how much depends on where you sell and what you can prove about the repair. See a rough guide for your car. Free, and nothing leaves your device.</p>
+  <div class="maptop" id="states">
+  <h2 class="h" id="smh">Someone else caused the accident? Claim before you sell</h2>
+  <p class="s">Their insurer may owe you the value your car lost, on top of the sale price. Tap your state to see if you can claim.</p>
+  <div data-statemap></div>
+  </div>
+  <div class="th">
+    <div>
       <details class="ai"><summary>Rather tell us in your own words? AI fills this in</summary><div data-story="sell"></div></details>
 
       <div class="panel">
@@ -137,7 +142,7 @@ input:focus{border-color:var(--ink);outline:none}
   <p class="s">This text already uses the records you ticked.</p>
   <div id="look"></div>
   <div class="end"><a class="cta" href="#skr">Get my kit: $29</a><a href="/report?demo=sk">See a full sample kit</a></div>
-  <h3 class="th">Compare free and paid</h3><table class="vt"><thead><tr><th scope="col">What you get</th><th scope="col">Free estimate</th><th scope="col" class="paid">Sell-ready kit $29</th></tr></thead><tbody><tr><th scope="row" style="font-weight:500">Rough price by how you sell</th><td><span class="y" aria-label="Included">✓</span></td><td class="paid"><small>From live listings near you</small></td></tr><tr><th scope="row" style="font-weight:500">Similar cars listed near you, each linked</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Your asking price and walk-away price</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Ready-to-post listing that discloses the accident</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Answers to buyers’ questions about the accident</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Repair proof PDF to show buyers</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr></tbody></table>
+  <h3 class="vth">Compare free and paid</h3><table class="vt"><thead><tr><th scope="col">What you get</th><th scope="col">Free estimate</th><th scope="col" class="paid">Sell-ready kit $29</th></tr></thead><tbody><tr><th scope="row" style="font-weight:500">Rough price by how you sell</th><td><span class="y" aria-label="Included">✓</span></td><td class="paid"><small>From live listings near you</small></td></tr><tr><th scope="row" style="font-weight:500">Similar cars listed near you, each linked</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Your asking price and walk-away price</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Ready-to-post listing that discloses the accident</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Answers to buyers’ questions about the accident</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr><tr><th scope="row" style="font-weight:500">Repair proof PDF to show buyers</th><td><span class="no" aria-label="Not included">—</span></td><td class="paid"><span class="y" aria-label="Included">✓</span></td></tr></tbody></table>
 </div></section>
 <section class="band" id="skr" aria-labelledby="skrh"><div class="wrap">
   <div class="tlbox">
@@ -166,11 +171,6 @@ input:focus{border-color:var(--ink);outline:none}
   </div>
 </div></section>
 
-<section class="band" id="states" aria-labelledby="smh"><div class="wrap">
-  <h2 class="h" id="smh">Someone else caused the accident? Claim before you sell</h2>
-  <p class="s">Their insurer may owe you the value your car lost, on top of the sale price. Tap your state to see if you can claim.</p>
-  <div data-statemap></div>
-</div></section>
 <section class="band soft"><div class="wrap prose"><details class="xt big"><summary>Free guide: how to sell a car with accident history</summary>
   <h2>How to sell a car with accident history for more</h2>
   <ol class="steps2">
