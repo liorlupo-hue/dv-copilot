@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo: diminished value check for an appraiser's site</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<style>
+:root{--b:#1d4e5f;--ink:#1c2326;--mut:#5a666b;--line:#cfd7da;--soft:#f2f5f6;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.demo{background:#fff4cf;border-bottom:1px solid #e3cf86;padding:14px 16px}
+.in{max-width:980px;margin:0 auto}
+.demo p{font-size:14px}
+.try{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin-top:10px}
+.try label,.f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.try .n{flex:1 1 220px}
+input,select{width:100%;min-height:46px;font:inherit;color:inherit;background:#fff;border:1px solid #8c999e;border-radius:6px;padding:0 11px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;min-height:0}
+:focus-visible,input[type=file]:focus-visible+label{outline:3px solid #f0a92e;outline-offset:2px}
+.sw{display:flex;gap:4px}
+.sw button{width:44px;height:44px;border-radius:50%;border:6px solid #fff4cf;cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font:inherit;font-weight:600;border-radius:6px;border:1px solid var(--b);background:#fff;color:var(--b);cursor:pointer;text-align:center}
+.btn.p{background:var(--b);color:#fff}
+.btn:disabled{opacity:.6;cursor:default}
+.try label.btn{display:inline-flex;border-color:var(--ink);color:var(--ink);margin:0;font-size:15px}
+.chk{display:flex!important;gap:9px;align-items:center;min-height:44px;margin:0!important;font-weight:400!important}
+.chk input{width:20px;min-height:20px;height:20px;margin:0}
+.site{padding:0 16px 48px}
+.top{display:flex;align-items:center;gap:12px;padding:18px 0;border-bottom:3px solid var(--b)}
+.mark{flex:none;width:46px;height:46px;border-radius:8px;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+#logo{max-height:52px;max-width:190px;object-fit:contain}
+.top b{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.hero{padding:30px 0 24px;max-width:640px}
+h1{font-size:clamp(28px,5.6vw,40px);line-height:1.12;letter-spacing:-.02em;margin-bottom:10px;text-wrap:balance}
+.hero p{color:var(--mut);font-size:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px}.res{position:sticky;top:20px;align-self:start}}
+h2{font-size:21px;line-height:1.25;margin-bottom:12px}
+.photo{background:var(--soft);border-radius:8px;padding:16px;margin-bottom:22px}
+.photo p{font-size:15px;color:var(--mut);margin-bottom:12px}
+.photo h2{margin-bottom:4px}
+.bs{display:flex;flex-wrap:wrap;gap:10px}
+#pmsg{margin:12px 0 0;color:var(--ink)}
+#pmsg img{display:block;width:100px;border:1px solid var(--line);margin-bottom:8px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.w2{grid-column:1/-1}
+@media(max-width:400px){.g{grid-template-columns:minmax(0,1fr)}}
+.res{border-top:3px solid var(--b);padding-top:16px}
+.amt{font-size:clamp(32px,8vw,42px);font-weight:700;line-height:1.1;color:var(--b);font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.k{font-size:15px;color:var(--mut)}
+.v{margin:12px 0 0}
+.lead{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.lead .btn{width:100%;margin-top:14px}
+.err{color:#a3261b;font-size:14px;font-weight:600;margin-top:4px}
+.fine{font-size:13px;color:var(--mut);margin-top:12px}
+.mail{background:var(--soft);padding:32px 16px 44px;border-top:1px solid var(--line)}
+.msg{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;max-width:640px;margin-top:14px}
+.msg h3{font-size:18px;margin-bottom:10px;overflow-wrap:anywhere}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:7px 14px}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script src="/funnel.js?v=273958f2"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<section class="demo" aria-label="Demo settings"><div class="in">
+  <p><b>This is a demo.</b> The company below is made up. Put in your own name to see how it would look on your site. Your name, logo and form details stay in this browser.</p>
+  <div class="try">
+    <div class="n"><label for="biz">Your business name</label><input id="biz" maxlength="50" placeholder="Sample Auto Appraisal" autocomplete="off"></div>
+    <div><input type="file" id="lf" accept="image/*"><label class="btn" for="lf">Add your logo</label></div>
+    <div class="sw" role="group" aria-label="Color" id="sw"></div>
+    <label class="chk"><input type="checkbox" id="range" checked> Show visitors a price range</label>
+  </div>
+</div></section>
+
+<main class="site"><div class="in">
+  <div class="top"><span class="mark" id="mark" aria-hidden="true">SA</span><img id="logo" alt="" hidden><b id="name">Sample Auto Appraisal</b></div>
+  <div class="hero"><h1>Did the accident lower your car’s value?</h1><p>Check your state’s rules, then send us the details for a review.</p></div>
+  <div class="cols">
+    <div>
+      <div class="photo">
+        <h2>Have a repair estimate?</h2>
+        <p>Add a photo and we’ll fill in the form. The photo is read by AI and isn’t stored.</p>
+        <div class="bs"><span><input type="file" id="pf" accept="image/*"><label class="btn p" for="pf">Add a photo</label></span><button class="btn" id="sample" type="button">Use a sample estimate</button></div>
+        <div id="pmsg" role="status"></div>
+      </div>
+      <h2>Your car and accident</h2>
+      <div class="g f">
+        <div class="w2"><label for="car">Year, make and model</label><input id="car" maxlength="60" placeholder="2021 Honda CR-V"></div>
+        <div><label for="st">State</label><select id="st"></select></div>
+        <div><label for="fault">Who caused it?</label><select id="fault"><option value="no">The other driver</option><option value="part">Both of us</option><option value="me">Me</option></select></div>
+        <div><label for="val">Value before (USD)</label><input id="val" inputmode="numeric" value="30,000"></div>
+        <div><label for="mi">Miles</label><input id="mi" inputmode="numeric" value="30,000"></div>
+        <div class="w2"><label for="dmg">Damage</label><select id="dmg"><option value="1">Severe structural (frame, airbags)</option><option value="0.75" selected>Major structural and panel</option><option value="0.5">Moderate structural and panel</option><option value="0.25">Minor structural or panel</option><option value="0">Cosmetic only</option></select></div>
+      </div>
+    </div>
+    <div class="res">
+      <div aria-live="polite">
+        <h2 id="vt"></h2>
+        <div id="money"><p class="k">Possible lost value</p><p class="amt" id="claim"></p><p class="k">Insurers often start near <b id="offer"></b> (17c formula)</p></div>
+        <p class="v" id="vd"></p>
+      </div>
+      <form class="lead f" id="lead" novalidate>
+        <h2>Ask us to review it</h2>
+        <div class="g">
+          <div class="w2"><label for="ln">Your name</label><input id="ln" maxlength="60" autocomplete="name"><div class="err" id="ln-e" hidden>Enter your name.</div></div>
+          <div class="w2"><label for="lc">Phone or email</label><input id="lc" maxlength="90"><div class="err" id="lc-e" hidden>Enter a phone number or an email address.</div></div>
+        </div>
+        <button class="btn p" id="send">Request a review</button>
+        <p class="fine">Estimate only. It isn’t an appraisal or legal advice.</p>
+      </form>
+    </div>
+  </div>
+</div></main>
+
+<section class="mail" id="mail" hidden tabindex="-1" aria-labelledby="mh"><div class="in">
+  <h2 id="mh">What you would receive by email</h2>
+  <p>Nothing was sent, because this is a demo. On your site, this goes to you only.</p>
+  <div class="msg"><h3 id="ms"></h3><dl id="md"></dl></div>
+</div></section>
+
+<script>
+const $ = s => document.querySelector(s), track = s => window.dvTrack && dvTrack(s, true);
+const STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+const num = v => Number(String(v).replace(/[^0-9.]/g, '')) || 0, usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const mileMult = m => m < 20000 ? 1 : m < 40000 ? 0.8 : m < 60000 ? 0.6 : m < 80000 ? 0.4 : m < 100000 ? 0.2 : 0;
+const LOSS = { 1: [0.20, 0.25], 0.75: [0.15, 0.20], 0.5: [0.10, 0.15], 0.25: [0.05, 0.10], 0: [0.02, 0.05] };
+function verdict(state, fault){
+  if (fault === 'me') return ['A claim against the other insurer usually isn’t possible', 'Diminished value claims are made against the at-fault driver’s insurer. If you caused the accident, there is usually no one to claim from.'];
+  if (state === 'Nebraska') return ['Generally not available in Nebraska', 'Nebraska’s Supreme Court measures damage to a repairable car as repair cost plus loss of use, so lost value on top of repairs is generally not allowed.'];
+  if (state === 'North Dakota') return ['Generally not available in North Dakota', 'North Dakota law measures damage to a repairable car as repair cost plus loss of use, and its Supreme Court has refused lost value on top of paid repairs.'];
+  if (state === 'Massachusetts') return ['Hard to win in Massachusetts', 'Since a 2025 court ruling, the standard Massachusetts auto policy excludes diminished value, so the at-fault driver’s insurer usually won’t pay it. A claim against the driver personally is still possible, but harder.'];
+  if (state === 'Tennessee') return ['Hard to win in Tennessee', 'Tennessee courts award either the repair cost or the drop in market value, not both, so lost value on top of a full repair is hard to get.'];
+  if (state === 'New York') return ['Hard to win in New York', 'New York appeals courts generally don’t award lost resale value once a car is fully repaired, except for rare cars that were rising in value. Insurers may still negotiate, but a court is unlikely to order it.'];
+  let base = state === 'Michigan' ? ['You can claim, up to $3,000', 'Michigan limits this claim to $3,000 under its mini-tort law.'] : ['You can likely claim', 'Your state allows diminished value claims against the at-fault driver’s insurer.'];
+  if (state === 'Georgia') base[1] += ' Georgia also lets you claim from your own insurer.';
+  if (fault === 'part' && ['Alabama','Maryland','North Carolina','Virginia','District of Columbia'].includes(state))
+    return ['Shared fault may block this claim', `${state} uses contributory negligence: if you were even partly at fault, you may recover nothing. If the other driver was clearly at fault, choose “The other driver” above.`];
+  if (fault === 'part') base[1] += ' Shared fault can reduce or rule out what you recover, depending on your state.';
+  return base;
+}
+$('#st').innerHTML = STATES.map(s => '<option' + (s === 'Texas' ? ' selected' : '') + '>' + s + '</option>').join('');
+
+// ---- Demo settings (kept in this page only) ----
+const COLORS = [['Teal', '#1d4e5f'], ['Red', '#9b2226'], ['Green', '#2f5d3a'], ['Navy', '#22346b'], ['Black', '#22262a']];
+COLORS.forEach(([n, c], i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', i === 0);
+  b.onclick = () => { document.documentElement.style.setProperty('--b', c); $('#sw').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#sw').append(b);
+});
+$('#biz').addEventListener('input', () => {
+  const n = $('#biz').value.trim() || 'Sample Auto Appraisal';
+  $('#name').textContent = n;
+  $('#mark').textContent = n.split(/\s+/).filter(w => /^[a-z0-9]/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '★';
+  track('demo-name');
+});
+$('#lf').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const u = URL.createObjectURL(f), im = $('#logo');
+  im.onload = () => { im.hidden = false; $('#mark').hidden = true; }; im.onerror = () => { im.hidden = true; $('#mark').hidden = false; }; im.src = u;
+});
+
+// ---- Calculator ----
+let photo = {}, now = {};
+function calc() {
+  const value = num($('#val').value), d = Number($('#dmg').value), state = $('#st').value, fault = $('#fault').value;
+  let offer = value * 0.10 * d * mileMult(num($('#mi').value)), [a, b] = LOSS[d].map(x => x * value);
+  if (state === 'Michigan') [offer, a, b] = [offer, a, b].map(x => Math.min(x, 3000));
+  const v = verdict(state, fault), blocked = /not available|isn’t possible|may block/.test(v[0]);
+  $('#vt').textContent = v[0]; $('#vd').textContent = v[1];
+  $('#money').hidden = blocked || !value || !$('#range').checked;
+  $('#claim').textContent = usd(a) + '–' + usd(b); $('#offer').textContent = usd(offer);
+  now = { verdict: v[0], range: blocked || !value ? '' : usd(a) + '–' + usd(b) };
+}
+['val', 'mi'].forEach(id => $('#' + id).addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; }));
+['st', 'fault', 'val', 'mi', 'dmg', 'range'].forEach(id => $('#' + id).addEventListener('input', () => { calc(); track('demo-used'); }));
+
+// ---- Photo of the repair estimate ----
+async function shrink(blob) {
+  const u = URL.createObjectURL(blob), im = new Image(); im.src = u; await im.decode();
+  const k = Math.min(1, 1500 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+  c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+  return c.toDataURL('image/jpeg', 0.82);
+}
+const DMG = { severe: '1', major: '0.75', moderate: '0.5', minor: '0.25', none: '0' };
+const say = (t, img) => { const p = $('#pmsg'); p.textContent = ''; if (img) { const i = new Image(); i.src = img; i.alt = 'The estimate you added'; p.append(i); } p.append(t); };
+async function readPhoto(getBlob) {
+  $('#sample').disabled = $('#pf').disabled = true; let url = '';
+  try {
+    say('Reading the estimate…');
+    try { url = await shrink(await getBlob()); } catch (e) { say('We couldn’t open that photo. Try a JPG, PNG or a screenshot.'); return; }
+    say('Reading the estimate…', url);
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: 'intake', text: '', images: [url] }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.photosRead) { say(j.error || 'We couldn’t read the photo just now. You can fill in the form below.', url); return; }
+    const f = j.fields, car = [f.year, f.make, f.model, f.trim].filter(Boolean).join(' '), got = [];
+    if (car) { $('#car').value = car; got.push(car); }
+    if (f.miles) { $('#mi').value = f.miles.toLocaleString('en-US'); got.push(f.miles.toLocaleString('en-US') + ' miles'); }
+    if (f.state) { $('#st').value = f.state; got.push(f.state); }
+    if (f.damage in DMG) { $('#dmg').value = DMG[f.damage]; got.push($('#dmg').selectedOptions[0].text.toLowerCase()); }
+    photo = { repair: f.repairCost ? usd(f.repairCost) : '' }; if (f.repairCost) got.push('repairs ' + usd(f.repairCost));
+    say(got.length ? 'Filled in: ' + got.join(', ') + '. Please check it, and change the car’s value below.' : 'We couldn’t find car details in that photo. You can fill in the form below.', url);
+    calc(); track('demo-photo');
+  } catch (e) { say('We couldn’t read the photo just now. You can fill in the form below.', url); }
+  finally { $('#sample').disabled = $('#pf').disabled = false; $('#pf').value = ''; }
+}
+$('#pf').addEventListener('change', e => { const f = e.target.files[0]; if (f) readPhoto(async () => f); });
+$('#sample').addEventListener('click', () => readPhoto(async () => { const r = await fetch('/demo-estimate.jpg'); if (!r.ok) throw 0; return r.blob(); }));
+
+// ---- Lead form: shows the email, sends nothing ----
+$('#lead').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#ln').value.trim(), c = $('#lc').value.trim(), okC = /^\S+@\S+\.\S+$/.test(c) || c.replace(/\D/g, '').length >= 10;
+  [['ln', !!n], ['lc', okC]].forEach(([id, ok]) => { $('#' + id + '-e').hidden = ok; $('#' + id).setAttribute('aria-invalid', !ok); $('#' + id).setAttribute('aria-describedby', id + '-e'); });
+  if (!n) return $('#ln').focus(); if (!okC) return $('#lc').focus();
+  calc();
+  const car = $('#car').value.trim(), state = $('#st').value;
+  $('#ms').textContent = 'New request: ' + (car || 'car not given') + ', ' + state;
+  const rows = [['Name', n], ['Contact', c], ['Car', car || 'Not given'], ['Miles', $('#mi').value || 'Not given'], ['Value before', num($('#val').value) ? usd(num($('#val').value)) : 'Not given'], ['Damage', $('#dmg').selectedOptions[0].text], ['Repair total', photo.repair], ['Who caused it', $('#fault').selectedOptions[0].text], ['State check', now.verdict], ['Rough range', now.range]].filter(r => r[1]);
+  $('#md').replaceChildren(...rows.flatMap(([k, v]) => { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; return [a, b]; }));
+  $('#mail').hidden = false; $('#mail').focus({ preventScroll: true }); $('#mail').scrollIntoView(); track('demo-lead');
+});
+track('demo-view'); calc();
+</script>
+</body>
+</html>
