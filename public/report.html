@@ -960,6 +960,7 @@ function render(d){
   if (!$('#vin').value && v.vin) $('#vin').value = v.vin;
   if (!$('#demand').value && cl && cl.mid) $('#demand').value = cl.mid.toLocaleString('en-US');
   runEstimate(false); renderTrack(); update(); autoStory(); syncMailBtn();
+  if (d.free) { $('#rg').hidden = true; $('#rvwIntro').textContent = 'You got this report free in exchange for feedback. Tell us what you really think, good or bad. If you agree, your review appears on our reviews page with your first name, your state and a note that the report was free.'; }
   const g = d.guarantee;
   $('#guar').hidden = !(g && g.eligible) || demo;
   if (g) $('#gmin').textContent = g.minComps;

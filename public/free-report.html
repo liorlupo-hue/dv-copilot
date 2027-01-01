@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free report for the first 10 people | Divi Copilot AI</title>
+<meta name="description" content="The first 10 full reports are free. In return, tell us what the insurer answered.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://divicopilot.com/free-report">
+<link rel="alternate" hreflang="en" href="https://divicopilot.com/free-report"><link rel="alternate" hreflang="es" href="https://divicopilot.com/es/informe-gratis">
+<meta property="og:type" content="website"><meta property="og:title" content="Free report for the first 10 people | Divi Copilot AI"><meta property="og:description" content="The first 10 full reports are free. In return, tell us what the insurer answered."><meta property="og:url" content="https://divicopilot.com/free-report"><meta property="og:site_name" content="Divi Copilot AI">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=07b08b86">
+<style>
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}@media(max-width:820px){.fr{grid-template-columns:minmax(0,1fr)}}
+.fr h1{margin-bottom:12px}.fr h2{font-size:20px;margin:24px 0 8px}.fr ul{margin:0;padding-left:20px}.fr li{margin:6px 0}.fr form h2{margin-top:0;font-size:24px}
+.fr form{border:1.5px solid var(--ink);border-radius:16px;padding:22px 20px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}.w{grid-column:1/-1}
+.g label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.g input,.g select{width:100%;box-sizing:border-box;min-height:48px;font:inherit;font-size:16px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.g .bad{border-color:var(--warn)}.ferr{font-size:14px;font-weight:600;margin-top:5px}
+.fr .cta{width:100%;margin-top:18px}.left{font-weight:600;margin:0 0 16px}.small{font-size:14px;color:var(--mut)}#fmsg{margin:12px 0 0;font-weight:600}#fmsg:empty{display:none}
+.hp{position:absolute;left:-9999px}[hidden]{display:none!important}
+</style>
+<script src="/funnel.js?v=273958f2"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><i>DV</i>Divi Copilot AI</a>
+  <nav><a href="/diminished-value-guide">Guide</a><a href="/total-loss-guide">Total loss</a><a href="/support" class="keep">Help</a><a class="pill" href="/#check">Free check</a></nav>
+</header>
+<main><section class="band"><div class="wrap fr">
+  <div>
+    <h1>Get the full report free</h1><p class="lede">It normally costs $49. Divi Copilot AI is new, so we’re giving 10 away to learn how insurers answer.</p>
+    <h2>What you get</h2><ul><li>Cars like yours for sale near you, each with a link to the listing</li><li>The insurer’s math, explained line by line</li><li>Letters to send the insurer, ready for your details</li><li>Replies for when they say no</li></ul>
+    <p><a href="/report?demo=1">See a sample report first</a></p>
+    <h2>What we ask</h2><p>When the insurer answers, reply to our email and tell us what they said, even if it was no. A review is welcome but optional, and a bad one is fine too.</p>
+    <p class="small">For cars insured in the US. We don’t contact the insurer for you, and this isn’t legal advice.</p>
+  </div>
+  <div>
+  <form id="ff" novalidate>
+    <h2>Your car</h2><p class="left" id="left" role="status"></p>
+    <div class="g">
+      <div class="w"><label for="product">What happened?</label><select id="product"><option value="dv">It was repaired after someone hit me</option><option value="tl">The insurer totaled it</option></select></div>
+      <div class="" id="w-year"><label for="year">Year</label><input id="year" inputmode="numeric" maxlength="4"></div>
+      <div class="" id="w-make"><label for="make">Make</label><input id="make" maxlength="40" list="mks" autocomplete="off"><datalist id="mks"></datalist></div>
+      <div class="" id="w-model"><label for="model">Model</label><input id="model" maxlength="40" list="mds" autocomplete="off"><datalist id="mds"></datalist></div>
+      <div class="" id="w-trim"><label for="trim">Trim (optional)</label><input id="trim" maxlength="40"></div>
+      <div class="" id="w-miles"><label for="miles">Miles</label><input id="miles" inputmode="numeric" maxlength="9"></div>
+      <div class="" id="w-zip"><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
+      <div class="w"><label for="state">State</label><select id="state"><option value="">Choose</option></select></div>
+      <div class="w dv"><label for="fault">Who caused the accident?</label><select id="fault"><option value="no">The other driver</option><option value="part">Both of us, or not sure</option><option value="me">Me</option></select></div>
+      <div class="w dv"><label for="damage">Damage</label><select id="damage"><option value="severe">Severe structural (frame, airbags)</option><option value="major">Major structural and panel</option><option value="moderate">Moderate structural and panel</option><option value="minor">Minor structural or panel</option><option value="none">Cosmetic only</option></select></div>
+      <div class="w dv" id="w-value"><label for="value">Value before the accident, USD (optional)</label><input id="value" inputmode="numeric" maxlength="10"></div>
+      <div class="w tl" id="w-offer"><label for="offer">The insurer’s offer, USD</label><input id="offer" inputmode="numeric" maxlength="10"></div>
+      <div class="w" id="w-email"><label for="email">Your email</label><input id="email" type="email" maxlength="120" autocomplete="email" aria-describedby="eh"><p class="small" id="eh" style="margin:5px 0 0">We send the report here, and use it only for this.</p></div>
+      <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+    <button class="cta" id="send">Send me the free report</button><p id="fmsg" role="alert"></p>
+  </form>
+  <div id="done" hidden tabindex="-1"><h2 style="margin-top:0;font-size:28px"></h2><p></p></div>
+  </div>
+</div></section></main>
+<footer class="band foot"><div class="wrap">
+  <div class="cols">
+    <div><h4>Divi Copilot AI</h4><p style="margin:0;max-width:40ch">Check your diminished value claim free, then get the market evidence and letters to answer a low offer. Flat $49.</p></div>
+    <div><h4>Guides and tools</h4><ul><li><a href="/diminished-value-guide">Diminished value guide</a></li><li><a href="/diminished-value-offer-too-low">Offer too low? Answer 17c</a></li><li><a href="/diminished-value-appraisal">Do you need an appraisal?</a></li><li><a href="/total-loss-guide">Total loss guide</a></li><li><a href="/total-loss-calculator">Total loss calculator</a></li><li><a href="/sell-car-with-accident-history">Sell a repaired car</a></li><li><a href="/insurers">Guides by insurer</a></li><li><a href="/diminished-value">Guides by state</a></li><li><a href="/17c-formula">The 17c formula</a></li><li><a href="/diminished-value-demand-letter">Sample demand letter</a></li><li><a href="/diminished-value-deadlines">Deadlines by state</a></li><li><a href="/total-loss-valuation-dispute">Dispute a valuation report</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/report?demo=1">Sample value report</a></li><li><a href="/report?demo=tl">Sample total loss report</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/reviews">Customer reviews</a></li><li><a href="/guarantee">Our guarantee</a></li><li><a href="/partners">Free calculator for your site</a></li><li><a href="/support">Help and support</a></li></ul></div>
+  </div>
+  <p class="legal">Divi Copilot AI is independent and not affiliated with any insurer named on this site. It provides information and self-help tools, is not a law firm, an insurer, a public adjuster or a licensed appraiser, and nothing here is legal advice. Last reviewed December 2026.</p>
+</div></footer>
+<script>
+const T = {"left": "%n of %m still available", "full": "All 10 free reports have been claimed. You can still use the free check.", "sending": "Sending…", "ok": "Check your email", "okp": "We sent the link to %e. It should arrive within a few minutes. If you don’t see it, look in your spam folder.", "net": "Connection problem. Please try again.", "miss": {"year": "Enter the year, like 2021.", "make": "Enter the make.", "model": "Enter the model.", "miles": "Enter the miles.", "zip": "Enter a 5-digit ZIP code.", "state": "Choose the state.", "offer": "Enter the insurer’s offer.", "email": "Enter a valid email."}}, LANG = 'en', $ = s => document.querySelector(s), track = s => window.dvTrack && dvTrack(s, true);
+const STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+const MAKES = 'Acura,Audi,BMW,Buick,Cadillac,Chevrolet,Chrysler,Dodge,Fiat,Ford,Genesis,GMC,Honda,Hyundai,Infiniti,Jaguar,Jeep,Kia,Land Rover,Lexus,Lincoln,Maserati,Mazda,Mercedes-Benz,Mini,Mitsubishi,Nissan,Polestar,Porsche,Ram,Rivian,Scion,Subaru,Tesla,Toyota,Volkswagen,Volvo'.split(',');
+const opt = v => { const o = document.createElement('option'); o.value = o.textContent = v; return o; };
+$('#state').append(...STATES.map(opt)); $('#mks').append(...MAKES.map(opt)); $('#damage').value = 'major';
+const mode = () => { const tl = $('#product').value === 'tl'; document.querySelectorAll('.dv').forEach(e => e.hidden = tl); document.querySelectorAll('.tl').forEach(e => e.hidden = !tl); };
+const q = new URLSearchParams(location.search); if (q.get('type') === 'tl') $('#product').value = 'tl';
+$('#product').addEventListener('change', mode); mode();
+const num = v => Number(String(v).replace(/[^0-9]/g, '')) || 0;
+['miles', 'value', 'offer'].forEach(id => $('#' + id).addEventListener('blur', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; }));
+$('#year').addEventListener('blur', e => { if (e.target.value && window.dvYear) e.target.value = dvYear(e.target.value); });
+let mkey = '';
+const models = async () => {
+  const y = $('#year').value.trim(), m = $('#make').value.trim(), k = y + '|' + m; if (!/^\d{4}$/.test(y) || m.length < 2 || k === mkey) return; mkey = k;
+  try { const r = await fetch('/api/models?year=' + encodeURIComponent(y) + '&make=' + encodeURIComponent(m)), j = await r.json(); if (r.ok && k === mkey) $('#mds').replaceChildren(...(j.models || []).map(opt)); } catch (e) {}
+};
+['year', 'make'].forEach(id => $('#' + id).addEventListener('change', models)); $('#model').addEventListener('focus', models);
+const full = () => { $('#left').textContent = T.full; $('#send').disabled = true; };
+fetch('/api/checkout?free=1').then(r => r.json()).then(j => { if (j.left > 0) $('#left').textContent = T.left.replace('%n', j.left).replace('%m', j.max); else full(); }).catch(() => {});
+$('#ff').addEventListener('input', () => track('free-started'));
+$('#ff').addEventListener('submit', async e => {
+  e.preventDefault(); const tl = $('#product').value === 'tl', v = id => $('#' + id).value.trim();
+  const ok = { year: num(v('year')) >= 1990 && num(v('year')) <= new Date().getFullYear() + 1, make: v('make'), model: v('model'), miles: num(v('miles')), zip: /^\d{5}$/.test(v('zip')), state: v('state'), offer: !tl || num(v('offer')), email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')) };
+  $('#fmsg').textContent = '';
+  if (!dvCheckFields(Object.keys(ok).map(k => ['#' + k, Boolean(ok[k]), T.miss[k]]))) return;
+  const b = $('#send'), txt = b.textContent; b.disabled = true; b.textContent = T.sending;
+  const body = { free: true, lang: LANG, product: tl ? 'tl' : 'dv', website: $('#website').value };
+  ['year', 'make', 'model', 'trim', 'miles', 'zip', 'state', 'email'].forEach(k => body[k] = v(k));
+  if (tl) body.offer = v('offer'); else Object.assign(body, { fault: v('fault'), damage: v('damage'), value: v('value') });
+  try {
+    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({}));
+    if (r.ok) { $('#ff').hidden = true; const d = $('#done'); d.querySelector('h2').textContent = T.ok; d.querySelector('p').textContent = T.okp.replace('%e', body.email); d.hidden = false; d.focus(); d.scrollIntoView({ block: 'center' }); track('free-claimed'); return; }
+    b.textContent = txt; if (j.full) return full(); $('#fmsg').textContent = j.error || T.net;
+  } catch (err) { b.textContent = txt; $('#fmsg').textContent = T.net; }
+  b.disabled = false;
+});
+track('free-view');
+</script>
+</body>
+</html>

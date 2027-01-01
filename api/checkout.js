@@ -1,11 +1,14 @@
 // POST /api/checkout  -> creates a $49 PayPal order and returns the PayPal approval URL.
 const { validateCase, eligibility } = require('../lib/dv');
 const paypal = require('../lib/paypal');
+const { makeFree } = require('../lib/free');
 
-function makeHandler({ fetchImpl = fetch } = {}) {
+function makeHandler({ fetchImpl = fetch, free = makeFree() } = {}) {
   return async function handler(req, res) {
+    if (req.method === 'GET' && req.query && req.query.free) return free.left(res);
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
     const body = typeof req.body === 'string' ? safeJson(req.body) : (req.body || {});
+    if (body.free === true) return free.claim(body, req, res);
     const v = validateCase(body);
     if (v.error) return res.status(400).json({ error: v.error });
     const c = v.value;

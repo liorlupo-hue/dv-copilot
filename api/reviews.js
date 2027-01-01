@@ -21,7 +21,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const page = (res, code, title, msg) => { res.statusCode = code; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end('<!doctype html><meta name="viewport" content="width=device-width"><title>' + esc(title) + '</title><body style="font:17px/1.5 system-ui;max-width:560px;margin:40px auto;padding:0 16px"><h1>' + esc(title) + '</h1><p>' + esc(msg) + '</p><p><a href="/reviews">See the reviews page</a></p>'); };
 
 // What the public sees: first name (or "Verified customer"), state, product, rating, text, outcome. Never the order or email.
-const publicView = r => ({ name: r.name || 'Verified customer', state: r.state, product: PRODUCTS[r.product] || PRODUCTS.dv, car: r.car, rating: r.rating, text: r.text, outcome: OUTCOMES[r.outcome] || '', amount: r.outcome === 'paid' && r.amount > 0 ? r.amount : 0, date: (r.approvedAt || r.createdAt || '').slice(0, 10) });
+const publicView = r => ({ name: r.name || 'Verified customer', state: r.state, product: PRODUCTS[r.product] || PRODUCTS.dv, car: r.car, rating: r.rating, text: r.text, free: Boolean(r.free), outcome: OUTCOMES[r.outcome] || '', amount: r.outcome === 'paid' && r.amount > 0 ? r.amount : 0, date: (r.approvedAt || r.createdAt || '').slice(0, 10) });
 
 function makeHandler({ fetchImpl = fetch, sendImpl = send, store = blobStore() } = {}) {
   return async function handler(req, res) {
@@ -84,7 +84,7 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send, store = blobStore() }
     const c = v.value;
 
     if (await store.get('reviews/approved/' + id + '.json')) return res.status(409).json({ error: 'Your review is already published. Thank you!' });
-    const review = { order: id, name, state: c.state, product: c.product || 'dv', car: [c.year, c.make].filter(Boolean).join(' '), rating, text, outcome, amount, createdAt: new Date().toISOString() };
+    const review = { order: id, name, state: c.state, product: c.product || 'dv', car: [c.year, c.make].filter(Boolean).join(' '), rating, text, outcome, amount, free: Boolean(p.free), createdAt: new Date().toISOString() };
     await store.put('reviews/pending/' + id + '.json', review);
 
     const link = a => SITE() + '/api/reviews?action=' + a + '&id=' + id + '&sig=' + sig(a, id);
@@ -92,7 +92,7 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send, store = blobStore() }
       await sendImpl({ to: OWNER(), replyTo: paypal.payerEmail(p.order) || undefined, fetchImpl,
         subject: 'New review: ' + '★'.repeat(rating) + '☆'.repeat(5 - rating) + ' — ' + (PRODUCTS[review.product] || ''),
         text: [
-          'A verified customer left a review (order ' + id + ').', '',
+          (p.free ? 'Someone who got a free report left a review (' : 'A verified customer left a review (order ') + id + ').', '',
           'Rating: ' + rating + '/5', 'Name shown: ' + (name || 'Verified customer') + ', ' + c.state, 'Car: ' + review.car,
           'Outcome: ' + (OUTCOMES[outcome] || 'not given') + (amount ? ' — $' + amount.toLocaleString('en-US') : ''), '',
           '"' + text + '"', '',

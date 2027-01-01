@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Customer reviews | Divi Copilot AI</title>
-<meta name="description" content="Reviews from verified Divi Copilot AI customers. Only people who paid for a report can leave one, and we publish genuine reviews whether good or bad.">
+<meta name="description" content="Reviews from people who used a Divi Copilot AI report. Reviews of free reports are labeled, and we publish genuine reviews whether good or bad.">
 <link rel="canonical" href="https://divicopilot.com/reviews">
-<meta property="og:type" content="website"><meta property="og:title" content="Customer reviews | Divi Copilot AI"><meta property="og:description" content="Reviews from verified Divi Copilot AI customers. Only people who paid for a report can leave one, and we publish genuine reviews whether good or bad."><meta property="og:url" content="https://divicopilot.com/reviews"><meta property="og:site_name" content="Divi Copilot AI">
+<meta property="og:type" content="website"><meta property="og:title" content="Customer reviews | Divi Copilot AI"><meta property="og:description" content="Reviews from people who used a Divi Copilot AI report. Reviews of free reports are labeled, and we publish genuine reviews whether good or bad."><meta property="og:url" content="https://divicopilot.com/reviews"><meta property="og:site_name" content="Divi Copilot AI">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
 <section class="band"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> / Reviews</div>
   <h1>Customer reviews</h1>
-  <p class="lede">Every review here comes from someone who paid for a Divi Copilot AI report. We check each one against its order, and we publish genuine reviews whether they’re good or bad.</p>
+  <p class="lede">Every review here comes from someone who used a Divi Copilot AI report. If the report was free, the review says so. We check each one against its order, and we publish genuine reviews whether they’re good or bad.</p>
   <div id="rvState" aria-live="polite"><p class="meta">Loading reviews…</p></div>
   <div class="rvlist" id="rvList"></div>
   <div class="acts rvmore" id="rvMoreBox" hidden><button class="cta ghost" type="button" id="rvMore">Show more reviews</button></div>
@@ -73,7 +73,7 @@
     d.appendChild(el('p', null, '“' + r.text + '”'));
     var w = el('div', 'who', r.name + (r.state ? ', ' + r.state : '')); d.appendChild(w);
     var m = el('div', 'meta', [r.product, r.car, r.date].filter(Boolean).join(' · ')); d.appendChild(m);
-    var b = el('div'); b.style.marginTop = '10px'; b.appendChild(el('span', 'badge', 'Verified purchase'));
+    var b = el('div'); b.style.marginTop = '10px'; b.appendChild(el('span', 'badge', r.free ? 'Got a free report in exchange for feedback' : 'Verified purchase'));
     if (r.outcome) b.appendChild(el('span', 'out', r.outcome + (r.amount ? ': $' + Number(r.amount).toLocaleString('en-US') : '')));
     d.appendChild(b); return d;
   }
@@ -81,7 +81,7 @@
   document.getElementById('rvMore').addEventListener('click', page);
   fetch('/api/reviews').then(function(r){ return r.json(); }).then(function(j){
     all = (j && j.reviews) || []; state.textContent = '';
-    if (!all.length) { state.appendChild(el('p', null, 'No reviews yet. Divi Copilot AI is new, and reviews appear here once customers who bought a report share how it went. In the meantime, you can check the product yourself below.')); return; }
+    if (!all.length) { state.appendChild(el('p', null, 'No reviews yet. Divi Copilot AI is new, and reviews appear here once people who used a report share how it went. In the meantime, you can check the product yourself below.')); return; }
     var s = el('div', 'rvsum'); s.appendChild(el('b', null, j.avg.toFixed(1))); s.appendChild(stars(Math.round(j.avg)));
     s.appendChild(el('span', 'meta', j.count + (j.count === 1 ? ' verified review' : ' verified reviews'))); state.appendChild(s); page();
   }).catch(function(){ state.textContent = 'Reviews couldn’t load right now. Please try again later.'; });

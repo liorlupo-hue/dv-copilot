@@ -62,6 +62,7 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
     return res.status(200).json({
       orderId: p.order.id,
       paidAt: (p.capture && p.capture.create_time) || null,
+      free: Boolean(p.free),
       email: paypal.payerEmail(p.order),
       refunded: Boolean(p.capture && p.capture.status === 'REFUNDED'),
       vehicle: { year: c.year, make: c.make, model: c.model, trim: c.trim || null, miles: c.miles, zip: c.zip, vin: c.vin || null },
@@ -72,7 +73,7 @@ function makeHandler({ fetchImpl = fetch, sendImpl = send } = {}) {
       market: market ? { found: market.found, radius: market.radius, trimMatched: market.trimMatched, anyMileage: market.anyMileage, cleanTitle: market.cleanTitle, comps: market.comps } : null,
       value, valueSource,
       // Money-back guarantee: fewer than MIN_COMPS comparable listings means a full refund (see /api/refund).
-      guarantee: { minComps: MIN_COMPS, eligible: !enough },
+      guarantee: { minComps: MIN_COMPS, eligible: !enough && !p.free },
       formula17c: value && c.product === 'dv' ? formula17c(value, c.damage, c.miles, c.state) : null,
       claim: value && c.product === 'dv' ? claimEstimate(value, c.damage, c.state) : null,
       product: c.product, review: c.review, offer: c.offer || null,
