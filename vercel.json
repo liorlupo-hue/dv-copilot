@@ -51,6 +51,16 @@
       ],
       "destination": "https://divicopilot.com/:path",
       "permanent": true
+    },
+    {
+      "source": "/esEs",
+      "destination": "/es",
+      "permanent": false
+    },
+    {
+      "source": "/es/perdida-totalEs",
+      "destination": "/es/perdida-total",
+      "permanent": false
     }
   ]
 }
